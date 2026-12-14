@@ -97,6 +97,27 @@ const I18N = {
     ihpMidBadge: "Takip Ediliyor",
     ihpCurrent: "Şu an",
     ihpFirstHint: "Her güncellemede tarihçe otomatik birikir",
+    guideTitle: "3D Filament Seçim Rehberi ve TL/kg Karşılaştırma",
+    guideIntro:
+      "Türkiye'de 3D yazıcı filamenti alırken yalnızca etiket fiyatına bakmak yanıltıcı olabilir; çünkü makaralar 250 g, 500 g, 750 g, 1 kg veya 3 kg olarak satılır. Filament HaYTooL, 34'ten fazla doğrulanmış Türkiye satıcısındaki tüm ürünleri ağırlığa göre otomatik olarak TL/kg birim maliyetine dönüştürerek adil karşılaştırma yapmanızı sağlar.",
+    guidePlaTitle: "PLA ve PLA+ (Hyper PLA)",
+    guidePlaDesc:
+      "Düşük baskı sıcaklığı (195–220 °C), neredeyse sıfır çekme ve kolay tabla yapışması sayesinde yeni başlayanlar, figürler ve prototipler için en yaygın tercihtir. PLA+ ve Hyper PLA serileri standart PLA'ya göre daha yüksek darbe dayanımı ve hızlı baskı akışı sunar.",
+    guidePetgTitle: "PETG Filament",
+    guidePetgDesc:
+      "PLA'nın kolay basılabilirliği ile ABS'nin ısı ve nem dayanımı arasında dengeli bir mühendislik malzemesidir. Mekanik parçalar, dış ortam aparatları ve esnekliğe ihtiyaç duyan fonksiyonel baskılar için idealdir; kapalı kabin gerektirmez.",
+    guideAbsTitle: "ABS, ASA ve TPU",
+    guideAbsDesc:
+      "ABS ve UV dayanımlı ASA, yüksek sıcaklık ve dış mekan dayanımı gerektiren otomotiv veya teknik parçalarda (kapalı kabinle) tercih edilir. TPU ise 89A–98A sertlik değerleriyle esnek conta, kılıf ve darbe emici parçalar üretmek için kullanılır.",
+    faq1Q: "TL/kg birim fiyatı nasıl hesaplanır?",
+    faq1A:
+      "Her ürünün güncel satış fiyatı gram cinsinden net filament ağırlığına bölünüp 1000 ile çarpılır. Örneğin 750 gramlık bir makaranın 300 TL olması, kilogram bazında 400 TL/kg maliyet anlamına gelir.",
+    faq2Q: "Renk geçişli, defolu ve outlet filamentler neden varsayılan olarak gizli?",
+    faq2A:
+      "Üretim hattında renk değişimi sırasında çıkan ColorShift, üretim geçişli veya outlet makaralar standart tek renk filamentlerden daha ucuzdur. Normal fiyat sıralamasını bozmamak için ayrı filtrelenir; üstteki 'Renk Geçiş / Outlet dahil' kutusundan tek tıkla açılabilir.",
+    faq3Q: "Bir ürünün geçmişte en ucuz ne kadar olduğunu nasıl görebilirim?",
+    faq3A:
+      "Tablodaki herhangi bir ürün satırının üzerine fare ile geldiğinizde (mobilde TL/kg fiyatına dokunduğunuzda) o ürüne özel şimdiye kadarki en ucuz ve en pahalı fiyat kartı açılır. Üstteki Fiyat Geçmişi panelinden ise malzeme bazlı genel piyasa ortalamasını izleyebilirsiniz.",
   },
   en: {
     pageTitle: "Turkey 3D Filament Prices (TRY/kg) | Filament HaYTooL",
@@ -192,6 +213,27 @@ const I18N = {
     ihpMidBadge: "Tracked",
     ihpCurrent: "Now",
     ihpFirstHint: "History grows automatically on each update",
+    guideTitle: "3D Filament Buying Guide & TRY/kg Comparison",
+    guideIntro:
+      "Comparing 3D printer filaments by sticker price alone can be misleading because spools come in 250 g, 500 g, 750 g, 1 kg, and 3 kg weights. Filament HaYTooL normalizes listings from 34+ verified Turkish stores into real TRY/kg unit costs for fair side-by-side comparison.",
+    guidePlaTitle: "PLA & PLA+ (Hyper PLA)",
+    guidePlaDesc:
+      "Low printing temperatures (195–220 °C), minimal warping, and effortless bed adhesion make PLA the go-to choice for beginners, figurines, and rapid prototypes. PLA+ and Hyper PLA blends improve toughness and high-speed flow.",
+    guidePetgTitle: "PETG Filament",
+    guidePetgDesc:
+      "Bridges the gap between PLA's ease of printing and ABS's thermal and moisture resistance. Ideal for mechanical brackets, outdoor parts, and durable everyday prints without needing an enclosure.",
+    guideAbsTitle: "ABS, ASA & TPU",
+    guideAbsDesc:
+      "ABS and UV-resistant ASA excel in high-heat and outdoor functional parts when printed in an enclosed chamber. Flexible TPU (89A–98A) is used for gaskets, phone cases, and impact-absorbing components.",
+    faq1Q: "How is the TRY/kg unit price calculated?",
+    faq1A:
+      "Each spool's live price is divided by its net weight in grams and multiplied by 1000. For example, a 750 g spool priced at 300 TRY equals 400 TRY/kg.",
+    faq2Q: "Why are transition, ColorShift, and outlet spools hidden by default?",
+    faq2A:
+      "Color-change and outlet spools are priced well below standard single-color rolls. Hiding them by default keeps comparisons fair, and you can include them anytime with one click.",
+    faq3Q: "How can I see a product's all-time lowest and highest price?",
+    faq3A:
+      "Hover over any product row on desktop (or tap its TRY/kg price on mobile) to open that item's all-time low, all-time high, and price range card. Use the Price History bar above for overall market averages.",
   },
 };
 
@@ -493,21 +535,26 @@ function showItemHistoryPopover(item, anchorEl) {
   }
   pop.appendChild(foot);
 
-  // Position cleanly near anchorEl without clipping viewport
+  // Position cleanly near anchorEl in next animation frame (avoids forced reflow)
+  pop.style.visibility = "hidden";
   pop.hidden = false;
-  const rect = anchorEl.getBoundingClientRect();
-  const popRect = pop.getBoundingClientRect();
-  let left = rect.left + rect.width / 2 - popRect.width / 2;
-  left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, left));
-  let top = rect.top - popRect.height - 10;
-  if (top < 72) {
-    top = rect.bottom + 10;
-  }
-  if (top + popRect.height > window.innerHeight - 12) {
-    top = Math.max(72, window.innerHeight - popRect.height - 12);
-  }
-  pop.style.left = `${Math.round(left)}px`;
-  pop.style.top = `${Math.round(top)}px`;
+  requestAnimationFrame(() => {
+    if (pop.hidden) return;
+    const rect = anchorEl.getBoundingClientRect();
+    const popRect = pop.getBoundingClientRect();
+    let left = rect.left + rect.width / 2 - popRect.width / 2;
+    left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, left));
+    let top = rect.top - popRect.height - 10;
+    if (top < 72) {
+      top = rect.bottom + 10;
+    }
+    if (top + popRect.height > window.innerHeight - 12) {
+      top = Math.max(72, window.innerHeight - popRect.height - 12);
+    }
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+    pop.style.visibility = "";
+  });
 }
 
 function formatDate(isoStr) {
@@ -1277,12 +1324,17 @@ function bindEvents() {
   }
 
   if (els.scrollTopBtn) {
-    const toggleScrollTop = () => {
-      els.scrollTopBtn.hidden = window.scrollY < 420;
-      hideItemHistoryPopover();
+    let scrollTicking = false;
+    const onScroll = () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        scrollTicking = false;
+        els.scrollTopBtn.hidden = window.scrollY < 420;
+        hideItemHistoryPopover();
+      });
     };
-    window.addEventListener("scroll", toggleScrollTop, { passive: true });
-    toggleScrollTop();
+    window.addEventListener("scroll", onScroll, { passive: true });
     els.scrollTopBtn.addEventListener("click", () => {
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
@@ -1508,10 +1560,9 @@ async function init() {
   applyLanguage(state.lang);
 
   try {
-    const [sellersRes, pricesRes, historyRes] = await Promise.all([
+    const [sellersRes, pricesRes] = await Promise.all([
       fetch("data/sellers.json", { cache: "no-store" }),
       fetch("data/prices.json", { cache: "no-store" }),
-      fetch("data/history.json", { cache: "no-store" }).catch(() => null),
     ]);
 
     if (!sellersRes.ok || !pricesRes.ok) {
@@ -1520,11 +1571,6 @@ async function init() {
 
     const sellers = await sellersRes.json();
     const prices = await pricesRes.json();
-    if (historyRes && historyRes.ok) {
-      try {
-        state.historyData = await historyRes.json();
-      } catch (e) {}
-    }
 
     sellers.forEach((s) => {
       state.sellersById[s.id] = s;
@@ -1539,8 +1585,25 @@ async function init() {
     populateSellerSelect();
     renderMaterialPills();
     renderKpis();
-    renderHistoryPanel();
     renderTable();
+
+    // Load history.json in background after first paint (off critical path)
+    const loadHistory = () => {
+      fetch("data/history.json", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((hist) => {
+          if (hist) {
+            state.historyData = hist;
+            renderHistoryPanel();
+          }
+        })
+        .catch(() => {});
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(loadHistory, { timeout: 1200 });
+    } else {
+      setTimeout(loadHistory, 60);
+    }
   } catch (err) {
     els.tbody.textContent = "";
     els.tbody.appendChild(createEmptyRow(t("loadError")));

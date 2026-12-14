@@ -47,13 +47,26 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
-  <!-- Typography: Space Grotesk + Plus Jakarta Sans -->
+  <!-- Typography: Space Grotesk + Plus Jakarta Sans (Non-blocking load) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+  />
+  <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
   />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
 
   <!-- Prevent theme flash before first paint -->
   <script>
@@ -67,6 +80,9 @@
     })();
   </script>
 
+  <link rel="preload" href="style.css" as="style" />
+  <link rel="preload" href="data/sellers.json" as="fetch" crossorigin />
+  <link rel="preload" href="data/prices.json" as="fetch" crossorigin />
   <link rel="stylesheet" href="style.css" />
 
   <!-- Structured Data (JSON-LD) -->
@@ -398,6 +414,59 @@
       </table>
     </section>
 
+    <section class="guide-section" aria-labelledby="guide-heading">
+      <div class="guide-header">
+        <h2 id="guide-heading" data-i18n="guideTitle">3D Filament Seçim Rehberi ve TL/kg Karşılaştırma</h2>
+        <p class="guide-intro" data-i18n="guideIntro">
+          Türkiye'de 3D yazıcı filamenti alırken yalnızca etiket fiyatına bakmak yanıltıcı olabilir; çünkü makaralar 250 g, 500 g, 750 g, 1 kg veya 3 kg olarak satılır. Filament HaYTooL, 34'ten fazla doğrulanmış Türkiye satıcısındaki tüm ürünleri ağırlığa göre otomatik olarak TL/kg birim maliyetine dönüştürerek adil karşılaştırma yapmanızı sağlar.
+        </p>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3 data-i18n="guidePlaTitle">PLA ve PLA+ (Hyper PLA)</h3>
+          <p data-i18n="guidePlaDesc">
+            Düşük baskı sıcaklığı (195–220 °C), neredeyse sıfır çekme ve kolay tabla yapışması sayesinde yeni başlayanlar, figürler ve prototipler için en yaygın tercihtir. PLA+ ve Hyper PLA serileri standart PLA'ya göre daha yüksek darbe dayanımı ve hızlı baskı akışı sunar.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <h3 data-i18n="guidePetgTitle">PETG Filament</h3>
+          <p data-i18n="guidePetgDesc">
+            PLA'nın kolay basılabilirliği ile ABS'nin ısı ve nem dayanımı arasında dengeli bir mühendislik malzemesidir. Mekanik parçalar, dış ortam aparatları ve esnekliğe ihtiyaç duyan fonksiyonel baskılar için idealdir; kapalı kabin gerektirmez.
+          </p>
+        </article>
+
+        <article class="guide-card">
+          <h3 data-i18n="guideAbsTitle">ABS, ASA ve TPU</h3>
+          <p data-i18n="guideAbsDesc">
+            ABS ve UV dayanımlı ASA, yüksek sıcaklık ve dış mekan dayanımı gerektiren otomotiv veya teknik parçalarda (kapalı kabinle) tercih edilir. TPU ise 89A–98A sertlik değerleriyle esnek conta, kılıf ve darbe emici parçalar üretmek için kullanılır.
+          </p>
+        </article>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary data-i18n="faq1Q">TL/kg birim fiyatı nasıl hesaplanır?</summary>
+          <p data-i18n="faq1A">
+            Her ürünün güncel satış fiyatı gram cinsinden net filament ağırlığına bölünüp 1000 ile çarpılır. Örneğin 750 gramlık bir makaranın 300 TL olması, kilogram bazında 400 TL/kg maliyet anlamına gelir.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq2Q">Renk geçişli, defolu ve outlet filamentler neden varsayılan olarak gizli?</summary>
+          <p data-i18n="faq2A">
+            Üretim hattında renk değişimi sırasında çıkan ColorShift, üretim geçişli veya outlet makaralar standart tek renk filamentlerden daha ucuzdur. Normal fiyat sıralamasını bozmamak için ayrı filtrelenir; üstteki "Renk Geçiş / Outlet dahil" kutusundan tek tıkla açılabilir.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq3Q">Bir ürünün geçmişte en ucuz ne kadar olduğunu nasıl görebilirim?</summary>
+          <p data-i18n="faq3A">
+            Tablodaki herhangi bir ürün satırının üzerine fare ile geldiğinizde (mobilde TL/kg fiyatına dokunduğunuzda) o ürüne özel şimdiye kadarki en ucuz ve en pahalı fiyat kartı açılır. Üstteki Fiyat Geçmişi panelinden ise malzeme bazlı genel piyasa ortalamasını izleyebilirsiniz.
+          </p>
+        </details>
+      </div>
+    </section>
+
     <section class="ecosystem" aria-labelledby="eco-heading">
       <div class="eco-header">
         <div>
@@ -497,6 +566,6 @@
     </svg>
   </button>
 
-  <script src="main.js"></script>
+  <script src="main.js" defer></script>
 </body>
 </html>
