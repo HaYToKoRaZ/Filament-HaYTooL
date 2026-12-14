@@ -363,7 +363,26 @@ function formatWeight(grams) {
   return `${g} g`;
 }
 
-function cleanDisplayName(rawName) {
+const OWN_BRAND_PREFIX = {
+  porima: /^porima(?:\s*3d)?\b[\s™®\-–|:/]*/i,
+  uzaras3d: /^uzaras(?:\s*3d)?\b[\s™®\-–|:/]*/i,
+  robo90: /^robo90\b[\s™®\-–|:/]*/i,
+  elas3d: /^elas(?:\s*3d)?\b[\s™®\-–|:/]*/i,
+  fibromast: /^fibromast(?:\s*3d)?\b[\s™®\-–|:/]*/i,
+  basfilament: /^bas(?:\s*filament)?\b[\s™®\-–|:/]*/i,
+  solvix: /^solvix\b[\s™®\-–|:/]*/i,
+  valment: /^valment\b[\s™®\-–|:/]*/i,
+  filameon: /^filameon\b[\s™®\-–|:/]*/i,
+  zaxe: /^zaxe\b[\s™®\-–|:/]*/i,
+  ccfilament: /^(?:cc\s*filament|ccf)\b[\s™®\-–|:/]*/i,
+  robolink: /^robolink(?:\s*filament)?\b[\s™®\-–|:/]*/i,
+  microzey: /^microzey\b[\s™®\-–|:/]*/i,
+  revofilament: /^revo(?:\s*filament)?\b[\s™®\-–|:/]*/i,
+  apex3dtech: /^apex(?:\s*3d(?:\s*tech)?)?\b[\s™®\-–|:/]*/i,
+  filamentsan: /^filamentsan\b[\s™®\-–|:/]*/i,
+};
+
+function cleanDisplayName(rawName, sellerId) {
   const original = String(rawName || "").trim();
   if (!original) return "—";
   let s = original;
@@ -377,6 +396,13 @@ function cleanDisplayName(rawName) {
   s = s.replace(/\s*[-–|/,]\s*(?=[-–|/,]|$)/g, " ");
   s = s.replace(/^\s*[-–|/,]+\s*|\s*[-–|/,]+\s*$/g, "");
   s = s.replace(/\s{2,}/g, " ").trim();
+  // Strip redundant own-brand prefix when seller column already names the same brand
+  if (sellerId && OWN_BRAND_PREFIX[sellerId]) {
+    const stripped = s.replace(OWN_BRAND_PREFIX[sellerId], "").trim();
+    if (stripped && stripped.toLowerCase() !== "filament") {
+      s = stripped;
+    }
+  }
   return s || original;
 }
 
@@ -890,7 +916,7 @@ function renderTable() {
     const tdProd = document.createElement("td");
     const titleSpan = document.createElement("span");
     titleSpan.className = "product-title";
-    titleSpan.textContent = cleanDisplayName(item.name);
+    titleSpan.textContent = cleanDisplayName(item.name, item.seller_id);
     tdProd.appendChild(titleSpan);
 
     if (item.color && item.color !== "-") {
