@@ -933,7 +933,9 @@ function appendNextRows(chunkSize) {
 
   slice.forEach((item) => {
     const tr = document.createElement("tr");
-    const sellerName = state.sellersById[item.seller_id]?.name || item.seller_id || "—";
+    const sellerObj = state.sellersById[item.seller_id];
+    const sellerFullName = sellerObj?.name || item.seller_id || "—";
+    const sellerName = sellerObj?.short_name || sellerFullName;
     const perKg = calcPricePerKg(item);
     const isBest = item.in_stock && Math.abs(perKg - bestKg) < 0.01;
 
@@ -955,7 +957,6 @@ function appendNextRows(chunkSize) {
     // 2. Seller (clickable homepage link with site favicon)
     const tdSeller = document.createElement("td");
     tdSeller.setAttribute("data-label", t("colSeller"));
-    const sellerObj = state.sellersById[item.seller_id];
     const sellerHomeUrl = safeUrl(sellerObj?.url || "");
     const sellerWrap = document.createElement(sellerHomeUrl !== "#" ? "a" : "span");
     sellerWrap.className = "seller-cell seller-link";
@@ -963,7 +964,7 @@ function appendNextRows(chunkSize) {
       sellerWrap.href = sellerHomeUrl;
       sellerWrap.target = "_blank";
       sellerWrap.rel = "nofollow noopener noreferrer";
-      sellerWrap.title = sellerName;
+      sellerWrap.title = sellerFullName;
     }
     const favUrl = getFaviconUrl(sellerObj?.url || item.url);
     if (favUrl) {

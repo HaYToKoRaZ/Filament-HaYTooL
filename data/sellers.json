@@ -9,11 +9,12 @@
   },
   {
     "id": "3dprintermarketi",
-    "name": "3DP Marketi",
+    "name": "3D Printer Marketi",
     "url": "https://www.3dprintermarketi.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "WooCommerce Store API (cat 126)"
+    "notes": "WooCommerce Store API (cat 126)",
+    "short_name": "3DP Marketi"
   },
   {
     "id": "3dteknomarket",
@@ -21,7 +22,8 @@
     "url": "https://www.3dteknomarket.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "Shopify JSON (/collections/filamentler)"
+    "notes": "Shopify JSON (/collections/filamentler)",
+    "short_name": "3D Tekno M."
   },
   {
     "id": "3dcim",
@@ -45,7 +47,8 @@
     "url": "https://apex3dtech.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "Custom HTML (.ax-card)"
+    "notes": "Custom HTML (.ax-card)",
+    "short_name": "Apex"
   },
   {
     "id": "basfilament",
@@ -53,7 +56,8 @@
     "url": "https://www.basfilament.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "WooCommerce Store API (cat 30, 750g)"
+    "notes": "WooCommerce Store API (cat 30, 750g)",
+    "short_name": "Bas"
   },
   {
     "id": "betafilament",
@@ -69,7 +73,8 @@
     "url": "https://www.bizimhangar.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "Qukasoft (/filament)"
+    "notes": "Qukasoft (/filament)",
+    "short_name": "B. Hangar"
   },
   {
     "id": "ccfilament",
@@ -109,15 +114,17 @@
     "url": "https://filamentdepom.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "Ticimax (/filament)"
+    "notes": "Ticimax (/filament)",
+    "short_name": "F. Depom"
   },
   {
     "id": "filamentmarketim",
-    "name": "F. Marketim",
+    "name": "Filament Marketim",
     "url": "https://www.filamentmarketim.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "Qukasoft (/pla,petg,abs,asa,tpu)"
+    "notes": "Qukasoft (/pla,petg,abs,asa,tpu)",
+    "short_name": "F. Marketim"
   },
   {
     "id": "filamenthane",
@@ -181,7 +188,8 @@
     "url": "https://www.porima3d.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "Ilk aktif satici"
+    "notes": "Ilk aktif satici",
+    "short_name": "Porima"
   },
   {
     "id": "pusula3d",
@@ -189,7 +197,8 @@
     "url": "https://www.pusula3d.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "Qukasoft (/filament)"
+    "notes": "Qukasoft (/filament)",
+    "short_name": "Pusula"
   },
   {
     "id": "revofilament",
@@ -197,15 +206,17 @@
     "url": "https://revofilament.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "ikas __NEXT_DATA__"
+    "notes": "ikas __NEXT_DATA__",
+    "short_name": "Revo"
   },
   {
     "id": "rhino3d",
-    "name": "Rhino3D",
+    "name": "Rhino3D Printer",
     "url": "https://www.rhino3dprinter.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "Qukasoft (/arama?k=filament)"
+    "notes": "Qukasoft (/arama?k=filament)",
+    "short_name": "Rhino3D"
   },
   {
     "id": "robiduck",
@@ -225,11 +236,12 @@
   },
   {
     "id": "robolink",
-    "name": "Robolink",
+    "name": "Robolink Market",
     "url": "https://robolinkmarket.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "T-Soft JSON-LD (/filament)"
+    "notes": "T-Soft JSON-LD (/filament)",
+    "short_name": "Robolink"
   },
   {
     "id": "robotistan",
@@ -261,7 +273,8 @@
     "url": "https://www.seninfabrikan.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "Custom HTML (li.product-box)"
+    "notes": "Custom HTML (li.product-box)",
+    "short_name": "S. Fabrikan"
   },
   {
     "id": "solvix",
@@ -285,7 +298,8 @@
     "url": "https://www.uzaras3d.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "OpenCart HTML (.caption)"
+    "notes": "OpenCart HTML (.caption)",
+    "short_name": "Uzaras"
   },
   {
     "id": "valment",
