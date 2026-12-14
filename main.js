@@ -121,6 +121,14 @@ const I18N = {
     faq3A:
       "Tablodaki herhangi bir ürün satırının üzerine fare ile geldiğinizde (mobilde TL/kg fiyatına dokunduğunuzda) o ürüne özel şimdiye kadarki en ucuz ve en pahalı fiyat kartı açılır. Üstteki Fiyat Geçmişi panelinden ise malzeme bazlı genel piyasa ortalamasını izleyebilirsiniz.",
     loadMore: "Daha Fazla Göster ({shown} / {total})",
+    matMatrixTitle: "Filament Teknik Özellikleri Karşılaştırma Tablosu (PLA / PLA+ / PETG / ABS / ASA / PC-ABS / TPU)",
+    matEase: "Kolaylık",
+    matImpact: "Darbe",
+    matUv: "UV",
+    matFlex: "Esneklik",
+    matNozzle: "Ekstrüder",
+    matBed: "Tabla",
+    matHeat: "Isı Dayanımı",
   },
   en: {
     pageTitle: "Turkey 3D Filament Prices (TRY/kg) | Filament HaYTooL",
@@ -240,6 +248,14 @@ const I18N = {
     faq3A:
       "Hover over any product row on desktop (or tap its TRY/kg price on mobile) to open that item's all-time low, all-time high, and price range card. Use the Price History bar above for overall market averages.",
     loadMore: "Load More ({shown} / {total})",
+    matMatrixTitle: "Filament Technical Comparison Table (PLA / PLA+ / PETG / ABS / ASA / PC-ABS / TPU)",
+    matEase: "Print Ease",
+    matImpact: "Impact",
+    matUv: "UV",
+    matFlex: "Flex",
+    matNozzle: "Nozzle",
+    matBed: "Bed",
+    matHeat: "Heat Resist",
   },
 };
 
@@ -318,6 +334,8 @@ const els = {
   historyTooltip: document.getElementById("history-tooltip"),
   historyNote: document.getElementById("history-note"),
   itemHistPopover: document.getElementById("item-history-popover"),
+  matInfoPopover: document.getElementById("mat-info-popover"),
+  matMatrixTable: document.getElementById("mat-matrix-table"),
 };
 
 function t(key, vars) {
@@ -663,6 +681,7 @@ function applyLanguage(lang) {
   renderMaterialPills();
   renderKpis();
   renderHistoryPanel();
+  renderMaterialMatrix();
   renderTable();
 }
 
@@ -810,9 +829,14 @@ function renderMaterialPills() {
     btn.textContent = label;
     btn.addEventListener("click", () => {
       state.selectedMaterial = value;
+      hideMaterialPopover();
       renderMaterialPills();
       renderTable();
     });
+    if (value && getMaterialSpec(value)) {
+      btn.addEventListener("mouseenter", () => showMaterialPopover(value, btn));
+      btn.addEventListener("mouseleave", scheduleHideMaterialPopover);
+    }
     return btn;
   };
 
@@ -1017,6 +1041,14 @@ function appendNextRows(chunkSize) {
     const matTag = document.createElement("span");
     matTag.className = "material-tag";
     matTag.textContent = item.material || "—";
+    if (item.material && getMaterialSpec(item.material)) {
+      matTag.addEventListener("mouseenter", (e) => {
+        e.stopPropagation();
+        hideItemHistoryPopover();
+        showMaterialPopover(item.material, matTag);
+      });
+      matTag.addEventListener("mouseleave", scheduleHideMaterialPopover);
+    }
     tdMat.appendChild(matTag);
     tr.appendChild(tdMat);
 
@@ -1432,6 +1464,7 @@ function bindEvents() {
         scrollTicking = false;
         els.scrollTopBtn.hidden = window.scrollY < 420;
         hideItemHistoryPopover();
+        hideMaterialPopover();
       });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -1441,9 +1474,15 @@ function bindEvents() {
     });
   }
 
-  document.addEventListener("click", () => hideItemHistoryPopover());
+  document.addEventListener("click", () => {
+    hideItemHistoryPopover();
+    hideMaterialPopover();
+  });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") hideItemHistoryPopover();
+    if (e.key === "Escape") {
+      hideItemHistoryPopover();
+      hideMaterialPopover();
+    }
   });
 
   if (els.historyToggle && els.historyBody) {
@@ -1724,6 +1763,283 @@ async function init() {
     els.tbody.appendChild(createEmptyRow(t("loadError")));
     console.error(err);
   }
+}
+
+const MATERIAL_SPECS = {
+  PLA: {
+    label: "PLA",
+    use: { tr: "Başlangıç seviyesi, figürler, dekoratif modeller ve hızlı prototipler için en kolay filament.", en: "Easiest all-round filament for beginners, figurines, decor, and rapid prototypes." },
+    ease: 5, heat: "60°C", load: 5, impact: 3, uv: 2, tough: 3, warp: 1, odor: 2, surface: 4, dissolve: 2, flex: 2, speed: 5, abrasion: { tr: "Yok", en: "None" }, support: 4, nozzle: "200–230°C", bed: "60–75°C",
+  },
+  "PLA+": {
+    label: "PLA+ / Tough PLA",
+    use: { tr: "Standart PLA'dan daha tok ve darbe dayanımlı; hızlı baskı ve günlük fonksiyonel parçalar için.", en: "Tougher and more impact-resistant than standard PLA for everyday functional prints." },
+    ease: 5, heat: "60°C", load: 4, impact: 4, uv: 2, tough: 4, warp: 1, odor: 2, surface: 5, dissolve: 2, flex: 4, speed: 5, abrasion: { tr: "Yok", en: "None" }, support: 4, nozzle: "200–230°C", bed: "60–75°C",
+  },
+  PETG: {
+    label: "PETG",
+    use: { tr: "Isı, nem ve UV dayanımı dengeli; kapalı kabin gerektirmeyen mekanik ve dış ortam parçaları.", en: "Balanced heat, moisture, and UV resistance for mechanical parts without an enclosure." },
+    ease: 4, heat: "85°C", load: 5, impact: 3, uv: 4, tough: 4, warp: 1, odor: 1, surface: 4, dissolve: 1, flex: 4, speed: 5, abrasion: { tr: "Yok", en: "None" }, support: 4, nozzle: "230–260°C", bed: "70–100°C",
+  },
+  ABS: {
+    label: "ABS",
+    use: { tr: "Yüksek ısı ve darbe dayanımı gereken teknik ve otomotiv parçaları (asetonla pürüzsüzleştirilebilir).", en: "High-heat, impact-resistant engineering and automotive parts (acetone smoothable)." },
+    ease: 2, heat: "100°C", load: 4, impact: 4, uv: 3, tough: 4, warp: 5, odor: 4, surface: 5, dissolve: 5, flex: 4, speed: 5, abrasion: { tr: "Yok", en: "None" }, support: 5, nozzle: "220–260°C", bed: "80–110°C",
+    note: { tr: "Kapalı kabin ve havalandırma önerilir", en: "Enclosed chamber & ventilation recommended" },
+  },
+  ASA: {
+    label: "ASA",
+    use: { tr: "Güneş ışığına ve dış hava koşullarına maksimum UV dayanımı gereken dış mekan parçaları.", en: "Superior UV and weather resistance for outdoor functional enclosures and brackets." },
+    ease: 3, heat: "110°C", load: 4, impact: 3, uv: 5, tough: 4, warp: 4, odor: 3, surface: 5, dissolve: 5, flex: 4, speed: 5, abrasion: { tr: "Yok", en: "None" }, support: 5, nozzle: "250–280°C", bed: "100–110°C",
+    note: { tr: "Kapalı kabin önerilir", en: "Enclosed chamber recommended" },
+  },
+  PC: {
+    label: "PC / PC-ABS",
+    use: { tr: "120°C'ye varan sıcaklık ve yüksek yük taşıma gerektiren ağır mühendislik uygulamaları.", en: "Heavy-duty engineering parts requiring up to 120°C heat resistance and high load." },
+    ease: 1, heat: "120°C", load: 5, impact: 4, uv: 5, tough: 4, warp: 5, odor: 3, surface: 4, dissolve: 4, flex: 4, speed: 3, abrasion: { tr: "Yok", en: "None" }, support: 5, nozzle: "260–290°C", bed: "100–120°C",
+    note: { tr: "Yüksek ısı + kapalı kabin gerekli", en: "High-temp hotend & enclosure required" },
+  },
+  TPU: {
+    label: "TPU Flex",
+    use: { tr: "Esnek conta, telefon kılıfı, lastik ve darbe emici kauçuk benzeri parçalar için idealdir.", en: "Flexible rubber-like filament for gaskets, phone cases, tires, and shock absorbers." },
+    ease: 2, heat: "70°C", load: 3, impact: 5, uv: 4, tough: 5, warp: 2, odor: 1, surface: 1, dissolve: 5, flex: 5, speed: 2, abrasion: { tr: "Yok", en: "None" }, support: 1, nozzle: "220–240°C", bed: "50–70°C",
+    note: { tr: "Direct Drive ekstrüder ve düşük hız önerilir", en: "Direct Drive extruder & slow speed recommended" },
+  },
+  "PLA Silk": {
+    label: "PLA Silk",
+    use: { tr: "İpeksi parlak yüzeyli dekoratif vazolar, heykeller ve görsel sergileme modelleri.", en: "Glossy silk-finish decorative vases, sculptures, and visual display models." },
+    ease: 5, heat: "60°C", load: 3, impact: 2, uv: 2, tough: 3, warp: 1, odor: 2, surface: 5, dissolve: 2, flex: 2, speed: 4, abrasion: { tr: "Yok", en: "None" }, support: 4, nozzle: "205–225°C", bed: "60°C",
+  },
+  "PLA Wood": {
+    label: "PLA Wood",
+    use: { tr: "Ahşap dokulu ve kokulu dekoratif objeler; zımparalanıp verniklenebilir.", en: "Wood-filled filament for organic decor pieces; sandable and stainable." },
+    ease: 4, heat: "60°C", load: 3, impact: 2, uv: 2, tough: 3, warp: 1, odor: 2, surface: 4, dissolve: 2, flex: 2, speed: 4, abrasion: { tr: "Orta", en: "Medium" }, support: 4, nozzle: "195–220°C", bed: "60°C",
+    note: { tr: "0.4mm+ sertleştirilmiş nozul önerilir", en: "Hardened nozzle (0.4mm+) recommended" },
+  },
+  "PLA-CF": {
+    label: "PLA-CF",
+    use: { tr: "Karbon fiber katkılı, mat yüzeyli, yüksek rijitlik ve hafiflik gerektiren teknik parçalar.", en: "Carbon-fiber reinforced PLA for stiff, lightweight matte-finish structural parts." },
+    ease: 4, heat: "65°C", load: 5, impact: 3, uv: 3, tough: 3, warp: 1, odor: 2, surface: 5, dissolve: 2, flex: 1, speed: 4, abrasion: { tr: "Yüksek", en: "High" }, support: 4, nozzle: "210–235°C", bed: "60–70°C",
+    note: { tr: "Sertleştirilmiş çelik nozul zorunludur", en: "Hardened steel nozzle required" },
+  },
+  "PETG-CF": {
+    label: "PETG-CF",
+    use: { tr: "Karbon fiber destekli yüksek sertlikte, ısı ve dış ortam dayanımlı mekanik parçalar.", en: "Carbon-fiber reinforced PETG for stiff, heat- and weather-resistant mechanical parts." },
+    ease: 3, heat: "90°C", load: 5, impact: 3, uv: 4, tough: 4, warp: 1, odor: 1, surface: 5, dissolve: 1, flex: 2, speed: 4, abrasion: { tr: "Yüksek", en: "High" }, support: 4, nozzle: "240–265°C", bed: "75–90°C",
+    note: { tr: "Sertleştirilmiş çelik nozul zorunludur", en: "Hardened steel nozzle required" },
+  },
+  PA: {
+    label: "PA (Nylon)",
+    use: { tr: "Dişli, rulman yatağı ve aşınmaya maruz kalan yüksek mukavemetli endüstriyel parçalar.", en: "Industrial gears, bearings, and wear-resistant high-strength mechanical parts." },
+    ease: 1, heat: "110°C", load: 5, impact: 5, uv: 3, tough: 5, warp: 5, odor: 3, surface: 4, dissolve: 3, flex: 4, speed: 3, abrasion: { tr: "Yok / CF: Yüksek", en: "None / CF: High" }, support: 3, nozzle: "250–285°C", bed: "80–110°C",
+    note: { tr: "Baskı öncesi kurutma + kapalı kabin gerekli", en: "Filament drying & enclosure required" },
+  },
+  HIPS: {
+    label: "HIPS",
+    use: { tr: "ABS için D-Limonen'de eriyen destek malzemesi veya hafif darbe dayanımlı parçalar.", en: "Dissolvable support material for ABS (in D-Limonene) or lightweight parts." },
+    ease: 2, heat: "95°C", load: 3, impact: 4, uv: 2, tough: 3, warp: 4, odor: 3, surface: 4, dissolve: 5, flex: 3, speed: 4, abrasion: { tr: "Yok", en: "None" }, support: 5, nozzle: "220–245°C", bed: "90–110°C",
+    note: { tr: "Kapalı kabin önerilir", en: "Enclosed chamber recommended" },
+  },
+};
+
+function getMaterialSpec(mat) {
+  if (!mat) return null;
+  if (MATERIAL_SPECS[mat]) return MATERIAL_SPECS[mat];
+  const up = String(mat).toUpperCase();
+  if (up.includes("PLA-CF") || up.includes("PLA CF")) return MATERIAL_SPECS["PLA-CF"];
+  if (up.includes("PETG-CF") || up.includes("PETG CF")) return MATERIAL_SPECS["PETG-CF"];
+  if (up.includes("SILK")) return MATERIAL_SPECS["PLA Silk"];
+  if (up.includes("WOOD")) return MATERIAL_SPECS["PLA Wood"];
+  if (up.includes("PC")) return MATERIAL_SPECS.PC;
+  if (up.includes("PA") || up.includes("NYLON")) return MATERIAL_SPECS.PA;
+  if (up.includes("TPU") || up.includes("TPE") || up.includes("FLEX")) return MATERIAL_SPECS.TPU;
+  if (up.includes("ASA")) return MATERIAL_SPECS.ASA;
+  if (up.includes("ABS")) return MATERIAL_SPECS.ABS;
+  if (up.includes("PETG")) return MATERIAL_SPECS.PETG;
+  if (up.includes("PLA+")) return MATERIAL_SPECS["PLA+"];
+  if (up.includes("PLA")) return MATERIAL_SPECS.PLA;
+  if (up.includes("HIPS")) return MATERIAL_SPECS.HIPS;
+  return null;
+}
+
+function makeStarText(n) {
+  const c = Math.max(0, Math.min(5, Number(n) || 0));
+  return "★".repeat(c) + "☆".repeat(5 - c);
+}
+
+let mipHideTimer = null;
+
+function hideMaterialPopover() {
+  if (mipHideTimer) {
+    clearTimeout(mipHideTimer);
+    mipHideTimer = null;
+  }
+  if (els.matInfoPopover) {
+    els.matInfoPopover.hidden = true;
+  }
+}
+
+function scheduleHideMaterialPopover() {
+  if (mipHideTimer) clearTimeout(mipHideTimer);
+  mipHideTimer = setTimeout(hideMaterialPopover, 90);
+}
+
+function showMaterialPopover(mat, anchorEl) {
+  const spec = getMaterialSpec(mat);
+  if (!spec || !els.matInfoPopover || !anchorEl) return;
+  if (mipHideTimer) {
+    clearTimeout(mipHideTimer);
+    mipHideTimer = null;
+  }
+
+  const lang = state.lang === "en" ? "en" : "tr";
+  const pop = els.matInfoPopover;
+  pop.textContent = "";
+
+  const head = document.createElement("div");
+  head.className = "mip-head";
+  const nameEl = document.createElement("span");
+  nameEl.className = "mip-name";
+  nameEl.textContent = spec.label;
+  const heatEl = document.createElement("span");
+  heatEl.className = "mip-heat";
+  heatEl.textContent = `${t("matHeat")}: ${spec.heat}`;
+  head.append(nameEl, heatEl);
+  pop.appendChild(head);
+
+  const useEl = document.createElement("p");
+  useEl.className = "mip-use";
+  useEl.textContent = spec.use[lang] || spec.use.tr;
+  pop.appendChild(useEl);
+
+  const metrics = document.createElement("div");
+  metrics.className = "mip-metrics";
+  [
+    [t("matEase"), spec.ease],
+    [t("matImpact"), spec.impact],
+    [t("matUv"), spec.uv],
+    [t("matFlex"), spec.flex],
+  ].forEach(([lbl, val]) => {
+    const row = document.createElement("div");
+    row.className = "mip-metric";
+    const l = document.createElement("span");
+    l.className = "mip-metric-lbl";
+    l.textContent = lbl;
+    const s = document.createElement("span");
+    s.className = "mip-stars";
+    s.textContent = makeStarText(val);
+    row.append(l, s);
+    metrics.appendChild(row);
+  });
+  pop.appendChild(metrics);
+
+  const temps = document.createElement("div");
+  temps.className = "mip-temps";
+  [
+    [t("matNozzle"), spec.nozzle],
+    [t("matBed"), spec.bed],
+  ].forEach(([lbl, val]) => {
+    const box = document.createElement("div");
+    box.className = "mip-temp-box";
+    const l = document.createElement("span");
+    l.className = "mip-temp-lbl";
+    l.textContent = lbl;
+    const v = document.createElement("span");
+    v.className = "mip-temp-val tabular";
+    v.textContent = val;
+    box.append(l, v);
+    temps.appendChild(box);
+  });
+  pop.appendChild(temps);
+
+  if (spec.note) {
+    const noteEl = document.createElement("div");
+    noteEl.className = "mip-note";
+    noteEl.textContent = `⚠ ${spec.note[lang] || spec.note.tr}`;
+    pop.appendChild(noteEl);
+  }
+
+  pop.style.visibility = "hidden";
+  pop.hidden = false;
+  requestAnimationFrame(() => {
+    if (pop.hidden) return;
+    const rect = anchorEl.getBoundingClientRect();
+    const popRect = pop.getBoundingClientRect();
+    let left = rect.left + rect.width / 2 - popRect.width / 2;
+    left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, left));
+    let top = rect.bottom + 10;
+    if (top + popRect.height > window.innerHeight - 12) {
+      top = Math.max(72, rect.top - popRect.height - 10);
+    }
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+    pop.style.visibility = "";
+  });
+}
+
+function renderMaterialMatrix() {
+  if (!els.matMatrixTable) return;
+  const lang = state.lang === "en" ? "en" : "tr";
+  const cols = ["PLA", "PLA+", "PETG", "ABS", "ASA", "PC", "TPU"];
+  const rowsDef = [
+    { key: "ease", type: "stars", tr: "Yazdırma Kolaylığı", en: "Print Ease" },
+    { key: "heat", type: "text", tr: "Sıcaklık Dayanımı", en: "Heat Resistance" },
+    { key: "load", type: "stars", tr: "Yük Taşıyabilme", en: "Load Bearing" },
+    { key: "impact", type: "stars", tr: "Darbe Dayanımı", en: "Impact Resistance" },
+    { key: "uv", type: "stars", tr: "UV Dayanımı", en: "UV Resistance" },
+    { key: "tough", type: "stars", tr: "Tokluk", en: "Toughness" },
+    { key: "warp", type: "stars", tr: "Çarpılma Eğilimi", en: "Warping Tendency" },
+    { key: "odor", type: "stars", tr: "Koku", en: "Odor" },
+    { key: "surface", type: "stars", tr: "Baskı Yüzey İşlemi", en: "Surface Finish" },
+    { key: "flex", type: "stars", tr: "Esneklik", en: "Flexibility" },
+    { key: "speed", type: "stars", tr: "Baskı Hızı", en: "Print Speed" },
+    { key: "abrasion", type: "i18n", tr: "Nozül Aşındırma", en: "Nozzle Abrasion" },
+    { key: "support", type: "stars", tr: "Destek Ayrılması", en: "Support Removal" },
+    { key: "nozzle", type: "text", tr: "Ekstrüder Sıcaklığı", en: "Extruder Temp" },
+    { key: "bed", type: "text", tr: "Tabla Sıcaklığı", en: "Bed Temp" },
+  ];
+
+  els.matMatrixTable.textContent = "";
+  const thead = document.createElement("thead");
+  const headTr = document.createElement("tr");
+  const firstTh = document.createElement("th");
+  firstTh.textContent = lang === "en" ? "Property" : "Özellik";
+  headTr.appendChild(firstTh);
+
+  cols.forEach((c) => {
+    const th = document.createElement("th");
+    th.textContent = MATERIAL_SPECS[c].label;
+    headTr.appendChild(th);
+  });
+  thead.appendChild(headTr);
+  els.matMatrixTable.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  rowsDef.forEach((r) => {
+    const tr = document.createElement("tr");
+    const tdLbl = document.createElement("td");
+    tdLbl.textContent = r[lang];
+    tr.appendChild(tdLbl);
+
+    cols.forEach((c) => {
+      const spec = MATERIAL_SPECS[c];
+      const td = document.createElement("td");
+      const val = spec[r.key];
+      if (r.type === "stars") {
+        td.className = "mat-matrix-stars";
+        td.textContent = "★".repeat(val);
+        td.title = `${val} / 5`;
+      } else if (r.type === "i18n") {
+        td.textContent = val[lang] || val.tr;
+      } else {
+        td.className = "tabular";
+        td.textContent = String(val);
+      }
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  els.matMatrixTable.appendChild(tbody);
 }
 
 init();
