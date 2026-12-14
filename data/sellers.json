@@ -225,7 +225,7 @@
   },
   {
     "id": "robolink",
-    "name": "Robolink Market",
+    "name": "Robolink",
     "url": "https://robolinkmarket.com",
     "mode": "auto",
     "enabled": true,
