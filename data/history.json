@@ -1,0 +1,89 @@
+{
+  "generated_at": "2026-12-14T20:58:19+03:00",
+  "materials": [
+    "ALL",
+    "PLA",
+    "PLA+",
+    "PETG",
+    "ABS",
+    "ASA",
+    "TPU"
+  ],
+  "days": [
+    {
+      "date": "2026-12-14",
+      "stats": {
+        "ALL": {
+          "min": 249.99,
+          "avg": 967.32,
+          "max": 10655.95,
+          "count": 1062,
+          "cheapest_name": "UZARAS 1.75 mm Petg Filament 1000Gr",
+          "cheapest_seller": "Uzaras 3D",
+          "priciest_name": "Bambu Lab PPA-CF Siyah Filament 1.75mm 750g – Makaralı",
+          "priciest_seller": "3Dcim"
+        },
+        "PLA": {
+          "min": 391.68,
+          "avg": 837.75,
+          "max": 2749.0,
+          "count": 479,
+          "cheapest_name": "Robo90 ECO PLA Filament - 1.75mm - 1 Kg",
+          "cheapest_seller": "Robo90",
+          "priciest_name": "BIQU PLA-HR 1Kg Filament",
+          "priciest_seller": "MetaTech TR"
+        },
+        "PLA+": {
+          "min": 439.0,
+          "avg": 722.65,
+          "max": 1366.67,
+          "count": 121,
+          "cheapest_name": "Microzey 1.75 Mm Pla Pro Max Filament 1KG",
+          "cheapest_seller": "Pusula 3D",
+          "priciest_name": "PolySonic PLA Pro Yüksek Hızlı Filament",
+          "priciest_seller": "Filament Depom"
+        },
+        "PETG": {
+          "min": 249.99,
+          "avg": 710.57,
+          "max": 3238.53,
+          "count": 116,
+          "cheapest_name": "UZARAS 1.75 mm Petg Filament 1000Gr",
+          "cheapest_seller": "Uzaras 3D",
+          "priciest_name": "Innovatefil PETG MDT Filament (Manyetik Algılanabilir) - 750 g 1.75mm",
+          "priciest_seller": "Filament Depom"
+        },
+        "ABS": {
+          "min": 399.87,
+          "avg": 886.07,
+          "max": 2735.55,
+          "count": 79,
+          "cheapest_name": "BAS ABS Pro Filament 1.75 mm",
+          "cheapest_seller": "Bas Filament",
+          "priciest_name": "Innovatefil ABS Medikal Filament - 750 g 1.75mm",
+          "priciest_seller": "Filament Depom"
+        },
+        "ASA": {
+          "min": 649.0,
+          "avg": 1027.79,
+          "max": 2299.98,
+          "count": 42,
+          "cheapest_name": "Asa 1.75 mm - 1 KG Filament",
+          "cheapest_seller": "MicroZey",
+          "priciest_name": "Flashforge ASA-CF Filament Black",
+          "priciest_seller": "3D Tekno Market"
+        },
+        "TPU": {
+          "min": 795.84,
+          "avg": 1474.82,
+          "max": 2774.27,
+          "count": 48,
+          "cheapest_name": "Porima TPU 98A Esnek Filament",
+          "cheapest_seller": "Filamenthane",
+          "priciest_name": "Bambu Lab TPU 90A-Blaze 1Kg Filament",
+          "priciest_seller": "MetaTech TR"
+        }
+      }
+    }
+  ]
+}
