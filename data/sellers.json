@@ -1,5 +1,26 @@
 [
   {
+    "id": "3d3teknoloji",
+    "name": "3D3 Teknoloji",
+    "short_name": "3D3 Tekno",
+    "url": "https://dukkan.3d3teknoloji.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "PlatinMarket (dukkan.3d3teknoloji.com/filament-pmk23)",
+    "city": "Ankara",
+    "address": "Satıkadın Mah. 3010. Cad. No:7-A, Kahramankazan / Ankara"
+  },
+  {
+    "id": "3dcim",
+    "name": "3Dcim",
+    "url": "https://3dcim.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "Ticimax (/3d-yazici-filament-cesitleri)",
+    "city": "İstanbul",
+    "address": "Ferhatpaşa Mah. 1. Sk. No:108 D:3, Ataşehir / İstanbul"
+  },
+  {
     "id": "3dmarketim",
     "name": "3D Marketim",
     "url": "https://3dmarketim.com",
@@ -8,6 +29,16 @@
     "notes": "T-Soft JSON-LD (/filament)",
     "city": "İstanbul",
     "address": "Perpa Ticaret Merkezi B Blok Kat:8 No:1103, Şişli / İstanbul"
+  },
+  {
+    "id": "3dortgen",
+    "name": "3Dörtgen",
+    "url": "https://shop.3dortgen.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "T-Soft (shop.3dortgen.com/filament)",
+    "city": "İstanbul",
+    "address": "Kısıklı Mah. Alemdağ Cad., Üsküdar / İstanbul"
   },
   {
     "id": "3dprintermarketi",
@@ -32,14 +63,14 @@
     "address": "Kale Mah. 352. Sk. No:11/A, Pamukkale / Denizli"
   },
   {
-    "id": "3dcim",
-    "name": "3Dcim",
-    "url": "https://3dcim.com",
+    "id": "3eksen",
+    "name": "3Eksen",
+    "url": "https://www.3eksen.com",
     "mode": "auto",
     "enabled": true,
-    "notes": "Ticimax (/3d-yazici-filament-cesitleri)",
-    "city": "İstanbul",
-    "address": "Ferhatpaşa Mah. 1. Sk. No:108 D:3, Ataşehir / İstanbul"
+    "notes": "IdeaSoft (/kategori/filament)",
+    "city": "Tekirdağ",
+    "address": "Fevzipaşa Mah. Şimşir Sk. No:4-6C, Çerkezköy / Tekirdağ"
   },
   {
     "id": "anatoliamaterials",
@@ -140,6 +171,16 @@
     "address": "Gülbahar Mah. Dönmez Sk. No:8A, Şişli / İstanbul"
   },
   {
+    "id": "filamenthane",
+    "name": "Filamenthane",
+    "url": "https://www.filamenthane.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "Shopify JSON (/products.json)",
+    "city": "İzmir",
+    "address": "Kazımdirik Mah. 364/1 Sk. No:4K Kılıçoğlu Premium, Bornova / İzmir"
+  },
+  {
     "id": "filamentmarketim",
     "name": "Filament Marketim",
     "url": "https://www.filamentmarketim.com",
@@ -149,16 +190,6 @@
     "short_name": "F. Marketim",
     "city": "Ordu",
     "address": "Dolunay Mah. Bayındır Sk. No:3/A, Fatsa / Ordu"
-  },
-  {
-    "id": "filamenthane",
-    "name": "Filamenthane",
-    "url": "https://www.filamenthane.com",
-    "mode": "auto",
-    "enabled": true,
-    "notes": "Shopify JSON (/products.json)",
-    "city": "İzmir",
-    "address": "Kazımdirik Mah. 364/1 Sk. No:4K Kılıçoğlu Premium, Bornova / İzmir"
   },
   {
     "id": "filamentsan",
@@ -273,6 +304,16 @@
     "address": "Yenigün Mah. 1054 Sk. İnci Plaza No:15 Kat:3 Ofis:309, Muratpaşa / Antalya"
   },
   {
+    "id": "robitshop",
+    "name": "Robitshop",
+    "url": "https://www.robitshop.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "IdeaSoft (/kategori/filament-1)",
+    "city": "Ankara",
+    "address": "Mehmet Akif Ersoy Mah. 329. Cd. No:1A, Yenimahalle / Ankara"
+  },
+  {
     "id": "robo90",
     "name": "Robo90",
     "url": "https://www.robo90.com",
@@ -302,6 +343,17 @@
     "notes": "T-Soft HTML (/3d-filament)",
     "city": "İstanbul",
     "address": "İkitelli Organize Sanayi Atatürk Blv. No:108/8, Başakşehir / İstanbul"
+  },
+  {
+    "id": "robotsepeti",
+    "name": "Robot Sepeti",
+    "short_name": "R. Sepeti",
+    "url": "https://www.robotsepeti.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "T-Soft (/filament)",
+    "city": "İstanbul",
+    "address": "İstasyon Mah. Halkalı İstasyon Cd., Küçükçekmece / İstanbul"
   },
   {
     "id": "samm",
