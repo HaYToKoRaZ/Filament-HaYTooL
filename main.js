@@ -118,6 +118,7 @@ const I18N = {
     faq3Q: "Bir ürünün geçmişte en ucuz ne kadar olduğunu nasıl görebilirim?",
     faq3A:
       "Tablodaki herhangi bir ürün satırının üzerine fare ile geldiğinizde (mobilde TL/kg fiyatına dokunduğunuzda) o ürüne özel şimdiye kadarki en ucuz ve en pahalı fiyat kartı açılır. Üstteki Fiyat Geçmişi panelinden ise malzeme bazlı genel piyasa ortalamasını izleyebilirsiniz.",
+    loadMore: "Daha Fazla Göster ({shown} / {total})",
   },
   en: {
     pageTitle: "Turkey 3D Filament Prices (TRY/kg) | Filament HaYTooL",
@@ -234,6 +235,7 @@ const I18N = {
     faq3Q: "How can I see a product's all-time lowest and highest price?",
     faq3A:
       "Hover over any product row on desktop (or tap its TRY/kg price on mobile) to open that item's all-time low, all-time high, and price range card. Use the Price History bar above for overall market averages.",
+    loadMore: "Load More ({shown} / {total})",
   },
 };
 
@@ -253,6 +255,9 @@ const state = {
   historyData: null,
   historyMat: "ALL",
   historyShowMax: false,
+  filteredRows: [],
+  renderedCount: 0,
+  bestVisibleKg: Number.POSITIVE_INFINITY,
 };
 
 const els = {
@@ -279,6 +284,8 @@ const els = {
   shareLinkBtn: document.getElementById("share-link-btn"),
   scrollTopBtn: document.getElementById("scroll-top-btn"),
   tbody: document.getElementById("price-tbody"),
+  loadMoreWrap: document.getElementById("load-more-wrap"),
+  loadMoreBtn: document.getElementById("load-more-btn"),
   sortHeaders: document.querySelectorAll("thead th.sortable"),
   suggestBtn: document.getElementById("suggest-btn"),
   suggestModal: document.getElementById("suggest-modal"),
@@ -891,22 +898,40 @@ function renderTable() {
   });
 
   els.tbody.textContent = "";
+  state.filteredRows = filtered;
+  state.renderedCount = 0;
 
   if (filtered.length === 0) {
+    if (els.loadMoreWrap) els.loadMoreWrap.hidden = true;
     els.tbody.appendChild(createEmptyRow(t("emptyResults")));
+    syncUrlParams();
     return;
   }
 
   // Best TL/kg among visible in-stock rows
   const inStockVisible = filtered.filter((i) => i.in_stock);
-  const bestKg =
+  state.bestVisibleKg =
     inStockVisible.length > 0
       ? Math.min(...inStockVisible.map((i) => calcPricePerKg(i)))
       : Number.POSITIVE_INFINITY;
 
+  appendNextRows(80);
+  syncUrlParams();
+}
+
+function appendNextRows(chunkSize) {
+  const total = state.filteredRows.length;
+  if (state.renderedCount >= total) {
+    if (els.loadMoreWrap) els.loadMoreWrap.hidden = true;
+    return;
+  }
+
+  const end = Math.min(total, state.renderedCount + chunkSize);
+  const slice = state.filteredRows.slice(state.renderedCount, end);
+  const bestKg = state.bestVisibleKg;
   const fragment = document.createDocumentFragment();
 
-  filtered.forEach((item) => {
+  slice.forEach((item) => {
     const tr = document.createElement("tr");
     const sellerName = state.sellersById[item.seller_id]?.name || item.seller_id || "—";
     const perKg = calcPricePerKg(item);
@@ -1067,7 +1092,15 @@ function renderTable() {
   });
 
   els.tbody.appendChild(fragment);
-  syncUrlParams();
+  state.renderedCount = end;
+
+  if (els.loadMoreWrap && els.loadMoreBtn) {
+    const remaining = total - state.renderedCount;
+    els.loadMoreWrap.hidden = remaining <= 0;
+    if (remaining > 0) {
+      els.loadMoreBtn.textContent = t("loadMore", { shown: state.renderedCount, total });
+    }
+  }
 }
 
 function readFiltersFromUrl() {
@@ -1386,6 +1419,21 @@ function bindEvents() {
       state.historyShowMax = els.historyShowMax.checked;
       renderHistoryPanel();
     });
+  }
+
+  if (els.loadMoreBtn) {
+    els.loadMoreBtn.addEventListener("click", () => appendNextRows(100));
+  }
+  if (els.loadMoreWrap && typeof IntersectionObserver === "function") {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting) && state.renderedCount < state.filteredRows.length) {
+          appendNextRows(100);
+        }
+      },
+      { rootMargin: "350px 0px" }
+    );
+    io.observe(els.loadMoreWrap);
   }
 }
 
