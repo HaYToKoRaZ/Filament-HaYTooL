@@ -1,0 +1,20 @@
+# Filament HaYTooL
+
+> Türkiye'deki 3D yazıcı filament satıcılarının (PLA, PLA+, PETG, ABS, ASA, TPU, Nylon, CF) güncel fiyatlarını ağırlığa göre normalize ederek TL/kg birim maliyeti üzerinden karşılaştıran ücretsiz, reklamsız ve açık kaynaklı web uygulaması.
+
+## Canlı Bağlantılar
+- Ana Uygulama: https://haytokoraz.github.io/Filament-HaYTooL/
+- Site Haritası: https://haytokoraz.github.io/Filament-HaYTooL/sitemap.xml
+- Kaynak Kod (GitHub): https://github.com/HaYToKoRaZ/Filament-HaYTooL
+- HaYTooL PoRTaL: https://haytokoraz.github.io/
+
+## Özellikler
+- 34+ doğrulanmış Türkiye 3D filament satıcısından 1.480+ filament serisi.
+- Tüm ürünler ağırlığa göre otomatik **TL/kg** birim fiyatına dönüştürülür (`(fiyat / gram) * 1000`).
+- Malzeme (PLA, PLA+, PETG, ABS, ASA, TPU vb.), satıcı, stok durumu ve renk geçiş / outlet ayrımı ile anlık filtreleme.
+- URL ile paylaşılabilir filtre bağlantıları (`?mat=PETG&seller=porima`).
+- Sıfır takip, sıfır çerez analitiği, Türkçe / İngilizce dil ve Koyu / Açık tema desteği.
+
+## İletişim & Geri Bildirim
+- E-posta: korazhayto@gmail.com
+- Hata / Satıcı Bildirimi: https://github.com/HaYToKoRaZ/Filament-HaYTooL/issues/new

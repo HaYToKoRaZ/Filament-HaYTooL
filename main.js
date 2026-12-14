@@ -7,14 +7,22 @@ const I18N = {
     pageTitle: "Filament HaYTooL — Türkiye 3D Filament Fiyat Karşılaştırma (TL/kg)",
     skipToContent: "İçeriğe geç",
     brandTag: "TL/kg Karşılaştırma",
-    suggestBtn: "Site Öner",
-    suggestTitle: "Site Öner & İletişim",
+    suggestBtn: "Bildir & Öner",
+    suggestTitle: "Geri Bildirim, Hata & Öneri",
     suggestDesc:
-      "Listede olmasını istediğiniz Türkiye filament satıcısı veya geri bildiriminiz varsa aşağıdaki e-posta adresinden bize yazabilirsiniz.",
+      "Yanlış fiyat, kırık link, yeni satıcı önerisi veya gözden kaçan bir detay varsa buradan hemen iletebilirsiniz.",
+    fbTopicBug: "Hata / Yanlış Fiyat",
+    fbTopicStore: "Yeni Satıcı Öner",
+    fbTopicIdea: "Fikir & İletişim",
+    fbRefLabel: "İlgili link veya ürün adı (isteğe bağlı)",
+    fbRefPlaceholder: "Örn: https://... veya marka / ürün adı",
+    fbNoteLabel: "Kısa notunuz",
+    fbNotePlaceholder: "Fiyat farkı, eksik satıcı, renk geçiş hatası veya önerinizi yazın...",
+    fbGithubBtn: "GitHub'da Bildir ↗",
     copyEmail: "Kopyala",
     copiedEmail: "Kopyalandı",
-    sendEmail: "E-posta Gönder",
-    mailSubject: "Filament HaYTooL - Yeni Site Önerisi",
+    sendEmail: "E-posta ile Gönder",
+    mailSubject: "Filament HaYTooL - Geri Bildirim",
     heroTitle: "Türkiye 3D Filament Fiyatları",
     heroDesc:
       "Satıcılar arası gerçek birim maliyeti tek tabloda görün. Tüm ürünler ağırlığa göre otomatik olarak TL/kg cinsinden hesaplanır.",
@@ -76,14 +84,22 @@ const I18N = {
     pageTitle: "Filament HaYTooL — Turkey 3D Filament Price Comparison (TRY/kg)",
     skipToContent: "Skip to content",
     brandTag: "TRY/kg Comparison",
-    suggestBtn: "Suggest Store",
-    suggestTitle: "Suggest a Store & Contact",
+    suggestBtn: "Feedback & Report",
+    suggestTitle: "Feedback, Bug Report & Suggestions",
     suggestDesc:
-      "Have a Turkish 3D filament store you'd like us to add or any feedback? Reach out via the email below.",
+      "Spotted a wrong price, broken link, missing store, or have an idea? Let us know directly from here.",
+    fbTopicBug: "Bug / Wrong Price",
+    fbTopicStore: "Suggest Store",
+    fbTopicIdea: "Idea & Contact",
+    fbRefLabel: "Related URL or product name (optional)",
+    fbRefPlaceholder: "e.g. https://... or brand / product name",
+    fbNoteLabel: "Your message",
+    fbNotePlaceholder: "Describe the price mismatch, missing store, or suggestion...",
+    fbGithubBtn: "Report on GitHub ↗",
     copyEmail: "Copy",
     copiedEmail: "Copied",
-    sendEmail: "Send Email",
-    mailSubject: "Filament HaYTooL - Store Suggestion",
+    sendEmail: "Send via Email",
+    mailSubject: "Filament HaYTooL - Feedback",
     heroTitle: "Turkey 3D Filament Prices",
     heroDesc:
       "Compare real unit costs across Turkish 3D filament sellers in one table. Every listing is normalized to TRY/kg by weight.",
@@ -155,6 +171,7 @@ const state = {
   sortKey: "price_per_kg",
   sortDir: "asc",
   urlReady: false,
+  fbTopic: "bug",
 };
 
 const els = {
@@ -188,6 +205,10 @@ const els = {
   contactEmailText: document.getElementById("contact-email-text"),
   copyEmailBtn: document.getElementById("copy-email-btn"),
   mailtoLink: document.getElementById("mailto-link"),
+  githubIssueLink: document.getElementById("github-issue-link"),
+  fbTopicBtns: document.querySelectorAll("[data-fb-topic]"),
+  fbRefInput: document.getElementById("fb-ref-input"),
+  fbNoteInput: document.getElementById("fb-note-input"),
 };
 
 function t(key, vars) {
@@ -298,7 +319,7 @@ function applyLanguage(lang) {
     els.contactEmailText.textContent = CONTACT_EMAIL;
   }
   if (els.mailtoLink) {
-    els.mailtoLink.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t("mailSubject"))}`;
+    updateFeedbackLinks();
   }
   if (els.scrollTopBtn) {
     els.scrollTopBtn.setAttribute("aria-label", t("scrollTopLabel"));
@@ -807,6 +828,30 @@ function syncSortUI() {
   }
 }
 
+function updateFeedbackLinks() {
+  const topicLabels = {
+    bug: t("fbTopicBug"),
+    store: t("fbTopicStore"),
+    idea: t("fbTopicIdea"),
+  };
+  const topicLabel = topicLabels[state.fbTopic] || topicLabels.bug;
+  const refVal = els.fbRefInput ? els.fbRefInput.value.trim() : "";
+  const noteVal = els.fbNoteInput ? els.fbNoteInput.value.trim() : "";
+  const subject = `Filament HaYTooL — ${topicLabel}`;
+  const bodyLines = [`Kategori: ${topicLabel}`];
+  if (refVal) bodyLines.push(`Link / Ürün: ${refVal}`);
+  if (noteVal) bodyLines.push(`Not: ${noteVal}`);
+  bodyLines.push(`Sayfa: ${window.location.href}`);
+  const bodyText = bodyLines.join("\n");
+
+  if (els.mailtoLink) {
+    els.mailtoLink.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+  }
+  if (els.githubIssueLink) {
+    els.githubIssueLink.href = `https://github.com/HaYToKoRaZ/Filament-HaYTooL/issues/new?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+  }
+}
+
 function bindEvents() {
   els.langButtons.forEach((btn) => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
@@ -903,8 +948,10 @@ function bindEvents() {
       els.suggestModal.hidden = true;
     };
     els.suggestBtn.addEventListener("click", () => {
+      updateFeedbackLinks();
       els.suggestModal.hidden = false;
-      if (els.suggestClose) els.suggestClose.focus();
+      if (els.fbNoteInput) els.fbNoteInput.focus();
+      else if (els.suggestClose) els.suggestClose.focus();
     });
     if (els.suggestClose) {
       els.suggestClose.addEventListener("click", closeModal);
@@ -916,6 +963,22 @@ function bindEvents() {
       if (e.key === "Escape" && !els.suggestModal.hidden) closeModal();
     });
   }
+
+  if (els.fbTopicBtns && els.fbTopicBtns.length) {
+    els.fbTopicBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.fbTopic = btn.getAttribute("data-fb-topic") || "bug";
+        els.fbTopicBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        updateFeedbackLinks();
+      });
+    });
+  }
+
+  [els.fbRefInput, els.fbNoteInput].forEach((field) => {
+    if (field) {
+      field.addEventListener("input", updateFeedbackLinks);
+    }
+  });
 
   if (els.copyEmailBtn) {
     els.copyEmailBtn.addEventListener("click", async () => {
