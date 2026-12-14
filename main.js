@@ -4,7 +4,7 @@ const CONTACT_EMAIL = "korazhayto@gmail.com";
 
 const I18N = {
   tr: {
-    pageTitle: "Filament HaYTooL — Türkiye 3D Filament Fiyat Karşılaştırma (TL/kg)",
+    pageTitle: "3D Filament Fiyatları TL/kg Karşılaştırma | Filament HaYTooL",
     skipToContent: "İçeriğe geç",
     brandTag: "TL/kg Karşılaştırma",
     suggestBtn: "Bildir & Öner",
@@ -99,7 +99,7 @@ const I18N = {
     ihpFirstHint: "Her güncellemede tarihçe otomatik birikir",
   },
   en: {
-    pageTitle: "Filament HaYTooL — Turkey 3D Filament Price Comparison (TRY/kg)",
+    pageTitle: "Turkey 3D Filament Prices (TRY/kg) | Filament HaYTooL",
     skipToContent: "Skip to content",
     brandTag: "TRY/kg Comparison",
     suggestBtn: "Feedback & Report",
@@ -975,6 +975,7 @@ function renderTable() {
     link.href = safeUrl(item.url);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
+    link.title = `${cleanDisplayName(item.name)} — ${sellerName}`;
     link.textContent = t("goToSeller");
     tdLink.appendChild(link);
     tr.appendChild(tdLink);
