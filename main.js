@@ -63,6 +63,11 @@ const I18N = {
     ecoBadgeCode: "Açık Kaynak",
     ecoPortalDesc: "Tüm HaYTooL yazılımları, araçları ve projeleri tek merkezde.",
     ecoGithubDesc: "Yeni sürümler, kaynak kodlar ve geliştirilen diğer projeleri takip edin.",
+    rail3dTag: "3D Araç",
+    railGolgeTitle: "Gölge Lambası",
+    railGolgeDesc: "Tarayıcıda çalışan, %100 çevrimdışı 3B Gölge Lambası & STL/3MF/SVG tasarım stüdyosu.",
+    railCalibDesc: "Orca Slicer & Bambu Studio için hassas XY Kontur ve Delik Telafisi kalibrasyon stüdyosu.",
+    railOpenBtn: "Ücretsiz Aç ↗",
   },
   en: {
     pageTitle: "Filament HaYTooL — Turkey 3D Filament Price Comparison (TRY/kg)",
@@ -124,6 +129,11 @@ const I18N = {
     ecoBadgeCode: "Open Source",
     ecoPortalDesc: "All HaYTooL apps, tools, and projects in one portal.",
     ecoGithubDesc: "Follow new releases, source code, and upcoming open-source projects.",
+    rail3dTag: "3D Tool",
+    railGolgeTitle: "Shadow Lamp Studio",
+    railGolgeDesc: "100% offline browser-based 3D Shadow Lamp & STL/3MF/SVG design studio.",
+    railCalibDesc: "Precision XY Contour & Hole Compensation calibration studio for Orca & Bambu Studio.",
+    railOpenBtn: "Open Free ↗",
   },
 };
 
@@ -847,6 +857,14 @@ function bindEvents() {
       } catch (e) {}
     });
   }
+
+  document.querySelectorAll("[data-close-rail]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-close-rail");
+      const rail = targetId ? document.getElementById(targetId) : null;
+      if (rail) rail.hidden = true;
+    });
+  });
 }
 
 async function init() {

@@ -928,6 +928,122 @@ a.seller-link:hover {
   }
 }
 
+/* First-Party 3D Tool Side Rails (Wide Desktop >= 1520px) */
+.tool-rail {
+  position: fixed;
+  top: 96px;
+  width: 172px;
+  z-index: 30;
+  display: none;
+}
+
+.rail-left {
+  left: max(12px, calc((100vw - 1180px) / 2 - 190px));
+}
+
+.rail-right {
+  right: max(12px, calc((100vw - 1180px) / 2 - 190px));
+}
+
+@media (min-width: 1520px) {
+  .tool-rail {
+    display: block;
+  }
+}
+
+.tool-rail[hidden] {
+  display: none !important;
+}
+
+.rail-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.rail-close:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 20px 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.tool-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.tool-art {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tool-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.tool-title {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.tool-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.tool-cta {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tool-card:hover .tool-cta {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
 /* Suggest Modal */
 .modal-backdrop {
   position: fixed;

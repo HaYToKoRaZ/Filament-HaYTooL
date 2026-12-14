@@ -148,8 +148,8 @@
     "name": "Filameon",
     "url": "https://www.filameon.com",
     "mode": "auto",
-    "enabled": false,
-    "notes": ""
+    "enabled": true,
+    "notes": "Custom JSON (window.productVariants)"
   },
   {
     "id": "matersan",
@@ -260,8 +260,8 @@
     "name": "Senin Fabrikan",
     "url": "https://www.seninfabrikan.com",
     "mode": "auto",
-    "enabled": false,
-    "notes": ""
+    "enabled": true,
+    "notes": "Custom HTML (li.product-box)"
   },
   {
     "id": "solvix",
