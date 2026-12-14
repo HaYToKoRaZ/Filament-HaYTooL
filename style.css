@@ -551,8 +551,37 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
   font-size: 0.84rem;
   color: var(--muted);
+}
+
+.share-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.share-link-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.share-link-btn.is-copied {
+  border-color: var(--ok);
+  color: var(--ok);
 }
 
 /* Comparison Table */
@@ -563,6 +592,63 @@ main {
   border-radius: 12px;
   overflow-x: auto;
   box-shadow: var(--shadow);
+}
+
+@media (min-width: 901px) {
+  .table-wrap {
+    overflow-x: clip;
+  }
+
+  thead th {
+    top: 65px;
+    z-index: 15;
+    box-shadow: 0 1px 0 var(--border);
+  }
+
+  thead th:first-child {
+    border-top-left-radius: 11px;
+  }
+
+  thead th:last-child {
+    border-top-right-radius: 11px;
+  }
+}
+
+/* Scroll-to-Top Floating Button */
+.scroll-top-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.16s ease, border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.scroll-top-btn[hidden] {
+  display: none;
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .scroll-top-btn {
+    right: 14px;
+    bottom: 16px;
+  }
 }
 
 table {

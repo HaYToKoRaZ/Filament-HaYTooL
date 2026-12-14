@@ -68,6 +68,9 @@ const I18N = {
     railGolgeDesc: "Tarayıcıda çalışan, %100 çevrimdışı 3B Gölge Lambası & STL/3MF/SVG tasarım stüdyosu.",
     railCalibDesc: "Orca Slicer & Bambu Studio için hassas XY Kontur ve Delik Telafisi kalibrasyon stüdyosu.",
     railOpenBtn: "Ücretsiz Aç ↗",
+    shareFilter: "Filtre Linkini Kopyala",
+    shareCopied: "Link Kopyalandı ✓",
+    scrollTopLabel: "Yukarı çık",
   },
   en: {
     pageTitle: "Filament HaYTooL — Turkey 3D Filament Price Comparison (TRY/kg)",
@@ -134,6 +137,9 @@ const I18N = {
     railGolgeDesc: "100% offline browser-based 3D Shadow Lamp & STL/3MF/SVG design studio.",
     railCalibDesc: "Precision XY Contour & Hole Compensation calibration studio for Orca & Bambu Studio.",
     railOpenBtn: "Open Free ↗",
+    shareFilter: "Copy Filter Link",
+    shareCopied: "Link Copied ✓",
+    scrollTopLabel: "Back to top",
   },
 };
 
@@ -148,6 +154,7 @@ const state = {
   selectedSeller: "",
   sortKey: "price_per_kg",
   sortDir: "asc",
+  urlReady: false,
 };
 
 const els = {
@@ -171,6 +178,8 @@ const els = {
   includeTransition: document.getElementById("include-transition"),
   resetBtn: document.getElementById("reset-filters"),
   resultsCount: document.getElementById("results-count"),
+  shareLinkBtn: document.getElementById("share-link-btn"),
+  scrollTopBtn: document.getElementById("scroll-top-btn"),
   tbody: document.getElementById("price-tbody"),
   sortHeaders: document.querySelectorAll("thead th.sortable"),
   suggestBtn: document.getElementById("suggest-btn"),
@@ -290,6 +299,10 @@ function applyLanguage(lang) {
   }
   if (els.mailtoLink) {
     els.mailtoLink.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t("mailSubject"))}`;
+  }
+  if (els.scrollTopBtn) {
+    els.scrollTopBtn.setAttribute("aria-label", t("scrollTopLabel"));
+    els.scrollTopBtn.setAttribute("title", t("scrollTopLabel"));
   }
 
   try {
@@ -705,6 +718,60 @@ function renderTable() {
   });
 
   els.tbody.appendChild(fragment);
+  syncUrlParams();
+}
+
+function readFiltersFromUrl() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    if (q) els.search.value = q;
+
+    const mat = params.get("mat");
+    if (mat) state.selectedMaterial = mat;
+
+    const seller = params.get("seller");
+    if (seller) state.selectedSeller = seller;
+
+    const sort = params.get("sort");
+    const allowedSorts = new Set(["name", "seller", "material", "weight", "price", "price_per_kg", "rating", "stock"]);
+    if (sort && allowedSorts.has(sort)) {
+      state.sortKey = sort;
+    }
+
+    const dir = params.get("dir");
+    if (dir === "asc" || dir === "desc") {
+      state.sortDir = dir;
+    }
+
+    if (params.get("stock") === "0") {
+      els.inStockOnly.checked = false;
+    }
+    if (params.get("tr") === "1") {
+      els.includeTransition.checked = true;
+    }
+  } catch (e) {}
+}
+
+function syncUrlParams() {
+  if (!state.urlReady) return;
+  try {
+    const params = new URLSearchParams();
+    const q = els.search.value.trim();
+    if (q) params.set("q", q);
+    if (state.selectedMaterial) params.set("mat", state.selectedMaterial);
+    if (state.selectedSeller) params.set("seller", state.selectedSeller);
+    if (state.sortKey !== "price_per_kg") params.set("sort", state.sortKey);
+    if (state.sortDir !== "asc") params.set("dir", state.sortDir);
+    if (!els.inStockOnly.checked) params.set("stock", "0");
+    if (els.includeTransition.checked) params.set("tr", "1");
+
+    const qs = params.toString();
+    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    if (nextUrl !== `${window.location.pathname}${window.location.search}`) {
+      window.history.replaceState(null, "", nextUrl);
+    }
+  } catch (e) {}
 }
 
 function initPreferences() {
@@ -869,6 +936,33 @@ function bindEvents() {
       if (rail) rail.hidden = true;
     });
   });
+
+  if (els.shareLinkBtn) {
+    els.shareLinkBtn.addEventListener("click", async () => {
+      syncUrlParams();
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        els.shareLinkBtn.textContent = t("shareCopied");
+        els.shareLinkBtn.classList.add("is-copied");
+        setTimeout(() => {
+          els.shareLinkBtn.textContent = t("shareFilter");
+          els.shareLinkBtn.classList.remove("is-copied");
+        }, 1800);
+      } catch (e) {}
+    });
+  }
+
+  if (els.scrollTopBtn) {
+    const toggleScrollTop = () => {
+      els.scrollTopBtn.hidden = window.scrollY < 420;
+    };
+    window.addEventListener("scroll", toggleScrollTop, { passive: true });
+    toggleScrollTop();
+    els.scrollTopBtn.addEventListener("click", () => {
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+  }
 }
 
 async function init() {
@@ -897,6 +991,8 @@ async function init() {
     state.updatedAt = prices.updated_at || null;
     state.isSampleData = Boolean(prices.is_sample_data);
 
+    readFiltersFromUrl();
+    state.urlReady = true;
     populateSellerSelect();
     renderMaterialPills();
     renderKpis();
