@@ -1757,13 +1757,92 @@ a.seller-link:hover {
   }
 }
 
-/* First-Party 3D Tool Side Rails (Wide Desktop >= 1520px) */
+/* First-Party 3D Tool & Hardware Side Rails (Wide Desktop >= 1520px) */
 .tool-rail {
   position: fixed;
-  top: 96px;
-  width: 172px;
+  top: 78px;
+  width: 174px;
+  max-height: calc(100vh - 94px);
+  overflow-y: auto;
+  scrollbar-width: none;
   z-index: 30;
   display: none;
+}
+
+.tool-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.hw-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hw-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.hw-card:hover {
+  border-color: var(--ok);
+  transform: translateY(-2px);
+}
+
+.hw-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+  background: radial-gradient(circle at 50% 42%, #263245 0%, #11161F 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] .hw-thumb {
+  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #E2E8F0 100%);
+  border-color: var(--border);
+}
+
+.hw-tag {
+  align-self: flex-start;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  margin-top: 2px;
+}
+
+.hw-title {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hw-sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.hw-cta {
+  margin-top: 2px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent);
 }
 
 .rail-left {
