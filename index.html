@@ -358,7 +358,19 @@
             <span class="seller-trigger-content" id="seller-filter-label" data-i18n="allSellers">Tüm Satıcılar</span>
             <span class="dropdown-caret" aria-hidden="true">▾</span>
           </button>
-          <div class="seller-dropdown-menu" id="seller-filter-menu" role="listbox" hidden></div>
+          <div class="seller-dropdown-menu" id="seller-filter-menu" role="listbox" hidden>
+            <div class="seller-search-wrap">
+              <input
+                type="search"
+                id="seller-search-input"
+                class="seller-search-input"
+                data-i18n-placeholder="sellerSearchPlaceholder"
+                placeholder="Satıcı ara..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="seller-options-list" id="seller-options-list"></div>
+          </div>
         </div>
 
         <select id="sort-select" aria-label="Sıralama">

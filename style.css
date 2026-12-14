@@ -651,9 +651,11 @@ main {
   top: calc(100% + 6px);
   left: 0;
   right: 0;
-  min-width: 240px;
-  max-height: 320px;
-  overflow-y: auto;
+  min-width: 248px;
+  max-height: 340px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -664,6 +666,42 @@ main {
 
 .seller-dropdown-menu[hidden] {
   display: none;
+}
+
+.seller-search-wrap {
+  padding: 2px 2px 6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.seller-search-input {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+
+.seller-search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.seller-options-list {
+  overflow-y: auto;
+  max-height: 278px;
+}
+
+.seller-empty {
+  padding: 12px 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
 }
 
 .seller-option {

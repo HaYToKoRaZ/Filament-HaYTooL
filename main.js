@@ -36,6 +36,8 @@ const I18N = {
     kpiUpdatedSample: "Örnek veri",
     allMaterials: "Tümü",
     allSellers: "Tüm Satıcılar",
+    sellerSearchPlaceholder: "Satıcı ara...",
+    sellerNoMatch: "Satıcı bulunamadı",
     searchPlaceholder: "Marka, ürün veya renk ara...",
     sortKgAsc: "TL/kg (En Ucuz)",
     sortKgDesc: "TL/kg (En Pahalı)",
@@ -153,6 +155,8 @@ const I18N = {
     kpiUpdatedSample: "Sample data",
     allMaterials: "All",
     allSellers: "All Sellers",
+    sellerSearchPlaceholder: "Search seller...",
+    sellerNoMatch: "No seller found",
     searchPlaceholder: "Search brand, product, or color...",
     sortKgAsc: "TRY/kg (Lowest)",
     sortKgDesc: "TRY/kg (Highest)",
@@ -276,6 +280,8 @@ const els = {
   sellerBtn: document.getElementById("seller-filter-btn"),
   sellerLabel: document.getElementById("seller-filter-label"),
   sellerMenu: document.getElementById("seller-filter-menu"),
+  sellerSearch: document.getElementById("seller-search-input"),
+  sellerOptionsList: document.getElementById("seller-options-list"),
   sort: document.getElementById("sort-select"),
   inStockOnly: document.getElementById("instock-only"),
   includeTransition: document.getElementById("include-transition"),
@@ -693,8 +699,9 @@ function updateSellerTriggerLabel() {
 }
 
 function populateSellerSelect() {
-  if (!els.sellerMenu) return;
-  els.sellerMenu.textContent = "";
+  const listEl = els.sellerOptionsList || els.sellerMenu;
+  if (!listEl) return;
+  listEl.textContent = "";
 
   const countsBySeller = {};
   state.items.forEach((i) => {
@@ -704,6 +711,8 @@ function populateSellerSelect() {
   if (state.selectedSeller && !countsBySeller[state.selectedSeller]) {
     state.selectedSeller = "";
   }
+
+  const filterQ = (els.sellerSearch ? els.sellerSearch.value : "").trim().toLocaleLowerCase("tr-TR");
 
   const makeOption = (value, label, url, count) => {
     const btn = document.createElement("button");
@@ -732,21 +741,36 @@ function populateSellerSelect() {
       state.selectedSeller = value;
       els.sellerMenu.hidden = true;
       els.sellerBtn.setAttribute("aria-expanded", "false");
+      if (els.sellerSearch) els.sellerSearch.value = "";
       populateSellerSelect();
       renderTable();
     });
     return btn;
   };
 
-  els.sellerMenu.appendChild(makeOption("", t("allSellers"), "", state.items.length));
+  if (!filterQ) {
+    listEl.appendChild(makeOption("", t("allSellers"), "", state.items.length));
+  }
 
   const sellers = Object.values(state.sellersById)
     .filter((s) => countsBySeller[s.id])
+    .filter((s) => {
+      if (!filterQ) return true;
+      const hay = `${s.name || ""} ${s.short_name || ""} ${s.id || ""}`.toLocaleLowerCase("tr-TR");
+      return hay.includes(filterQ);
+    })
     .sort((a, b) => a.name.localeCompare(b.name, "tr"));
 
-  sellers.forEach((s) => {
-    els.sellerMenu.appendChild(makeOption(s.id, s.name, s.url, countsBySeller[s.id]));
-  });
+  if (sellers.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "seller-empty";
+    empty.textContent = t("sellerNoMatch");
+    listEl.appendChild(empty);
+  } else {
+    sellers.forEach((s) => {
+      listEl.appendChild(makeOption(s.id, s.name, s.url, countsBySeller[s.id]));
+    });
+  }
 
   updateSellerTriggerLabel();
 }
@@ -1239,7 +1263,23 @@ function bindEvents() {
       const opening = els.sellerMenu.hidden;
       els.sellerMenu.hidden = !opening;
       els.sellerBtn.setAttribute("aria-expanded", String(opening));
+      if (opening && els.sellerSearch) {
+        els.sellerSearch.value = "";
+        populateSellerSelect();
+        requestAnimationFrame(() => els.sellerSearch.focus());
+      }
     });
+
+    if (els.sellerSearch) {
+      els.sellerSearch.addEventListener("input", populateSellerSelect);
+      els.sellerSearch.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const firstOpt = (els.sellerOptionsList || els.sellerMenu).querySelector(".seller-option");
+          if (firstOpt) firstOpt.click();
+        }
+      });
+    }
 
     document.addEventListener("click", (e) => {
       if (!els.sellerMenu.hidden && els.sellerWrap && !els.sellerWrap.contains(e.target)) {
