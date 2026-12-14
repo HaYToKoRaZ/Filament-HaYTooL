@@ -395,7 +395,11 @@ function populateSellerSelect() {
 
 function isTransitionOrOutlet(item) {
   const text = `${item.name || ""} ${item.color || ""}`.toLocaleLowerCase("tr-TR");
-  return /(colorshift|renk\s*ge[çc]i[şs]|ge[çc]i[şs]\s*filament|transition|outlet|defolu|kelepir)/i.test(text);
+  const url = String(item.url || "").toLowerCase();
+  return (
+    /(colorshift|renk\s*ge[çc]i[şs]|[üu]retim\s*ge[çc]i[şs]|ge[çc]i[şs]\s*filament|karma\s*renk|kar[ıi][şs][ıi]k\s*renk|s[üu]rpriz\s*renk|rastgele\s*renk|transition|outlet|defolu|kelepir|2\.\s*kalite)/i.test(text) ||
+    /(?:^|\/|-)renk-gecisi(?:$|[/?#-])/i.test(url)
+  );
 }
 
 function getBaseItems() {
