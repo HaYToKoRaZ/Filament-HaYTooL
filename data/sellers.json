@@ -113,7 +113,7 @@
   },
   {
     "id": "filamentmarketim",
-    "name": "Filament Marketim",
+    "name": "F. Marketim",
     "url": "https://www.filamentmarketim.com",
     "mode": "auto",
     "enabled": true,
@@ -201,7 +201,7 @@
   },
   {
     "id": "rhino3d",
-    "name": "Rhino3D Printer",
+    "name": "Rhino3D",
     "url": "https://www.rhino3dprinter.com",
     "mode": "auto",
     "enabled": true,
