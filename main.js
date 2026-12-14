@@ -141,6 +141,22 @@ const I18N = {
     matBed: "Tabla",
     matHeat: "Isı Dayanımı",
     nearestBtn: "En Yakın Filamentçi",
+    calcBtn: "Maliyet Hesapla",
+    allBrands: "Tüm Markalar",
+    dropsOnly: "Fiyatı düşenler",
+    calcTitle: "3D Baskı Maliyet Hesaplayıcı",
+    calcDesc: "Gramaj, canlı en ucuz filament fiyatı, elektrik ve fire payına göre gerçek baskı maliyetinizi hesaplayın.",
+    calcKgPrice: "Filament (TL / kg)",
+    calcGrams: "Model Ağırlığı (gram)",
+    calcHours: "Baskı Süresi (saat)",
+    calcWatts: "Yazıcı Gücü (Watt)",
+    calcKwh: "Elektrik (TL / kWh)",
+    calcWaste: "Fire / Hata Payı (%)",
+    calcMargin: "Kâr Marjı (% — satış fiyatı önerisi için)",
+    calcOutFil: "Filament",
+    calcOutElec: "Elektrik",
+    calcOutTotal: "Toplam Maliyet",
+    calcOutSale: "Önerilen Satış",
   },
   en: {
     pageTitle: "Turkey 3D Filament Prices (TRY/kg) | Filament HaYTooL",
@@ -280,6 +296,22 @@ const I18N = {
     matBed: "Bed",
     matHeat: "Heat Resist",
     nearestBtn: "Nearest Store",
+    calcBtn: "Cost Calculator",
+    allBrands: "All Brands",
+    dropsOnly: "Price Drops",
+    calcTitle: "3D Print Cost Calculator",
+    calcDesc: "Calculate real print cost using model weight, live cheapest filament price, electricity, and waste factor.",
+    calcKgPrice: "Filament (TRY / kg)",
+    calcGrams: "Model Weight (grams)",
+    calcHours: "Print Time (hours)",
+    calcWatts: "Printer Power (Watts)",
+    calcKwh: "Electricity (TRY / kWh)",
+    calcWaste: "Waste / Failure Margin (%)",
+    calcMargin: "Profit Margin (% — suggested sale price)",
+    calcOutFil: "Filament",
+    calcOutElec: "Electricity",
+    calcOutTotal: "Total Cost",
+    calcOutSale: "Suggested Price",
   },
 };
 
@@ -292,6 +324,7 @@ const state = {
   isSampleData: false,
   selectedMaterial: "",
   selectedSeller: "",
+  selectedBrand: "",
   sortKey: "price_per_kg",
   sortDir: "asc",
   urlReady: false,
@@ -322,9 +355,26 @@ const els = {
   sellerMenu: document.getElementById("seller-filter-menu"),
   sellerSearch: document.getElementById("seller-search-input"),
   sellerOptionsList: document.getElementById("seller-options-list"),
+  brandSelect: document.getElementById("brand-select"),
   sort: document.getElementById("sort-select"),
   inStockOnly: document.getElementById("instock-only"),
+  dropsOnly: document.getElementById("drops-only"),
   includeTransition: document.getElementById("include-transition"),
+  calcBtn: document.getElementById("calc-btn"),
+  calcModal: document.getElementById("calc-modal"),
+  calcClose: document.getElementById("calc-close"),
+  calcPresets: document.getElementById("calc-presets"),
+  calcKgPrice: document.getElementById("calc-kg-price"),
+  calcGrams: document.getElementById("calc-grams"),
+  calcHours: document.getElementById("calc-hours"),
+  calcWatts: document.getElementById("calc-watts"),
+  calcKwh: document.getElementById("calc-kwh"),
+  calcWaste: document.getElementById("calc-waste"),
+  calcMargin: document.getElementById("calc-margin"),
+  calcOutFil: document.getElementById("calc-out-fil"),
+  calcOutElec: document.getElementById("calc-out-elec"),
+  calcOutTotal: document.getElementById("calc-out-total"),
+  calcOutSale: document.getElementById("calc-out-sale"),
   resetBtn: document.getElementById("reset-filters"),
   resultsCount: document.getElementById("results-count"),
   shareLinkBtn: document.getElementById("share-link-btn"),
@@ -702,6 +752,7 @@ function applyLanguage(lang) {
   } catch (e) {}
 
   populateSellerSelect();
+  populateBrandSelect();
   renderMaterialPills();
   renderKpis();
   renderHistoryPanel();
@@ -916,17 +967,107 @@ function getRatingValue(item) {
   return Math.min(10, Math.max(0, n));
 }
 
+const BRAND_CANON_RULES = [
+  [/\bsoleyin\b/i, "Soleyin"],
+  [/\bpanchroma\b/i, "Panchroma"],
+  [/\besun\b/i, "eSUN"],
+  [/\bcreality\b/i, "Creality"],
+  [/\bbambu\s*lab\b|\bbambu\b/i, "Bambu Lab"],
+  [/\bpolymaker\b/i, "Polymaker"],
+  [/\bsunlu\b/i, "Sunlu"],
+  [/\belegoo\b/i, "Elegoo"],
+  [/\bfilamix\b/i, "Filamix"],
+  [/\bporima\b/i, "Porima"],
+  [/\belas\b/i, "Elas 3D"],
+  [/\bbeta\b/i, "Beta"],
+  [/\bfilenta\b/i, "Filenta"],
+  [/\bkingroon\b/i, "Kingroon"],
+  [/\bmicrozey\b/i, "Microzey"],
+  [/\bfibromast\b/i, "Fibromast"],
+  [/\bflashforge\b/i, "Flashforge"],
+  [/\banycubic\b/i, "Anycubic"],
+  [/\braise3d\b/i, "Raise3D"],
+  [/\bultimaker\b/i, "Ultimaker"],
+  [/\bbasf\b|\bultrafuse\b/i, "BASF"],
+  [/\br3d\b/i, "R3D"],
+  [/\bnanelab\b/i, "Nanelab"],
+  [/\bvalment\b/i, "Valment"],
+  [/\bmarka\s*filament\b/i, "Marka Filament"],
+  [/\brevo\b/i, "Revo"],
+  [/\bapex(?:3d)?\b/i, "Apex 3D"],
+  [/\bfiletto\b/i, "Filetto"],
+  [/\bfilamer\b/i, "Filamer"],
+  [/\brhinolab\b/i, "RhinoLab"],
+  [/\btinylab\b/i, "Tinylab"],
+  [/\buzaras\b/i, "Uzaras 3D"],
+  [/\bzaxe\b/i, "Zaxe"],
+  [/\brobo90\b/i, "Robo90"],
+  [/\bbiqu\b/i, "BIQU"],
+  [/\bsnapmaker\b/i, "Snapmaker"],
+];
+
+function getCanonicalBrand(item) {
+  const txt = `${item.name || ""} ${item.brand || ""}`;
+  for (const [re, label] of BRAND_CANON_RULES) {
+    if (re.test(txt)) return label;
+  }
+  const b = String(item.brand || "").trim();
+  if (b && b.length >= 2 && b.split(/\s+/).length <= 2) return b;
+  return "";
+}
+
+function getItemDropPct(item) {
+  const itemsMap = state.historyData && state.historyData.items ? state.historyData.items : null;
+  if (!itemsMap) return 0;
+  const rec = itemsMap[itemHistoryKey(item)];
+  if (!rec || !Number.isFinite(rec.max) || rec.max <= 0) return 0;
+  const perKg = calcPricePerKg(item);
+  if (!Number.isFinite(perKg) || perKg >= rec.max) return 0;
+  const pct = Math.round(((rec.max - perKg) / rec.max) * 100);
+  return pct >= 2 ? pct : 0;
+}
+
+function populateBrandSelect() {
+  if (!els.brandSelect) return;
+  const counts = {};
+  getBaseItems().forEach((item) => {
+    const b = getCanonicalBrand(item);
+    if (b) counts[b] = (counts[b] || 0) + 1;
+  });
+  const brands = Object.keys(counts)
+    .filter((b) => counts[b] >= 3 || b === state.selectedBrand)
+    .sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "tr"));
+
+  els.brandSelect.textContent = "";
+  const allOpt = document.createElement("option");
+  allOpt.value = "";
+  allOpt.textContent = t("allBrands");
+  els.brandSelect.appendChild(allOpt);
+
+  brands.forEach((b) => {
+    const opt = document.createElement("option");
+    opt.value = b;
+    opt.textContent = `${b} (${counts[b]})`;
+    els.brandSelect.appendChild(opt);
+  });
+  els.brandSelect.value = state.selectedBrand || "";
+}
+
 function renderTable() {
   const query = els.search.value.trim().toLowerCase();
   const material = state.selectedMaterial;
   const sellerId = state.selectedSeller;
+  const brandSel = state.selectedBrand;
   const onlyInStock = els.inStockOnly.checked;
+  const onlyDrops = Boolean(els.dropsOnly && els.dropsOnly.checked);
 
   const baseItems = getBaseItems();
   const filtered = baseItems.filter((item) => {
     if (material && item.material !== material) return false;
     if (sellerId && item.seller_id !== sellerId) return false;
+    if (brandSel && getCanonicalBrand(item) !== brandSel) return false;
     if (onlyInStock && !item.in_stock) return false;
+    if (onlyDrops && getItemDropPct(item) < 2) return false;
     if (query) {
       const sellerName = state.sellersById[item.seller_id]?.name || "";
       const hay = `${item.brand || ""} ${item.name || ""} ${item.color || ""} ${item.material || ""} ${sellerName}`.toLowerCase();
@@ -1105,6 +1246,14 @@ function appendNextRows(chunkSize) {
       kgStrong.title = t("bestBadge");
     }
     tdKg.appendChild(kgStrong);
+    const dropPct = getItemDropPct(item);
+    if (dropPct >= 2) {
+      const dBadge = document.createElement("span");
+      dBadge.className = "drop-badge";
+      dBadge.textContent = `▼ -%${dropPct}`;
+      dBadge.title = state.lang === "en" ? `${dropPct}% below logged peak` : `Kayıtlı en yüksek fiyattan %${dropPct} ucuz`;
+      tdKg.appendChild(dBadge);
+    }
     tr.appendChild(tdKg);
 
     // 7. Admin Rating (0-10 stars)
@@ -1200,6 +1349,13 @@ function readFiltersFromUrl() {
     const seller = params.get("seller");
     if (seller) state.selectedSeller = seller;
 
+    const brand = params.get("brand");
+    if (brand) state.selectedBrand = brand;
+
+    if (params.get("drops") === "1" && els.dropsOnly) {
+      els.dropsOnly.checked = true;
+    }
+
     const sort = params.get("sort");
     const allowedSorts = new Set(["name", "seller", "material", "weight", "price", "price_per_kg", "rating", "stock"]);
     if (sort && allowedSorts.has(sort)) {
@@ -1229,6 +1385,8 @@ function syncUrlParams() {
     if (q) params.set("q", q);
     if (state.selectedMaterial) params.set("mat", state.selectedMaterial);
     if (state.selectedSeller) params.set("seller", state.selectedSeller);
+    if (state.selectedBrand) params.set("brand", state.selectedBrand);
+    if (els.dropsOnly && els.dropsOnly.checked) params.set("drops", "1");
     if (state.sortKey !== "price_per_kg") params.set("sort", state.sortKey);
     if (state.sortDir !== "asc") params.set("dir", state.sortDir);
     if (!els.inStockOnly.checked) params.set("stock", "0");
@@ -1357,7 +1515,19 @@ function bindEvents() {
     });
   }
 
+  if (els.brandSelect) {
+    els.brandSelect.addEventListener("change", () => {
+      state.selectedBrand = els.brandSelect.value;
+      renderTable();
+    });
+  }
+
+  if (els.dropsOnly) {
+    els.dropsOnly.addEventListener("change", renderTable);
+  }
+
   els.includeTransition.addEventListener("change", () => {
+    populateBrandSelect();
     renderMaterialPills();
     renderKpis();
     renderTable();
@@ -1399,17 +1569,87 @@ function bindEvents() {
   els.resetBtn.addEventListener("click", () => {
     state.selectedMaterial = "";
     state.selectedSeller = "";
+    state.selectedBrand = "";
     state.sortKey = "price_per_kg";
     state.sortDir = "asc";
     els.search.value = "";
     els.sort.value = "price_per_kg_asc";
     els.inStockOnly.checked = true;
+    if (els.dropsOnly) els.dropsOnly.checked = false;
     els.includeTransition.checked = false;
     populateSellerSelect();
+    populateBrandSelect();
     renderMaterialPills();
     renderKpis();
     renderTable();
   });
+
+  // 3D Print Cost Calculator Modal
+  if (els.calcBtn && els.calcModal) {
+    const computeCalc = () => {
+      const kgPrice = Math.max(0, Number(els.calcKgPrice?.value) || 0);
+      const grams = Math.max(0, Number(els.calcGrams?.value) || 0);
+      const hours = Math.max(0, Number(els.calcHours?.value) || 0);
+      const watts = Math.max(0, Number(els.calcWatts?.value) || 0);
+      const kwh = Math.max(0, Number(els.calcKwh?.value) || 0);
+      const waste = Math.max(0, Number(els.calcWaste?.value) || 0);
+      const margin = Math.max(0, Number(els.calcMargin?.value) || 0);
+
+      const filCost = (grams / 1000) * kgPrice * (1 + waste / 100);
+      const elecCost = (watts / 1000) * hours * kwh;
+      const totalCost = filCost + elecCost;
+      const salePrice = totalCost * (1 + margin / 100);
+
+      if (els.calcOutFil) els.calcOutFil.textContent = formatTRY(filCost);
+      if (els.calcOutElec) els.calcOutElec.textContent = formatTRY(elecCost);
+      if (els.calcOutTotal) els.calcOutTotal.textContent = formatTRY(totalCost);
+      if (els.calcOutSale) els.calcOutSale.textContent = formatTRY(salePrice);
+    };
+
+    const closeCalc = () => {
+      els.calcModal.hidden = true;
+    };
+
+    els.calcBtn.addEventListener("click", () => {
+      // Auto-fill live cheapest PLA on first open if still default
+      const plaItems = getBaseItems().filter((i) => i.in_stock && i.material === "PLA");
+      if (plaItems.length > 0 && els.calcKgPrice && Number(els.calcKgPrice.value) === 450) {
+        const minPla = Math.min(...plaItems.map((i) => calcPricePerKg(i)));
+        if (Number.isFinite(minPla) && minPla > 0) els.calcKgPrice.value = String(Math.round(minPla));
+      }
+      computeCalc();
+      els.calcModal.hidden = false;
+      if (els.calcGrams) els.calcGrams.focus();
+    });
+
+    if (els.calcClose) els.calcClose.addEventListener("click", closeCalc);
+    els.calcModal.addEventListener("click", (e) => {
+      if (e.target === els.calcModal) closeCalc();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !els.calcModal.hidden) closeCalc();
+    });
+
+    [els.calcKgPrice, els.calcGrams, els.calcHours, els.calcWatts, els.calcKwh, els.calcWaste, els.calcMargin].forEach((inp) => {
+      if (inp) inp.addEventListener("input", computeCalc);
+    });
+
+    if (els.calcPresets) {
+      els.calcPresets.querySelectorAll("[data-calc-mat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mat = btn.getAttribute("data-calc-mat");
+          const pool = getBaseItems().filter((i) => i.in_stock && i.material === mat);
+          if (pool.length > 0 && els.calcKgPrice) {
+            const cheapest = Math.min(...pool.map((i) => calcPricePerKg(i)));
+            if (Number.isFinite(cheapest) && cheapest > 0) {
+              els.calcKgPrice.value = String(Math.round(cheapest));
+              computeCalc();
+            }
+          }
+        });
+      });
+    }
+  }
 
   if (els.suggestBtn && els.suggestModal) {
     const closeModal = () => {

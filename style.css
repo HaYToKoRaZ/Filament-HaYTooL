@@ -588,9 +588,14 @@ main {
 
 .controls-row {
   display: grid;
-  grid-template-columns: minmax(200px, 2fr) minmax(140px, 1fr) minmax(155px, 1fr) auto auto auto;
+  grid-template-columns: minmax(190px, 1.8fr) minmax(135px, 1fr) minmax(130px, 0.9fr) minmax(145px, 1fr);
   gap: 10px;
   align-items: center;
+}
+
+.controls-row .stock-toggle,
+.controls-row .reset-btn {
+  justify-content: center;
 }
 
 .search-field {
@@ -1724,6 +1729,97 @@ a.seller-link:hover {
 .badge-out {
   background: var(--danger-soft);
   color: var(--danger);
+}
+
+.drop-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 0.72rem;
+  font-weight: 800;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.calc-nav-btn {
+  gap: 6px;
+}
+
+.calc-modal-card {
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.calc-presets {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.calc-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.calc-field-full {
+  grid-column: 1 / -1;
+}
+
+.calc-results {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.calc-res-box {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.calc-res-lbl {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.calc-res-val {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.12rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.calc-res-total {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.calc-res-total .calc-res-lbl,
+.calc-res-total .calc-res-val {
+  color: var(--accent);
+}
+
+.calc-res-sale {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.calc-res-sale .calc-res-lbl,
+.calc-res-sale .calc-res-val {
+  color: var(--ok);
 }
 
 .rating-wrap {

@@ -1,24 +1,33 @@
 [
   {
-    "id": "3d3teknoloji",
-    "name": "3D3 Teknoloji",
-    "short_name": "3D3 Tekno",
-    "url": "https://dukkan.3d3teknoloji.com",
-    "mode": "auto",
+    "id": "3boyutmarket",
+    "name": "3 Boyut Market",
+    "short_name": "3B Market",
+    "url": "https://3boyutmarket.com",
     "enabled": true,
-    "notes": "PlatinMarket (dukkan.3d3teknoloji.com/filament-pmk23)",
-    "city": "Ankara",
-    "address": "Satıkadın Mah. 3010. Cad. No:7-A, Kahramankazan / Ankara"
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "Koza Mah. 1644. Sk. No:11, Bahçeşehir, Esenyurt / İstanbul"
   },
   {
-    "id": "3dcim",
-    "name": "3Dcim",
-    "url": "https://3dcim.com",
-    "mode": "auto",
+    "id": "3dgrande",
+    "name": "3D Grande",
+    "short_name": "3D Grande",
+    "url": "https://www.3dgrande.com",
     "enabled": true,
-    "notes": "Ticimax (/3d-yazici-filament-cesitleri)",
+    "mode": "auto",
     "city": "İstanbul",
-    "address": "Ferhatpaşa Mah. 1. Sk. No:108 D:3, Ataşehir / İstanbul"
+    "address": "Zümrütevler Mah. Gürcüdağ Sk. No:7B, Maltepe / İstanbul"
+  },
+  {
+    "id": "3dhocasi",
+    "name": "3D Hocası",
+    "short_name": "3D Hocası",
+    "url": "https://www.3dhocasi.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Düzce",
+    "address": "Beyciler Mah. 1698. Cad. No:22/1B, Merkez / Düzce"
   },
   {
     "id": "3dmarketim",
@@ -31,14 +40,14 @@
     "address": "Perpa Ticaret Merkezi B Blok Kat:8 No:1103, Şişli / İstanbul"
   },
   {
-    "id": "3dortgen",
-    "name": "3Dörtgen",
-    "url": "https://shop.3dortgen.com",
-    "mode": "auto",
+    "id": "3dprinterankara",
+    "name": "3D Printer Ankara",
+    "short_name": "3DP Ankara",
+    "url": "https://3dprinterankara.com",
     "enabled": true,
-    "notes": "T-Soft (shop.3dortgen.com/filament)",
-    "city": "İstanbul",
-    "address": "Kısıklı Mah. Alemdağ Cad., Üsküdar / İstanbul"
+    "mode": "auto",
+    "city": "Ankara",
+    "address": "İvedik OSB Özanadolu Sanayi Sitesi No:3, Yenimahalle / Ankara"
   },
   {
     "id": "3dprintermarketi",
@@ -63,6 +72,47 @@
     "address": "Kale Mah. 352. Sk. No:11/A, Pamukkale / Denizli"
   },
   {
+    "id": "3dyaziciantalya",
+    "name": "3D Yazıcı Antalya",
+    "short_name": "3D Antalya",
+    "url": "https://3dyaziciantalya.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Antalya",
+    "address": "Sarısu Mah. 173. Sokak No:2/13, Konyaaltı / Antalya"
+  },
+  {
+    "id": "3d3teknoloji",
+    "name": "3D3 Teknoloji",
+    "short_name": "3D3 Tekno",
+    "url": "https://dukkan.3d3teknoloji.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "PlatinMarket (dukkan.3d3teknoloji.com/filament-pmk23)",
+    "city": "Ankara",
+    "address": "Satıkadın Mah. 3010. Cad. No:7-A, Kahramankazan / Ankara"
+  },
+  {
+    "id": "3dcim",
+    "name": "3Dcim",
+    "url": "https://3dcim.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "Ticimax (/3d-yazici-filament-cesitleri)",
+    "city": "İstanbul",
+    "address": "Ferhatpaşa Mah. 1. Sk. No:108 D:3, Ataşehir / İstanbul"
+  },
+  {
+    "id": "3dortgen",
+    "name": "3Dörtgen",
+    "url": "https://shop.3dortgen.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "T-Soft (shop.3dortgen.com/filament)",
+    "city": "İstanbul",
+    "address": "Kısıklı Mah. Alemdağ Cad., Üsküdar / İstanbul"
+  },
+  {
     "id": "3eksen",
     "name": "3Eksen",
     "url": "https://www.3eksen.com",
@@ -81,6 +131,16 @@
     "notes": ""
   },
   {
+    "id": "ankarobot",
+    "name": "Ankarobot",
+    "short_name": "Ankarobot",
+    "url": "https://www.ankarobot.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Kahramanmaraş",
+    "address": "İsmet Paşa Mah. Cemilbey Plaza, 36009. Sk. Kat:3 No:13, Dulkadiroğlu / Kahramanmaraş"
+  },
+  {
     "id": "apex3dtech",
     "name": "Apex 3D Tech",
     "url": "https://apex3dtech.com",
@@ -90,6 +150,16 @@
     "short_name": "Apex",
     "city": "Kocaeli",
     "address": "Sırasöğütler, Muhsin Yazıcıoğlu Cd. No:46 A, 41700 Darıca / Kocaeli"
+  },
+  {
+    "id": "artyteknoloji",
+    "name": "Arty Teknoloji",
+    "short_name": "Arty Tekno",
+    "url": "https://www.artyteknoloji.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İzmir",
+    "address": "Halkapınar Mah. Pakistan Bulvarı, Konak / İzmir"
   },
   {
     "id": "basfilament",
@@ -109,6 +179,16 @@
     "mode": "auto",
     "enabled": false,
     "notes": ""
+  },
+  {
+    "id": "bilgitoptan",
+    "name": "Bilgitoptan",
+    "short_name": "Bilgitoptan",
+    "url": "https://bilgitoptan.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Bursa",
+    "address": "Ertuğrul Mah. Göçmen Sk. No:5B, Adil Tükü Apt. B Blok, Nilüfer / Bursa"
   },
   {
     "id": "bizimhangar",
@@ -138,6 +218,16 @@
     "mode": "auto",
     "enabled": false,
     "notes": ""
+  },
+  {
+    "id": "egcteknoloji",
+    "name": "EGC Teknoloji",
+    "short_name": "EGC Tekno",
+    "url": "https://www.egcteknoloji.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Ankara",
+    "address": "İvedik OSB 1476. Cad. İvedik İş Merkezi No:8/11, Yenimahalle / Ankara"
   },
   {
     "id": "elas3d",
@@ -171,16 +261,6 @@
     "address": "Gülbahar Mah. Dönmez Sk. No:8A, Şişli / İstanbul"
   },
   {
-    "id": "filamenthane",
-    "name": "Filamenthane",
-    "url": "https://www.filamenthane.com",
-    "mode": "auto",
-    "enabled": true,
-    "notes": "Shopify JSON (/products.json)",
-    "city": "İzmir",
-    "address": "Kazımdirik Mah. 364/1 Sk. No:4K Kılıçoğlu Premium, Bornova / İzmir"
-  },
-  {
     "id": "filamentmarketim",
     "name": "Filament Marketim",
     "url": "https://www.filamentmarketim.com",
@@ -190,6 +270,26 @@
     "short_name": "F. Marketim",
     "city": "Ordu",
     "address": "Dolunay Mah. Bayındır Sk. No:3/A, Fatsa / Ordu"
+  },
+  {
+    "id": "filamenteria",
+    "name": "Filamenteria",
+    "short_name": "Filamenteria",
+    "url": "https://www.filamenteria.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "Cihangir Mah. Yamaç Sk. No:32 D:6, Avcılar / İstanbul"
+  },
+  {
+    "id": "filamenthane",
+    "name": "Filamenthane",
+    "url": "https://www.filamenthane.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "Shopify JSON (/products.json)",
+    "city": "İzmir",
+    "address": "Kazımdirik Mah. 364/1 Sk. No:4K Kılıçoğlu Premium, Bornova / İzmir"
   },
   {
     "id": "filamentsan",
@@ -218,6 +318,66 @@
     "notes": "Custom JSON (window.productVariants)",
     "city": "Kayseri",
     "address": "Kayseri Organize Sanayi Bölgesi 24. Cd. No:97, Melikgazi / Kayseri"
+  },
+  {
+    "id": "fixx3d",
+    "name": "Fixx3D",
+    "short_name": "Fixx3D",
+    "url": "https://fixx3d.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İzmir",
+    "address": "İsmet Kaptan Mah. Şair Eşref Bulvarı Bese İş Merkezi No:34/B, Konak / İzmir"
+  },
+  {
+    "id": "hepsivar",
+    "name": "Hepsivar",
+    "short_name": "Hepsivar",
+    "url": "https://www.hepsivar.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "Oruçreis Mah. Giyimkent 9. Sk. Sitesi Giykoop 38, Esenler / İstanbul"
+  },
+  {
+    "id": "hobitronik",
+    "name": "Hobitronik",
+    "short_name": "Hobitronik",
+    "url": "https://hobitronik.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Adana",
+    "address": "PTT Mah. Nergiz Cad. No:114/A, Yüreğir / Adana"
+  },
+  {
+    "id": "istanbulfilament",
+    "name": "İstanbul Filament",
+    "short_name": "İst. Filament",
+    "url": "https://www.istanbulfilament.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "İnkılap Mah. Hamamlıdere Sk. No:63, Ümraniye / İstanbul"
+  },
+  {
+    "id": "makerfabrika",
+    "name": "Maker Fabrika",
+    "short_name": "M. Fabrika",
+    "url": "https://www.makerfabrika.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Ankara",
+    "address": "Bahçekapı Mah. 2543. Sk. No:18/A, Etimesgut / Ankara"
+  },
+  {
+    "id": "makerslab3d",
+    "name": "Makerslab3D",
+    "short_name": "Makerslab3D",
+    "url": "https://www.makerslab3d.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "Sultaniye Mah. Doğan Araslı Blv., Esenyurt / İstanbul"
   },
   {
     "id": "matersan",
@@ -250,6 +410,16 @@
     "address": "4 Eylül Mah. 822 Sk. No:8/1, Bozüyük / Bilecik"
   },
   {
+    "id": "mintengo",
+    "name": "Mintengo",
+    "short_name": "Mintengo",
+    "url": "https://www.mintengo.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Eskişehir",
+    "address": "Cumhuriye Mah. Cengiz Topel Cad. No:76/A, Tepebaşı / Eskişehir"
+  },
+  {
     "id": "porima",
     "name": "Porima 3D",
     "url": "https://www.porima3d.com",
@@ -259,6 +429,16 @@
     "short_name": "Porima",
     "city": "Yalova",
     "address": "Taşköprü Merkez Mah. Sanayi 3. Sk. No:22/1, Çiftlikköy / Yalova"
+  },
+  {
+    "id": "print3d",
+    "name": "Print3D",
+    "short_name": "Print3D",
+    "url": "https://www.print3d.com.tr",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "Namık Kemal Mah. 116. Sk. No:22B, Esenyurt / İstanbul"
   },
   {
     "id": "pusula3d",
@@ -335,14 +515,14 @@
     "address": "Ostim OSB Mah. 1193. Cd. No:24, Yenimahalle / Ankara"
   },
   {
-    "id": "robotistan",
-    "name": "Robotistan",
-    "url": "https://www.robotistan.com",
-    "mode": "auto",
+    "id": "roboshop",
+    "name": "Roboshop",
+    "short_name": "Roboshop",
+    "url": "https://www.roboshop.com.tr",
     "enabled": true,
-    "notes": "T-Soft HTML (/3d-filament)",
-    "city": "İstanbul",
-    "address": "İkitelli Organize Sanayi Atatürk Blv. No:108/8, Başakşehir / İstanbul"
+    "mode": "auto",
+    "city": "Eskişehir",
+    "address": "İstiklal Mah. Duru Sk. No:26/A, Tepebaşı / Eskişehir"
   },
   {
     "id": "robotsepeti",
@@ -354,6 +534,16 @@
     "notes": "T-Soft (/filament)",
     "city": "İstanbul",
     "address": "İstasyon Mah. Halkalı İstasyon Cd., Küçükçekmece / İstanbul"
+  },
+  {
+    "id": "robotistan",
+    "name": "Robotistan",
+    "url": "https://www.robotistan.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "T-Soft HTML (/3d-filament)",
+    "city": "İstanbul",
+    "address": "İkitelli Organize Sanayi Atatürk Blv. No:108/8, Başakşehir / İstanbul"
   },
   {
     "id": "samm",
@@ -397,6 +587,36 @@
     "address": "Organize Sanayi Bölgesi 2. Cd. No:13/BC, Merkez / Karaman"
   },
   {
+    "id": "teknikfilament3d",
+    "name": "Teknik Filament 3D",
+    "short_name": "Teknik 3D",
+    "url": "https://www.teknikfilament3d.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Denizli",
+    "address": "Gerzele Mah. 518. Sk. No:3/B, Merkezefendi / Denizli"
+  },
+  {
+    "id": "teknoklinik",
+    "name": "Teknoklinik",
+    "short_name": "Teknoklinik",
+    "url": "https://www.teknoklinik.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Ankara",
+    "address": "İvedik OSB Melih Gökçek Blv. Eminel Tuğcular İş Merkezi No:18/2, Yenimahalle / Ankara"
+  },
+  {
+    "id": "tonercomtr",
+    "name": "Toner.com.tr",
+    "short_name": "Toner.com.tr",
+    "url": "https://www.toner.com.tr",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "Turgut Özal Mah. 67. Sok. No:30/A, Esenyurt / İstanbul"
+  },
+  {
     "id": "tou3d",
     "name": "Tou3D",
     "url": "https://tou3d.com",
@@ -428,6 +648,16 @@
     "address": "Acıdere OSB Mah. Atatürk Blv. No:11, Sarıçam / Adana"
   },
   {
+    "id": "ventatek",
+    "name": "Ventatek",
+    "short_name": "Ventatek",
+    "url": "https://www.ventatek.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Ankara",
+    "address": "Akşemsettin Mah. 1080. Sk. No:25/B, Mamak / Ankara"
+  },
+  {
     "id": "zaxe",
     "name": "Zaxe Store",
     "url": "https://store.zaxe.com",
@@ -436,5 +666,15 @@
     "notes": "ikas __NEXT_DATA__ (/3d-yazici-filamentleri)",
     "city": "İstanbul",
     "address": "Biruni Teknopark, Kazlıçeşme Cinoğlu Çk. No:4, Zeytinburnu / İstanbul"
+  },
+  {
+    "id": "zzrobot3d",
+    "name": "ZZ Robot 3D",
+    "short_name": "ZZ Robot",
+    "url": "https://zzrobot3d.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Sakarya",
+    "address": "Karaman Mah. İrem Sk. No:27/1, Adapazarı / Sakarya"
   }
 ]
