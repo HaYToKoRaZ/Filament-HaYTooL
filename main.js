@@ -843,7 +843,11 @@ function renderMaterialPills() {
     counts[m] = (counts[m] || 0) + 1;
   });
 
-  const materials = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  const materials = Object.keys(counts).sort((a, b) => {
+    if (a === "Diğer") return 1;
+    if (b === "Diğer") return -1;
+    return counts[b] - counts[a] || a.localeCompare(b, "tr");
+  });
 
   const makePill = (value, label) => {
     const btn = document.createElement("button");
@@ -1840,6 +1844,47 @@ const MATERIAL_SPECS = {
     ease: 4, heat: "60°C", load: 3, impact: 2, uv: 2, tough: 3, warp: 1, odor: 2, surface: 4, dissolve: 2, flex: 2, speed: 4, abrasion: { tr: "Orta", en: "Medium" }, support: 4, nozzle: "195–220°C", bed: "60°C",
     note: { tr: "0.4mm+ sertleştirilmiş nozul önerilir", en: "Hardened nozzle (0.4mm+) recommended" },
   },
+  "PLA Glow": {
+    label: "PLA Glow (Fosforlu)",
+    use: { tr: "Karanlıkta parlayan dekoratif modeller, gece lambaları, işaret levhaları ve aksesuarlar.", en: "Glow-in-the-dark decorative prints, night lamps, signage, and props." },
+    ease: 4, heat: "60°C", load: 3, impact: 2, uv: 3, tough: 3, warp: 1, odor: 2, surface: 4, dissolve: 2, flex: 2, speed: 4, abrasion: { tr: "Yüksek", en: "High" }, support: 4, nozzle: "200–225°C", bed: "60°C",
+    note: { tr: "Sertleştirilmiş çelik nozul önerilir (pirinç nozulu aşındırır)", en: "Hardened steel nozzle recommended (abrasive pigment)" },
+  },
+  PP: {
+    label: "PP (Polipropilen)",
+    use: { tr: "Kimyasal dayanımlı kaplar, canlı menteşeler (living hinge) ve su geçirmez hafif parçalar.", en: "Chemical-resistant containers, living hinges, and waterproof lightweight parts." },
+    ease: 2, heat: "100°C", load: 3, impact: 5, uv: 3, tough: 5, warp: 5, odor: 1, surface: 3, dissolve: 1, flex: 4, speed: 3, abrasion: { tr: "Yok / GF: Yüksek", en: "None / GF: High" }, support: 2, nozzle: "220–250°C", bed: "80–100°C",
+    note: { tr: "PP tabla yapıştırıcısı + kapalı kabin önerilir", en: "PP bed adhesive & enclosure recommended" },
+  },
+  "PET-CF": {
+    label: "PET-CF",
+    use: { tr: "Düşük nem çeken, yüksek rijitlik ve ısı dayanımlı endüstriyel karbon fiber parçalar.", en: "Low-moisture, high-stiffness heat-resistant carbon-fiber engineering parts." },
+    ease: 3, heat: "125°C", load: 5, impact: 3, uv: 4, tough: 4, warp: 1, odor: 1, surface: 5, dissolve: 1, flex: 1, speed: 3, abrasion: { tr: "Yüksek", en: "High" }, support: 4, nozzle: "270–300°C", bed: "80–100°C",
+    note: { tr: "Sertleştirilmiş çelik nozul + kurutma zorunludur", en: "Hardened steel nozzle & drying required" },
+  },
+  PPS: {
+    label: "PPS (CF/GF)",
+    use: { tr: "200°C+ ısı ve alev dayanımı gereken otomotiv, havacılık ve yüksek sıcaklık mühendislik parçaları.", en: "200°C+ heat- and flame-resistant aerospace/automotive engineering parts." },
+    ease: 1, heat: "220°C", load: 5, impact: 3, uv: 5, tough: 4, warp: 2, odor: 2, surface: 4, dissolve: 1, flex: 1, speed: 2, abrasion: { tr: "Yüksek", en: "High" }, support: 3, nozzle: "310–350°C", bed: "100–120°C",
+    note: { tr: "Yüksek sıcaklık hotend (320°C+) ve sertleştirilmiş nozul gerekir", en: "High-temp hotend (320°C+) & hardened nozzle required" },
+  },
+  CoPE: {
+    label: "CoPE / CPE",
+    use: { tr: "Hızlı basılabilen, düşük çarpılmalı ve kimyasal dayanımlı fonksiyonel prototipler.", en: "Fast-printing, low-warp, chemical-resistant functional prototypes." },
+    ease: 4, heat: "75°C", load: 4, impact: 4, uv: 4, tough: 4, warp: 1, odor: 1, surface: 4, dissolve: 1, flex: 3, speed: 5, abrasion: { tr: "Yok", en: "None" }, support: 4, nozzle: "210–245°C", bed: "50–75°C",
+  },
+  PEEK: {
+    label: "PEEK",
+    use: { tr: "Havacılık, medikal ve aşırı sıcaklık/kimyasal ortamlar için üst düzey süper polimer.", en: "Ultra-performance aerospace & medical super-polymer for extreme heat." },
+    ease: 1, heat: "250°C", load: 5, impact: 5, uv: 5, tough: 5, warp: 5, odor: 2, surface: 4, dissolve: 1, flex: 2, speed: 2, abrasion: { tr: "Yok", en: "None" }, support: 2, nozzle: "380–420°C", bed: "130–160°C",
+    note: { tr: "Isıtmalı kabin (90°C+) ve endüstriyel yazıcı gerekir", en: "Heated chamber (90°C+) & industrial printer required" },
+  },
+  Metal: {
+    label: "Metal (316L / 17-4 PH)",
+    use: { tr: "Sinterleme sonrası %100 paslanmaz çelik parçaya dönüşen metal toz dolgulu filament.", en: "Metal-filled filament sintered into solid stainless steel parts." },
+    ease: 1, heat: "1000°C+", load: 5, impact: 5, uv: 5, tough: 5, warp: 2, odor: 2, surface: 4, dissolve: 1, flex: 1, speed: 2, abrasion: { tr: "Çok Yüksek", en: "Very High" }, support: 3, nozzle: "230–250°C", bed: "100–120°C",
+    note: { tr: "Sertleştirilmiş nozul + baskı sonrası debinding/sinterleme gerekir", en: "Hardened nozzle + post-print debinding/sintering required" },
+  },
   "PLA-CF": {
     label: "PLA-CF",
     use: { tr: "Karbon fiber katkılı, mat yüzeyli, yüksek rijitlik ve hafiflik gerektiren teknik parçalar.", en: "Carbon-fiber reinforced PLA for stiff, lightweight matte-finish structural parts." },
@@ -1872,8 +1917,15 @@ function getMaterialSpec(mat) {
   const up = String(mat).toUpperCase();
   if (up.includes("PLA-CF") || up.includes("PLA CF")) return MATERIAL_SPECS["PLA-CF"];
   if (up.includes("PETG-CF") || up.includes("PETG CF")) return MATERIAL_SPECS["PETG-CF"];
+  if (up.includes("PET-CF") || up.includes("PET CF")) return MATERIAL_SPECS["PET-CF"];
+  if (up.includes("GLOW")) return MATERIAL_SPECS["PLA Glow"];
   if (up.includes("SILK")) return MATERIAL_SPECS["PLA Silk"];
   if (up.includes("WOOD")) return MATERIAL_SPECS["PLA Wood"];
+  if (up.includes("PEEK")) return MATERIAL_SPECS.PEEK;
+  if (up.includes("PPS")) return MATERIAL_SPECS.PPS;
+  if (up.includes("COPE") || up.includes("CPE")) return MATERIAL_SPECS.CoPE;
+  if (up.includes("METAL")) return MATERIAL_SPECS.Metal;
+  if (up === "PP" || up.startsWith("PP-")) return MATERIAL_SPECS.PP;
   if (up.includes("PC")) return MATERIAL_SPECS.PC;
   if (up.includes("PA") || up.includes("NYLON")) return MATERIAL_SPECS.PA;
   if (up.includes("TPU") || up.includes("TPE") || up.includes("FLEX")) return MATERIAL_SPECS.TPU;
