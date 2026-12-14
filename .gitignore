@@ -1,0 +1,15 @@
+# Yerel çalışma ortamı ve kurallar (Anayasa)
+.agents/
+.codebase-memory/
+
+# İşletim sistemi ve editör dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Arşivler ve yedekler
+*.zip
+*.7z
