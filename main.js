@@ -1032,6 +1032,7 @@ function syncUrlParams() {
   if (!state.urlReady) return;
   try {
     const params = new URLSearchParams();
+    if (state.lang === "en") params.set("lang", "en");
     const q = els.search.value.trim();
     if (q) params.set("q", q);
     if (state.selectedMaterial) params.set("mat", state.selectedMaterial);
@@ -1055,11 +1056,16 @@ function initPreferences() {
 
   let savedLang = "tr";
   try {
-    const stored = localStorage.getItem("fh_lang");
-    if (stored === "en" || stored === "tr") {
-      savedLang = stored;
-    } else if (navigator.language && navigator.language.toLowerCase().startsWith("en")) {
-      savedLang = "en";
+    const urlLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+    if (urlLang === "en" || urlLang === "tr") {
+      savedLang = urlLang;
+    } else {
+      const stored = localStorage.getItem("fh_lang");
+      if (stored === "en" || stored === "tr") {
+        savedLang = stored;
+      } else if (navigator.language && navigator.language.toLowerCase().startsWith("en")) {
+        savedLang = "en";
+      }
     }
   } catch (e) {}
   state.lang = savedLang;
