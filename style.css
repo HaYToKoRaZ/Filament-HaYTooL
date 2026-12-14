@@ -119,6 +119,13 @@ h1, h2, .brand-name, .kpi-value {
   display: flex;
   align-items: center;
   gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 10px;
+}
+
+.brand:hover .brand-name {
+  color: var(--accent);
 }
 
 .brand-mark {
