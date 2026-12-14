@@ -91,6 +91,12 @@ const I18N = {
     historyTooltipMin: "En Ucuz",
     historyTooltipAvg: "Ortalama",
     historyTooltipMax: "En Pahalı",
+    ihpLowestBadge: "En Dip Fiyat",
+    ihpHighestBadge: "En Yüksek",
+    ihpFirstBadge: "İlk Kayıt",
+    ihpMidBadge: "Takip Ediliyor",
+    ihpCurrent: "Şu an",
+    ihpFirstHint: "Her güncellemede tarihçe otomatik birikir",
   },
   en: {
     pageTitle: "Filament HaYTooL — Turkey 3D Filament Price Comparison (TRY/kg)",
@@ -180,6 +186,12 @@ const I18N = {
     historyTooltipMin: "Lowest",
     historyTooltipAvg: "Average",
     historyTooltipMax: "Highest",
+    ihpLowestBadge: "All-Time Low",
+    ihpHighestBadge: "All-Time High",
+    ihpFirstBadge: "First Record",
+    ihpMidBadge: "Tracked",
+    ihpCurrent: "Now",
+    ihpFirstHint: "History grows automatically on each update",
   },
 };
 
@@ -250,6 +262,7 @@ const els = {
   historyChartBox: document.getElementById("history-chart-box"),
   historyTooltip: document.getElementById("history-tooltip"),
   historyNote: document.getElementById("history-note"),
+  itemHistPopover: document.getElementById("item-history-popover"),
 };
 
 function t(key, vars) {
@@ -323,6 +336,178 @@ function cleanDisplayName(rawName) {
   s = s.replace(/^\s*[-–|/,]+\s*|\s*[-–|/,]+\s*$/g, "");
   s = s.replace(/\s{2,}/g, " ").trim();
   return s || original;
+}
+
+const TR_ASCII_MAP = {
+  Ç: "c", ç: "c",
+  Ğ: "g", ğ: "g",
+  İ: "i", I: "i", ı: "i",
+  Ö: "o", ö: "o",
+  Ş: "s", ş: "s",
+  Ü: "u", ü: "u",
+};
+
+function itemHistoryKey(item) {
+  const seller = String(item.seller_id || "").trim().toLowerCase();
+  const rawName = String(item.name || "").replace(/[ÇçĞğİIıÖöŞşÜü]/g, (ch) => TR_ASCII_MAP[ch] || ch).toLowerCase();
+  const normName = rawName.replace(/[^a-z0-9]+/g, " ").trim();
+  const weightG = Math.round(Number(item.weight_g) || 0);
+  return `${seller}|${normName}|${weightG}`;
+}
+
+let ihpHideTimer = null;
+
+function hideItemHistoryPopover() {
+  if (ihpHideTimer) {
+    clearTimeout(ihpHideTimer);
+    ihpHideTimer = null;
+  }
+  if (els.itemHistPopover) {
+    els.itemHistPopover.hidden = true;
+  }
+}
+
+function showItemHistoryPopover(item, anchorEl) {
+  if (!els.itemHistPopover || !anchorEl) return;
+  if (ihpHideTimer) {
+    clearTimeout(ihpHideTimer);
+    ihpHideTimer = null;
+  }
+
+  const perKg = calcPricePerKg(item);
+  if (!Number.isFinite(perKg)) return;
+
+  const itemsMap = state.historyData && state.historyData.items ? state.historyData.items : null;
+  const rec = itemsMap ? itemsMap[itemHistoryKey(item)] : null;
+
+  const todayDate = state.updatedAt ? String(state.updatedAt).slice(0, 10) : "";
+  const minVal = rec && Number.isFinite(rec.min) ? Math.min(rec.min, perKg) : perKg;
+  const maxVal = rec && Number.isFinite(rec.max) ? Math.max(rec.max, perKg) : perKg;
+  const minDate = rec && rec.min_d ? rec.min_d : todayDate;
+  const maxDate = rec && rec.max_d ? rec.max_d : todayDate;
+  const pts = rec && Array.isArray(rec.pts) ? rec.pts : [];
+
+  const pop = els.itemHistPopover;
+  pop.textContent = "";
+
+  // Header: title + status badge
+  const head = document.createElement("div");
+  head.className = "ihp-head";
+  const title = document.createElement("span");
+  title.className = "ihp-title";
+  title.textContent = cleanDisplayName(item.name);
+  head.appendChild(title);
+
+  const badge = document.createElement("span");
+  badge.className = "ihp-badge";
+  if (pts.length <= 1 || Math.abs(maxVal - minVal) < 0.01) {
+    badge.classList.add("ihp-badge-base");
+    badge.textContent = t("ihpFirstBadge");
+  } else if (perKg <= minVal + 0.01) {
+    badge.classList.add("ihp-badge-low");
+    badge.textContent = t("ihpLowestBadge");
+  } else if (perKg >= maxVal - 0.01) {
+    badge.classList.add("ihp-badge-high");
+    badge.textContent = t("ihpHighestBadge");
+  } else {
+    badge.classList.add("ihp-badge-base");
+    badge.textContent = t("ihpMidBadge");
+  }
+  head.appendChild(badge);
+  pop.appendChild(head);
+
+  // Min / Max boxes
+  const grid = document.createElement("div");
+  grid.className = "ihp-grid";
+
+  const makeBox = (labelText, val, dateStr, valClass) => {
+    const box = document.createElement("div");
+    box.className = "ihp-box";
+    const lbl = document.createElement("span");
+    lbl.className = "ihp-lbl";
+    lbl.textContent = labelText;
+    const v = document.createElement("strong");
+    v.className = `ihp-val tabular ${valClass}`;
+    v.textContent = formatTRY(val);
+    const d = document.createElement("span");
+    d.className = "ihp-date";
+    d.textContent = dateStr ? formatShortDay(dateStr) : "—";
+    box.append(lbl, v, d);
+    return box;
+  };
+
+  grid.appendChild(makeBox(t("historyTooltipMin"), minVal, minDate, "ihp-val-min"));
+  grid.appendChild(makeBox(t("historyTooltipMax"), maxVal, maxDate, "ihp-val-max"));
+  pop.appendChild(grid);
+
+  // Price position gauge
+  const gauge = document.createElement("div");
+  gauge.className = "ihp-gauge";
+  const dot = document.createElement("span");
+  dot.className = "ihp-dot";
+  const pct = maxVal > minVal ? Math.min(100, Math.max(0, ((perKg - minVal) / (maxVal - minVal)) * 100)) : 50;
+  dot.style.left = `${pct.toFixed(1)}%`;
+  gauge.appendChild(dot);
+  pop.appendChild(gauge);
+
+  // Mini SVG Sparkline when 2+ days exist
+  if (pts.length >= 2) {
+    const sparkWrap = document.createElement("div");
+    sparkWrap.className = "ihp-spark";
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 240 36");
+    const vals = pts.map((p) => Number(p[1]));
+    const sMin = Math.min(...vals);
+    const sMax = Math.max(...vals);
+    const sSpan = Math.max(1, sMax - sMin);
+    const coords = pts
+      .map((p, idx) => {
+        const x = 6 + (idx / (pts.length - 1)) * 228;
+        const y = 30 - ((Number(p[1]) - sMin) / sSpan) * 24;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      })
+      .join(" ");
+    const poly = document.createElementNS(SVG_NS, "polyline");
+    poly.setAttribute("fill", "none");
+    poly.setAttribute("stroke", "var(--ok)");
+    poly.setAttribute("stroke-width", "2.2");
+    poly.setAttribute("stroke-linecap", "round");
+    poly.setAttribute("stroke-linejoin", "round");
+    poly.setAttribute("points", coords);
+    svg.appendChild(poly);
+    sparkWrap.appendChild(svg);
+    pop.appendChild(sparkWrap);
+  }
+
+  // Footer
+  const foot = document.createElement("div");
+  foot.className = "ihp-foot";
+  const curSpan = document.createElement("span");
+  curSpan.textContent = `${t("ihpCurrent")}: ${formatTRY(perKg)}/kg`;
+  foot.appendChild(curSpan);
+  if (pts.length <= 1) {
+    const hint = document.createElement("span");
+    hint.textContent = `${pts.length || 1} ${state.lang === "en" ? "day" : "gün"}`;
+    foot.appendChild(hint);
+  }
+  pop.appendChild(foot);
+
+  // Position cleanly near anchorEl without clipping viewport
+  pop.hidden = false;
+  const rect = anchorEl.getBoundingClientRect();
+  const popRect = pop.getBoundingClientRect();
+  let left = rect.left + rect.width / 2 - popRect.width / 2;
+  left = Math.max(12, Math.min(window.innerWidth - popRect.width - 12, left));
+  let top = rect.top - popRect.height - 10;
+  if (top < 72) {
+    top = rect.bottom + 10;
+  }
+  if (top + popRect.height > window.innerHeight - 12) {
+    top = Math.max(72, window.innerHeight - popRect.height - 12);
+  }
+  pop.style.left = `${Math.round(left)}px`;
+  pop.style.top = `${Math.round(top)}px`;
 }
 
 function formatDate(isoStr) {
@@ -794,6 +979,16 @@ function renderTable() {
     tdLink.appendChild(link);
     tr.appendChild(tdLink);
 
+    tr.addEventListener("mouseenter", () => showItemHistoryPopover(item, tdKg));
+    tr.addEventListener("mouseleave", () => {
+      if (ihpHideTimer) clearTimeout(ihpHideTimer);
+      ihpHideTimer = setTimeout(hideItemHistoryPopover, 110);
+    });
+    tdKg.addEventListener("click", (e) => {
+      e.stopPropagation();
+      showItemHistoryPopover(item, tdKg);
+    });
+
     fragment.appendChild(tr);
   });
 
@@ -1077,6 +1272,7 @@ function bindEvents() {
   if (els.scrollTopBtn) {
     const toggleScrollTop = () => {
       els.scrollTopBtn.hidden = window.scrollY < 420;
+      hideItemHistoryPopover();
     };
     window.addEventListener("scroll", toggleScrollTop, { passive: true });
     toggleScrollTop();
@@ -1085,6 +1281,11 @@ function bindEvents() {
       window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
+
+  document.addEventListener("click", () => hideItemHistoryPopover());
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") hideItemHistoryPopover();
+  });
 
   if (els.historyToggle && els.historyBody) {
     els.historyToggle.addEventListener("click", () => {

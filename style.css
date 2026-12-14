@@ -811,6 +811,148 @@ main {
   }
 }
 
+/* Per-Item Floating Price History Popover */
+.item-hist-popover {
+  position: fixed;
+  z-index: 80;
+  width: 286px;
+  max-width: calc(100vw - 24px);
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+  pointer-events: none;
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.item-hist-popover[hidden] {
+  display: none;
+}
+
+.ihp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ihp-title {
+  font-weight: 700;
+  font-size: 0.84rem;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.ihp-badge {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.ihp-badge-low {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.ihp-badge-high {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.ihp-badge-base {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ihp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ihp-box {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ihp-lbl {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.ihp-val {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.ihp-val-min {
+  color: var(--ok);
+}
+
+.ihp-val-max {
+  color: var(--danger);
+}
+
+.ihp-date {
+  font-size: 0.69rem;
+  color: var(--muted);
+}
+
+.ihp-gauge {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ok) 0%, var(--accent) 55%, var(--danger) 100%);
+  margin: 8px 0 6px;
+}
+
+.ihp-dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--text);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--accent);
+  transform: translate(-50%, -50%);
+}
+
+.ihp-spark {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.ihp-spark svg {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+.ihp-foot {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 /* Scroll-to-Top Floating Button */
 .scroll-top-btn {
   position: fixed;
