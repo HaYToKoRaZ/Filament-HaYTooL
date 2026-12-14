@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Sayfa Bulunamadı | Filament HaYTooL</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0D1117" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D1117'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%232DD4BF'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("fh_theme");
+        var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var theme = saved === "light" || saved === "dark" ? saved : (prefersLight ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --surface-elevated: #1F2630;
+      --border: #2D3542;
+      --text: #F0F6FC;
+      --muted: #9BA7B4;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-contrast: #0D1117;
+      --ok: #2DD4BF;
+    }
+    [data-theme="light"] {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-elevated: #F1F5F9;
+      --border: #CBD5E1;
+      --text: #0F172A;
+      --muted: #475569;
+      --accent: #B45309;
+      --accent-soft: rgba(180, 83, 9, 0.12);
+      --accent-contrast: #FFFFFF;
+      --ok: #0F766E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .brand-name {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .code-pill {
+      display: inline-block;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .section-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .foot {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .foot a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .foot a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <a class="brand" href="/Filament-HaYTooL/">
+      <svg viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="11.5" stroke="var(--accent)" stroke-width="2.6" />
+        <circle cx="16" cy="16" r="7" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 2.5" opacity="0.65" />
+        <circle cx="16" cy="16" r="3" fill="var(--ok)" />
+      </svg>
+      <span class="brand-name">Filament HaYTooL</span>
+    </a>
+
+    <div><span class="code-pill">404</span></div>
+    <h1 id="t-title">Aradığınız sayfa bulunamadı</h1>
+    <p class="desc" id="t-desc">
+      Bağlantı değişmiş veya hatalı yazılmış olabilir. Tüm 34+ satıcının güncel TL/kg filament fiyatlarına aşağıdan hemen dönebilirsiniz.
+    </p>
+
+    <div class="actions">
+      <a class="btn-primary" id="t-home" href="/Filament-HaYTooL/">Ana Sayfaya Dön</a>
+      <a class="btn-secondary" id="report-link" href="mailto:korazhayto@gmail.com?subject=Filament%20HaYTooL%20-%20404%20Kirik%20Link">Kırık Link Bildir</a>
+    </div>
+
+    <span class="section-lbl" id="t-quick">Popüler Malzeme Kısayolları</span>
+    <div class="pills">
+      <a class="pill" href="/Filament-HaYTooL/?mat=PLA">PLA</a>
+      <a class="pill" href="/Filament-HaYTooL/?mat=PLA%2B">PLA+</a>
+      <a class="pill" href="/Filament-HaYTooL/?mat=PETG">PETG</a>
+      <a class="pill" href="/Filament-HaYTooL/?mat=ABS">ABS</a>
+      <a class="pill" href="/Filament-HaYTooL/?mat=ASA">ASA</a>
+      <a class="pill" href="/Filament-HaYTooL/?mat=TPU">TPU</a>
+    </div>
+
+    <div class="foot">
+      <a href="/Filament-HaYTooL/sitemap.xml" id="t-sitemap">Site Haritası (Sitemap)</a>
+      <a href="https://github.com/HaYToKoRaZ/Filament-HaYTooL/issues/new" id="gh-report" target="_blank" rel="noopener noreferrer">GitHub'da Bildir ↗</a>
+      <a href="https://haytokoraz.github.io/" target="_blank" rel="noopener noreferrer">HaYTooL PoRTaL ↗</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        var lang = localStorage.getItem("fh_lang");
+        if (lang === "en") {
+          document.documentElement.lang = "en";
+          document.title = "404 — Page Not Found | Filament HaYTooL";
+          document.getElementById("t-title").textContent = "Page not found";
+          document.getElementById("t-desc").textContent =
+            "The link may have moved or been mistyped. Jump back to live TRY/kg filament prices across 34+ Turkish sellers below.";
+          document.getElementById("t-home").textContent = "Back to Home";
+          document.getElementById("t-home").href = "/Filament-HaYTooL/?lang=en";
+          document.getElementById("report-link").textContent = "Report Broken Link";
+          document.getElementById("t-quick").textContent = "Popular Material Shortcuts";
+          document.getElementById("t-sitemap").textContent = "Sitemap";
+          document.getElementById("gh-report").textContent = "Report on GitHub ↗";
+        }
+        var brokenUrl = window.location.href;
+        var body = encodeURIComponent("404 URL: " + brokenUrl);
+        document.getElementById("report-link").href =
+          "mailto:korazhayto@gmail.com?subject=" + encodeURIComponent("Filament HaYTooL — 404") + "&body=" + body;
+        document.getElementById("gh-report").href =
+          "https://github.com/HaYToKoRaZ/Filament-HaYTooL/issues/new?title=" + encodeURIComponent("404 Broken Link") + "&body=" + body;
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
