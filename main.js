@@ -140,6 +140,7 @@ const I18N = {
     matNozzle: "Ekstrüder",
     matBed: "Tabla",
     matHeat: "Isı Dayanımı",
+    nearestBtn: "En Yakın Filamentçi",
   },
   en: {
     pageTitle: "Turkey 3D Filament Prices (TRY/kg) | Filament HaYTooL",
@@ -278,6 +279,7 @@ const I18N = {
     matNozzle: "Nozzle",
     matBed: "Bed",
     matHeat: "Heat Resist",
+    nearestBtn: "Nearest Store",
   },
 };
 

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Türkiye 3D Filamentçi Haritası — En Yakın Satıcılar | Filament HaYTooL</title>
+  <meta
+    name="description"
+    content="Türkiye'deki 34+ doğrulanmış 3D yazıcı filament satıcısını 81 il Türkiye haritasında görün, size en yakın mağazanın Google Maps yol tarifini tek tıkla açın."
+  />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="author" content="HaYTo" />
+  <meta name="publisher" content="HaYTooL" />
+  <link rel="canonical" href="https://haytokoraz.github.io/Filament-HaYTooL/harita.html" />
+  <meta name="theme-color" content="#0D1117" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Filament HaYTooL" />
+  <meta property="og:url" content="https://haytokoraz.github.io/Filament-HaYTooL/harita.html" />
+  <meta property="og:title" content="Türkiye 3D Filamentçi Haritası | Filament HaYTooL" />
+  <meta property="og:description" content="15 ilde 34+ doğrulanmış 3D filament satıcısının interaktif 81 il Türkiye haritası ve Google Maps yol tarifleri." />
+  <meta property="og:image" content="https://haytokoraz.github.io/Filament-HaYTooL/og-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Türkiye 3D Filamentçi Haritası | Filament HaYTooL" />
+  <meta name="twitter:image" content="https://haytokoraz.github.io/Filament-HaYTooL/og-card.jpg" />
+
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("fh_theme");
+        var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var theme = saved === "light" || saved === "dark" ? saved : (prefersLight ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .map-page-hero {
+      padding: 24px 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .map-page-hero h1 {
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .map-page-hero p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 68ch;
+    }
+    .map-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .map-stage .map-canvas-wrap {
+      margin-top: 0;
+      padding: 10px 14px;
+      position: relative;
+    }
+    .map-stage .map-canvas-wrap svg {
+      width: 100%;
+      height: auto;
+      max-height: 490px;
+      display: block;
+    }
+    /* Real 81-province SVG styling */
+    #svg-turkiye-haritasi path {
+      fill: color-mix(in srgb, var(--surface) 72%, var(--border));
+      stroke: var(--bg);
+      stroke-width: 1.1;
+      transition: fill 0.16s ease, filter 0.16s ease;
+      cursor: default;
+    }
+    [data-theme="light"] #svg-turkiye-haritasi path {
+      fill: #E2E8F0;
+      stroke: #FFFFFF;
+    }
+    #svg-turkiye-haritasi g[data-has-store="true"] path {
+      fill: var(--ok);
+      cursor: pointer;
+    }
+    #svg-turkiye-haritasi g[data-has-store="true"]:hover path {
+      fill: var(--accent);
+      filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent));
+    }
+    #svg-turkiye-haritasi g[data-selected="true"] path {
+      fill: var(--accent);
+      filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 65%, transparent));
+    }
+    #svg-turkiye-haritasi g[data-iladi*="Kıbrıs"] {
+      opacity: 0.45;
+    }
+    .map-hover-tip {
+      position: fixed;
+      z-index: 90;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .map-hover-tip[hidden] { display: none; }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .map-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .map-legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+    .map-store-grid-page {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 1024px) {
+      .map-store-grid-page { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .map-store-grid-page { grid-template-columns: 1fr; }
+    }
+    .map-prices-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .map-prices-btn:hover {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./" title="Filament HaYTooL Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <img class="brand-logo-img" src="logo-icon.webp" alt="" width="34" height="34" decoding="async" />
+        </span>
+        <div>
+          <span class="brand-name">Filament HaYTooL</span>
+          <span class="brand-sub" id="t-sub">Türkiye Filamentçi Haritası</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="portal-nav-btn" href="./" id="t-back" title="Filament Fiyat Karşılaştırma Tablosuna Dön">← Fiyat Tablosu</a>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="tr" aria-pressed="true" title="Türkçe"><span>TR</span></button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English"><span>EN</span></button>
+        </div>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Temayı değiştir" title="Temayı değiştir">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom: 48px;">
+    <section class="map-page-hero">
+      <div>
+        <h1 id="t-title">Türkiye 3D Filamentçi Haritası</h1>
+        <p id="t-desc">
+          81 il Türkiye haritasından yeşil renkli illere tıklayın veya konumunuzu kullanarak size en yakın doğrulanmış 3D filament satıcısının Google Maps yol tarifini açın.
+        </p>
+      </div>
+      <button type="button" id="map-locate-btn" class="map-locate-btn" style="min-height: 44px; padding: 0 16px; font-size: 0.86rem;">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+        </svg>
+        <span id="t-locate">Konumuma En Yakın</span>
+      </button>
+    </section>
+
+    <section class="map-stage" aria-label="Türkiye Haritası">
+      <div class="map-canvas-wrap" id="tr-map-box"></div>
+      <div class="map-legend">
+        <span class="map-legend-item"><span class="map-legend-dot" style="background: var(--ok);"></span><span id="t-leg-active">Satıcı bulunan il (tıklanabilir)</span></span>
+        <span class="map-legend-item"><span class="map-legend-dot" style="background: var(--accent);"></span><span id="t-leg-sel">Seçili il</span></span>
+        <span class="map-legend-item"><span class="map-legend-dot" style="background: var(--border);"></span><span id="t-leg-none">Henüz satıcı yok</span></span>
+      </div>
+      <div class="map-toolbar">
+        <div class="map-city-pills" id="map-city-pills" role="group" aria-label="Şehir Seçimi"></div>
+      </div>
+      <p class="map-status" id="map-status" hidden></p>
+    </section>
+
+    <section class="map-store-grid-page" id="map-store-list" aria-live="polite"></section>
+  </main>
+
+  <div id="map-hover-tip" class="map-hover-tip" role="tooltip" hidden></div>
+
+  <script>
+    "use strict";
+    const TR_CITY_COORDS = {
+      "İstanbul": [41.01, 28.98],
+      "Kocaeli": [40.77, 29.92],
+      "Sakarya": [40.76, 30.40],
+      "Yalova": [40.65, 29.27],
+      "Bilecik": [40.14, 29.98],
+      "İzmir": [38.42, 27.14],
+      "Denizli": [37.77, 29.09],
+      "Antalya": [36.90, 30.71],
+      "Ankara": [39.93, 32.86],
+      "Konya": [37.87, 32.48],
+      "Karaman": [37.18, 33.22],
+      "Mersin": [36.80, 34.63],
+      "Adana": [37.00, 35.32],
+      "Kayseri": [38.73, 35.48],
+      "Ordu": [40.98, 37.88],
+    };
+
+    const TEXTS = {
+      tr: {
+        pageTitle: "Türkiye 3D Filamentçi Haritası — En Yakın Satıcılar | Filament HaYTooL",
+        sub: "Türkiye Filamentçi Haritası",
+        back: "← Fiyat Tablosu",
+        title: "Türkiye 3D Filamentçi Haritası",
+        desc: "81 il Türkiye haritasından yeşil renkli illere tıklayın veya konumunuzu kullanarak size en yakın doğrulanmış 3D filament satıcısının Google Maps yol tarifini açın.",
+        locate: "Konumuma En Yakın",
+        legActive: "Satıcı bulunan il (tıklanabilir)",
+        legSel: "Seçili il",
+        legNone: "Henüz satıcı yok",
+        allCities: "Tüm Şehirler",
+        gmaps: "Google Maps'te Aç ↗",
+        prices: "Fiyatları Gör",
+        site: "Siteye Git ↗",
+        storesCount: "{n} satıcı",
+        noStore: "Henüz kayıtlı satıcı yok",
+        locating: "Konum alınıyor...",
+        found: "Size en yakın şehir: {city} (~{km} km) — {count} satıcı bulundu.",
+        denied: "Konum izni alınamadı; haritadan şehrinizi manuel seçebilirsiniz.",
+      },
+      en: {
+        pageTitle: "Turkey 3D Filament Store Map — Nearest Sellers | Filament HaYTooL",
+        sub: "Turkey Store Map",
+        back: "← Price Table",
+        title: "Turkey 3D Filament Store Map",
+        desc: "Click any highlighted province on the 81-province Turkey map or use your location to open Google Maps directions to the nearest 3D filament store.",
+        locate: "Nearest to Me",
+        legActive: "Province with stores (clickable)",
+        legSel: "Selected province",
+        legNone: "No listed store yet",
+        allCities: "All Cities",
+        gmaps: "Google Maps ↗",
+        prices: "View Prices",
+        site: "Visit Store ↗",
+        storesCount: "{n} store(s)",
+        noStore: "No listed store yet",
+        locating: "Detecting location...",
+        found: "Nearest city: {city} (~{km} km) — {count} store(s) found.",
+        denied: "Location access denied; please pick a province on the map.",
+      },
+    };
+
+    const state = {
+      lang: "tr",
+      theme: document.documentElement.getAttribute("data-theme") || "dark",
+      sellers: [],
+      selectedCity: "",
+      svgMounted: false,
+    };
+
+    function tr(key, vars) {
+      let s = (TEXTS[state.lang] || TEXTS.tr)[key] || key;
+      if (vars) Object.keys(vars).forEach((k) => { s = s.replace(`{${k}}`, String(vars[k])); });
+      return s;
+    }
+
+    function normalizeCity(raw) {
+      const s = String(raw || "").trim();
+      if (s.startsWith("İstanbul")) return "İstanbul";
+      return s;
+    }
+
+    function safeUrl(raw) {
+      try {
+        const u = new URL(String(raw || ""));
+        if (u.protocol === "https:" || u.protocol === "http:") return u.href;
+      } catch (e) {}
+      return "#";
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const toRad = (v) => (v * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function getByCity() {
+      const map = {};
+      state.sellers.forEach((s) => {
+        if (!s.enabled || !s.city) return;
+        if (!map[s.city]) map[s.city] = [];
+        map[s.city].push(s);
+      });
+      Object.keys(map).forEach((c) => map[c].sort((a, b) => a.name.localeCompare(b.name, "tr")));
+      return map;
+    }
+
+    function applyLang(lang) {
+      state.lang = lang === "en" ? "en" : "tr";
+      document.documentElement.lang = state.lang;
+      document.title = tr("pageTitle");
+      document.getElementById("t-sub").textContent = tr("sub");
+      document.getElementById("t-back").textContent = tr("back");
+      document.getElementById("t-back").href = state.lang === "en" ? "./?lang=en" : "./";
+      document.getElementById("t-title").textContent = tr("title");
+      document.getElementById("t-desc").textContent = tr("desc");
+      document.getElementById("t-locate").textContent = tr("locate");
+      document.getElementById("t-leg-active").textContent = tr("legActive");
+      document.getElementById("t-leg-sel").textContent = tr("legSel");
+      document.getElementById("t-leg-none").textContent = tr("legNone");
+      document.querySelectorAll(".lang-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+      try { localStorage.setItem("fh_lang", state.lang); } catch (e) {}
+      render();
+    }
+
+    function bindSvgProvinces(svgEl) {
+      const tip = document.getElementById("map-hover-tip");
+      const groups = svgEl.querySelectorAll("g[data-iladi]");
+      groups.forEach((g) => {
+        const rawName = g.getAttribute("data-iladi") || "";
+        if (rawName.includes("Kıbrıs")) return;
+        const city = normalizeCity(rawName);
+
+        g.addEventListener("mousemove", (e) => {
+          const byCity = getByCity();
+          const cnt = byCity[city] ? byCity[city].length : 0;
+          tip.textContent = cnt > 0 ? `${city} — ${tr("storesCount", { n: cnt })}` : `${city} — ${tr("noStore")}`;
+          tip.hidden = false;
+          tip.style.left = `${Math.min(window.innerWidth - 220, e.clientX + 14)}px`;
+          tip.style.top = `${Math.max(12, e.clientY - 36)}px`;
+        });
+        g.addEventListener("mouseleave", () => {
+          tip.hidden = true;
+        });
+        g.addEventListener("click", () => {
+          const byCity = getByCity();
+          if (!byCity[city]) return;
+          state.selectedCity = state.selectedCity === city ? "" : city;
+          render();
+        });
+      });
+    }
+
+    function updateSvgStates(byCity) {
+      const svgEl = document.getElementById("svg-turkiye-haritasi");
+      if (!svgEl) return;
+      svgEl.querySelectorAll("g[data-iladi]").forEach((g) => {
+        const city = normalizeCity(g.getAttribute("data-iladi") || "");
+        const hasStore = Boolean(byCity[city] && byCity[city].length > 0);
+        g.setAttribute("data-has-store", String(hasStore));
+        g.setAttribute("data-selected", String(hasStore && state.selectedCity === city));
+      });
+    }
+
+    function render() {
+      const byCity = getByCity();
+      const cities = Object.keys(byCity).sort((a, b) => byCity[b].length - byCity[a].length || a.localeCompare(b, "tr"));
+      const total = cities.reduce((acc, c) => acc + byCity[c].length, 0);
+
+      updateSvgStates(byCity);
+
+      const pills = document.getElementById("map-city-pills");
+      pills.textContent = "";
+      const makePill = (val, label) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill-btn";
+        b.setAttribute("aria-pressed", String(state.selectedCity === val));
+        b.textContent = label;
+        b.addEventListener("click", () => { state.selectedCity = val; render(); });
+        return b;
+      };
+      pills.appendChild(makePill("", `${tr("allCities")} (${total})`));
+      cities.forEach((c) => pills.appendChild(makePill(c, `${c} (${byCity[c].length})`)));
+
+      const list = document.getElementById("map-store-list");
+      list.textContent = "";
+      const target = state.selectedCity && byCity[state.selectedCity] ? byCity[state.selectedCity] : cities.flatMap((c) => byCity[c]);
+      const frag = document.createDocumentFragment();
+
+      target.forEach((s) => {
+        const card = document.createElement("article");
+        card.className = "map-store-card";
+
+        const head = document.createElement("div");
+        head.className = "map-store-head";
+        const nameWrap = document.createElement("span");
+        nameWrap.className = "map-store-name";
+        try {
+          const host = new URL(s.url).hostname;
+          const img = document.createElement("img");
+          img.className = "seller-favicon";
+          img.src = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=32`;
+          img.alt = "";
+          img.width = 18;
+          img.height = 18;
+          img.loading = "lazy";
+          img.decoding = "async";
+          img.addEventListener("error", () => { img.style.display = "none"; });
+          nameWrap.appendChild(img);
+        } catch (e) {}
+        const nTxt = document.createElement("span");
+        nTxt.textContent = s.name;
+        nameWrap.appendChild(nTxt);
+
+        const cBadge = document.createElement("span");
+        cBadge.className = "map-store-city";
+        cBadge.textContent = s.city;
+        head.append(nameWrap, cBadge);
+
+        const addr = document.createElement("p");
+        addr.className = "map-store-addr";
+        addr.textContent = s.address || s.city;
+
+        const actions = document.createElement("div");
+        actions.className = "map-store-actions";
+
+        const gm = document.createElement("a");
+        gm.className = "map-gmaps-btn";
+        gm.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.name} ${s.address || s.city}`)}`;
+        gm.target = "_blank";
+        gm.rel = "nofollow noopener noreferrer";
+        gm.title = `${s.name} — Google Maps`;
+        gm.textContent = tr("gmaps");
+
+        const pr = document.createElement("a");
+        pr.className = "map-prices-btn";
+        pr.href = state.lang === "en" ? `./?lang=en&seller=${encodeURIComponent(s.id)}` : `./?seller=${encodeURIComponent(s.id)}`;
+        pr.title = `${s.name} — Filament HaYTooL`;
+        pr.textContent = tr("prices");
+
+        const site = document.createElement("a");
+        site.className = "map-site-btn";
+        site.href = safeUrl(s.url);
+        site.target = "_blank";
+        site.rel = "nofollow noopener noreferrer";
+        site.title = s.name;
+        site.textContent = tr("site");
+
+        actions.append(gm, pr, site);
+        card.append(head, addr, actions);
+        frag.appendChild(card);
+      });
+      list.appendChild(frag);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      try { localStorage.setItem("fh_theme", state.theme); } catch (e) {}
+    });
+
+    document.getElementById("map-locate-btn").addEventListener("click", () => {
+      const st = document.getElementById("map-status");
+      if (!navigator.geolocation) {
+        st.textContent = tr("denied");
+        st.hidden = false;
+        return;
+      }
+      st.textContent = tr("locating");
+      st.hidden = false;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const byCity = getByCity();
+          let best = "", bestD = Infinity;
+          Object.keys(byCity).forEach((c) => {
+            const co = TR_CITY_COORDS[c];
+            if (!co) return;
+            const d = haversineKm(pos.coords.latitude, pos.coords.longitude, co[0], co[1]);
+            if (d < bestD) { bestD = d; best = c; }
+          });
+          if (best) {
+            state.selectedCity = best;
+            render();
+            st.textContent = tr("found", { city: best, km: Math.round(bestD), count: byCity[best].length });
+          }
+        },
+        () => { st.textContent = tr("denied"); },
+        { timeout: 8000 }
+      );
+    });
+
+    (async () => {
+      const urlLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+      let initLang = urlLang === "en" || urlLang === "tr" ? urlLang : (localStorage.getItem("fh_lang") || "tr");
+      const [sellersRes, svgRes] = await Promise.all([
+        fetch("data/sellers.json", { cache: "no-store" }),
+        fetch("data/turkey-map.svg"),
+      ]);
+      state.sellers = await sellersRes.json();
+      if (svgRes.ok) {
+        const svgText = await svgRes.text();
+        const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
+        const svgEl = doc.documentElement;
+        if (svgEl && svgEl.tagName.toLowerCase() === "svg") {
+          const imported = document.importNode(svgEl, true);
+          const box = document.getElementById("tr-map-box");
+          box.textContent = "";
+          box.appendChild(imported);
+          bindSvgProvinces(imported);
+        }
+      }
+      applyLang(initLang);
+    })();
+  </script>
+</body>
+</html>
