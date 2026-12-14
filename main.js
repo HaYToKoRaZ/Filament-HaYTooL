@@ -864,7 +864,7 @@ function renderTable() {
     if (sellerHomeUrl !== "#") {
       sellerWrap.href = sellerHomeUrl;
       sellerWrap.target = "_blank";
-      sellerWrap.rel = "noopener noreferrer";
+      sellerWrap.rel = "nofollow noopener noreferrer";
       sellerWrap.title = sellerName;
     }
     const favUrl = getFaviconUrl(sellerObj?.url || item.url);
@@ -974,7 +974,7 @@ function renderTable() {
     link.className = "visit-btn";
     link.href = safeUrl(item.url);
     link.target = "_blank";
-    link.rel = "noopener noreferrer";
+    link.rel = "nofollow noopener noreferrer";
     link.title = `${cleanDisplayName(item.name)} — ${sellerName}`;
     link.textContent = t("goToSeller");
     tdLink.appendChild(link);
