@@ -2970,3 +2970,33 @@ a.seller-link:hover {
     transition: none !important;
   }
 }
+
+/* Quick SEO Category Links (Sitelinks support) */
+.seo-quick-links {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.seo-quick-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.seo-quick-links a:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}

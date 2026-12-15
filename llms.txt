@@ -1,18 +1,20 @@
 # Filament HaYTooL
 
-> Türkiye'deki 3D yazıcı filament satıcılarının (PLA, PLA+, PETG, ABS, ASA, TPU, Nylon, CF) güncel fiyatlarını ağırlığa göre normalize ederek TL/kg birim maliyeti üzerinden karşılaştıran ücretsiz, reklamsız ve açık kaynaklı web uygulaması.
+> Türkiye'deki 80+ 3D yazıcı filament satıcısının (PLA, PLA+, PETG, ABS, ASA, TPU, PA, CF, PEEK) güncel fiyatlarını ağırlığa göre normalize ederek TL/kg birim maliyeti üzerinden karşılaştıran ücretsiz, reklamsız ve gizlilik odaklı web uygulaması.
 
 ## Canlı Bağlantılar
-- Ana Uygulama: https://haytokoraz.github.io/Filament-HaYTooL/
-- Site Haritası: https://haytokoraz.github.io/Filament-HaYTooL/sitemap.xml
-- Kaynak Kod (GitHub): https://github.com/HaYToKoRaZ/Filament-HaYTooL
-- HaYTooL PoRTaL: https://haytokoraz.github.io/
+- Ana Uygulama: https://filamentara.pages.dev/
+- En Yakın Filamentçi Haritası (23 Şehir / 80 Mağaza): https://filamentara.pages.dev/harita
+- En Ucuz PLA Fiyatları: https://filamentara.pages.dev/?mat=PLA
+- En Ucuz PETG Fiyatları: https://filamentara.pages.dev/?mat=PETG
+- Fiyatı Düşen Filamentler: https://filamentara.pages.dev/?drops=1
+- Site Haritası: https://filamentara.pages.dev/sitemap.xml
+- Alternatif Ayna (GitHub Pages): https://haytokoraz.github.io/Filament-HaYTooL/
 
 ## Özellikler
-- 34+ doğrulanmış Türkiye 3D filament satıcısından 1.480+ filament serisi.
+- 80 doğrulanmış Türkiye 3D filament satıcısından 3.880+ filament serisi.
 - Tüm ürünler ağırlığa göre otomatik **TL/kg** birim fiyatına dönüştürülür (`(fiyat / gram) * 1000`).
-- Malzeme (PLA, PLA+, PETG, ABS, ASA, TPU vb.), satıcı, stok durumu ve renk geçiş / outlet ayrımı ile anlık filtreleme.
-- URL ile paylaşılabilir filtre bağlantıları (`?mat=PETG&seller=porima`).
+- Malzeme, satıcı, marka, renk (canlı renk kutucuklu), fiyat düşüşü ve stok filtresi + 3D baskı maliyet hesaplayıcı.
 - Sıfır takip, sıfır çerez analitiği, Türkçe / İngilizce dil ve Koyu / Açık tema desteği.
 
 ## İletişim & Geri Bildirim
