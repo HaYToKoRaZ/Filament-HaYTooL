@@ -462,12 +462,19 @@ function safeUrl(raw) {
   return "#";
 }
 
-const NO_FAVICON_HOSTS = new Set(["refilfilament.com", "www.refilfilament.com"]);
+const CUSTOM_FAVICON_URLS = {
+  "refilfilament.com":
+    "data:image/svg+xml," +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0ea5e9"/><text x="16" y="22.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="19" fill="#ffffff">R</text></svg>'
+    ),
+};
 
 function getFaviconUrl(sellerUrl) {
   try {
     const parsed = new URL(String(sellerUrl || ""));
-    if (NO_FAVICON_HOSTS.has(parsed.hostname.toLowerCase())) return "";
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+    if (CUSTOM_FAVICON_URLS[host]) return CUSTOM_FAVICON_URLS[host];
     if (parsed.protocol === "https:" || parsed.protocol === "http:") {
       return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(parsed.hostname)}&sz=32`;
     }
