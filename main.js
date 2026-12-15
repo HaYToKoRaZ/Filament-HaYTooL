@@ -53,7 +53,7 @@ const I18N = {
     colWeight: "Ağırlık",
     colPrice: "Fiyat",
     colPriceKg: "TL / kg",
-    colRating: "Puan",
+    colRating: "Test Puanı",
     colStock: "Durum",
     colLink: "Satıcı",
     inStock: "Stokta",
@@ -216,7 +216,7 @@ const I18N = {
     colWeight: "Weight",
     colPrice: "Price",
     colPriceKg: "TRY / kg",
-    colRating: "Rating",
+    colRating: "Test Score",
     colStock: "Status",
     colLink: "Seller",
     inStock: "In Stock",
@@ -1075,12 +1075,7 @@ function getRatingValue(item) {
   if (rev && Number.isFinite(Number(rev.rating))) {
     return Math.min(10, Math.max(0, Number(rev.rating)));
   }
-  if (item.admin_rating === null || item.admin_rating === undefined || item.admin_rating === "") {
-    return null;
-  }
-  const n = Number(item.admin_rating);
-  if (!Number.isFinite(n) || n <= 0) return null;
-  return Math.min(10, Math.max(0, n));
+  return null;
 }
 
 const BRAND_CANON_RULES = [
@@ -1678,7 +1673,9 @@ function appendNextRows(chunkSize) {
       if (rev) {
         const tBtn = document.createElement("button");
         tBtn.type = "button";
-        tBtn.className = "test-verified-badge";
+        const rScore = Number(rev.rating) || 0;
+        const tone = rScore < 5 ? " test-badge-low" : rScore < 7.5 ? " test-badge-mid" : "";
+        tBtn.className = `test-verified-badge${tone}`;
         tBtn.textContent = t("testBadgeLabel");
         tBtn.title = rev.summary || t("testVerifiedPill");
         tBtn.addEventListener("click", (e) => {

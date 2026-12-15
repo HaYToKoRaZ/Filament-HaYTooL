@@ -3095,3 +3095,15 @@ a.seller-link:hover {
   justify-content: space-between;
   align-items: center;
 }
+
+.test-verified-badge.test-badge-mid {
+  border-color: color-mix(in srgb, #f59e0b 55%, transparent);
+  background: color-mix(in srgb, #f59e0b 15%, transparent);
+  color: #f59e0b;
+}
+
+.test-verified-badge.test-badge-low {
+  border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
+  color: var(--danger);
+}
