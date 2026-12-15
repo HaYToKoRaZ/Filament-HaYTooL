@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T08:26:30+03:00",
+  "updated_at": "2026-12-15T12:56:43+03:00",
   "currency": "TRY",
   "is_sample_data": false,
   "items": [
@@ -3706,23 +3706,6 @@
       "in_stock": false,
       "url": "https://www.atlas3boyut.com/creality-hyper-pa6-cf-carbon-fiber-filament",
       "last_updated": "2026-12-15T08:02:02+03:00",
-      "admin_rating": 5
-    },
-    {
-      "id": "3dgrande-smart-materials-3d-smartfil-pla-3d870-1-75mm-fildisi-beyazi-750g-filament",
-      "seller_id": "3dgrande",
-      "brand": "Smart",
-      "name": "Smart Materials 3D Smartfil PLA 3D870 1.75mm FİLDİŞİ BEYAZI 750g Filament",
-      "material": "PLA",
-      "color": "FİLDİŞİ",
-      "weight_g": 750,
-      "price_try": 1164.65,
-      "in_stock": true,
-      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-3d870-175mm-fildisi-beyazi-750g-filament",
-      "last_updated": "2026-12-15T08:02:06+03:00",
-      "colors": [
-        "Beyaz"
-      ],
       "admin_rating": 5
     },
     {
@@ -22137,128 +22120,6 @@
       "last_updated": "2026-12-15T08:08:57+03:00",
       "colors": [
         "Siyah"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "egcteknoloji-filamix-pla-plus-1000g-626",
-      "seller_id": "egcteknoloji",
-      "brand": "Filamix",
-      "name": "Filamix PLA+ Plus Filament 1.75mm 1 KG",
-      "material": "PLA",
-      "color": "4 renk (1 stokta)",
-      "weight_g": 1000,
-      "price_try": 626.46,
-      "in_stock": true,
-      "url": "https://www.egcteknoloji.com/filamix-mermer-pla-plus-filament-1.75mm-1-kg",
-      "last_updated": "2026-12-15T08:09:04+03:00",
-      "colors": [
-        "Bej",
-        "Gümüş",
-        "Kırmızı",
-        "Mermer"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "egcteknoloji-nanelab-uc-renk-silk-pla-filament-altin-sari-kirmizi-1-75mm-1kg",
-      "seller_id": "egcteknoloji",
-      "brand": "Nanelab",
-      "name": "Nanelab Üç Renk Silk PLA Filament - Altın-Sarı-Kırmızı - 1.75mm - 1Kg",
-      "material": "PLA Silk",
-      "color": "Altın, Sarı, Kırmızı",
-      "weight_g": 1000,
-      "price_try": 897.88,
-      "in_stock": true,
-      "url": "https://www.egcteknoloji.com/nanelab-uc-renk-silk-pla-filament-altin-sari-kirmizi-1.75mm-1kg",
-      "last_updated": "2026-12-15T08:09:04+03:00",
-      "colors": [
-        "Altın",
-        "Kırmızı",
-        "Sarı"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "egcteknoloji-creality-hyper-petg-filament-mavi-1-kg",
-      "seller_id": "egcteknoloji",
-      "brand": "Creality",
-      "name": "Creality Hyper PETG Filament Mavi - 1 Kg",
-      "material": "PETG",
-      "color": "Mavi",
-      "weight_g": 1000,
-      "price_try": 985.1,
-      "in_stock": true,
-      "url": "https://www.egcteknoloji.com/creality-hyper-petg-filament-mavi-1-kg",
-      "last_updated": "2026-12-15T08:09:04+03:00",
-      "colors": [
-        "Mavi"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "egcteknoloji-creality-hyper-pla-rfid-seftali-rengi-filament-1-75mm-1-kg",
-      "seller_id": "egcteknoloji",
-      "brand": "Creality",
-      "name": "Creality Hyper PLA RFID Şeftali Rengi Filament 1.75mm 1 Kg",
-      "material": "PLA+",
-      "color": "-",
-      "weight_g": 1000,
-      "price_try": 1082.58,
-      "in_stock": false,
-      "url": "https://www.egcteknoloji.com/creality-hyper-pla-rfid-seftali-rengi-filament-1.75mm-1-kg",
-      "last_updated": "2026-12-15T08:09:04+03:00",
-      "colors": [
-        "Turuncu"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "egcteknoloji-creality-pla-hyper-1000g-975",
-      "seller_id": "egcteknoloji",
-      "brand": "Creality",
-      "name": "Creality Hyper PLA Filament 1.75mm, 1Kg",
-      "material": "PLA+",
-      "color": "2 renk (0 stokta)",
-      "weight_g": 1000,
-      "price_try": 974.84,
-      "in_stock": false,
-      "url": "https://www.egcteknoloji.com/creality-hyper-pla-beyaz-filament-1.75mm-1kg-309",
-      "last_updated": "2026-12-15T08:09:04+03:00",
-      "colors": [
-        "Beyaz",
-        "Yeşil"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "egcteknoloji-filamix-ahsap-wood-pla-plus-filament-1-75mm-1-kg",
-      "seller_id": "egcteknoloji",
-      "brand": "Filamix",
-      "name": "Filamix Ahşap(Wood) PLA+ Plus Filament 1.75mm 1 KG",
-      "material": "PLA Wood",
-      "color": "-",
-      "weight_g": 1000,
-      "price_try": 626.46,
-      "in_stock": false,
-      "url": "https://www.egcteknoloji.com/filamix-ahsapwood-pla-plus-filament-1.75mm-1-kg",
-      "last_updated": "2026-12-15T08:09:04+03:00",
-      "admin_rating": 5
-    },
-    {
-      "id": "egcteknoloji-sunlu-abs-filament-beyaz-1-75mm-1kg",
-      "seller_id": "egcteknoloji",
-      "brand": "SUNLU",
-      "name": "SUNLU ABS Filament Beyaz 1.75mm 1Kg",
-      "material": "ABS",
-      "color": "Beyaz",
-      "weight_g": 1000,
-      "price_try": 666.99,
-      "in_stock": false,
-      "url": "https://www.egcteknoloji.com/sunlu-beyaz-abs-filament-175mm-1kg",
-      "last_updated": "2026-12-15T08:09:04+03:00",
-      "colors": [
-        "Beyaz"
       ],
       "admin_rating": 5
     },
@@ -42561,277 +42422,6 @@
       "last_updated": "2026-12-15T08:12:10+03:00",
       "colors": [
         "Sarı"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-esun-pla-basic-1000g-600",
-      "seller_id": "print3d",
-      "brand": "eSUN",
-      "name": "eSUN PLA Basic Filament 1kg 1.75mm",
-      "material": "PLA",
-      "color": "3 renk (3 stokta)",
-      "weight_g": 1000,
-      "price_try": 600.0,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/esun-pla-basic-kirmizi-filament-1kg-1.75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Kırmızı",
-        "Sarı"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-filamix-silk-pla-mavi-filament-1kg-1-75mm",
-      "seller_id": "print3d",
-      "brand": "Filamix",
-      "name": "Filamix Silk PLA Mavi Filament 1kg 1.75mm",
-      "material": "PLA Silk",
-      "color": "Mavi",
-      "weight_g": 1000,
-      "price_try": 480.0,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/filamix-silk-pla-mavi-filament-1kg-1.75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Mavi"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-filamix-pla-plus-1000g-600",
-      "seller_id": "print3d",
-      "brand": "Filamix",
-      "name": "Filamix PLA Plus Yeşili Filament 1kg 1.75mm",
-      "material": "PLA+",
-      "color": "2 renk (2 stokta)",
-      "weight_g": 1000,
-      "price_try": 600.0,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/filamix-pla-plus-turkuaz-yesili-filament-1kg-1-75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Kahverengi",
-        "Turkuaz"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-filamix-pla-cf-siyah-filament-1kg-1-75mm",
-      "seller_id": "print3d",
-      "brand": "Filamix",
-      "name": "Filamix Pla-CF Siyah Filament 1kg 1.75mm",
-      "material": "PLA-CF",
-      "color": "Siyah",
-      "weight_g": 1000,
-      "price_try": 921.0,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/filamix-karbon-fiber-pla-siyah-filament-1kg-1-75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Siyah"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-filamix-pla-matte-1000g-720",
-      "seller_id": "print3d",
-      "brand": "Filamix",
-      "name": "Filamix Mat PLA Yakut Filament 1kg 1.75mm",
-      "material": "PLA",
-      "color": "5 renk (5 stokta)",
-      "weight_g": 1000,
-      "price_try": 719.58,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/filamix-mat-pla-nane-yesili-filament-1kg-1-75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Kırmızı",
-        "Lila",
-        "Mint",
-        "Pembe"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-filamix-petg-hyper-1000g-580",
-      "seller_id": "print3d",
-      "brand": "Filamix",
-      "name": "Filamix Hyper PETG Yarı Saydam Filament 1kg 1.75mm",
-      "material": "PETG",
-      "color": "7 renk (7 stokta)",
-      "weight_g": 1000,
-      "price_try": 580.0,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/filamix-hyper-petg-yari-saydam-pembe-filament-1kg-1-75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Gri",
-        "Mavi",
-        "Mor",
-        "Pembe",
-        "Turuncu",
-        "Yeşil"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-filamix-pla-1000g-759",
-      "seller_id": "print3d",
-      "brand": "Filamix",
-      "name": "Filamix Pla Filament 1kg 1.75mm",
-      "material": "PLA",
-      "color": "4 renk (4 stokta)",
-      "weight_g": 1000,
-      "price_try": 759.35,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/filamix-pla-metalik-yesil-filament-1kg-1.75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Altın",
-        "Bronz",
-        "Mavi",
-        "Yeşil"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-filamix-pla-glow-glow-1000g-911",
-      "seller_id": "print3d",
-      "brand": "Filamix",
-      "name": "Filamix Pla Glow Filament 1kg 1.75mm",
-      "material": "PLA Glow",
-      "color": "2 renk (2 stokta)",
-      "weight_g": 1000,
-      "price_try": 910.7,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/filamix-pla-glow-pembe-filament-1kg-1.75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Pembe",
-        "Turuncu"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-fi-lami-x-pla-glow-glow-1000g-911",
-      "seller_id": "print3d",
-      "brand": "Fi̇lami̇x",
-      "name": "Fi̇lami̇x Pla Glow Filament 1kg 1.75mm",
-      "material": "PLA Glow",
-      "color": "2 renk (2 stokta)",
-      "weight_g": 1000,
-      "price_try": 910.7,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/fi̇lami̇x-pla-glow-yesil-filament-1kg-1.75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Mavi",
-        "Yeşil"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-filamix-silk-pla-2-renk-siyah-altin-filament-1kg-1-75mm",
-      "seller_id": "print3d",
-      "brand": "Filamix",
-      "name": "Filamix Silk PLA 2 Renk Siyah-Altın Filament 1kg 1.75mm",
-      "material": "PLA Silk",
-      "color": "Siyah, Altın",
-      "weight_g": 1000,
-      "price_try": 908.65,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/filamix-silk-pla-2-renk-siyah-altin-filament-1kg-1.75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Altın",
-        "Siyah"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-filamix-silk-pla-bakir-filament-1kg-1-75mm",
-      "seller_id": "print3d",
-      "brand": "Filamix",
-      "name": "Filamix Silk PLA Bakır Filament 1kg 1.75mm",
-      "material": "PLA Silk",
-      "color": "Bakır",
-      "weight_g": 1000,
-      "price_try": 833.74,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/filamix-silk-pla-bakir-filament-1kg-1.75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Bakır"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-filamix-pla-silk-silk-1000g-834",
-      "seller_id": "print3d",
-      "brand": "Filamix",
-      "name": "Filamix Silk PLA Filament 1kg 1.75mm",
-      "material": "PLA Silk",
-      "color": "4 renk (4 stokta)",
-      "weight_g": 1000,
-      "price_try": 833.64,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/filamix-silk-pla-sari-filament-1kg-1.75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Kırmızı",
-        "Sarı",
-        "Siyah",
-        "Turuncu"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-filamix-hyper-speed-gul-pembe-filament-1kg-1-75mm",
-      "seller_id": "print3d",
-      "brand": "Filamix",
-      "name": "Filamix Hyper Speed Gül Pembe Filament 1kg 1.75mm",
-      "material": "Diğer",
-      "color": "Pembe",
-      "weight_g": 1000,
-      "price_try": 718.51,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/filamix-hyper-speed-gul-pembe-filament-1kg-1.75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Pembe"
-      ],
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-filamix-hyper-pla-ates-kirmizisi-filament-1kg-1-75mm",
-      "seller_id": "print3d",
-      "brand": "Filamix",
-      "name": "Filamix Hyper PLA Ateş Kırmızısı Filament 1kg 1.75mm",
-      "material": "PLA+",
-      "color": "-",
-      "weight_g": 1000,
-      "price_try": 718.51,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/filamix-hyper-pla-ates-kirmizisi-filament-1kg-1.75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "admin_rating": 5
-    },
-    {
-      "id": "print3d-filamix-silk-pla-beyaz-filament-1kg-1-75mm",
-      "seller_id": "print3d",
-      "brand": "Filamix",
-      "name": "Filamix Silk PLA Beyaz Filament 1kg 1.75mm",
-      "material": "PLA Silk",
-      "color": "Beyaz",
-      "weight_g": 1000,
-      "price_try": 964.58,
-      "in_stock": true,
-      "url": "https://www.print3d.com.tr/filamix-silk-pla-beyaz-filament-1kg-1.75mm",
-      "last_updated": "2026-12-15T08:12:13+03:00",
-      "colors": [
-        "Beyaz"
       ],
       "admin_rating": 5
     },
@@ -65423,6 +65013,5349 @@
       "in_stock": false,
       "url": "https://bilgitoptan.com/bambu-pla-basic-refill-filament/",
       "last_updated": "2026-12-15T08:26:30+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-abs-750g-991",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Easy ABS 1.75mm TR 750g Filament",
+      "material": "ABS",
+      "color": "4 renk (4 stokta)",
+      "weight_g": 750,
+      "price_try": 990.8,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-easy-abs-175mm-turuncu-tr-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Bordo",
+        "Lacivert",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-easy-abs-1-75mm-pure-tr-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Easy ABS 1.75mm PURE TR 750g Filament",
+      "material": "ABS",
+      "color": "-",
+      "weight_g": 750,
+      "price_try": 1417.85,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-easy-abs-175mm-pure-tr-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-fibersilk-1-75mm-mavi-850g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy FiberSilk 1.75mm MAVİ 850g Filament",
+      "material": "Diğer",
+      "color": "MAVİ",
+      "weight_g": 850,
+      "price_try": 2250.4,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-fibersilk-175mm-mavi-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Mavi"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-nylon-pa12-1-75mm-siyah-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Nylon PA12 1.75mm SİYAH 1000g Filament",
+      "material": "PA",
+      "color": "SİYAH",
+      "weight_g": 1000,
+      "price_try": 4408.14,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-nylon-pa12-175mm-siyah-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-pla-850g-1568",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Easy PLA 1.75mm INOX 850g Filament",
+      "material": "PLA",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 850,
+      "price_try": 1568.31,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-easy-pla-175mm-inox-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Mavi"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-pla-850g-1418",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Easy PLA 1.75mm 850g Filament",
+      "material": "PLA",
+      "color": "4 renk (0 stokta)",
+      "weight_g": 850,
+      "price_try": 1417.85,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-easy-pla-175mm-sari-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gri",
+        "Mavi",
+        "Sarı",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-abs-850g-1418",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy ABS 2.85mm 850g Filament",
+      "material": "ABS",
+      "color": "7 renk (5 stokta)",
+      "weight_g": 850,
+      "price_try": 1417.85,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-abs-285mm-beyaz-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kırmızı",
+        "Mavi",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-pp-750g-2400",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy PP 1.75mm 750g Filament",
+      "material": "PP",
+      "color": "3 renk (0 stokta)",
+      "weight_g": 750,
+      "price_try": 2400.39,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-pp-175mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-pa-plus-500g-3683",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy PA12 + GF15 1.75mm 500g Filament",
+      "material": "PA",
+      "color": "3 renk (3 stokta)",
+      "weight_g": 500,
+      "price_try": 3683.39,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-pa12-gf15-175mm-siyah-500g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-pa-750g-3306",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Nylon PA12 1.75mm 750g Filament",
+      "material": "PA",
+      "color": "5 renk (5 stokta)",
+      "weight_g": 750,
+      "price_try": 3305.88,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-nylon-pa12-175mm-beyaz-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Kırmızı",
+        "Mavi",
+        "Natürel",
+        "Turuncu"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-petg-850g-1211",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Easy PET-G 1.75mm 850g Filament",
+      "material": "PETG",
+      "color": "10 renk (7 stokta)",
+      "weight_g": 850,
+      "price_try": 1210.98,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-easy-pet-g-175mm-bordo-tr-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Bordo",
+        "Gri",
+        "Gümüş",
+        "Kırmızı",
+        "Mavi",
+        "Sarı",
+        "Siyah",
+        "Turuncu"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-asa-750g-1946",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy ASA 1.75mm 750g Filament",
+      "material": "ASA",
+      "color": "9 renk (6 stokta)",
+      "weight_g": 750,
+      "price_try": 1945.82,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-asa-175mm-mavi-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kırmızı",
+        "Mavi",
+        "Natürel",
+        "Sarı",
+        "Siyah",
+        "Turuncu"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-tpu-850g-3005",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy FiberFlex TPU 30D 1.75mm 850g Filament",
+      "material": "TPU",
+      "color": "3 renk (2 stokta)",
+      "weight_g": 850,
+      "price_try": 3005.42,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-fiberflex-tpu-30d-175mm-siyah-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-diger-plus-750g-3005",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy PCTG + CF 1.75mm 750g Filament",
+      "material": "Diğer",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 750,
+      "price_try": 3005.42,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-pctg-gf10-175mm-siyah-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-pla-hs-1000g-853",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge HS PLA 1.75mm 1000g Filament",
+      "material": "PLA",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 853.19,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/flashforge-hs-pla-175mm-sari-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Sarı",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-petg-hs-1000g-1040",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge HS PETG 1.75mm 1000g Filament",
+      "material": "PETG",
+      "color": "3 renk (3 stokta)",
+      "weight_g": 1000,
+      "price_try": 1040.34,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/flashforge-hs-petg-175mm-black-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-cpe-antibacterial-1-75mm-natural-500g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy CPE Antibacterial 1.75mm NATURAL 500g Filament",
+      "material": "CoPE",
+      "color": "NATURAL",
+      "weight_g": 500,
+      "price_try": 2941.21,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-cpe-antibacterial-175mm-natural-500g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-hs-pla-pla-1-75mm-multicolor-kuvartz-gul-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge HS PLA /PLA 1.75mm Multicolor Kuvartz Gül 1000g Filament",
+      "material": "PLA",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 1370.61,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/flashforge-hs-pla--pla-175mm-multicolor-kuvartz-gul-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-pla-hs-1000g-578",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge HS PLA 1.75mm 1000g Filament",
+      "material": "PLA",
+      "color": "4 renk (3 stokta)",
+      "weight_g": 1000,
+      "price_try": 577.97,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/flashforge-hs-pla-175mm-magenta-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Lacivert",
+        "Mor",
+        "Turuncu"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-pla-hs-1000g-1046",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge HS PLA /PLA 1.75mm Çok Renkli Nebula 1000g Filament",
+      "material": "PLA",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 1045.84,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/flashforge-hs-pla--pla-175mm-cok-renkli-gokyuzu-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gökkuşağı",
+        "Mor"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-hs-petg-1-75mm-cok-renkli-nebula-mor-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge HS PETG 1.75mm Çok Renkli Nebula Mor 1000g Filament",
+      "material": "PETG",
+      "color": "Mor",
+      "weight_g": 1000,
+      "price_try": 1100.89,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/flashforge-hs-petg-175mm-cok-renkli-nebula-mor-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gökkuşağı",
+        "Mor"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-hs-pla-1-75mm-ates-kirmizi-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge HS PLA 1.75mm Ateş Kırmızı 1000g Filament",
+      "material": "PLA",
+      "color": "Kırmızı",
+      "weight_g": 1000,
+      "price_try": 985.29,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/flashforge-hs-pla-175mm-ates-kirmizi-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Kırmızı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-pla-hs-1000g-550",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge HS PLA 1.75mm 1000g Filament",
+      "material": "PLA",
+      "color": "4 renk (4 stokta)",
+      "weight_g": 1000,
+      "price_try": 550.44,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/flashforge-hs-pla-175mm-gri-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-hs-pla-1-75mm-mavi-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge HS PLA 1.75mm Mavi 1000g Filament",
+      "material": "PLA",
+      "color": "Mavi",
+      "weight_g": 1000,
+      "price_try": 743.1,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/flashforge-hs-pla-175mm-mavi-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Mavi"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pla-smart-1000g-771",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D PLA RECYCLED 1.75mm 1000g Filament",
+      "material": "PLA",
+      "color": "18 renk (17 stokta)",
+      "weight_g": 1000,
+      "price_try": 770.62,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-pla-recycled-175mm-yesil-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gri",
+        "Kahverengi",
+        "Kırmızı",
+        "Mavi",
+        "Mor",
+        "Natürel",
+        "Pembe",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pla-silk-silk-smart-750g-941",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA SILK 2.85mm 750g Filament",
+      "material": "PLA Silk",
+      "color": "6 renk (0 stokta)",
+      "weight_g": 750,
+      "price_try": 941.26,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-silk-285mm-altin-sarisi-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Altın",
+        "Bakır",
+        "Kırmızı",
+        "Mavi"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pla-smart-750g-1338",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA IRIS 1.75mm İNCİ 750g Filament",
+      "material": "PLA",
+      "color": "5 renk (1 stokta)",
+      "weight_g": 750,
+      "price_try": 1338.04,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-iris-175mm-inci-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-innovatefil-petg-fp-2-85mm-natural-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PETG FP 2.85mm NATURAL 750g Filament",
+      "material": "PETG",
+      "color": "NATURAL",
+      "weight_g": 750,
+      "price_try": 3269.64,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-petg-fp-285mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pla-smart-750g-1090",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA ANTIBACTERIAL 2.85mm 750g Filament",
+      "material": "PLA",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 750,
+      "price_try": 1089.88,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-antibacterial-175mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-innovatefil-tpu-cf-2-85mm-natural-siyah-500g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil TPU CF 2.85mm NATURAL SİYAH 500g Filament",
+      "material": "TPU",
+      "color": "NATURAL, SİYAH",
+      "weight_g": 500,
+      "price_try": 2257.28,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-tpu-cf-285mm-natural-siyah-500g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-hs-pla-pla-1-75mm-cok-renkli-yanmis-titanyum-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge HS PLA /PLA 1.75mm Çok Renkli Yanmış Titanyum 1000g Filament",
+      "material": "PLA",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 1155.93,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/flashforge-hs-pla--pla-175mm-cok-renkli-yanmis-titanyum-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-petg-1000g-963",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge PETG 1.75mm 1000g Filament",
+      "material": "PETG",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 963.28,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/flashforge-petg-175mm-gri-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gri",
+        "Gümüş"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pla-smart-1000g-1222",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D PLA RECYCLED 1.75mm 1000g Filament",
+      "material": "PLA",
+      "color": "5 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 1221.99,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-pla-recycled-175mm-beyaz-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Altın",
+        "Beyaz",
+        "Sarı",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-petg-1000g-826",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge PETG 1.75mm 1000g Filament",
+      "material": "PETG",
+      "color": "5 renk (4 stokta)",
+      "weight_g": 1000,
+      "price_try": 825.67,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/flashforge-petg-175mm-traffic-red-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Kırmızı",
+        "Mavi",
+        "Natürel",
+        "Sarı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-pla-1-75mm-ten-rengi-bronz-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA 1.75mm TEN RENGİ BRONZ 750g Filament",
+      "material": "PLA",
+      "color": "TEN RENGİ, BRONZ",
+      "weight_g": 750,
+      "price_try": 660.53,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-175mm-ten-rengi-bronz-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Bronz",
+        "Krem"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pla-smart-750g-846",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA CRYSTAL 2.85mm 750g Filament",
+      "material": "PLA",
+      "color": "3 renk (0 stokta)",
+      "weight_g": 750,
+      "price_try": 845.85,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-crystal-285mm-kirmizi-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Kırmızı",
+        "Mavi",
+        "Sarı",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-innovatefil-petg-fr-1-75mm-natural-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PETG FR 1.75mm NATURAL 750g Filament",
+      "material": "PETG",
+      "color": "NATURAL",
+      "weight_g": 750,
+      "price_try": 3269.64,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-petg-fp-175mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pla-smart-750g-1716",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA IRIS 1.75mm TOPAZ 750g Filament",
+      "material": "PLA",
+      "color": "3 renk (0 stokta)",
+      "weight_g": 750,
+      "price_try": 1715.55,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-iris-175mm-alexandrite-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pa-ht-smart-750g-3404",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PA HT 2.85mm 750g Filament",
+      "material": "PA",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 750,
+      "price_try": 3404.04,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-pa-ht-285mm-siyah-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-tpu-smart-750g-1652",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil TPU 98A 1.75mm 750g Filament",
+      "material": "TPU",
+      "color": "3 renk (1 stokta)",
+      "weight_g": 750,
+      "price_try": 1652.25,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-tpu-98a-285mm-fildisi-beyazi-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-petg-1-75mm-siyah-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge PETG 1.75mm Siyah 1000g Filament",
+      "material": "PETG",
+      "color": "Siyah",
+      "weight_g": 1000,
+      "price_try": 880.71,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/flashforge-petg-175mm-siyah-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-abs-1000g-495",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge ABS 1.75mm 1000g Filament",
+      "material": "ABS",
+      "color": "4 renk (3 stokta)",
+      "weight_g": 1000,
+      "price_try": 495.4,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/flashforge-abs-175mm-beyaz-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kırmızı",
+        "Mavi"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-pla-recycled-1-75mm-koyu-gri-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D PLA RECYCLED 1.75mm KOYU GRİ 1000g Filament",
+      "material": "PLA",
+      "color": "KOYU GRİ",
+      "weight_g": 1000,
+      "price_try": 953.19,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-pla-recycled-175mm-koyu-gri-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gri"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pp-smart-650g-1562",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PP 1.75mm 650g Filament",
+      "material": "PP",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 650,
+      "price_try": 1562.34,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-pp-175mm-natural-650g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pp-smart-650g-2003",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PP 2.85mm 650g Filament",
+      "material": "PP",
+      "color": "4 renk (3 stokta)",
+      "weight_g": 650,
+      "price_try": 2002.7,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-pp-285mm-siyah-650g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-diger-smart-750g-7416",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PVDF 2.85mm 750g Filament",
+      "material": "Diğer",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 750,
+      "price_try": 7416.32,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-pvdf-285mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-abs-1-75mm-gumus-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge ABS 1.75mm Gümüş 1000g Filament",
+      "material": "ABS",
+      "color": "Gümüş",
+      "weight_g": 1000,
+      "price_try": 577.97,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/flashforge-abs-175mm-gumus-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gümüş"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-abs-pro-1000g-495",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge ABS PRO 1.75mm 1000g Filament",
+      "material": "ABS",
+      "color": "6 renk (4 stokta)",
+      "weight_g": 1000,
+      "price_try": 495.4,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/flashforge-abs-pro-175mm-beyaz-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Gümüş",
+        "Kırmızı",
+        "Mavi",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-tpu-1000g-1811",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge TPU (95A) 1.75mm 1000g Filament",
+      "material": "TPU",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 1810.96,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/flashforge-tpu-95a-175mm-siyah-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pla-smart-star-750g-717",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA 1.75mm SİMLİ 750g Filament",
+      "material": "PLA",
+      "color": "8 renk (2 stokta)",
+      "weight_g": 750,
+      "price_try": 717.41,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-175mm-simli-gumus-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gümüş",
+        "Kırmızı",
+        "Mavi",
+        "Siyah",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pla-silk-silk-smart-750g-1206",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA SILK 1.75mm 750g Filament",
+      "material": "PLA Silk",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 750,
+      "price_try": 1206.39,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-silk-175mm-kirmizi-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Kırmızı",
+        "Mavi"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pla-smart-star-750g-920",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA 1.75mm SİMLİ 750g Filament",
+      "material": "PLA",
+      "color": "4 renk (0 stokta)",
+      "weight_g": 750,
+      "price_try": 919.7,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-175mm-simli-menekse-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Mavi",
+        "Siyah",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-innovatefil-pva-ultra-1-75mm-natural-350g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PVA ULTRA 1.75mm NATURAL 350g Filament",
+      "material": "PVA",
+      "color": "NATURAL",
+      "weight_g": 350,
+      "price_try": 1338.5,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-pva-ultra-175mm-natural-350g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pa-ht-smart-750g-2655",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PA HT 1.75mm 750g Filament",
+      "material": "PA",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 750,
+      "price_try": 2655.43,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-pa-ht-175mm-siyah-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pp-smart-support-700g-1907",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PP SUPPORT 2.85mm 700g Filament",
+      "material": "PP",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 700,
+      "price_try": 1907.29,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-pp-support-285mm-natural-700g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-petg-smart-750g-930",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PETG 1.75mm 750g Filament",
+      "material": "PETG",
+      "color": "7 renk (7 stokta)",
+      "weight_g": 750,
+      "price_try": 930.25,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-petg-175mm-fildisi-beyazi-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pp-smart-750g-2416",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PP GF 1.75mm 750g Filament",
+      "material": "PP",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 750,
+      "price_try": 2416.45,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-pp-gf-285mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pva-smart-750g-3022",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PVA ULTRA 1.75mm 750g Filament",
+      "material": "PVA",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 750,
+      "price_try": 3021.94,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-pva-ultra-175mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-tpu-plus-smart-750g-1736",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil TPU HARDNESS+ 1.75mm 750g Filament",
+      "material": "TPU",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 750,
+      "price_try": 1736.19,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-tpu-hardness-175mm-siyah-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-innovatefil-petg-mdt-1-75mm-natural-gri-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PETG MDT 1.75mm NATURAL GRİ 750g Filament",
+      "material": "PETG",
+      "color": "NATURAL, GRİ",
+      "weight_g": 750,
+      "price_try": 1959.58,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-petg-mdt-175mm-natural-gri-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gri",
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pla-smart-1000g-1206",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA 1.75mm 1000g Filament",
+      "material": "PLA",
+      "color": "3 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 1206.39,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-175mm-kar-beyazi-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gümüş"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pla-smart-750g-717",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA 2.85mm 750g Filament",
+      "material": "PLA",
+      "color": "9 renk (0 stokta)",
+      "weight_g": 750,
+      "price_try": 717.41,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-285mm-kar-beyazi-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gümüş",
+        "Krem",
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-innovatefil-tpu-cf-1-75mm-natural-siyah-500g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil TPU CF 1.75mm NATURAL SİYAH 500g Filament",
+      "material": "TPU",
+      "color": "NATURAL, SİYAH",
+      "weight_g": 500,
+      "price_try": 1760.96,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-tpu-cf-175mm-natural-siyah-500g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-pva-2-85mm-natural-350g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PVA 2.85mm NATURAL 350g Filament",
+      "material": "PVA",
+      "color": "NATURAL",
+      "weight_g": 350,
+      "price_try": 1461.43,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pva-285mm-natural-350g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-pva-1-75mm-natural-350g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PVA 1.75mm NATURAL 350g Filament",
+      "material": "PVA",
+      "color": "NATURAL",
+      "weight_g": 350,
+      "price_try": 1139.88,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pva-175mm-natural-350g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-tpu-plus-smart-750g-2226",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil TPU HARDNESS+ 2.85mm 750g Filament",
+      "material": "TPU",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 750,
+      "price_try": 2225.63,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-tpu-hardness-285mm-siyah-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-asa-smart-750g-1065",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil ASA 1.75mm 750g Filament",
+      "material": "ASA",
+      "color": "5 renk (3 stokta)",
+      "weight_g": 750,
+      "price_try": 1065.11,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-asa-175mm-klorofil-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-asa-smart-750g-1366",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil ASA 2.85mm 750g Filament",
+      "material": "ASA",
+      "color": "7 renk (1 stokta)",
+      "weight_g": 750,
+      "price_try": 1365.56,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-asa-175mm-kobalt-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-glace-2-85mm-natural-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil GLACE 2.85mm NATURAL 750g Filament",
+      "material": "Diğer",
+      "color": "NATURAL",
+      "weight_g": 750,
+      "price_try": 2257.28,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-glace-285mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-innovatefil-peek-1-75mm-natural-400g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PEEK 1.75mm NATURAL 400g Filament",
+      "material": "PEEK",
+      "color": "NATURAL",
+      "weight_g": 400,
+      "price_try": 8256.66,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-peek-175mm-natural-400g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-innovatefil-pva-ultra-2-85mm-natural-350g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PVA ULTRA 2.85mm NATURAL 350g Filament",
+      "material": "PVA",
+      "color": "NATURAL",
+      "weight_g": 350,
+      "price_try": 1716.47,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-pva-ultra-285mm-natural-350g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-hips-smart-750g-1366",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil HIPS 2.85mm 750g Filament",
+      "material": "HIPS",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 750,
+      "price_try": 1365.56,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-hips-285mm-siyah-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-petg-smart-750g-1302",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PETG 2.85mm 750g Filament",
+      "material": "PETG",
+      "color": "3 renk (0 stokta)",
+      "weight_g": 750,
+      "price_try": 1302.26,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-petg-285mm-siyah-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-tpu-smart-330g-643",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil TPU 93A 1.75mm BEYAZI 330g Filament",
+      "material": "TPU",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 330,
+      "price_try": 643.1,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-tpu-93a-175mm-karayip-330g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-tpu-smart-750g-1525",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil TPU 93A 2.85mm 750g Filament",
+      "material": "TPU",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 750,
+      "price_try": 1525.19,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-tpu-93a-285mm-fildisi-beyazi-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-abs-fp-1-75mm-natural-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil ABS FP 1.75mm NATURAL 750g Filament",
+      "material": "ABS",
+      "color": "NATURAL",
+      "weight_g": 750,
+      "price_try": 1684.36,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-abs-fp-175mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-abs-smart-1000g-1429",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil ABS 1.75mm 1000g Filament",
+      "material": "ABS",
+      "color": "3 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 1429.32,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-abs-175mm-natural-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-abs-smart-750g-1079",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil ABS 1.75mm 750g Filament",
+      "material": "ABS",
+      "color": "12 renk (8 stokta)",
+      "weight_g": 750,
+      "price_try": 1079.33,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-abs-175mm-gumus-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gümüş",
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-clean-1-75mm-natural-330g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil CLEAN 1.75mm NATURAL 330g Filament",
+      "material": "Diğer",
+      "color": "NATURAL",
+      "weight_g": 330,
+      "price_try": 717.41,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-clean-175mm-natural-330g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-diger-smart-750g-916",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil EP 1.75mm 750g Filament",
+      "material": "Diğer",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 750,
+      "price_try": 916.49,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-ep-175mm-fildisi-beyazi-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-nylstrong-2-85mm-natural-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil NYLSTRONG 2.85mm NATURAL 750g Filament",
+      "material": "Diğer",
+      "color": "NATURAL",
+      "weight_g": 750,
+      "price_try": 2289.39,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-nylstrong-285mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-nylstrong-1-75mm-natural-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil NYLSTRONG 1.75mm NATURAL 750g Filament",
+      "material": "Diğer",
+      "color": "NATURAL",
+      "weight_g": 750,
+      "price_try": 1785.73,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-nylstrong-175mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-boun-1-75mm-natural-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil BOUN 1.75mm NATURAL 750g Filament",
+      "material": "Diğer",
+      "color": "NATURAL",
+      "weight_g": 750,
+      "price_try": 1164.65,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-boun-175mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-hips-1-75mm-natural-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil HIPS 1.75mm NATURAL 750g Filament",
+      "material": "HIPS",
+      "color": "NATURAL",
+      "weight_g": 750,
+      "price_try": 825.67,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-hips-175mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-clean-2-85mm-natural-330g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil CLEAN 2.85mm NATURAL 330g Filament",
+      "material": "Diğer",
+      "color": "NATURAL",
+      "weight_g": 330,
+      "price_try": 919.7,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-clean-285mm-natural-330g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-pla-850g-1106",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Easy PLA 2.85mm 850g Filament",
+      "material": "PLA",
+      "color": "6 renk (0 stokta)",
+      "weight_g": 850,
+      "price_try": 1105.93,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-easy-pla-285mm-lacivert-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Kırmızı",
+        "Lacivert",
+        "Sarı",
+        "Turuncu"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-pla-850g-991",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Easy PLA 1.75mm 850g Filament",
+      "material": "PLA",
+      "color": "22 renk (17 stokta)",
+      "weight_g": 850,
+      "price_try": 990.8,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-easy-pla-175mm-aurora-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Altın",
+        "Beyaz",
+        "Gri",
+        "Kırmızı",
+        "Lacivert",
+        "Lila",
+        "Mavi",
+        "Mint",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-diger-850g-1376",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy FiberSilk 1.75mm 850g Filament",
+      "material": "Diğer",
+      "color": "9 renk (9 stokta)",
+      "weight_g": 850,
+      "price_try": 1376.11,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-fibersilk-175mm-inox-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Altın",
+        "Gümüş",
+        "Kırmızı",
+        "Mavi",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-abs-850g-936",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy ABS 1.75mm 850g Filament",
+      "material": "ABS",
+      "color": "7 renk (7 stokta)",
+      "weight_g": 850,
+      "price_try": 935.75,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-abs-175mm-turuncu-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kırmızı",
+        "Mavi",
+        "Sarı",
+        "Siyah",
+        "Turuncu"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-petg-1-75mm-gumus-500g-filament",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge PETG 1.75mm Gümüş 500g Filament",
+      "material": "PETG",
+      "color": "Gümüş",
+      "weight_g": 500,
+      "price_try": 481.64,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/flashforge-petg-175mm-gumus-500g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gümüş"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-abs-1-75mm-inox-850g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy ABS 1.75mm INOX 850g Filament",
+      "material": "ABS",
+      "color": "-",
+      "weight_g": 850,
+      "price_try": 1045.84,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-abs-175mm-inox-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-hips-1-75mm-beyaz-850g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy HIPS 1.75mm BEYAZ 850g Filament",
+      "material": "HIPS",
+      "color": "BEYAZ",
+      "weight_g": 850,
+      "price_try": 1343.54,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-hips-175mm-beyaz-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-abs-plus-850g-1211",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy ABS PLUS 1.75mm 850g Filament",
+      "material": "ABS",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 850,
+      "price_try": 1210.98,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-abs-plus-175mm-beyaz-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-pla-850g-1211",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Impact PLA 1.75mm 850g Filament",
+      "material": "PLA",
+      "color": "6 renk (2 stokta)",
+      "weight_g": 850,
+      "price_try": 1210.98,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-impact-pla-175mm-kirmizi-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kırmızı",
+        "Mavi",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-abs-esd-1-75mm-siyah-500g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy ABS ESD 1.75mm SİYAH 500g Filament",
+      "material": "ABS",
+      "color": "SİYAH",
+      "weight_g": 500,
+      "price_try": 3760.45,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-abs-esd-175mm-siyah-500g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-diger-500g-1211",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy FiberSmooth 1.75mm 500g Filament",
+      "material": "Diğer",
+      "color": "4 renk (4 stokta)",
+      "weight_g": 500,
+      "price_try": 1210.98,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-fibersmooth-175mm-mavi-500g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gri",
+        "Kırmızı",
+        "Mavi"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-abs-refill-850g-550",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Refill ABS 1.75mm 850g Filament",
+      "material": "ABS",
+      "color": "3 renk (3 stokta)",
+      "weight_g": 850,
+      "price_try": 550.44,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-refill-abs-175mm-beyaz-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-refill-abs-1-75mm-siyah-850g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Refill ABS 1.75mm SİYAH 850g Filament",
+      "material": "ABS",
+      "color": "SİYAH",
+      "weight_g": 850,
+      "price_try": 1267.86,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-refill-abs-175mm-siyah-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-innovatefil-pei-ultem-1-75mm-natural-400g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Innovatefil PEI ULTEM 1.75mm NATURAL 400g Filament",
+      "material": "Diğer",
+      "color": "NATURAL",
+      "weight_g": 400,
+      "price_try": 4403.55,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-innovatefil-pei-ultem-175mm-natural-400g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-petg-refill-850g-991",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Refill Easy PET-G 1.75mm 850g Filament",
+      "material": "PETG",
+      "color": "4 renk (4 stokta)",
+      "weight_g": 850,
+      "price_try": 990.8,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-refill-easy-pet-g-175mm-siyah-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-easy-abs-1-75mm-mavi-tr-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Easy ABS 1.75mm MAVİ TR 750g Filament",
+      "material": "ABS",
+      "color": "MAVİ",
+      "weight_g": 750,
+      "price_try": 935.75,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-easy-abs-175mm-mavi-tr-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Mavi"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-pla-refill-850g-550",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy Refill Easy PLA 1.75mm 850g Filament",
+      "material": "PLA",
+      "color": "9 renk (8 stokta)",
+      "weight_g": 850,
+      "price_try": 550.44,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-refill-easy-pla-175mm-inox-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Mavi",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-pet-g-esd-1-75mm-siyah-500g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy PET-G ESD 1.75mm SİYAH 500g Filament",
+      "material": "PETG",
+      "color": "SİYAH",
+      "weight_g": 500,
+      "price_try": 3760.45,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-pet-g-esd-175mm-siyah-500g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-refill-pla-1-75mm-siyah-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm Refill PLA 1.75mm SİYAH 1000g Filament",
+      "material": "PLA",
+      "color": "SİYAH",
+      "weight_g": 1000,
+      "price_try": 495.4,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-refill-pla-175mm-siyah-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-fiberflex-tpu-30d-1-75mm-gri-850g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy FiberFlex TPU 30D 1.75mm GRİ 850g Filament",
+      "material": "TPU",
+      "color": "GRİ",
+      "weight_g": 850,
+      "price_try": 2344.43,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-fiberflex-tpu-30d-175mm-gri-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gri"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-abs-plus-1000g-1371",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm ABS PLUS 2.85mm 1000g Filament",
+      "material": "ABS",
+      "color": "5 renk (4 stokta)",
+      "weight_g": 1000,
+      "price_try": 1370.61,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-abs-plus-285mm-natural-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Kırmızı",
+        "Mavi",
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-abs-plus-1000g-605",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm ABS PLUS 1.75mm 1000g Filament",
+      "material": "ABS",
+      "color": "7 renk (6 stokta)",
+      "weight_g": 1000,
+      "price_try": 605.49,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-abs-plus-175mm-gri-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kırmızı",
+        "Mavi",
+        "Natürel",
+        "Sarı",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-bvoh-1-75mm-natural-500g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy BVOH 1.75mm NATURAL 500g Filament",
+      "material": "Diğer",
+      "color": "NATURAL",
+      "weight_g": 500,
+      "price_try": 4228.33,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-bvoh-175mm-natural-500g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-asa-1-75mm-inox-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy ASA 1.75mm INOX 750g Filament",
+      "material": "ASA",
+      "color": "-",
+      "weight_g": 750,
+      "price_try": 2099.94,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-asa-175mm-inox-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-fiberflex-tpu-40d-2-85mm-siyah-500g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy FiberFlex TPU 40D 2.85mm SİYAH 500g Filament",
+      "material": "TPU",
+      "color": "SİYAH",
+      "weight_g": 500,
+      "price_try": 1872.43,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-fiberflex-tpu-40d-285mm-siyah-500g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-tpu-850g-2873",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy FiberFlex TPU 40D 1.75mm 850gr Filament",
+      "material": "TPU",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 850,
+      "price_try": 2873.32,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-mattflex-tpu-40d-175mm-siyah-850g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-abs-plus-1-75mm-turuncu-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm ABS PLUS 1.75mm TURUNCU 1000g Filament",
+      "material": "ABS",
+      "color": "TURUNCU",
+      "weight_g": 1000,
+      "price_try": 770.62,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-abs-plus-175mm-turuncu-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Turuncu"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-petg-refill-1000g-495",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm Refill PETG 1.75mm 1000g Filament",
+      "material": "PETG",
+      "color": "3 renk (3 stokta)",
+      "weight_g": 1000,
+      "price_try": 495.4,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-refill-petg-175mm-siyah-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Gri",
+        "Mavi",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-pla-silk-silk-1000g-881",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm PLA Silk 1.75mm 1000g Filament",
+      "material": "PLA Silk",
+      "color": "6 renk (5 stokta)",
+      "weight_g": 1000,
+      "price_try": 880.71,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-pla-silk-175mm-altin-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Altın",
+        "Bej",
+        "Beyaz",
+        "Lila",
+        "Pembe"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-pla-original-1-75mm-mor-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm PLA Original 1.75mm MOR 1000g Filament",
+      "material": "PLA",
+      "color": "MOR",
+      "weight_g": 1000,
+      "price_try": 605.49,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-pla-original-175mm-mor-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Mor"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-pla-star-1000g-881",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm PLA 1.75mm SİMLİ 1000g Filament",
+      "material": "PLA",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 880.71,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-pla-175mm-simli-mavi-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Mavi",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-pla-1000g-771",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm PLA 1.75mm 1000g Filament",
+      "material": "PLA",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 770.62,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-pla-pear-175mm-mor-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Mor"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-pla-pearl-1-75mm-kirmizi-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm PLA Pearl 1.75mm KIRMIZI 1000g Filament",
+      "material": "PLA",
+      "color": "KIRMIZI",
+      "weight_g": 1000,
+      "price_try": 880.71,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-pla-pearl-175mm-kirmizi-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Kırmızı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-pla-silk-1-75mm-sari-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm PLA Silk 1.75mm SARI 1000g Filament",
+      "material": "PLA Silk",
+      "color": "SARI",
+      "weight_g": 1000,
+      "price_try": 770.62,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-pla-silk-175mm-sari-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Sarı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-asa-2-85mm-beyaz-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm ASA 2.85mm BEYAZ 1000g Filament",
+      "material": "ASA",
+      "color": "BEYAZ",
+      "weight_g": 1000,
+      "price_try": 1370.61,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-asa-285mm-beyaz-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-petg-1000g-605",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm PETG Original 1.75mm 1000g Filament",
+      "material": "PETG",
+      "color": "7 renk (7 stokta)",
+      "weight_g": 1000,
+      "price_try": 605.49,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-petg-original-175mm-gri-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Mavi",
+        "Sarı",
+        "Siyah",
+        "Turuncu"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-petg-original-2-85mm-beyaz-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm PETG Original 2.85mm BEYAZ 1000g Filament",
+      "material": "PETG",
+      "color": "BEYAZ",
+      "weight_g": 1000,
+      "price_try": 1260.52,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/azurefilm-petg-original-285mm-beyaz-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-refill-pla-1-75mm-turuncu-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm Refill PLA 1.75mm TURUNCU 1000g Filament",
+      "material": "PLA",
+      "color": "TURUNCU",
+      "weight_g": 1000,
+      "price_try": 605.49,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-refill-pla-175mm-turuncu-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Turuncu"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-asa-1-75mm-yesil-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm ASA 1.75mm YEŞİL 1000g Filament",
+      "material": "ASA",
+      "color": "YEŞİL",
+      "weight_g": 1000,
+      "price_try": 858.69,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/azurefilm-asa-175mm-yesil-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-azurefilm-asa-1000g-716",
+      "seller_id": "3dgrande",
+      "brand": "Azurefilm",
+      "name": "Azurefilm ASA 1.75mm 1000g Filament",
+      "material": "ASA",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 715.58,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/azurefilm-asa-175mm-mavi-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Kırmızı",
+        "Mavi"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-diger-1000g-1946",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy PCTG 1.75mm 1000g Filament",
+      "material": "Diğer",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 1945.82,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-pctg-175mm-grafit-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-pctg-1-75mm-beyaz-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy PCTG 1.75mm BEYAZ 1000g Filament",
+      "material": "Diğer",
+      "color": "BEYAZ",
+      "weight_g": 1000,
+      "price_try": 1517.39,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-pctg-175mm-beyaz-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-boun-2-85mm-natural-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil BOUN 2.85mm NATURAL 750g Filament",
+      "material": "Diğer",
+      "color": "NATURAL",
+      "weight_g": 750,
+      "price_try": 1493.54,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-boun-285mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-flashforge-petg-cf10-1-75mm-siyah-1000g-filament",
+      "seller_id": "3dgrande",
+      "brand": "FlashForge",
+      "name": "FlashForge PETG-CF10 1.75mm Siyah 1000g Filament",
+      "material": "PETG",
+      "color": "Siyah",
+      "weight_g": 1000,
+      "price_try": 1645.83,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/flashforge-petg-cf10-175mm-siyah-1000g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-pla-smart-750g-920",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA 1.75mm 750g Filament",
+      "material": "PLA",
+      "color": "6 renk (0 stokta)",
+      "weight_g": 750,
+      "price_try": 919.7,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-crystal-175mm-sari-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz",
+        "Kırmızı",
+        "Mavi",
+        "Sarı",
+        "Siyah",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-pla-3d870-1-75mm-fildisi-beyazi-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA 3D870 1.75mm FİLDİŞİ BEYAZI 750g Filament",
+      "material": "PLA",
+      "color": "FİLDİŞİ",
+      "weight_g": 750,
+      "price_try": 1164.65,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-3d870-175mm-fildisi-beyazi-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Beyaz"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-diger-smart-750g-2226",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil MEDICAL 2.85mm 750g Filament",
+      "material": "Diğer",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 750,
+      "price_try": 2225.63,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-medical-285mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-pva-1-75mm-natural-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PVA 1.75mm NATURAL 750g Filament",
+      "material": "PVA",
+      "color": "NATURAL",
+      "weight_g": 750,
+      "price_try": 2576.08,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pva-175mm-natural-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Natürel"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-materials-3d-smartfil-pla-3d850-1-75mm-siyah-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil PLA 3D850 1.75mm SİYAH 750g Filament",
+      "material": "PLA",
+      "color": "SİYAH",
+      "weight_g": 750,
+      "price_try": 1270.61,
+      "in_stock": true,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-pla-3d850-175mm-siyah-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-smart-tpu-smart-330g-825",
+      "seller_id": "3dgrande",
+      "brand": "Smart",
+      "name": "Smart Materials 3D Smartfil TPU 93A 1.75mm 330g Filament",
+      "material": "TPU",
+      "color": "3 renk (0 stokta)",
+      "weight_g": 330,
+      "price_try": 824.75,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/smart-materials-3d-smartfil-tpu-93a-175mm-yakut-330g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-r-pp-1-75mm-antrasit-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy R PP 1.75mm ANTRASİT 750g Filament",
+      "material": "PP",
+      "color": "ANTRASİT",
+      "weight_g": 750,
+      "price_try": 1795.37,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-r-pp-175mm-antrasit-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "3dgrande-fiberlogy-cpe-ht-1-75mm-pure-tr-750g-filament",
+      "seller_id": "3dgrande",
+      "brand": "Fiberlogy",
+      "name": "Fiberlogy CPE HT 1.75mm PURE TR 750g Filament",
+      "material": "CoPE",
+      "color": "-",
+      "weight_g": 750,
+      "price_try": 2627.91,
+      "in_stock": false,
+      "url": "https://www.3dgrande.com/tr/fiberlogy-cpe-ht-175mm-pure-tr-750g-filament",
+      "last_updated": "2026-12-15T12:48:50+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-esun-pla-basic-1000g-600",
+      "seller_id": "print3d",
+      "brand": "eSUN",
+      "name": "eSUN PLA Basic Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "5 renk (4 stokta)",
+      "weight_g": 1000,
+      "price_try": 600.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/esun-pla-basic-kirmizi-filament-1kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Kırmızı",
+        "Sarı",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-pla-silk-silk-1000g-834",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Silk PLA Filament 1kg 1.75mm",
+      "material": "PLA Silk",
+      "color": "9 renk (9 stokta)",
+      "weight_g": 1000,
+      "price_try": 833.74,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-silk-pla-mavi-filament-1kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Altın",
+        "Bakır",
+        "Beyaz",
+        "Bronz",
+        "Gümüş",
+        "Mavi",
+        "Mint",
+        "Mor",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filenta-pla-premium-1000g-480",
+      "seller_id": "print3d",
+      "brand": "Filenta",
+      "name": "Filenta PLA Premium Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "36 renk (31 stokta)",
+      "weight_g": 1000,
+      "price_try": 480.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filenta-pla-premium-mint-yesili-filament-1kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Bordo",
+        "Bronz",
+        "Gri",
+        "Kahverengi",
+        "Kırmızı",
+        "Lacivert",
+        "Lila",
+        "Mavi",
+        "Mint",
+        "Mor",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turkuaz",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-creality-petg-cr-1000g-623",
+      "seller_id": "print3d",
+      "brand": "Creality",
+      "name": "Creality CR-PETG Filament 1.75mm 1kg",
+      "material": "PETG",
+      "color": "3 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 623.38,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/creality-cr-petg-transparent-mavi-filament-1.75mm-1kg",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Mavi",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-pla-plus-1000g-600",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix PLA Plus Filament 1kg 1.75mm",
+      "material": "PLA+",
+      "color": "45 renk (40 stokta)",
+      "weight_g": 1000,
+      "price_try": 600.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-pla-plus-turkuaz-yesili-filament-1kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Altın",
+        "Bej",
+        "Beyaz",
+        "Bordo",
+        "Gri",
+        "Gümüş",
+        "Kahverengi",
+        "Krem",
+        "Kırmızı",
+        "Lacivert",
+        "Lila",
+        "Mavi",
+        "Mermer",
+        "Mint",
+        "Mor",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turkuaz",
+        "Turuncu",
+        "Yeşil",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-pla-cf-siyah-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Pla-CF Siyah Filament 1kg 1.75mm",
+      "material": "PLA-CF",
+      "color": "Siyah",
+      "weight_g": 1000,
+      "price_try": 921.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-karbon-fiber-pla-siyah-filament-1kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-pla-matte-1000g-720",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Mat PLA Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "19 renk (8 stokta)",
+      "weight_g": 1000,
+      "price_try": 719.58,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-mat-pla-nane-yesili-filament-1kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Bej",
+        "Beyaz",
+        "Gri",
+        "Kahverengi",
+        "Kırmızı",
+        "Lacivert",
+        "Lila",
+        "Mavi",
+        "Mint",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-petg-hyper-1000g-580",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Hyper PETG Yarı Saydam Filament 1kg 1.75mm",
+      "material": "PETG",
+      "color": "7 renk (7 stokta)",
+      "weight_g": 1000,
+      "price_try": 580.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-hyper-petg-yari-saydam-pembe-filament-1kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Gri",
+        "Mavi",
+        "Mor",
+        "Pembe",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-pla-1000g-759",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Pla Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "4 renk (4 stokta)",
+      "weight_g": 1000,
+      "price_try": 759.35,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-pla-metalik-yesil-filament-1kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Altın",
+        "Bronz",
+        "Mavi",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-pla-glow-glow-1000g-911",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Pla Glow Filament 1kg 1.75mm",
+      "material": "PLA Glow",
+      "color": "3 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 910.7,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-pla-glow-pembe-filament-1kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Pembe",
+        "Sarı",
+        "Turuncu"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-fi-lami-x-pla-glow-glow-1000g-911",
+      "seller_id": "print3d",
+      "brand": "Fi̇lami̇x",
+      "name": "Fi̇lami̇x Pla Glow Filament 1kg 1.75mm",
+      "material": "PLA Glow",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 910.7,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/fi̇lami̇x-pla-glow-yesil-filament-1kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Mavi",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-pla-silk-silk-1000g-909",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Silk PLA 2 Renk - Filament 1kg 1.75mm",
+      "material": "PLA Silk",
+      "color": "6 renk (6 stokta)",
+      "weight_g": 1000,
+      "price_try": 908.65,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-silk-pla-2-renk-siyah-altin-filament-1kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Altın",
+        "Kırmızı",
+        "Mavi",
+        "Mor",
+        "Siyah",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-pla-silk-silk-1000g-834",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Silk PLA Filament 1kg 1.75mm",
+      "material": "PLA Silk",
+      "color": "4 renk (4 stokta)",
+      "weight_g": 1000,
+      "price_try": 833.64,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-silk-pla-sari-filament-1kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Kırmızı",
+        "Sarı",
+        "Siyah",
+        "Turuncu"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-hyper-speed-gul-pembe-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Hyper Speed Gül Pembe Filament 1kg 1.75mm",
+      "material": "Diğer",
+      "color": "Pembe",
+      "weight_g": 1000,
+      "price_try": 718.51,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-hyper-speed-gul-pembe-filament-1kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Pembe"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-pla-hyper-1000g-719",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Hyper PLA Filament 1kg 1.75mm",
+      "material": "PLA+",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 718.51,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-hyper-pla-ates-kirmizisi-filament-1kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Bordo"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-creality-pla-filament-rainbow-1-75mm-1kg",
+      "seller_id": "print3d",
+      "brand": "Creality",
+      "name": "Creality PLA Filament Rainbow 1.75mm 1kg",
+      "material": "PLA",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 964.58,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/en-pla-rainbow-b-972-2",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-creality-cr-pla-rainbow-filament-1-75-mm-1-kg",
+      "seller_id": "print3d",
+      "brand": "Creality",
+      "name": "Creality Cr-PLA Rainbow Filament 1.75 mm 1 kg",
+      "material": "PLA",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 1103.11,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/creality-cr-pla-rainbow-b-947-2",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filenta-petg-1000g-470",
+      "seller_id": "print3d",
+      "brand": "Filenta",
+      "name": "Filenta PETG Filament 1kg 1.75mm",
+      "material": "PETG",
+      "color": "8 renk (8 stokta)",
+      "weight_g": 1000,
+      "price_try": 470.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filenta-petg-sari-filament-1kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Mavi",
+        "Mor",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filenta-diger-1000g-491",
+      "seller_id": "print3d",
+      "brand": "Filenta",
+      "name": "Filenta Filament 1kg 1.75mm",
+      "material": "Diğer",
+      "color": "6 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 491.15,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filenta-metalik-gumus-filament-1kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Altın",
+        "Bej",
+        "Beyaz",
+        "Bronz",
+        "Gümüş",
+        "Kırmızı",
+        "Mermer"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filenta-pla-1000g-464",
+      "seller_id": "print3d",
+      "brand": "Filenta",
+      "name": "Filenta PLA Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "5 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 464.2,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filenta-pla-rf-turuncu-filament-1kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Kırmızı",
+        "Pembe",
+        "Sarı",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filenta-pla-rf-sari-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Filenta",
+      "name": "Filenta PLA RF Sarı Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "Sarı",
+      "weight_g": 1000,
+      "price_try": 480.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filenta-pla-rf-sari-filament-1kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Sarı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filenta-pla-pastel-1000g-480",
+      "seller_id": "print3d",
+      "brand": "Filenta",
+      "name": "Filenta PLA Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "5 renk (4 stokta)",
+      "weight_g": 1000,
+      "price_try": 480.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filenta-pla-pastel-mavi-filament-1kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Mavi",
+        "Pembe",
+        "Sarı",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filenta-pla-1000g-491",
+      "seller_id": "print3d",
+      "brand": "Filenta",
+      "name": "Filenta PLA Sedef Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "5 renk (3 stokta)",
+      "weight_g": 1000,
+      "price_try": 491.15,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filenta-pla-sedef-mor-filament-1kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Bordo",
+        "Mavi",
+        "Mor",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-petg-hyper-1000g-606",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Hyper PETG Filament 1kg 1.75mm",
+      "material": "PETG",
+      "color": "13 renk (10 stokta)",
+      "weight_g": 1000,
+      "price_try": 605.94,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-hyper-petg-uzay-kahverengi-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Bej",
+        "Beyaz",
+        "Gri",
+        "Kahverengi",
+        "Kırmızı",
+        "Mavi",
+        "Pembe",
+        "Sarı",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-pla-hs-plus-1000g-718",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Hyper Speed PLA+ Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "3 renk (3 stokta)",
+      "weight_g": 1000,
+      "price_try": 718.3,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-hyper-speed-pla-plus-turuncu-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Bej",
+        "Turuncu"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-esun-tpu-1000g-1257",
+      "seller_id": "print3d",
+      "brand": "eSUN",
+      "name": "eSUN TPU 95-A Filament 1kg 1.75mm",
+      "material": "TPU",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 1257.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/esun-tpu-95a-beyaz-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-esun-petg-basic-1000g-725",
+      "seller_id": "print3d",
+      "brand": "eSUN",
+      "name": "eSUN PETG Basic Filament 1kg 1.75mm",
+      "material": "PETG",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 725.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/esun-petg-beyaz-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-creality-pla-ender-plus-1000g-605",
+      "seller_id": "print3d",
+      "brand": "Creality",
+      "name": "Creality Ender PLA+ Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "8 renk (8 stokta)",
+      "weight_g": 1000,
+      "price_try": 605.43,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/creality-ender-pla-plus-bej-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Bej",
+        "Gri",
+        "Kırmızı",
+        "Mavi",
+        "Siyah",
+        "Turuncu"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-pla-hs-1000g-718",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Hyper Speed PLA Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "27 renk (24 stokta)",
+      "weight_g": 1000,
+      "price_try": 718.3,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-hyper-speed-pla-plus-yesil-filament-1-kg-1-75mm-131",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Gümüş",
+        "Kahverengi",
+        "Kırmızı",
+        "Lacivert",
+        "Lila",
+        "Mavi",
+        "Mermer",
+        "Mint",
+        "Mor",
+        "Sarı",
+        "Siyah",
+        "Turkuaz",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-silk-pla-rainbow-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Silk PLA Rainbow Filament 1kg 1.75mm",
+      "material": "PLA Silk",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 974.84,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-silk-rainbow-filament",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-elas-pla-pastel-pro-1000g-449",
+      "seller_id": "print3d",
+      "brand": "Elas",
+      "name": "Elas PLA Pro Filament 1kg 1.75mm",
+      "material": "PLA+",
+      "color": "32 renk (18 stokta)",
+      "weight_g": 1000,
+      "price_try": 449.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/elas-pla-pro-pastel-yesil-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Bakır",
+        "Bej",
+        "Beyaz",
+        "Bordo",
+        "Bronz",
+        "Gri",
+        "Kahverengi",
+        "Krem",
+        "Kırmızı",
+        "Lacivert",
+        "Mavi",
+        "Mermer",
+        "Mor",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-elas-pla-glow-glow-premium-1000g-698",
+      "seller_id": "print3d",
+      "brand": "Elas",
+      "name": "Elas Glow PLA Premium Filament 1kg 1.75mm",
+      "material": "PLA Glow",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 698.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/elas-glow-pla-pro-plus-mavi-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Mavi",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-asa-1000g-834",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix ASA Filament 1kg 1.75mm",
+      "material": "ASA",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 833.74,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-asa-beyaz-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-tpu-1000g-985",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix TPU (Esnek) Shore 95A Filament 1kg 1.75mm",
+      "material": "TPU",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 985.1,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-tpu-beyaz-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-pla-silk-silk-1000g-985",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Silk PLA 3 Renk - Filament 1kg 1.75mm",
+      "material": "PLA Silk",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 985.1,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/filamix-pla-silk-siyah-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Mavi",
+        "Mor",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-kingroon-pla-star-1000g-863",
+      "seller_id": "print3d",
+      "brand": "Kingroon",
+      "name": "Kingroon Twinkling PLA (Simli) Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "4 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 862.88,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/kingroon-twinkling-pla-gri-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Altın",
+        "Gri",
+        "Mavi",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-kingroon-pla-hs-1000g-630",
+      "seller_id": "print3d",
+      "brand": "Kingroon",
+      "name": "Kingroon Hyper Speed PLA Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "9 renk (6 stokta)",
+      "weight_g": 1000,
+      "price_try": 629.85,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/kingroon-hyper-speed-pla-beyaz-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kırmızı",
+        "Mavi",
+        "Mor",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-kingroon-pla-ahsap-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Kingroon",
+      "name": "Kingroon PLA Ahşap Filament 1kg 1.75mm",
+      "material": "PLA Wood",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 983.09,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/kingroon-pla-ahyper-speedap-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-elas-petg-1000g-550",
+      "seller_id": "print3d",
+      "brand": "Elas",
+      "name": "Elas PETG Filament 1kg 1.75mm",
+      "material": "PETG",
+      "color": "9 renk (6 stokta)",
+      "weight_g": 1000,
+      "price_try": 550.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/elas-petg-mavi-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Gümüş",
+        "Kırmızı",
+        "Mavi",
+        "Sarı",
+        "Yeşil",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-elas-pla-plus-1000g-575",
+      "seller_id": "print3d",
+      "brand": "Elas",
+      "name": "Elas PLA Plus Filament 1kg 1.75mm",
+      "material": "PLA+",
+      "color": "32 renk (5 stokta)",
+      "weight_g": 1000,
+      "price_try": 575.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/elas-pla-plus-bakir-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Bakır",
+        "Bej",
+        "Beyaz",
+        "Bordo",
+        "Bronz",
+        "Gri",
+        "Gümüş",
+        "Kahverengi",
+        "Krem",
+        "Mavi",
+        "Mermer",
+        "Mor",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-fibromast-pla-1000g-560",
+      "seller_id": "print3d",
+      "brand": "Fibromast",
+      "name": "Fibromast PLA Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "25 renk (9 stokta)",
+      "weight_g": 1000,
+      "price_try": 560.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/fibromast-pla-inci-bakir-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Bakır",
+        "Bej",
+        "Beyaz",
+        "Bordo",
+        "Gri",
+        "Gümüş",
+        "Kahverengi",
+        "Kırmızı",
+        "Lacivert",
+        "Mavi",
+        "Mor",
+        "Natürel",
+        "Pembe",
+        "Turkuaz",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-creality-petg-1000g-623",
+      "seller_id": "print3d",
+      "brand": "Creality",
+      "name": "Creality PETG Filament 1kg 1.75mm",
+      "material": "PETG",
+      "color": "4 renk (3 stokta)",
+      "weight_g": 1000,
+      "price_try": 623.38,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/creality-petg-siyah-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Kırmızı",
+        "Mavi",
+        "Sarı",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-fibromast-petg-1000g-610",
+      "seller_id": "print3d",
+      "brand": "Fibromast",
+      "name": "Fibromast PETG Filament 1kg 1.75mm",
+      "material": "PETG",
+      "color": "11 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 610.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/fibromast-petg-turkuaz-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kahverengi",
+        "Kırmızı",
+        "Mavi",
+        "Natürel",
+        "Siyah",
+        "Turkuaz",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-kingroon-pla-silk-rainbow-silk-1000g-1021",
+      "seller_id": "print3d",
+      "brand": "Kingroon",
+      "name": "Kingroon Silk PLA Gökkuşağı Makron Filament 1 kg 1.75mm",
+      "material": "PLA Silk",
+      "color": "4 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 1021.44,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/kingroon-pla-silk-gokkusagi-gokkusagi-evreni-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-kingroon-pla-silk-silk-1000g-963",
+      "seller_id": "print3d",
+      "brand": "Kingroon",
+      "name": "Kingroon Silk PLA Üç Renk - Filament 1 kg 1.75mm",
+      "material": "PLA Silk",
+      "color": "30 renk (11 stokta)",
+      "weight_g": 1000,
+      "price_try": 963.07,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/kingroon-pla-silk-mavi-filament-1-kg-1-75mm-300",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Altın",
+        "Bakır",
+        "Gümüş",
+        "Kırmızı",
+        "Mavi",
+        "Mor",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-kingroon-pla-silk-silk-1000g-764",
+      "seller_id": "print3d",
+      "brand": "Kingroon",
+      "name": "Kingroon Silk PLA Filament 1kg 1.75mm",
+      "material": "PLA Silk",
+      "color": "10 renk (4 stokta)",
+      "weight_g": 1000,
+      "price_try": 764.04,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/kingroon-pla-silk-mor-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Altın",
+        "Bakır",
+        "Beyaz",
+        "Gümüş",
+        "Kırmızı",
+        "Mavi",
+        "Mor",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-kingroon-petg-rapid-1000g-553",
+      "seller_id": "print3d",
+      "brand": "Kingroon",
+      "name": "Kingroon Rapid PETG Filament 1kg 1.75mm",
+      "material": "PETG",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 552.74,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/kingroon-rapid-petg-siyah-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-kingroon-abs-1000g-740",
+      "seller_id": "print3d",
+      "brand": "Kingroon",
+      "name": "Kingroon ABS Filament 1kg 1.75mm",
+      "material": "ABS",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 739.52,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/kingroon-abs-beyaz-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-kingroon-pla-1000g-692",
+      "seller_id": "print3d",
+      "brand": "Kingroon",
+      "name": "Kingroon PLA Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "12 renk (8 stokta)",
+      "weight_g": 1000,
+      "price_try": 691.66,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/kingroon-pla-kahverengi-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kahverengi",
+        "Krem",
+        "Kırmızı",
+        "Mavi",
+        "Mor",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-elas-abs-hs-1000g-698",
+      "seller_id": "print3d",
+      "brand": "Elas",
+      "name": "Elas Hyper Speed ABS Filament 1kg 1.75mm",
+      "material": "ABS",
+      "color": "3 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 698.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/elas-hyper-speed-abs-siyah-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-elas-asa-1000g-698",
+      "seller_id": "print3d",
+      "brand": "Elas",
+      "name": "Elas ASA Filament 1kg 1.75mm",
+      "material": "ASA",
+      "color": "8 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 698.0,
+      "in_stock": true,
+      "url": "https://www.print3d.com.tr/elas-asa-beyaz-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kırmızı",
+        "Mavi",
+        "Natürel",
+        "Sarı",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-sunlu-pla-matte-1000g-620",
+      "seller_id": "print3d",
+      "brand": "Sunlu",
+      "name": "Sunlu Pla Mat Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "5 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 620.0,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/sunlu-pla-mat-mese-filament-1kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Sarı",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-sunlu-pla-beyaz-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Sunlu",
+      "name": "Sunlu Pla Beyaz Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "Beyaz",
+      "weight_g": 1000,
+      "price_try": 620.0,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/sunlu-pla-beyaz-filament-1kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filenta-pla-ahsap-katkili-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Filenta",
+      "name": "Filenta PLA Ahşap Katkılı Filament 1kg 1.75mm",
+      "material": "PLA Wood",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 491.15,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/filenta-metalik-ahsap-filament-1kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filenta-metalik-glow-yesil-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Filenta",
+      "name": "Filenta Metalik Glow Yeşil Filament 1kg 1.75mm",
+      "material": "PLA Glow",
+      "color": "Yeşil",
+      "weight_g": 1000,
+      "price_try": 491.15,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/filenta-metalik-glow-yesil-filament-1kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filenta-pla-premium-rainbow-renk-gecisli-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Filenta",
+      "name": "Filenta PLA Premium Rainbow Renk Geçişli Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 480.0,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/filenta-pla-premium-rainbow-renk-gecisli-filament-1kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-petg-hyper-star-1000g-700",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix Hyper PETG Simli Filament 1kg 1.75mm",
+      "material": "PETG",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 699.83,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/filamix-hyper-petg-simli-mavi-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Mavi",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-creality-cr-petg-gri-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Creality",
+      "name": "Creality CR-PETG Gri Filament 1kg 1.75mm",
+      "material": "PETG",
+      "color": "Gri",
+      "weight_g": 1000,
+      "price_try": 679.82,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/creality-cr-petg-gri-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Gri"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-filamix-pla-chameleon-star-1000g-985",
+      "seller_id": "print3d",
+      "brand": "Filamix",
+      "name": "Filamix PLA Chameleon(Simli) Nebula Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 985.1,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/filamix-pla-chameleon-burning-titanium-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Mor"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-kingroon-mat-pla-gokkusagi-rainbow-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Kingroon",
+      "name": "Kingroon Mat PLA Gökkuşağı (Rainbow) Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 945.56,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/kingroon-mat-pla-mat-gokkusagi-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-kingroon-tpu-1000g-936",
+      "seller_id": "print3d",
+      "brand": "Kingroon",
+      "name": "Kingroon TPU Filament 1kg 1.75mm",
+      "material": "TPU",
+      "color": "3 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 935.99,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/kingroon-tpu-sari-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Sarı",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-fibromast-pla-1000g-595",
+      "seller_id": "print3d",
+      "brand": "Fibromast",
+      "name": "Fibromast PLA Mermer Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 595.0,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/fibromast-pla-kirmizi-filament-1-kg-1-75mm-3814",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Beyaz",
+        "Kırmızı",
+        "Mermer"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-fibromast-pla-fosforlu-yesil-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Fibromast",
+      "name": "Fibromast PLA Fosforlu Yeşil Filament 1kg 1.75mm",
+      "material": "PLA Glow",
+      "color": "Yeşil",
+      "weight_g": 1000,
+      "price_try": 695.0,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/fibromast-pla-yesil-filament-1-kg-1-75mm-4221",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-fibromast-pla-sari-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Fibromast",
+      "name": "Fibromast PLA Sarı Filament 1kg 1.75mm",
+      "material": "PLA",
+      "color": "Sarı",
+      "weight_g": 1000,
+      "price_try": 600.0,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/fibromast-pla-sari-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Sarı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-kingroon-asa-siyah-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Kingroon",
+      "name": "Kingroon ASA Siyah Filament 1kg 1.75mm",
+      "material": "ASA",
+      "color": "Siyah",
+      "weight_g": 1000,
+      "price_try": 877.1,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/kingroon-asa-siyah-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-elas-pla-plus-kirmizi-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Elas",
+      "name": "Elas PLA Plus Kırmızı Filament 1kg 1.75mm",
+      "material": "PLA+",
+      "color": "Kırmızı",
+      "weight_g": 1000,
+      "price_try": 545.0,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/elas-pla-plus-kirmizi-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Kırmızı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "print3d-creality-hyper-pla-rainbow-spring-lake-filament-1kg-1-75mm",
+      "seller_id": "print3d",
+      "brand": "Creality",
+      "name": "Creality Hyper PLA Rainbow Spring Lake Filament 1kg 1.75mm",
+      "material": "PLA+",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 1134.92,
+      "in_stock": false,
+      "url": "https://www.print3d.com.tr/creality-hyper-pla-spring-lake-filament-1-kg-1-75mm",
+      "last_updated": "2026-12-15T12:49:04+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-filamix-pla-plus-1000g-626",
+      "seller_id": "egcteknoloji",
+      "brand": "Filamix",
+      "name": "Filamix PLA+ Filament 1.75mm 1 KG",
+      "material": "PLA",
+      "color": "19 renk (7 stokta)",
+      "weight_g": 1000,
+      "price_try": 626.46,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/filamix-mermer-pla-plus-filament-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Altın",
+        "Bej",
+        "Beyaz",
+        "Gri",
+        "Gümüş",
+        "Kahverengi",
+        "Kırmızı",
+        "Mavi",
+        "Mermer",
+        "Mor",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-pla-silk-silk-1000g-898",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Üç Renk Silk PLA Filament - - 1.75mm - 1Kg",
+      "material": "PLA Silk",
+      "color": "4 renk (3 stokta)",
+      "weight_g": 1000,
+      "price_try": 897.88,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/nanelab-uc-renk-silk-pla-filament-altin-sari-kirmizi-1.75mm-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Altın",
+        "Kırmızı",
+        "Mavi",
+        "Sarı",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-creality-hyper-petg-filament-mavi-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Creality",
+      "name": "Creality Hyper PETG Filament Mavi - 1 Kg",
+      "material": "PETG",
+      "color": "Mavi",
+      "weight_g": 1000,
+      "price_try": 985.1,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/creality-hyper-petg-filament-mavi-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Mavi"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-creality-pla-hyper-1000g-1083",
+      "seller_id": "egcteknoloji",
+      "brand": "Creality",
+      "name": "Creality Hyper PLA RFID Filament 1.75mm 1 Kg",
+      "material": "PLA+",
+      "color": "9 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 1082.58,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/creality-hyper-pla-rfid-mavi-filament-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Krem",
+        "Kırmızı",
+        "Mavi",
+        "Mor",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-creality-pla-hyper-1000g-975",
+      "seller_id": "egcteknoloji",
+      "brand": "Creality",
+      "name": "Creality Hyper PLA Filament 1.75mm, 1Kg",
+      "material": "PLA+",
+      "color": "3 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 974.84,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/creality-hyper-pla-beyaz-filament-1.75mm-1kg-309",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-filamix-ahsap-wood-pla-plus-filament-1-75mm-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Filamix",
+      "name": "Filamix Ahşap(Wood) PLA+ Plus Filament 1.75mm 1 KG",
+      "material": "PLA Wood",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 626.46,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/filamix-ahsapwood-pla-plus-filament-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-sunlu-abs-filament-beyaz-1-75mm-1kg",
+      "seller_id": "egcteknoloji",
+      "brand": "SUNLU",
+      "name": "SUNLU ABS Filament Beyaz 1.75mm 1Kg",
+      "material": "ABS",
+      "color": "Beyaz",
+      "weight_g": 1000,
+      "price_try": 666.99,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/sunlu-beyaz-abs-filament-175mm-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-sunlu-pla-1000g-713",
+      "seller_id": "egcteknoloji",
+      "brand": "SUNLU",
+      "name": "SUNLU PLA Filament 1.75mm 1Kg",
+      "material": "PLA",
+      "color": "4 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 713.17,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/sunlu-pla-filament-sari-1.75mm-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Sarı",
+        "Siyah",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-petg-hs-1000g-767",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab High Speed PETG Filament - 1 Kg",
+      "material": "PETG",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 767.04,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/nanelab-high-speed-petg-filament-beyaz-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-petg-cf-carbon-fiber-siyah-filament-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab PETG-CF (Carbon Fiber) Siyah Filament - 1 Kg",
+      "material": "PETG-CF",
+      "color": "Siyah",
+      "weight_g": 1000,
+      "price_try": 1269.86,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/nanelab-petg-cf-carbon-fiber-siyah-filament-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-pla-glow-glow-1000g-872",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Glow PLA Filament – 1.75mm, 1 Kg",
+      "material": "PLA Glow",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 872.22,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/nanelab-glow-yesil-pla-filament-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Mavi",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-beta-pla-matte-1000g-770",
+      "seller_id": "egcteknoloji",
+      "brand": "Beta",
+      "name": "Beta PLA-Matte Filament - 1Kg",
+      "material": "PLA",
+      "color": "17 renk (3 stokta)",
+      "weight_g": 1000,
+      "price_try": 769.61,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/beta-pla-matte-filament-gok-mavisi-azure-blue-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Bej",
+        "Gri",
+        "Kahverengi",
+        "Kırmızı",
+        "Mavi",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-beta-abs-plus-1000g-631",
+      "seller_id": "egcteknoloji",
+      "brand": "Beta",
+      "name": "Beta ABS+ Filament – 1.75mm",
+      "material": "ABS",
+      "color": "3 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 631.08,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/beta-abs-filament-gri-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-beta-pla-ultra-glow-filament-mavi-1-75mm-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Beta",
+      "name": "Beta PLA Ultra-Glow Filament Mavi - 1.75mm, 1 Kg",
+      "material": "PLA Glow",
+      "color": "Mavi",
+      "weight_g": 1000,
+      "price_try": 1015.88,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/beta-pla-ultra-glow-filament-mavi-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Mavi"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-beta-pla-ultra-glow-filament-multicolour-1-75mm-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Beta",
+      "name": "Beta PLA Ultra-Glow Filament Multicolour - 1.75mm, 1 Kg",
+      "material": "PLA Glow",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 1395.56,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/beta-pla-ultra-glow-filament-multicolour-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-beta-pla-ultra-glow-filament-neon-yesil-1-75mm-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Beta",
+      "name": "Beta PLA Ultra-Glow Filament Neon Yeşil - 1.75mm, 1 Kg",
+      "material": "PLA Glow",
+      "color": "Neon Yeşil",
+      "weight_g": 1000,
+      "price_try": 1269.86,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/beta-pla-ultra-glow-filament-neon-yesil-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-beta-tpu-1000g-1134",
+      "seller_id": "egcteknoloji",
+      "brand": "Beta",
+      "name": "Beta TPU 95A Filament - 1.75mm",
+      "material": "TPU",
+      "color": "11 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 1133.89,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/beta-tpu-95a-filament-seffaf-yesil-1.75mm",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Kırmızı",
+        "Lacivert",
+        "Mavi",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-beta-petg-plus-3000g-1898",
+      "seller_id": "egcteknoloji",
+      "brand": "Beta",
+      "name": "Beta PETG+ Filament - 3 KG, 1.75mm",
+      "material": "PETG",
+      "color": "4 renk (0 stokta)",
+      "weight_g": 3000,
+      "price_try": 1898.37,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/beta-petg-filament-transparan-3-kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Siyah",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-beta-tpu-95a-filament-bambu-yesil-1-75mm",
+      "seller_id": "egcteknoloji",
+      "brand": "Beta",
+      "name": "Beta TPU 95A Filament Bambu Yeşil - 1.75mm",
+      "material": "TPU",
+      "color": "Yeşil",
+      "weight_g": 1000,
+      "price_try": 1133.89,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/beta-tpu-95a-filament-bambu-yesil-1.75mm",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-beta-pla-wood-wood-1000g-1293",
+      "seller_id": "egcteknoloji",
+      "brand": "BETA",
+      "name": "BETA PLA-Wood Filament – Ahşap Doku - 1.75mm - 1 Kg",
+      "material": "PLA Wood",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 1292.94,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/beta-pla-dark-wood-filament-koyu-ahsap-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-beta-pla-plus-1000g-698",
+      "seller_id": "egcteknoloji",
+      "brand": "BETA",
+      "name": "BETA PLA+ Filament - 1.75mm - 1 Kg",
+      "material": "PLA",
+      "color": "16 renk (6 stokta)",
+      "weight_g": 1000,
+      "price_try": 697.78,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/beta-derin-mavi-pla-filament-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kahverengi",
+        "Krem",
+        "Kırmızı",
+        "Mavi",
+        "Mor",
+        "Natürel",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-beta-ates-kirmizi-pla-filament-1-75mm-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "BETA",
+      "name": "BETA Ateş Kırmızı PLA+ Filament - 1.75mm - 1 Kg",
+      "material": "PLA",
+      "color": "Kırmızı",
+      "weight_g": 1000,
+      "price_try": 677.26,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/beta-ates-kirmizi-pla-filament-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Kırmızı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-filamix-siyah-abs-filament-1-kg-1-75mm",
+      "seller_id": "egcteknoloji",
+      "brand": "Filamix",
+      "name": "Filamix Siyah ABS+ Filament, 1 Kg, 1.75mm",
+      "material": "ABS",
+      "color": "Siyah",
+      "weight_g": 1000,
+      "price_try": 679.82,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/filamix-siyah-abs-filament-1-kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-kirmizi-tpu-esnek-filament-1-75mm-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Kırmızı TPU Esnek Filament, 1.75mm, 1 Kg",
+      "material": "TPU",
+      "color": "Kırmızı",
+      "weight_g": 1000,
+      "price_try": 1180.07,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/nanelab-kirmizi-tpu-esnek-filament-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Kırmızı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-tpu-1000g-1231",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab TPU Esnek Filament, 1.75mm, 1 Kg",
+      "material": "TPU",
+      "color": "3 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 1231.38,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/nanelab-mavi-tpu-esnek-filament-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Mavi",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-filamix-petg-rapid-1000g-720",
+      "seller_id": "egcteknoloji",
+      "brand": "Filamix",
+      "name": "Filamix Rapid PETG Filament - 1.75 mm, 1 Kg",
+      "material": "PETG",
+      "color": "3 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 720.35,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/filamix-rapid-petg-kirmizi-filament-1.75-mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Kırmızı",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-filamix-pla-silk-silk-1000g-734",
+      "seller_id": "egcteknoloji",
+      "brand": "Filamix",
+      "name": "Filamix Silk PLA Filament – 1.75 mm, 1 Kg",
+      "material": "PLA Silk",
+      "color": "4 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 733.69,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/filamix-nane-yesili-silk-pla-filament-1-75mm-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Altın",
+        "Bronz",
+        "Gümüş",
+        "Mint"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-filamix-pla-hs-1000g-711",
+      "seller_id": "egcteknoloji",
+      "brand": "Filamix",
+      "name": "Filamix Hyper Speed PLA Filament - 1.75mm - 1 Kg",
+      "material": "PLA",
+      "color": "19 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 711.12,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/filamix-koyu-maavi-hyper-speed-pla-filament-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Altın",
+        "Bej",
+        "Beyaz",
+        "Gri",
+        "Gümüş",
+        "Kahverengi",
+        "Kırmızı",
+        "Mavi",
+        "Mint",
+        "Mor",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-filamix-ahsap-rengi-hyper-speed-pla-filament-1-75mm-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Filamix",
+      "name": "Filamix Ahşap Rengi Hyper Speed PLA Filament - 1.75mm - 1 Kg",
+      "material": "PLA Wood",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 711.12,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/filamix-kahverengi-hyper-speed-pla-filament-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-carbon-fiber-pa-cf-filament-siyah-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Carbon Fiber PA-CF Filament – Siyah – 1 Kg",
+      "material": "PA-CF",
+      "color": "Siyah",
+      "weight_g": 1000,
+      "price_try": 2154.91,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/nanelab-carbon-fiber-pa-cf-filament-siyah-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-creality-ender-fast-pla-siyah-filament-1-75mm-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Creality",
+      "name": "Creality Ender Fast PLA Siyah Filament, 1.75mm, 1 Kg",
+      "material": "PLA",
+      "color": "Siyah",
+      "weight_g": 1000,
+      "price_try": 769.61,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/creality-ender-fast-pla-siyah-filament-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-pla-silk-silk-1000g-1047",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Üç Renk Silk PLA Filament - - 1.75mm - 1Kg",
+      "material": "PLA Silk",
+      "color": "16 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 1046.67,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/nanelab-cift-renkli-silk-pla-filament-altin-gumus-1.75mm-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Altın",
+        "Bakır",
+        "Gümüş",
+        "Kırmızı",
+        "Mavi",
+        "Mor",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-ahsap-wood-pla-filament-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Ahşap (Wood) PLA Filament - 1 Kg",
+      "material": "PLA Wood",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 1108.24,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/nanelab-ahsap-wood-pla-filament-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-bambu-lab-pva-seffaf-filament-0-5-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Bambu",
+      "name": "Bambu Lab PVA Şeffaf Filament - 0.5 Kg",
+      "material": "PVA",
+      "color": "Şeffaf",
+      "weight_g": 500,
+      "price_try": 3186.18,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/bambu-lab-pva-seffaf-filament-0.5-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-filamix-rainbow-pla-plus-filament-1-75mm-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Filamix",
+      "name": "Filamix Rainbow PLA+ Plus Filament 1.75mm 1 KG",
+      "material": "PLA",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 626.46,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/filamix-rainbow-pla-plus-filament-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-egc-petg-1000g-465",
+      "seller_id": "egcteknoloji",
+      "brand": "EGC",
+      "name": "EGC Petg Filament - 1.75mm - 1Kg",
+      "material": "PETG",
+      "color": "23 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 465.0,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/egc-bronz-petg-filament-1.75mm-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Bakır",
+        "Bej",
+        "Beyaz",
+        "Bronz",
+        "Gri",
+        "Gümüş",
+        "Kahverengi",
+        "Krem",
+        "Kırmızı",
+        "Mavi",
+        "Mermer",
+        "Mor",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-pla-silk-silk-1000g-985",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Silk PLA Filament - 1.75mm - 1Kg",
+      "material": "PLA Silk",
+      "color": "3 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 985.1,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/nanelab-mor-silk-pla-filament-1.75mm-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Altın",
+        "Mor",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-mavi-silk-pla-filament-1-75mm-1kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Mavi Silk PLA Filament - 1.75mm - 1Kg",
+      "material": "PLA Silk",
+      "color": "Mavi",
+      "weight_g": 1000,
+      "price_try": 820.92,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/nanelab-mavi-silk-pla-filament-1.75mm-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Mavi"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-pla-silk-rainbow-silk-1000g-1047",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Rainbow Silk PLA Filament - 1.75mm - 1Kg",
+      "material": "PLA Silk",
+      "color": "4 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 1046.67,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/nanelab-rainbow-candy-silk-pla-filament-1.75mm-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-rainbow-macaron-silk-pla-filament-1-75mm-1kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Rainbow Macaron Silk PLA Filament - 1.75mm - 1Kg",
+      "material": "PLA Silk",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 1026.15,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/nanelab-rainbow-macaron-silk-pla-filament-1.75mm-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-pa-1000g-1539",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Nylon PA Filament - 1.75mm - 1Kg",
+      "material": "PA",
+      "color": "2 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 1539.22,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/nanelab-nylon-pa-beyaz-filament-1.75mm-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-burning-titanium-pla-filament-1-75mm-1kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Burning Titanium PLA Filament - 1.75mm - 1Kg",
+      "material": "PLA",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 1423.78,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/nanelab-burning-titanium-pla-filament-1.75mm-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-isiyla-renk-degistiren-pla-filament-mavi-yesil-den-sari-yesil-e-1kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Isıyla Renk Değiştiren PLA Filament - Mavi Yeşil'den Sarı Yeşil'e - 1Kg",
+      "material": "PLA",
+      "color": "Mavi, Yeşil, Sarı",
+      "weight_g": 1000,
+      "price_try": 1539.22,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/nanelab-isiyla-renk-degistiren-pla-filament-mavi-yesilden-sari-yesile-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Mavi",
+        "Sarı",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-karbon-fiber-filament-pla-cf-siyah-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Karbon Fiber Filament PLA-CF - Siyah - 1 Kg",
+      "material": "PLA-CF",
+      "color": "Siyah",
+      "weight_g": 1000,
+      "price_try": 1354.51,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/nanelab-karbon-fiber-filament-pla-cf-siyah-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-nanelab-pla-hyper-1000g-821",
+      "seller_id": "egcteknoloji",
+      "brand": "Nanelab",
+      "name": "Nanelab Hyper PLA Filament - 1.75mm 1Kg",
+      "material": "PLA+",
+      "color": "10 renk (1 stokta)",
+      "weight_g": 1000,
+      "price_try": 820.92,
+      "in_stock": true,
+      "url": "https://www.egcteknoloji.com/nanelab-hyper-pla-turuncu-filament-1.75mm-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kırmızı",
+        "Mavi",
+        "Mor",
+        "Sarı",
+        "Siyah",
+        "Turkuaz",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-elegoo-pla-1000g-690",
+      "seller_id": "egcteknoloji",
+      "brand": "ELEGOO",
+      "name": "ELEGOO PLA Filament 1Kg",
+      "material": "PLA",
+      "color": "3 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 689.57,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/elegoo-gri-pla-filament-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-elegoo-ahsap-pla-filament-wood-1kg",
+      "seller_id": "egcteknoloji",
+      "brand": "ELEGOO",
+      "name": "ELEGOO Ahşap PLA Filament (Wood) - 1Kg",
+      "material": "PLA Wood",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 1108.24,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/elegoo-ahsap-pla-filament-wood-1kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-esun-abs-plus-1000g-985",
+      "seller_id": "egcteknoloji",
+      "brand": "eSUN",
+      "name": "eSUN ABS+ Filament",
+      "material": "ABS",
+      "color": "11 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 985.1,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/esun-abs-filament-acik-yesil",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Gümüş",
+        "Kahverengi",
+        "Kırmızı",
+        "Mavi",
+        "Natürel",
+        "Sarı",
+        "Siyah",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-esun-esilk-pla-filament-gokkusagi-rainbow",
+      "seller_id": "egcteknoloji",
+      "brand": "eSUN",
+      "name": "eSUN eSilk-PLA Filament Gökkuşağı - Rainbow",
+      "material": "PLA",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 1502.28,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/esun-esilk-pla-filament-gokkusagi-rainbow",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-esun-pla-1000g-1478",
+      "seller_id": "egcteknoloji",
+      "brand": "eSUN",
+      "name": "eSUN eSilk-PLA Filament",
+      "material": "PLA",
+      "color": "8 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 1477.65,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/esun-esilk-pla-filament-pembe",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Bakır",
+        "Beyaz",
+        "Kırmızı",
+        "Mavi",
+        "Pembe",
+        "Sarı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-egc-asa-1000g-600",
+      "seller_id": "egcteknoloji",
+      "brand": "EGC",
+      "name": "EGC ASA Filament - 1 Kg - 1.75mm",
+      "material": "ASA",
+      "color": "6 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 600.0,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/egc-teknoloji-kirmizi-asa-filament-1-kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kırmızı",
+        "Mavi",
+        "Sarı",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-esun-pla-hs-plus-1000g-1231",
+      "seller_id": "egcteknoloji",
+      "brand": "eSUN",
+      "name": "eSUN HS PLA (Plus) Filament - 1 Kg - 1.75mm",
+      "material": "PLA",
+      "color": "2 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 1231.38,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/esun-beyaz-hs-pla-plus-filament-1-kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-esun-pla-hs-plus-1000g-1108",
+      "seller_id": "egcteknoloji",
+      "brand": "eSUN",
+      "name": "eSUN HS PLA (Plus) Filament - 1 Kg - 1.75mm",
+      "material": "PLA",
+      "color": "3 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 1108.24,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/esun-kirmizi-hs-pla-plus-filament-1-kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Kırmızı",
+        "Mavi",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-esun-pla-plus-1000g-985",
+      "seller_id": "egcteknoloji",
+      "brand": "eSUN",
+      "name": "eSUN PLA+ (Plus) Filament - 1 Kg - 1.75mm",
+      "material": "PLA",
+      "color": "20 renk (0 stokta)",
+      "weight_g": 1000,
+      "price_try": 985.1,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/esun-pembe-pla-plus-filament-1-kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Altın",
+        "Bej",
+        "Gri",
+        "Gümüş",
+        "Kahverengi",
+        "Kırmızı",
+        "Mavi",
+        "Mor",
+        "Pembe",
+        "Sarı",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-esun-mavi-pla-plus-filament-1-kg-1-75mm",
+      "seller_id": "egcteknoloji",
+      "brand": "eSUN",
+      "name": "eSUN Mavi PLA+ (Plus) Filament - 1 Kg - 1.75mm",
+      "material": "PLA",
+      "color": "Mavi",
+      "weight_g": 1000,
+      "price_try": 806.55,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/esun-mavi-pla-plus-filament-1-kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Mavi"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-esun-beyaz-pla-plus-filament-1-kg-1-75mm",
+      "seller_id": "egcteknoloji",
+      "brand": "eSUN",
+      "name": "eSUN Beyaz PLA+ (Plus) Filament - 1 Kg - 1.75mm",
+      "material": "PLA",
+      "color": "Beyaz",
+      "weight_g": 1000,
+      "price_try": 923.53,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/esun-beyaz-pla-plus-filament-1-kg-1.75mm",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "egcteknoloji-beta-beyaz-pla-high-speed-filament-1-75mm-1-kg",
+      "seller_id": "egcteknoloji",
+      "brand": "BETA",
+      "name": "BETA Beyaz PLA High-Speed Filament - 1.75mm - 1 Kg",
+      "material": "PLA",
+      "color": "Beyaz",
+      "weight_g": 1000,
+      "price_try": 761.91,
+      "in_stock": false,
+      "url": "https://www.egcteknoloji.com/beta-beyaz-pla-high-speed-filament-1.75mm-1-kg",
+      "last_updated": "2026-12-15T12:49:35+03:00",
+      "colors": [
+        "Beyaz"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "robomer-polyture-pla-ht-filament-1-75mm-1kg-beyaz",
+      "seller_id": "robomer",
+      "brand": "POLYTURE",
+      "name": "POLYTURE PLA HT Filament 1.75mm 1KG - Beyaz",
+      "material": "PLA",
+      "color": "Beyaz",
+      "weight_g": 1000,
+      "price_try": 959.98,
+      "in_stock": true,
+      "url": "https://robomer.com/polyture-pla-ht-filament-175mm-1kg",
+      "last_updated": "2026-12-15T12:55:04+03:00",
+      "colors": [
+        "Beyaz"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "robomer-polyture-abs-fr-filament-1-75mm-1kg-beyaz",
+      "seller_id": "robomer",
+      "brand": "POLYTURE",
+      "name": "POLYTURE ABS FR Filament 1.75mm 1KG - Beyaz",
+      "material": "ABS",
+      "color": "Beyaz",
+      "weight_g": 1000,
+      "price_try": 1200.1,
+      "in_stock": false,
+      "url": "https://robomer.com/polyture-abs-fr-filament-175mm-1kg",
+      "last_updated": "2026-12-15T12:55:04+03:00",
+      "colors": [
+        "Beyaz"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "robomer-polyture-abs-filament-1-75mm-1kg-beyaz",
+      "seller_id": "robomer",
+      "brand": "POLYTURE",
+      "name": "POLYTURE ABS Filament 1.75mm 1KG - Beyaz",
+      "material": "ABS",
+      "color": "Beyaz",
+      "weight_g": 1000,
+      "price_try": 636.05,
+      "in_stock": true,
+      "url": "https://robomer.com/polyture-abs-filament-175mm-1kg",
+      "last_updated": "2026-12-15T12:55:04+03:00",
+      "colors": [
+        "Beyaz"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "kayseri3d-sunlu-pla-filament-matte-grey-gri-1000g-625",
+      "seller_id": "kayseri3d",
+      "brand": "Sunlu",
+      "name": "Sunlu PLA Filament Matte Grey (Gri)",
+      "material": "PLA",
+      "color": "Grey, Gri",
+      "weight_g": 1000,
+      "price_try": 625.0,
+      "in_stock": true,
+      "url": "https://kayseri3d.com/sunlu-pla-filament-grey-gri-1",
+      "last_updated": "2026-12-15T12:55:10+03:00",
+      "colors": [
+        "Gri"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "kayseri3d-porima-tpu-flex-98a-filament-sari-1000g-885",
+      "seller_id": "kayseri3d",
+      "brand": "Porima",
+      "name": "Porima TPU Flex 98A Filament Sarı",
+      "material": "TPU",
+      "color": "Sarı",
+      "weight_g": 1000,
+      "price_try": 885.0,
+      "in_stock": true,
+      "url": "https://kayseri3d.com/porima-tpu-flex-98a-filament-sari",
+      "last_updated": "2026-12-15T12:55:10+03:00",
+      "colors": [
+        "Sarı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "kayseri3d-porima-pa-1000g-967",
+      "seller_id": "kayseri3d",
+      "brand": "Porima",
+      "name": "Porima PA Filament",
+      "material": "PA",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 967.0,
+      "in_stock": true,
+      "url": "https://kayseri3d.com/porima-pa-filament-naturel",
+      "last_updated": "2026-12-15T12:55:10+03:00",
+      "colors": [
+        "Natürel",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "kayseri3d-porima-asa-1000g-916",
+      "seller_id": "kayseri3d",
+      "brand": "Porima",
+      "name": "Porima ASA Filament",
+      "material": "ASA",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 916.0,
+      "in_stock": true,
+      "url": "https://kayseri3d.com/porima-asa-filament-gri",
+      "last_updated": "2026-12-15T12:55:10+03:00",
+      "colors": [
+        "Gri",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "kayseri3d-elas-asa-filament-siyah-1000g-700",
+      "seller_id": "kayseri3d",
+      "brand": "Elas",
+      "name": "Elas ASA Filament Siyah",
+      "material": "ASA",
+      "color": "Siyah",
+      "weight_g": 1000,
+      "price_try": 700.0,
+      "in_stock": true,
+      "url": "https://kayseri3d.com/elas-asa-filament-siyah",
+      "last_updated": "2026-12-15T12:55:10+03:00",
+      "colors": [
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "kayseri3d-creality-cr-petg-filament-transparent-blue-seffaf-mavi-1000g-625",
+      "seller_id": "kayseri3d",
+      "brand": "Creality",
+      "name": "Creality Cr-PETG Filament Transparent Blue (Şeffaf Mavi)",
+      "material": "PETG",
+      "color": "Transparent, Blue, Şeffaf, Mavi",
+      "weight_g": 1000,
+      "price_try": 625.0,
+      "in_stock": true,
+      "url": "https://kayseri3d.com/creality-cr-petg-transparent-blue-seffaf-mavi",
+      "last_updated": "2026-12-15T12:55:10+03:00",
+      "colors": [
+        "Mavi",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "kayseri3d-porima-petg-eco-refill-1000g-708",
+      "seller_id": "kayseri3d",
+      "brand": "Porima",
+      "name": "Porima Eco PETG Filament (Makarasız)",
+      "material": "PETG",
+      "color": "3 renk (3 stokta)",
+      "weight_g": 1000,
+      "price_try": 708.0,
+      "in_stock": true,
+      "url": "https://kayseri3d.com/porima-eco-petg-beyaz",
+      "last_updated": "2026-12-15T12:55:10+03:00",
+      "colors": [
+        "Beyaz",
+        "Gümüş",
+        "Siyah"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "kayseri3d-porima-petg-1000g-792",
+      "seller_id": "kayseri3d",
+      "brand": "Porima",
+      "name": "Porima PETG Filament",
+      "material": "PETG",
+      "color": "4 renk (4 stokta)",
+      "weight_g": 1000,
+      "price_try": 792.0,
+      "in_stock": true,
+      "url": "https://kayseri3d.com/porima-petg-transparan-filament-sarap-kirmizisi",
+      "last_updated": "2026-12-15T12:55:10+03:00",
+      "colors": [
+        "Turuncu",
+        "Yeşil",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "kayseri3d-kingroon-petg-basic-1000g-475",
+      "seller_id": "kayseri3d",
+      "brand": "Kingroon",
+      "name": "Kingroon PETG Basic Filament",
+      "material": "PETG",
+      "color": "15 renk (15 stokta)",
+      "weight_g": 1000,
+      "price_try": 475.0,
+      "in_stock": true,
+      "url": "https://kayseri3d.com/kingroon-petg-basic-filament-transparent-green-seffaf-yesil",
+      "last_updated": "2026-12-15T12:55:10+03:00",
+      "colors": [
+        "Gümüş",
+        "Krem",
+        "Kırmızı",
+        "Mavi",
+        "Pembe",
+        "Sarı",
+        "Turuncu",
+        "Yeşil",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "direncnet-tri-d-pla-plus-1000g-699",
+      "seller_id": "direncnet",
+      "brand": "Kırmızı",
+      "name": "PLA Plus Filament 1.75mm 1Kg - Tri-d",
+      "material": "PLA+",
+      "color": "20 renk (16 stokta)",
+      "weight_g": 1000,
+      "price_try": 698.63,
+      "in_stock": true,
+      "url": "https://www.direnc.net/kirmizi-pla-plus-filament-175mm-1kg-tri-d",
+      "last_updated": "2026-12-15T12:56:30+03:00",
+      "colors": [
+        "Bakır",
+        "Beyaz",
+        "Gri",
+        "Gümüş",
+        "Kahverengi",
+        "Krem",
+        "Kırmızı",
+        "Lacivert",
+        "Mavi",
+        "Mermer",
+        "Mor",
+        "Pembe",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil",
+        "Şeffaf"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "direncnet-direncnet-petg-1000g-699",
+      "seller_id": "direncnet",
+      "brand": "Turuncu",
+      "name": "PETG Filament 1.75mm 1Kg",
+      "material": "PETG",
+      "color": "6 renk (5 stokta)",
+      "weight_g": 1000,
+      "price_try": 698.63,
+      "in_stock": true,
+      "url": "https://www.direnc.net/turuncu-petg-filament-175mm-1kg",
+      "last_updated": "2026-12-15T12:56:30+03:00",
+      "colors": [
+        "Beyaz",
+        "Gri",
+        "Kırmızı",
+        "Mavi",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "direncnet-esun-pla-basic-1000g-900",
+      "seller_id": "direncnet",
+      "brand": "eSUN",
+      "name": "eSUN Filament PLA-Basic 1.75mm",
+      "material": "PLA",
+      "color": "8 renk (6 stokta)",
+      "weight_g": 1000,
+      "price_try": 900.45,
+      "in_stock": true,
+      "url": "https://www.direnc.net/filament-175mm-pla-turuncu-esun-20184",
+      "last_updated": "2026-12-15T12:56:30+03:00",
+      "colors": [
+        "Beyaz",
+        "Gümüş",
+        "Kırmızı",
+        "Mavi",
+        "Sarı",
+        "Siyah",
+        "Turuncu",
+        "Yeşil"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "direncnet-pla-1-75mm-gokkusagi-filament-seti-20-renk",
+      "seller_id": "direncnet",
+      "brand": "PLA",
+      "name": "PLA 1.75mm Gökkuşağı Filament Seti - 20 Renk",
+      "material": "PLA",
+      "color": "-",
+      "weight_g": 1000,
+      "price_try": 558.9,
+      "in_stock": false,
+      "url": "https://www.direnc.net/pla-175mm-gokkusagi-filament-seti",
+      "last_updated": "2026-12-15T12:56:30+03:00",
+      "colors": [
+        "Gökkuşağı"
+      ],
+      "admin_rating": 5
+    },
+    {
+      "id": "direncnet-siyah-petg-filament-1-75mm-1kg-tri-d",
+      "seller_id": "direncnet",
+      "brand": "Siyah",
+      "name": "Siyah PETG Filament 1.75mm 1Kg - Tri-d",
+      "material": "PETG",
+      "color": "Siyah",
+      "weight_g": 1000,
+      "price_try": 698.63,
+      "in_stock": false,
+      "url": "https://www.direnc.net/siyah-petg-filament-175mm-1kg-tri-d",
+      "last_updated": "2026-12-15T12:56:30+03:00",
+      "colors": [
+        "Siyah"
+      ],
       "admin_rating": 5
     }
   ]

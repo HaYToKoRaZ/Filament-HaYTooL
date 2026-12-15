@@ -272,6 +272,16 @@
     "address": "Fevziçakmak Mah. 10540. Sk. No:8, Karatay / Konya"
   },
   {
+    "id": "direncnet",
+    "name": "Direnc.net",
+    "short_name": "Direnc.net",
+    "url": "https://www.direnc.net",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "Yukarı Dudullu Mah. Eser Sk. No:7/A, Ümraniye / İstanbul"
+  },
+  {
     "id": "domirobot",
     "name": "DomiRobot",
     "url": "https://www.domirobot.com",
@@ -438,6 +448,16 @@
     "mode": "auto",
     "city": "İstanbul",
     "address": "İnkılap Mah. Hamamlıdere Sk. No:63, Ümraniye / İstanbul"
+  },
+  {
+    "id": "kayseri3d",
+    "name": "Kayseri 3D",
+    "short_name": "Kayseri 3D",
+    "url": "https://kayseri3d.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Kayseri",
+    "address": "Kılıçaslan Mah. Müderris Sk. No:14/A, Melikgazi / Kayseri"
   },
   {
     "id": "makerfabrika",
@@ -633,6 +653,16 @@
     "short_name": "Robolink",
     "city": "Ankara",
     "address": "Ostim OSB Mah. 1193. Cd. No:24, Yenimahalle / Ankara"
+  },
+  {
+    "id": "robomer",
+    "name": "Robomer",
+    "short_name": "Robomer",
+    "url": "https://robomer.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "Halil Rıfat Paşa Mah. Yüzer Havuz Sk. Perpa B Blok Kat:11 No:1827, Şişli / İstanbul"
   },
   {
     "id": "robomil",

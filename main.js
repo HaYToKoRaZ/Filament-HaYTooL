@@ -143,7 +143,11 @@ const I18N = {
     nearestBtn: "En Yakın Filamentçi",
     calcBtn: "Maliyet Hesapla",
     allBrands: "Tüm Markalar",
+    brandSearchPlaceholder: "Marka ara...",
+    brandNoMatch: "Marka bulunamadı",
     allColors: "Tüm Renkler",
+    colorSearchPlaceholder: "Renk ara...",
+    colorNoMatch: "Renk bulunamadı",
     dropsOnly: "Fiyatı düşenler",
     calcTitle: "3D Baskı Maliyet Hesaplayıcı",
     calcDesc: "Gramaj, canlı en ucuz filament fiyatı, elektrik ve fire payına göre gerçek baskı maliyetinizi hesaplayın.",
@@ -299,7 +303,11 @@ const I18N = {
     nearestBtn: "Nearest Store",
     calcBtn: "Cost Calculator",
     allBrands: "All Brands",
+    brandSearchPlaceholder: "Search brand...",
+    brandNoMatch: "No brand found",
     allColors: "All Colors",
+    colorSearchPlaceholder: "Search color...",
+    colorNoMatch: "No color found",
     dropsOnly: "Price Drops",
     calcTitle: "3D Print Cost Calculator",
     calcDesc: "Calculate real print cost using model weight, live cheapest filament price, electricity, and waste factor.",
@@ -359,7 +367,19 @@ const els = {
   sellerSearch: document.getElementById("seller-search-input"),
   sellerOptionsList: document.getElementById("seller-options-list"),
   brandSelect: document.getElementById("brand-select"),
+  brandWrap: document.getElementById("brand-dropdown"),
+  brandBtn: document.getElementById("brand-dropdown-btn"),
+  brandLabel: document.getElementById("brand-dropdown-label"),
+  brandMenu: document.getElementById("brand-dropdown-menu"),
+  brandSearch: document.getElementById("brand-search-input"),
+  brandList: document.getElementById("brand-options-list"),
   colorSelect: document.getElementById("color-select"),
+  colorWrap: document.getElementById("color-dropdown"),
+  colorBtn: document.getElementById("color-dropdown-btn"),
+  colorLabel: document.getElementById("color-dropdown-label"),
+  colorMenu: document.getElementById("color-dropdown-menu"),
+  colorSearch: document.getElementById("color-search-input"),
+  colorList: document.getElementById("color-options-list"),
   sort: document.getElementById("sort-select"),
   inStockOnly: document.getElementById("instock-only"),
   dropsOnly: document.getElementById("drops-only"),
@@ -1032,30 +1052,89 @@ function getItemDropPct(item) {
   return pct >= 2 ? pct : 0;
 }
 
+function updateBrandTrigger() {
+  if (!els.brandLabel) return;
+  els.brandLabel.textContent = state.selectedBrand || t("allBrands");
+}
+
+function setBrandSelection(value) {
+  state.selectedBrand = value;
+  if (els.brandSelect) els.brandSelect.value = value;
+  if (els.brandMenu) els.brandMenu.hidden = true;
+  if (els.brandBtn) els.brandBtn.setAttribute("aria-expanded", "false");
+  if (els.brandSearch) els.brandSearch.value = "";
+  populateBrandSelect();
+  renderTable();
+}
+
 function populateBrandSelect() {
-  if (!els.brandSelect) return;
+  if (!els.brandSelect && !els.brandList) return;
   const counts = {};
-  getBaseItems().forEach((item) => {
+  const baseItems = getBaseItems();
+  baseItems.forEach((item) => {
     const b = getCanonicalBrand(item);
     if (b) counts[b] = (counts[b] || 0) + 1;
   });
   const brands = Object.keys(counts)
     .filter((b) => counts[b] >= 3 || b === state.selectedBrand)
-    .sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "tr"));
+    .sort((a, b) => a.localeCompare(b, "tr"));
 
-  els.brandSelect.textContent = "";
-  const allOpt = document.createElement("option");
-  allOpt.value = "";
-  allOpt.textContent = t("allBrands");
-  els.brandSelect.appendChild(allOpt);
+  if (els.brandSelect) {
+    els.brandSelect.textContent = "";
+    const allOpt = document.createElement("option");
+    allOpt.value = "";
+    allOpt.textContent = t("allBrands");
+    els.brandSelect.appendChild(allOpt);
 
-  brands.forEach((b) => {
-    const opt = document.createElement("option");
-    opt.value = b;
-    opt.textContent = `${b} (${counts[b]})`;
-    els.brandSelect.appendChild(opt);
-  });
-  els.brandSelect.value = state.selectedBrand || "";
+    brands.forEach((b) => {
+      const opt = document.createElement("option");
+      opt.value = b;
+      opt.textContent = `${b} (${counts[b]})`;
+      els.brandSelect.appendChild(opt);
+    });
+    els.brandSelect.value = state.selectedBrand || "";
+  }
+
+  if (els.brandList) {
+    els.brandList.textContent = "";
+    const filterQ = (els.brandSearch ? els.brandSearch.value : "").trim().toLocaleLowerCase("tr-TR");
+    const addRow = (value, label, count) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "seller-option";
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-selected", String((state.selectedBrand || "") === value));
+      btn.dataset.value = value;
+      const left = document.createElement("span");
+      left.className = "seller-option-left";
+      const name = document.createElement("span");
+      name.textContent = label;
+      left.appendChild(name);
+      btn.appendChild(left);
+      if (count !== null) {
+        const cnt = document.createElement("span");
+        cnt.className = "seller-option-count";
+        cnt.textContent = String(count);
+        btn.appendChild(cnt);
+      }
+      btn.addEventListener("click", () => setBrandSelection(value));
+      els.brandList.appendChild(btn);
+    };
+
+    if (!filterQ) {
+      addRow("", t("allBrands"), baseItems.length);
+    }
+    const visibleBrands = brands.filter((b) => !filterQ || b.toLocaleLowerCase("tr-TR").includes(filterQ));
+    if (visibleBrands.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "seller-empty";
+      empty.textContent = t("brandNoMatch");
+      els.brandList.appendChild(empty);
+    } else {
+      visibleBrands.forEach((b) => addRow(b, b, counts[b]));
+    }
+  }
+  updateBrandTrigger();
 }
 
 const COLOR_CANON_RULES = [
@@ -1099,6 +1178,126 @@ function getItemColors(item) {
   return found;
 }
 
+const COLOR_SWATCH = {
+  Siyah: "#15171c",
+  Beyaz: "#ffffff",
+  Kırmızı: "#e53935",
+  Lacivert: "#1a2a6c",
+  Turkuaz: "#1cc5c5",
+  Mavi: "#1e88e5",
+  Mint: "#8be3b5",
+  Yeşil: "#43a047",
+  Sarı: "#fdd835",
+  Turuncu: "#fb8c00",
+  Lila: "#c9a8ee",
+  Mor: "#8e24aa",
+  Pembe: "#ec407a",
+  Bordo: "#7b1b2e",
+  Gümüş: "linear-gradient(135deg, #f2f2f2, #9a9a9a 55%, #e6e6e6)",
+  Gri: "#9e9e9e",
+  Kahverengi: "#6d4c41",
+  Altın: "linear-gradient(135deg, #f6e27a, #c79a1b 55%, #f1d36b)",
+  Bakır: "linear-gradient(135deg, #e8a073, #b4591f 60%, #e39a66)",
+  Bronz: "linear-gradient(135deg, #d9a55f, #8c5a1e 60%, #cf9a52)",
+  Bej: "#e6d3ae",
+  Krem: "#fff1cf",
+  Şeffaf: "repeating-conic-gradient(#c9ced6 0% 25%, #ffffff 0% 50%) 50% / 8px 8px",
+  Natürel: "#e9dfc6",
+  Gökkuşağı: "conic-gradient(#e53935, #fb8c00, #fdd835, #43a047, #1e88e5, #8e24aa, #e53935)",
+  Mermer: "linear-gradient(135deg, #ffffff 0%, #b9bec7 35%, #f4f4f4 60%, #8d939e 100%)",
+  __OTHER__: "conic-gradient(#7e57c2, #26a69a, #ffa726, #ec407a, #7e57c2)",
+  __ALL__: "conic-gradient(#e53935, #fdd835, #43a047, #1e88e5, #8e24aa, #e53935)",
+};
+
+function makeColorSwatch(key) {
+  const sw = document.createElement("span");
+  sw.className = "color-swatch";
+  sw.setAttribute("aria-hidden", "true");
+  sw.style.background = COLOR_SWATCH[key] || "#9e9e9e";
+  return sw;
+}
+
+function updateColorTrigger() {
+  if (!els.colorLabel) return;
+  const v = state.selectedColor || "";
+  const key = v === "" ? "__ALL__" : v;
+  const text = v === "" ? t("allColors") : v === "__OTHER__" ? (state.lang === "en" ? "Other" : "Diğer") : v;
+  els.colorLabel.textContent = "";
+  els.colorLabel.appendChild(makeColorSwatch(key));
+  const span = document.createElement("span");
+  span.textContent = text;
+  els.colorLabel.appendChild(span);
+}
+
+function setColorSelection(value) {
+  state.selectedColor = value;
+  if (els.colorSelect) els.colorSelect.value = value;
+  if (els.colorMenu) els.colorMenu.hidden = true;
+  if (els.colorBtn) els.colorBtn.setAttribute("aria-expanded", "false");
+  if (els.colorSearch) els.colorSearch.value = "";
+  populateColorSelect();
+  renderTable();
+}
+
+function populateColorMenuSelection() {
+  if (!els.colorList) return;
+  els.colorList.querySelectorAll(".seller-option").forEach((b) => {
+    b.setAttribute("aria-selected", String(b.dataset.value === (state.selectedColor || "")));
+  });
+}
+
+function buildColorMenu(mainColors, counts, otherCount) {
+  if (!els.colorList) return;
+  els.colorList.textContent = "";
+  const filterQ = (els.colorSearch ? els.colorSearch.value : "").trim().toLocaleLowerCase("tr-TR");
+  const addRow = (value, key, label, count) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "seller-option";
+    btn.setAttribute("role", "option");
+    btn.dataset.value = value;
+    const left = document.createElement("span");
+    left.className = "seller-option-left";
+    left.appendChild(makeColorSwatch(key));
+    const name = document.createElement("span");
+    name.textContent = label;
+    left.appendChild(name);
+    btn.appendChild(left);
+    if (count !== null) {
+      const cnt = document.createElement("span");
+      cnt.className = "seller-option-count";
+      cnt.textContent = String(count);
+      btn.appendChild(cnt);
+    }
+    btn.addEventListener("click", () => setColorSelection(value));
+    els.colorList.appendChild(btn);
+  };
+  let shown = 0;
+  if (!filterQ) {
+    addRow("", "__ALL__", t("allColors"), null);
+    shown += 1;
+  }
+  mainColors.forEach((c) => {
+    if (!filterQ || c.toLocaleLowerCase("tr-TR").includes(filterQ)) {
+      addRow(c, c, c, counts[c]);
+      shown += 1;
+    }
+  });
+  const otherLabel = state.lang === "en" ? "Other" : "Diğer";
+  if (otherCount > 0 && (!filterQ || otherLabel.toLocaleLowerCase("tr-TR").includes(filterQ))) {
+    addRow("__OTHER__", "__OTHER__", otherLabel, otherCount);
+    shown += 1;
+  }
+  if (shown === 0) {
+    const empty = document.createElement("div");
+    empty.className = "seller-empty";
+    empty.textContent = t("colorNoMatch");
+    els.colorList.appendChild(empty);
+  }
+  populateColorMenuSelection();
+  updateColorTrigger();
+}
+
 function populateColorSelect() {
   if (!els.colorSelect) return;
   const counts = {};
@@ -1120,7 +1319,7 @@ function populateColorSelect() {
       otherCount += counts[c];
     }
   });
-  mainColors.sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "tr"));
+  mainColors.sort((a, b) => a.localeCompare(b, "tr"));
 
   els.colorSelect.textContent = "";
   const allOpt = document.createElement("option");
@@ -1142,6 +1341,7 @@ function populateColorSelect() {
     els.colorSelect.appendChild(oOpt);
   }
   els.colorSelect.value = state.selectedColor || "";
+  buildColorMenu(mainColors, counts, otherCount);
 }
 
 function renderTable() {
@@ -1622,14 +1822,80 @@ function bindEvents() {
   if (els.brandSelect) {
     els.brandSelect.addEventListener("change", () => {
       state.selectedBrand = els.brandSelect.value;
+      updateBrandTrigger();
       renderTable();
     });
   }
 
-  if (els.colorSelect) {
-    els.colorSelect.addEventListener("change", () => {
-      state.selectedColor = els.colorSelect.value;
-      renderTable();
+  if (els.brandBtn && els.brandMenu) {
+    els.brandBtn.addEventListener("click", () => {
+      const willOpen = els.brandMenu.hidden;
+      els.brandMenu.hidden = !willOpen;
+      els.brandBtn.setAttribute("aria-expanded", String(willOpen));
+      if (willOpen && els.brandSearch) {
+        els.brandSearch.value = "";
+        populateBrandSelect();
+        requestAnimationFrame(() => els.brandSearch.focus());
+      }
+    });
+    if (els.brandSearch) {
+      els.brandSearch.addEventListener("input", populateBrandSelect);
+      els.brandSearch.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const firstOpt = (els.brandList || els.brandMenu).querySelector(".seller-option");
+          if (firstOpt) firstOpt.click();
+        }
+      });
+    }
+    document.addEventListener("click", (e) => {
+      if (!els.brandMenu.hidden && els.brandWrap && !els.brandWrap.contains(e.target)) {
+        els.brandMenu.hidden = true;
+        els.brandBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !els.brandMenu.hidden) {
+        els.brandMenu.hidden = true;
+        els.brandBtn.setAttribute("aria-expanded", "false");
+        els.brandBtn.focus();
+      }
+    });
+  }
+
+  if (els.colorBtn && els.colorMenu) {
+    els.colorBtn.addEventListener("click", () => {
+      const willOpen = els.colorMenu.hidden;
+      els.colorMenu.hidden = !willOpen;
+      els.colorBtn.setAttribute("aria-expanded", String(willOpen));
+      if (willOpen && els.colorSearch) {
+        els.colorSearch.value = "";
+        populateColorSelect();
+        requestAnimationFrame(() => els.colorSearch.focus());
+      }
+    });
+    if (els.colorSearch) {
+      els.colorSearch.addEventListener("input", populateColorSelect);
+      els.colorSearch.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const firstOpt = (els.colorList || els.colorMenu).querySelector(".seller-option");
+          if (firstOpt) firstOpt.click();
+        }
+      });
+    }
+    document.addEventListener("click", (e) => {
+      if (!els.colorMenu.hidden && els.colorWrap && !els.colorWrap.contains(e.target)) {
+        els.colorMenu.hidden = true;
+        els.colorBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !els.colorMenu.hidden) {
+        els.colorMenu.hidden = true;
+        els.colorBtn.setAttribute("aria-expanded", "false");
+        els.colorBtn.focus();
+      }
     });
   }
 
@@ -1686,6 +1952,9 @@ function bindEvents() {
     state.sortKey = "price_per_kg";
     state.sortDir = "asc";
     els.search.value = "";
+    if (els.sellerSearch) els.sellerSearch.value = "";
+    if (els.brandSearch) els.brandSearch.value = "";
+    if (els.colorSearch) els.colorSearch.value = "";
     els.sort.value = "price_per_kg_asc";
     els.inStockOnly.checked = true;
     if (els.dropsOnly) els.dropsOnly.checked = false;

@@ -478,13 +478,51 @@
           </div>
         </div>
 
-        <select id="brand-select" aria-label="Marka Filtresi">
-          <option value="" data-i18n="allBrands">Tüm Markalar</option>
-        </select>
+        <div class="seller-dropdown brand-dropdown" id="brand-dropdown">
+          <select id="brand-select" aria-label="Marka Filtresi" hidden>
+            <option value="" data-i18n="allBrands">Tüm Markalar</option>
+          </select>
+          <button type="button" class="seller-dropdown-trigger" id="brand-dropdown-btn" aria-haspopup="listbox" aria-expanded="false" title="Marka Filtresi">
+            <span class="seller-trigger-content" id="brand-dropdown-label" data-i18n="allBrands">Tüm Markalar</span>
+            <span class="dropdown-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="seller-dropdown-menu" id="brand-dropdown-menu" role="listbox" hidden>
+            <div class="seller-search-wrap">
+              <input
+                type="search"
+                id="brand-search-input"
+                class="seller-search-input"
+                data-i18n-placeholder="brandSearchPlaceholder"
+                placeholder="Marka ara..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="seller-options-list" id="brand-options-list"></div>
+          </div>
+        </div>
 
-        <select id="color-select" aria-label="Renk Filtresi">
-          <option value="" data-i18n="allColors">Tüm Renkler</option>
-        </select>
+        <div class="seller-dropdown color-dropdown" id="color-dropdown">
+          <select id="color-select" aria-label="Renk Filtresi" hidden>
+            <option value="" data-i18n="allColors">Tüm Renkler</option>
+          </select>
+          <button type="button" class="seller-dropdown-trigger" id="color-dropdown-btn" aria-haspopup="listbox" aria-expanded="false" title="Renk Filtresi">
+            <span class="seller-trigger-content" id="color-dropdown-label"></span>
+            <span class="dropdown-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="seller-dropdown-menu" id="color-dropdown-menu" role="listbox" hidden>
+            <div class="seller-search-wrap">
+              <input
+                type="search"
+                id="color-search-input"
+                class="seller-search-input"
+                data-i18n-placeholder="colorSearchPlaceholder"
+                placeholder="Renk ara..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="seller-options-list" id="color-options-list"></div>
+          </div>
+        </div>
 
         <select id="sort-select" aria-label="Sıralama">
           <option value="price_per_kg_asc" data-i18n="sortKgAsc">TL/kg (En Ucuz)</option>
