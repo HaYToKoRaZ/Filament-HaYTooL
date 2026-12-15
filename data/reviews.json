@@ -1,0 +1,21 @@
+{
+  "updated_at": "2026-12-15T17:42:00+03:00",
+  "reviews": [
+    {
+      "id": "ornek-sablon",
+      "brand": "Porima",
+      "material": "PLA",
+      "series_match": "",
+      "rating": 9.0,
+      "printer": "Bambu Lab A1",
+      "nozzle_temp": "210°C",
+      "bed_temp": "60°C",
+      "winding": "Kusursuz",
+      "stringing": "Yok",
+      "adhesion": "Çok İyi",
+      "summary": "Şablon kayıt — active: true yapıldığında ilgili satırlarda Test Edildi rozeti görünür.",
+      "tested_at": "2026-12-15",
+      "active": false
+    }
+  ]
+}

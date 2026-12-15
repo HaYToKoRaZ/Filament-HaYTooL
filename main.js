@@ -4,9 +4,9 @@ const CONTACT_EMAIL = "korazhayto@gmail.com";
 
 const I18N = {
   tr: {
-    pageTitle: "3D Filament Fiyatları TL/kg Karşılaştırma | Filament HaYTooL",
+    pageTitle: "3D Filament Fiyatları & Bağımsız Baskı Testleri (TL/kg) | FilamentTest",
     skipToContent: "İçeriğe geç",
-    brandTag: "TL/kg Karşılaştırma",
+    brandTag: "TL/kg Fiyat & Test",
     suggestBtn: "Bildir & Öner",
     suggestTitle: "Geri Bildirim, Hata & Öneri",
     suggestDesc:
@@ -149,6 +149,9 @@ const I18N = {
     colorSearchPlaceholder: "Renk ara...",
     colorNoMatch: "Renk bulunamadı",
     dropsOnly: "Fiyatı düşenler",
+    testedOnly: "✓ Test edilenler",
+    testVerifiedPill: "✓ Bağımsız Baskı Testi",
+    testBadgeLabel: "✓ Test Edildi",
     calcTitle: "3D Baskı Maliyet Hesaplayıcı",
     calcDesc: "Gramaj, canlı en ucuz filament fiyatı, elektrik ve fire payına göre gerçek baskı maliyetinizi hesaplayın.",
     calcKgPrice: "Filament (TL / kg)",
@@ -164,9 +167,9 @@ const I18N = {
     calcOutSale: "Önerilen Satış",
   },
   en: {
-    pageTitle: "Turkey 3D Filament Prices (TRY/kg) | Filament HaYTooL",
+    pageTitle: "Turkey 3D Filament Prices & Print Tests (TRY/kg) | FilamentTest",
     skipToContent: "Skip to content",
-    brandTag: "TRY/kg Comparison",
+    brandTag: "TRY/kg Price & Test",
     suggestBtn: "Feedback & Report",
     suggestTitle: "Feedback, Bug Report & Suggestions",
     suggestDesc:
@@ -309,6 +312,9 @@ const I18N = {
     colorSearchPlaceholder: "Search color...",
     colorNoMatch: "No color found",
     dropsOnly: "Price Drops",
+    testedOnly: "✓ Tested only",
+    testVerifiedPill: "✓ Independent Print Test",
+    testBadgeLabel: "✓ Tested",
     calcTitle: "3D Print Cost Calculator",
     calcDesc: "Calculate real print cost using model weight, live cheapest filament price, electricity, and waste factor.",
     calcKgPrice: "Filament (TRY / kg)",
@@ -341,6 +347,7 @@ const state = {
   urlReady: false,
   fbTopic: "bug",
   historyData: null,
+  reviews: [],
   historyMat: "ALL",
   historyShowMax: false,
   showUpdatedTime: false,
@@ -387,7 +394,15 @@ const els = {
   colorList: document.getElementById("color-options-list"),
   sort: document.getElementById("sort-select"),
   inStockOnly: document.getElementById("instock-only"),
+  testedOnly: document.getElementById("tested-only"),
   dropsOnly: document.getElementById("drops-only"),
+  reviewModal: document.getElementById("review-modal"),
+  reviewClose: document.getElementById("review-close"),
+  reviewTitle: document.getElementById("review-modal-title"),
+  reviewSub: document.getElementById("review-modal-sub"),
+  reviewSpecs: document.getElementById("review-specs"),
+  reviewSummary: document.getElementById("review-summary"),
+  reviewFoot: document.getElementById("review-foot"),
   includeTransition: document.getElementById("include-transition"),
   calcBtn: document.getElementById("calc-btn"),
   calcModal: document.getElementById("calc-modal"),
@@ -1005,7 +1020,61 @@ function createEmptyRow(message) {
   return tr;
 }
 
+function getItemReview(item) {
+  if (!state.reviews || state.reviews.length === 0) return null;
+  const itemBrand = getCanonicalBrand(item).toLowerCase();
+  const itemMat = String(item.material || "").toLowerCase();
+  const itemName = String(item.name || "").toLowerCase();
+  for (const rev of state.reviews) {
+    if (!rev || rev.active === false) continue;
+    if (rev.brand && itemBrand !== String(rev.brand).toLowerCase()) continue;
+    if (rev.material && itemMat !== String(rev.material).toLowerCase()) continue;
+    if (rev.series_match && !itemName.includes(String(rev.series_match).toLowerCase())) continue;
+    return rev;
+  }
+  return null;
+}
+
+function openReviewModal(item, rev) {
+  if (!els.reviewModal || !rev) return;
+  if (els.reviewTitle) els.reviewTitle.textContent = `${rev.brand || getCanonicalBrand(item)} ${rev.material || item.material || ""}`.trim();
+  if (els.reviewSub) els.reviewSub.textContent = cleanDisplayName(item.name, item.seller_id);
+  if (els.reviewSpecs) {
+    els.reviewSpecs.textContent = "";
+    const pairs = [
+      [state.lang === "en" ? "Test Score" : "Test Puanı", `${rev.rating}/10`],
+      [state.lang === "en" ? "Test Printer" : "Test Yazıcısı", rev.printer || "—"],
+      [state.lang === "en" ? "Nozzle / Bed" : "Nozul / Tabla", `${rev.nozzle_temp || "—"} / ${rev.bed_temp || "—"}`],
+      [state.lang === "en" ? "Winding / Stringing" : "Sarım / İpliklenme", `${rev.winding || "—"} / ${rev.stringing || "—"}`],
+    ];
+    pairs.forEach(([lbl, val]) => {
+      const box = document.createElement("div");
+      box.className = "review-spec-box";
+      const l = document.createElement("span");
+      l.className = "review-spec-lbl";
+      l.textContent = lbl;
+      const v = document.createElement("strong");
+      v.className = "review-spec-val";
+      v.textContent = val;
+      box.append(l, v);
+      els.reviewSpecs.appendChild(box);
+    });
+  }
+  if (els.reviewSummary) els.reviewSummary.textContent = rev.summary || "";
+  if (els.reviewFoot) {
+    els.reviewFoot.textContent = rev.tested_at
+      ? `${state.lang === "en" ? "Tested on" : "Test tarihi"}: ${formatDate(rev.tested_at, false)}`
+      : "";
+  }
+  els.reviewModal.hidden = false;
+  if (els.reviewClose) els.reviewClose.focus();
+}
+
 function getRatingValue(item) {
+  const rev = getItemReview(item);
+  if (rev && Number.isFinite(Number(rev.rating))) {
+    return Math.min(10, Math.max(0, Number(rev.rating)));
+  }
   if (item.admin_rating === null || item.admin_rating === undefined || item.admin_rating === "") {
     return null;
   }
@@ -1389,6 +1458,7 @@ function renderTable() {
       }
     }
     if (onlyInStock && !item.in_stock) return false;
+    if (els.testedOnly && els.testedOnly.checked && !getItemReview(item)) return false;
     if (onlyDrops && getItemDropPct(item) < 2) return false;
     if (query) {
       const sellerName = state.sellersById[item.seller_id]?.name || "";
@@ -1604,6 +1674,19 @@ function appendNextRows(chunkSize) {
       rWrap.appendChild(starsOuter);
       rWrap.appendChild(rNum);
       tdRating.appendChild(rWrap);
+      const rev = getItemReview(item);
+      if (rev) {
+        const tBtn = document.createElement("button");
+        tBtn.type = "button";
+        tBtn.className = "test-verified-badge";
+        tBtn.textContent = t("testBadgeLabel");
+        tBtn.title = rev.summary || t("testVerifiedPill");
+        tBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openReviewModal(item, rev);
+        });
+        tdRating.appendChild(tBtn);
+      }
     } else {
       const emptyR = document.createElement("span");
       emptyR.className = "rating-empty";
@@ -1677,6 +1760,10 @@ function readFiltersFromUrl() {
     const color = params.get("color");
     if (color) state.selectedColor = color;
 
+    if (params.get("tested") === "1" && els.testedOnly) {
+      els.testedOnly.checked = true;
+    }
+
     if (params.get("drops") === "1" && els.dropsOnly) {
       els.dropsOnly.checked = true;
     }
@@ -1712,6 +1799,7 @@ function syncUrlParams() {
     if (state.selectedSeller) params.set("seller", state.selectedSeller);
     if (state.selectedBrand) params.set("brand", state.selectedBrand);
     if (state.selectedColor) params.set("color", state.selectedColor);
+    if (els.testedOnly && els.testedOnly.checked) params.set("tested", "1");
     if (els.dropsOnly && els.dropsOnly.checked) params.set("drops", "1");
     if (state.sortKey !== "price_per_kg") params.set("sort", state.sortKey);
     if (state.sortDir !== "asc") params.set("dir", state.sortDir);
@@ -1946,6 +2034,16 @@ function bindEvents() {
     });
   }
 
+  if (els.testedOnly) {
+    els.testedOnly.addEventListener("change", renderTable);
+  }
+  if (els.reviewModal) {
+    const closeRev = () => { els.reviewModal.hidden = true; };
+    if (els.reviewClose) els.reviewClose.addEventListener("click", closeRev);
+    els.reviewModal.addEventListener("click", (e) => { if (e.target === els.reviewModal) closeRev(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !els.reviewModal.hidden) closeRev(); });
+  }
+
   if (els.dropsOnly) {
     els.dropsOnly.addEventListener("change", renderTable);
   }
@@ -2004,6 +2102,7 @@ function bindEvents() {
     if (els.colorSearch) els.colorSearch.value = "";
     els.sort.value = "price_per_kg_asc";
     els.inStockOnly.checked = true;
+    if (els.testedOnly) els.testedOnly.checked = false;
     if (els.dropsOnly) els.dropsOnly.checked = false;
     els.includeTransition.checked = false;
     populateSellerSelect();
@@ -2412,9 +2511,10 @@ async function init() {
   applyLanguage(state.lang);
 
   try {
-    const [sellersRes, pricesRes] = await Promise.all([
+    const [sellersRes, pricesRes, reviewsRes] = await Promise.all([
       fetch("data/sellers.json", { cache: "no-store" }),
       fetch("data/prices.json", { cache: "no-store" }),
+      fetch("data/reviews.json", { cache: "no-store" }).catch(() => null),
     ]);
 
     if (!sellersRes.ok || !pricesRes.ok) {
@@ -2423,6 +2523,10 @@ async function init() {
 
     const sellers = await sellersRes.json();
     const prices = await pricesRes.json();
+    if (reviewsRes && reviewsRes.ok) {
+      const revDoc = await reviewsRes.json().catch(() => null);
+      state.reviews = revDoc && Array.isArray(revDoc.reviews) ? revDoc.reviews : [];
+    }
 
     sellers.forEach((s) => {
       state.sellersById[s.id] = s;
