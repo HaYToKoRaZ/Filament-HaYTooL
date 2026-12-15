@@ -2,23 +2,28 @@
 
 > Türkiye'deki 80+ 3D yazıcı filament satıcısının (PLA, PLA+, PETG, ABS, ASA, TPU, PA, CF, PEEK) güncel fiyatlarını TL/kg birim maliyetiyle karşılaştıran ve bağımsız baskı testleri sunan ücretsiz, reklamsız web uygulaması.
 
-## Canlı Bağlantılar
-- Ana Uygulama: https://filamenttest.pages.dev/
-- En Yakın Filamentçi Haritası (23 Şehir / 80 Mağaza): https://filamenttest.pages.dev/harita
-- Test Edilen Filamentler: https://filamenttest.pages.dev/?tested=1
-- En Ucuz PLA Fiyatları: https://filamenttest.pages.dev/?mat=PLA
-- En Ucuz PETG Fiyatları: https://filamenttest.pages.dev/?mat=PETG
-- Fiyatı Düşen Filamentler: https://filamenttest.pages.dev/?drops=1
-- Site Haritası: https://filamenttest.pages.dev/sitemap.xml
-- Alternatif Ayna (GitHub Pages): https://haytokoraz.github.io/Filament-HaYTooL/
+## Canlı Sayfalar & Filtreler
+- [FilamentTest Ana Uygulama](https://filamenttest.pages.dev/): 80+ Türkiye 3D filament satıcısında canlı TL/kg fiyat karşılaştırma tablosu.
+- [En Yakın Filamentçi Haritası](https://filamenttest.pages.dev/harita): 23 şehirdeki 80 doğrulanmış 3D filament satıcısının interaktif Türkiye haritası.
+- [Test Edilen Filamentler](https://filamenttest.pages.dev/?tested=1): Gerçek 3D yazıcılarda basılarak puanlanan bağımsız filament test sonuçları.
+- [En Ucuz PLA Fiyatları](https://filamenttest.pages.dev/?mat=PLA): Türkiye'deki en ucuz PLA filamentlerin canlı TL/kg sıralaması.
+- [En Ucuz PETG Fiyatları](https://filamenttest.pages.dev/?mat=PETG): Türkiye'deki en ucuz PETG filamentlerin canlı TL/kg sıralaması.
+- [Fiyatı Düşen Filamentler](https://filamenttest.pages.dev/?drops=1): Son günlerde fiyatı düşen indirimli 3D yazıcı filamentleri.
+- [Site Haritası (XML)](https://filamenttest.pages.dev/sitemap.xml): Tüm dizinlenebilir sayfaların XML site haritası.
+- [Alternatif Ayna (GitHub Pages)](https://haytokoraz.github.io/Filament-HaYTooL/): Yedek yayın adresi.
+
+## Açık Veri Dosyaları
+- [Satıcı Listesi (JSON)](https://filamenttest.pages.dev/data/sellers.json): 80 aktif Türkiye 3D filament satıcısının şehir ve platform meta verileri.
+- [Güncel Fiyatlar (JSON)](https://filamenttest.pages.dev/data/prices.json): 3.890+ filament serisinin günlük güncellenen TL ve TL/kg birim fiyatları.
+- [Bağımsız Test Puanları (JSON)](https://filamenttest.pages.dev/data/reviews.json): Test edilen filamentlerin baskı puanları, sıcaklık profilleri ve tabla yapışma/büzüşme notları.
 
 ## Özellikler
-- 80 doğrulanmış Türkiye 3D filament satıcısından 3.880+ filament serisi.
+- 80 doğrulanmış Türkiye 3D filament satıcısından 3.890+ filament serisi.
 - Tüm ürünler ağırlığa göre otomatik **TL/kg** birim fiyatına dönüştürülür (`(fiyat / gram) * 1000`).
-- Bağımsız baskı testleri (`✓ Test Edildi` rozeti, test yazıcısı, nozul/tabla sıcaklığı ve gerçek baskı notu).
+- Bağımsız baskı testleri (renk kodlu `★` test puanı, test yazıcısı, nozul/tabla sıcaklığı, tabla yapışması ve büzüşme/warping notları).
 - Malzeme, satıcı, marka, renk (canlı renk kutucuklu), fiyat düşüşü ve stok filtresi + 3D baskı maliyet hesaplayıcı.
 - Sıfır takip, sıfır çerez analitiği, Türkçe / İngilizce dil ve Koyu / Açık tema desteği.
 
-## İletişim & Geri Bildirim
-- E-posta: korazhayto@gmail.com
-- Hata / Satıcı Bildirimi: https://github.com/HaYToKoRaZ/Filament-HaYTooL/issues/new
+## Optional
+- [Hata / Satıcı Bildirimi (GitHub Issues)](https://github.com/HaYToKoRaZ/Filament-HaYTooL/issues/new): Yeni satıcı önerisi, fiyat düzeltmesi veya hata bildirimi.
+- [İletişim (E-posta)](mailto:korazhayto@gmail.com): Doğrudan geliştirici iletişimi.

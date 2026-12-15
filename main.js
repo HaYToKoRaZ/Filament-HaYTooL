@@ -4,7 +4,7 @@ const CONTACT_EMAIL = "korazhayto@gmail.com";
 
 const I18N = {
   tr: {
-    pageTitle: "3D Filament Fiyatları & Bağımsız Baskı Testleri (TL/kg) | FilamentTest",
+    pageTitle: "3D Filament Fiyatları & Testleri (TL/kg) | FilamentTest",
     skipToContent: "İçeriğe geç",
     brandTag: "TL/kg Fiyat & Test",
     suggestBtn: "Bildir & Öner",
@@ -167,7 +167,7 @@ const I18N = {
     calcOutSale: "Önerilen Satış",
   },
   en: {
-    pageTitle: "Turkey 3D Filament Prices & Print Tests (TRY/kg) | FilamentTest",
+    pageTitle: "Turkey 3D Filament Prices & Tests (TRY/kg) | FilamentTest",
     skipToContent: "Skip to content",
     brandTag: "TRY/kg Price & Test",
     suggestBtn: "Feedback & Report",
@@ -482,6 +482,11 @@ const CUSTOM_FAVICON_URLS = {
     "data:image/svg+xml," +
     encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0ea5e9"/><text x="16" y="22.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="19" fill="#ffffff">R</text></svg>'
+    ),
+  "solvix.com.tr":
+    "data:image/svg+xml," +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#6366f1"/><text x="16" y="22.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="19" fill="#ffffff">S</text></svg>'
     ),
 };
 

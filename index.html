@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Filament Fiyatları &amp; Bağımsız Baskı Testleri (TL/kg) | FilamentTest</title>
+  <title>3D Filament Fiyatları &amp; Testleri (TL/kg) | FilamentTest</title>
   <meta
     name="description"
-    content="80+ Türkiye 3D yazıcı satıcısında PLA, PLA+, PETG, ABS, ASA ve TPU filament fiyatlarını TL/kg birim fiyatıyla karşılaştırın ve bağımsız baskı testlerini inceleyin."
+    content="80+ Türkiye 3D satıcısında PLA, PETG, ABS, ASA ve TPU filament fiyatlarını TL/kg birim maliyetiyle karşılaştırın, bağımsız baskı testlerini görün."
   />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="HaYTo" />
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://filamenttest.pages.dev/" />
-  <meta property="og:title" content="3D Filament Fiyatları &amp; Bağımsız Testler (TL/kg) | FilamentTest" />
+  <meta property="og:title" content="3D Filament Fiyatları &amp; Testleri (TL/kg) | FilamentTest" />
   <meta
     property="og:description"
     content="80+ Türkiye 3D yazıcı satıcısında PLA, PETG, ABS ve TPU fiyatlarını TL/kg bazında anlık karşılaştırın ve bağımsız test sonuçlarını görün."
@@ -34,7 +34,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="FilamentTest — Türkiye 3D Filament Fiyat Karşılaştırma &amp; Bağımsız Baskı Testleri" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="3D Filament Fiyatları &amp; Bağımsız Testler (TL/kg) | FilamentTest" />
+  <meta name="twitter:title" content="3D Filament Fiyatları &amp; Testleri (TL/kg) | FilamentTest" />
   <meta
     name="twitter:description"
     content="80+ Türkiye 3D yazıcı satıcısında PLA, PETG, ABS, ASA ve TPU fiyatlarını TL/kg bazında anlık karşılaştırın."
@@ -47,23 +47,23 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
-  <!-- Typography: Space Grotesk + Plus Jakarta Sans (Non-blocking load) -->
+  <!-- Typography: Space Grotesk + Plus Jakarta Sans (Zero-CLS optional display) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     rel="preload"
     as="style"
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=optional"
   />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=optional"
     rel="stylesheet"
     media="print"
     onload="this.media='all'"
   />
   <noscript>
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=optional"
       rel="stylesheet"
     />
   </noscript>
@@ -80,20 +80,9 @@
     })();
   </script>
 
-  <link rel="preload" href="style.min.css" as="style" />
+  <link rel="stylesheet" href="style.min.css" />
   <link rel="preload" href="data/sellers.json" as="fetch" crossorigin />
   <link rel="preload" href="data/prices.json" as="fetch" crossorigin />
-  <style>
-    :root{--bg:#0d1117;--surface:#161b22;--surface-elevated:#1f2630;--text:#e6edf3;--muted:#9ba7b4;--border:#2d3643;--accent:#38bdf8}
-    [data-theme="light"]{--bg:#f4f7fb;--surface:#fff;--surface-elevated:#eef3f8;--text:#0f172a;--muted:#475569;--border:#d8e1ec;--accent:#0284c7}
-    *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;min-height:100vh}
-    .container{width:min(100% - 28px,1180px);margin:0 auto}.topbar{background:var(--surface);border-bottom:1px solid var(--border);min-height:60px}
-    .kpi-grid{display:grid;grid-template-columns:1.55fr repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-    .kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
-    .tool-rail{display:none}
-  </style>
-  <link rel="stylesheet" href="style.min.css" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="style.min.css" /></noscript>
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -102,8 +91,9 @@
       "@graph": [
         {
           "@type": "WebApplication",
-          "name": "FilamentTest",
-          "alternateName": "Filament HaYTooL",
+          "name": "3D Filament Fiyatları & Testleri (TL/kg) | FilamentTest",
+          "headline": "Türkiye 3D Filament Fiyatları & Bağımsız Testler",
+          "alternateName": ["FilamentTest", "Filament HaYTooL"],
           "url": "https://filamenttest.pages.dev/",
           "applicationCategory": "ShoppingApplication",
           "operatingSystem": "Web",
@@ -123,7 +113,7 @@
         },
         {
           "@type": "ItemList",
-          "name": "Hızlı Filament Kategorileri",
+          "name": "Türkiye 3D Filament Fiyatları — Hızlı Kategoriler",
           "itemListElement": [
             {
               "@type": "SiteNavigationElement",
@@ -663,6 +653,13 @@
             ABS ve UV dayanımlı ASA, yüksek sıcaklık ve dış mekan dayanımı gerektiren otomotiv veya teknik parçalarda (kapalı kabinle) tercih edilir. TPU ise 89A–98A sertlik değerleriyle esnek conta, kılıf ve darbe emici parçalar üretmek için kullanılır.
           </p>
         </article>
+
+        <article class="guide-card">
+          <h3>Bağımsız Baskı Testleri &amp; Kriterler</h3>
+          <p>
+            FilamentTest üzerindeki puanlı makaralar gerçek 3D yazıcılarda (Bambu Lab, Creality vb.) standart kalibrasyon ve fonksiyonel parçalarla test edilir. Her değerlendirmede çap tutarlılığı, yüzey pürüzsüzlüğü, ipliklenme (stringing), tabla yapışması ve PETG/ABS/ASA filamentlerde tablada büzüşme (warping) davranışı ayrı ayrı kaydedilerek 10 üzerinden şeffaf bir test puanına dönüştürülür.
+          </p>
+        </article>
       </div>
 
       <details class="mat-matrix-details" id="mat-matrix-details">
@@ -703,6 +700,12 @@
           <summary data-i18n="faq3Q">Bir ürünün geçmişte en ucuz ne kadar olduğunu nasıl görebilirim?</summary>
           <p data-i18n="faq3A">
             Tablodaki herhangi bir ürün satırının üzerine fare ile geldiğinizde (mobilde TL/kg fiyatına dokunduğunuzda) o ürüne özel şimdiye kadarki en ucuz ve en pahalı fiyat kartı açılır. Üstteki Fiyat Geçmişi panelinden ise malzeme bazlı genel piyasa ortalamasını izleyebilirsiniz.
+          </p>
+        </details>
+        <details class="faq-item">
+          <summary>Bağımsız test puanı nedir ve nasıl incelenir?</summary>
+          <p>
+            Tablodaki Test Puanı sütununda yeşil (8.0–10), sarı (6.0–7.9) veya kırmızı (0–5.9) yıldızlı rozet bulunan filamentler bizzat basılarak değerlendirilmiş ürünlerdir. Herhangi bir test puanına tıkladığınızda test yazıcısı, önerilen nozul ve tabla sıcaklığı, tabla yapışması, tablada büzüşme (warping) durumu ve kısa baskı notunu içeren detaylı Baskı Test Kartı açılır.
           </p>
         </details>
       </div>
