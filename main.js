@@ -462,9 +462,12 @@ function safeUrl(raw) {
   return "#";
 }
 
+const NO_FAVICON_HOSTS = new Set(["refilfilament.com", "www.refilfilament.com"]);
+
 function getFaviconUrl(sellerUrl) {
   try {
     const parsed = new URL(String(sellerUrl || ""));
+    if (NO_FAVICON_HOSTS.has(parsed.hostname.toLowerCase())) return "";
     if (parsed.protocol === "https:" || parsed.protocol === "http:") {
       return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(parsed.hostname)}&sz=32`;
     }
@@ -744,31 +747,6 @@ function applyLanguage(lang) {
   state.lang = lang === "en" ? "en" : "tr";
   document.documentElement.lang = state.lang;
   document.title = t("pageTitle");
-
-  if (els.kpiUpdated) {
-    const updCard = els.kpiUpdated.closest(".kpi-card");
-    if (updCard) {
-      updCard.addEventListener("click", () => {
-        state.showUpdatedTime = !state.showUpdatedTime;
-        els.kpiUpdated.textContent = formatDate(state.updatedAt, state.showUpdatedTime);
-      });
-    }
-  }
-
-  if (els.kpiPlaBtn) {
-    els.kpiPlaBtn.addEventListener("click", () => {
-      state.selectedMaterial = state.selectedMaterial === "PLA" ? "" : "PLA";
-      renderMaterialPills();
-      renderTable();
-    });
-  }
-  if (els.kpiPetgBtn) {
-    els.kpiPetgBtn.addEventListener("click", () => {
-      state.selectedMaterial = state.selectedMaterial === "PETG" ? "" : "PETG";
-      renderMaterialPills();
-      renderTable();
-    });
-  }
 
   els.langButtons.forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.lang));

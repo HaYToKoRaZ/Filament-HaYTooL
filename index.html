@@ -80,10 +80,20 @@
     })();
   </script>
 
-  <link rel="preload" href="style.css" as="style" />
+  <link rel="preload" href="style.min.css" as="style" />
   <link rel="preload" href="data/sellers.json" as="fetch" crossorigin />
   <link rel="preload" href="data/prices.json" as="fetch" crossorigin />
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root{--bg:#0d1117;--surface:#161b22;--surface-elevated:#1f2630;--text:#e6edf3;--muted:#9ba7b4;--border:#2d3643;--accent:#38bdf8}
+    [data-theme="light"]{--bg:#f4f7fb;--surface:#fff;--surface-elevated:#eef3f8;--text:#0f172a;--muted:#475569;--border:#d8e1ec;--accent:#0284c7}
+    *{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",system-ui,sans-serif;min-height:100vh}
+    .container{width:min(100% - 28px,1180px);margin:0 auto}.topbar{background:var(--surface);border-bottom:1px solid var(--border);min-height:60px}
+    .kpi-grid{display:grid;grid-template-columns:1.55fr repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+    .kpi-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+    .tool-rail{display:none}
+  </style>
+  <link rel="stylesheet" href="style.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="style.min.css" /></noscript>
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
@@ -150,27 +160,6 @@
               "url": "https://filamentara.pages.dev/?mat=ABS"
             }
           ]
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Filament TL/kg birim fiyatı nasıl hesaplanır?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Her makaranın satış fiyatı gram cinsinden ağırlığına bölünüp 1000 ile çarpılır ((fiyat / ağırlık_gram) * 1000). Böylece 500g, 750g, 1kg ve 3kg filamentler adil biçimde karşılaştırılır."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Renk geçişli ve outlet filamentler neden ayrı filtreleniyor?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Üretim geçişi, defolu veya outlet makaralar standart tek renk filamentlerden daha ucuz olduğu için varsayılan listede gizlenir; tek tıkla 'Renk Geçiş / Outlet dahil' seçeneğiyle açılabilir."
-              }
-            }
-          ]
         }
       ]
     }
@@ -183,7 +172,7 @@
     <div class="container topbar-inner">
       <a class="brand" href="./" title="Filament HaYTooL Ana Sayfa" aria-label="Filament HaYTooL">
         <span class="brand-mark" aria-hidden="true">
-          <img class="brand-logo-img" src="logo-icon.webp" alt="" width="34" height="34" decoding="async" />
+          <img class="brand-logo-img" src="logo-icon.webp" alt="Filament HaYTooL Logo" width="34" height="34" decoding="async" />
         </span>
         <div>
           <span class="brand-name">Filament HaYTooL</span>
@@ -204,7 +193,7 @@
           class="portal-nav-btn"
           href="https://haytokoraz.github.io/"
           target="_blank"
-          rel="noopener noreferrer"
+          rel="nofollow noopener noreferrer"
           title="HaYTooL PoRTaL"
         >HaYTooL PoRTaL ↗</a>
 
@@ -279,7 +268,7 @@
     <aside class="tool-rail rail-left" id="rail-left" aria-label="3D Araçlar ve Yazıcılar">
       <button type="button" class="rail-close" data-close-rail="rail-left" aria-label="Kapat">×</button>
       <div class="hw-stack">
-        <a class="tool-card" href="https://haytokoraz.github.io/golge-lambasi/" target="_blank" rel="noopener noreferrer" title="Gölge Lambası — 3B Gölge Lambası Tasarım Stüdyosu">
+        <a class="tool-card" href="https://haytokoraz.github.io/golge-lambasi/" target="_blank" rel="nofollow noopener noreferrer" title="Gölge Lambası — 3B Gölge Lambası Tasarım Stüdyosu">
           <div class="tool-art" aria-hidden="true">
             <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
               <rect width="64" height="64" rx="14" fill="var(--surface-elevated)" />
@@ -340,7 +329,7 @@
     <aside class="tool-rail rail-right" id="rail-right" aria-label="3D Araçlar ve Yazıcılar">
       <button type="button" class="rail-close" data-close-rail="rail-right" aria-label="Kapat">×</button>
       <div class="hw-stack">
-        <a class="tool-card" href="https://haytokoraz.github.io/CalibRing-HaYTooL/" target="_blank" rel="noopener noreferrer" title="CalibRing HaYTooL — 3D Yazıcı Kalibrasyon Stüdyosu">
+        <a class="tool-card" href="https://haytokoraz.github.io/CalibRing-HaYTooL/" target="_blank" rel="nofollow noopener noreferrer" title="CalibRing HaYTooL — 3D Yazıcı Kalibrasyon Stüdyosu">
           <div class="tool-art" aria-hidden="true">
             <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
               <rect width="64" height="64" rx="14" fill="var(--surface-elevated)" />
@@ -673,7 +662,21 @@
       <details class="mat-matrix-details" id="mat-matrix-details">
         <summary data-i18n="matMatrixTitle">Filament Teknik Özellikleri Karşılaştırma Tablosu (PLA / PLA+ / PETG / ABS / ASA / PC-ABS / TPU)</summary>
         <div class="mat-matrix-wrap">
-          <table class="mat-matrix-table" id="mat-matrix-table" aria-label="Filament Teknik Özellikleri"></table>
+          <table class="mat-matrix-table" id="mat-matrix-table" aria-label="Filament Teknik Özellikleri">
+            <thead>
+              <tr>
+                <th scope="col">Özellik</th>
+                <th scope="col">PLA</th>
+                <th scope="col">PLA+</th>
+                <th scope="col">PETG</th>
+                <th scope="col">ABS</th>
+                <th scope="col">ASA</th>
+                <th scope="col">PC/ABS</th>
+                <th scope="col">TPU</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
         </div>
       </details>
 
@@ -705,13 +708,13 @@
           <h2 id="eco-heading" data-i18n="ecoTitle">HaYTooL Ekosistemi</h2>
           <p class="eco-sub" data-i18n="ecoSub">Ücretsiz ve gizlilik odaklı diğer araçlarım ve projelerim</p>
         </div>
-        <a class="eco-portal-link" href="https://haytokoraz.github.io/" target="_blank" rel="noopener noreferrer" title="HaYTooL PoRTaL Ana Sayfası" data-i18n="ecoPortalBtn">
+        <a class="eco-portal-link" href="https://haytokoraz.github.io/" target="_blank" rel="nofollow noopener noreferrer" title="HaYTooL PoRTaL Ana Sayfası" data-i18n="ecoPortalBtn">
           HaYTooL PoRTaL ↗
         </a>
       </div>
 
       <div class="eco-grid">
-        <a class="eco-card" href="https://haytokoraz.github.io/" target="_blank" rel="noopener noreferrer" title="HaYTooL PoRTaL — Tüm Araçlar ve Projeler">
+        <a class="eco-card" href="https://haytokoraz.github.io/" target="_blank" rel="nofollow noopener noreferrer" title="HaYTooL PoRTaL — Tüm Araçlar ve Projeler">
           <div class="eco-card-top">
             <span class="eco-badge" data-i18n="ecoBadgeSite">Web Sitesi</span>
             <span class="eco-arrow" aria-hidden="true">↗</span>
@@ -877,6 +880,6 @@
     </svg>
   </button>
 
-  <script src="main.js" defer></script>
+  <script src="main.min.js" defer></script>
 </body>
 </html>
