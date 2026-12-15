@@ -1643,47 +1643,25 @@ function appendNextRows(chunkSize) {
     }
     tr.appendChild(tdKg);
 
-    // 7. Admin Rating (0-10 stars)
+    // 7. Test Rating (compact clickable score pill)
     const tdRating = document.createElement("td");
     tdRating.className = "num-col tabular";
     tdRating.setAttribute("data-label", t("colRating"));
+    const rev = getItemReview(item);
     const ratingVal = getRatingValue(item);
-    if (ratingVal !== null) {
-      const rWrap = document.createElement("span");
-      rWrap.className = "rating-wrap";
-      rWrap.title = `${ratingVal} / 10`;
-
-      const starsOuter = document.createElement("span");
-      starsOuter.className = "stars-outer";
-      starsOuter.setAttribute("aria-hidden", "true");
-
-      const starsInner = document.createElement("span");
-      starsInner.className = "stars-inner";
-      starsInner.style.width = `${Math.round(ratingVal * 10)}%`;
-      starsOuter.appendChild(starsInner);
-
-      const rNum = document.createElement("span");
-      rNum.className = "rating-num";
-      rNum.textContent = `${Number.isInteger(ratingVal) ? ratingVal : ratingVal.toFixed(1)}/10`;
-
-      rWrap.appendChild(starsOuter);
-      rWrap.appendChild(rNum);
-      tdRating.appendChild(rWrap);
-      const rev = getItemReview(item);
-      if (rev) {
-        const tBtn = document.createElement("button");
-        tBtn.type = "button";
-        const rScore = Number(rev.rating) || 0;
-        const tone = rScore < 5 ? " test-badge-low" : rScore < 7.5 ? " test-badge-mid" : "";
-        tBtn.className = `test-verified-badge${tone}`;
-        tBtn.textContent = t("testBadgeLabel");
-        tBtn.title = rev.summary || t("testVerifiedPill");
-        tBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openReviewModal(item, rev);
-        });
-        tdRating.appendChild(tBtn);
-      }
+    if (ratingVal !== null && rev) {
+      const tBtn = document.createElement("button");
+      tBtn.type = "button";
+      const tone = ratingVal < 5 ? " test-badge-low" : ratingVal < 7.5 ? " test-badge-mid" : "";
+      tBtn.className = `test-verified-badge${tone}`;
+      const scoreText = Number.isInteger(ratingVal) ? `${ratingVal}.0` : ratingVal.toFixed(1);
+      tBtn.textContent = `★ ${scoreText}`;
+      tBtn.title = `${t("testBadgeLabel")} (${scoreText}/10) — ${rev.summary || ""}`;
+      tBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openReviewModal(item, rev);
+      });
+      tdRating.appendChild(tBtn);
     } else {
       const emptyR = document.createElement("span");
       emptyR.className = "rating-empty";

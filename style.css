@@ -3011,16 +3011,18 @@ a.seller-link:hover {
 .test-verified-badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  margin-top: 3px;
-  padding: 2px 7px;
+  justify-content: center;
+  gap: 3px;
+  margin: 0;
+  padding: 3px 8px;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--ok) 55%, transparent);
   background: color-mix(in srgb, var(--ok) 15%, transparent);
   color: var(--ok);
   font-family: inherit;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
   white-space: nowrap;
   transition: transform 0.12s ease, background-color 0.15s ease;
