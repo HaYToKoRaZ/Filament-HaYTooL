@@ -143,6 +143,7 @@ const I18N = {
     nearestBtn: "En Yakın Filamentçi",
     calcBtn: "Maliyet Hesapla",
     allBrands: "Tüm Markalar",
+    allColors: "Tüm Renkler",
     dropsOnly: "Fiyatı düşenler",
     calcTitle: "3D Baskı Maliyet Hesaplayıcı",
     calcDesc: "Gramaj, canlı en ucuz filament fiyatı, elektrik ve fire payına göre gerçek baskı maliyetinizi hesaplayın.",
@@ -298,6 +299,7 @@ const I18N = {
     nearestBtn: "Nearest Store",
     calcBtn: "Cost Calculator",
     allBrands: "All Brands",
+    allColors: "All Colors",
     dropsOnly: "Price Drops",
     calcTitle: "3D Print Cost Calculator",
     calcDesc: "Calculate real print cost using model weight, live cheapest filament price, electricity, and waste factor.",
@@ -325,6 +327,7 @@ const state = {
   selectedMaterial: "",
   selectedSeller: "",
   selectedBrand: "",
+  selectedColor: "",
   sortKey: "price_per_kg",
   sortDir: "asc",
   urlReady: false,
@@ -356,6 +359,7 @@ const els = {
   sellerSearch: document.getElementById("seller-search-input"),
   sellerOptionsList: document.getElementById("seller-options-list"),
   brandSelect: document.getElementById("brand-select"),
+  colorSelect: document.getElementById("color-select"),
   sort: document.getElementById("sort-select"),
   inStockOnly: document.getElementById("instock-only"),
   dropsOnly: document.getElementById("drops-only"),
@@ -753,6 +757,7 @@ function applyLanguage(lang) {
 
   populateSellerSelect();
   populateBrandSelect();
+  populateColorSelect();
   renderMaterialPills();
   renderKpis();
   renderHistoryPanel();
@@ -1053,11 +1058,98 @@ function populateBrandSelect() {
   els.brandSelect.value = state.selectedBrand || "";
 }
 
+const COLOR_CANON_RULES = [
+  [/\bsiyah\b|\bblack\b|\bantrasit\b|\bcharcoal\b/i, "Siyah"],
+  [/\bbeyaz\b|\bwhite\b|\bfildi[şs]i\b|\bivory\b|\bkemik\b/i, "Beyaz"],
+  [/\bk[ıi]rm[ıi]z[ıi]\b|\bred\b|\bcrimson\b/i, "Kırmızı"],
+  [/\blacivert\b|\bnavy\b/i, "Lacivert"],
+  [/\bturkuaz\b|\bturquoise\b|\bcyan\b|\baqua\b|\bteal\b/i, "Turkuaz"],
+  [/\bmavi\b|\bblue\b/i, "Mavi"],
+  [/\bmint\b|\bnane\b/i, "Mint"],
+  [/\bye[şs]il\b|\bgreen\b|\bzeytin\b|\bolive\b|\bhaki\b|\bkhaki\b|\bemerald\b/i, "Yeşil"],
+  [/\bsar[ıi]\b|\byellow\b|\blimon\b|\blemon\b/i, "Sarı"],
+  [/\bturuncu\b|\borange\b|\b[şs]eftali\b|\bpeach\b|\bmercan\b|\bcoral\b|\bsomon\b/i, "Turuncu"],
+  [/\blila\b|\blilac\b|\blavanta\b|\blavender\b/i, "Lila"],
+  [/\bmor\b|\bpurple\b|\bviolet\b|\bmagenta\b|\beflatun\b/i, "Mor"],
+  [/\bpembe\b|\bpink\b|\bfu[şs]ya\b|\bfuchsia\b|\brose\b/i, "Pembe"],
+  [/\bbordo\b|\bburgundy\b|\bvi[şs]ne\b|\bmaroon\b/i, "Bordo"],
+  [/\bg[üu]m[üu][şs]\b|\bsilver\b/i, "Gümüş"],
+  [/\bgri\b|\bgr[ae]y\b|\bash\b|\bslate\b/i, "Gri"],
+  [/\bkahverengi\b|\bkahve\b|\bbrown\b|\b[çc]ikolata\b|\bterracotta\b|\bkiremit\b/i, "Kahverengi"],
+  [/\balt[ıi]n\b|\bgold\b/i, "Altın"],
+  [/\bbak[ıi]r\b|\bcopper\b/i, "Bakır"],
+  [/\bbronz\b|\bbronze\b/i, "Bronz"],
+  [/\bbej\b|\bbeige\b|\bkum\b|\bsand\b|\bkraft\b/i, "Bej"],
+  [/\bkrem\b|\bcream\b|\bskin\b/i, "Krem"],
+  [/\b[şs]effaf\b|\btransparan\b|\btransparent\b|\bclear\b|\btranslucent\b|\bcrystal\b/i, "Şeffaf"],
+  [/\bnat[üu]rel\b|\bnatural\b/i, "Natürel"],
+  [/\bg[öo]kku[şs]a[ğg][ıi]\b|\brainbow\b|\bmulticolor\b/i, "Gökkuşağı"],
+  [/\bmermer\b|\bmarble\b/i, "Mermer"],
+];
+
+let singletonColorSet = new Set();
+
+function getItemColors(item) {
+  if (Array.isArray(item.colors) && item.colors.length > 0) return item.colors;
+  const txt = `${item.name || ""} ${item.color || ""}`;
+  const found = [];
+  for (const [re, label] of COLOR_CANON_RULES) {
+    if (re.test(txt) && !found.includes(label)) found.push(label);
+  }
+  return found;
+}
+
+function populateColorSelect() {
+  if (!els.colorSelect) return;
+  const counts = {};
+  getBaseItems().forEach((item) => {
+    getItemColors(item).forEach((c) => {
+      counts[c] = (counts[c] || 0) + 1;
+    });
+  });
+
+  // 2+ items -> own color category; 1 item -> grouped into "Diğer"
+  const mainColors = [];
+  singletonColorSet = new Set();
+  let otherCount = 0;
+  Object.keys(counts).forEach((c) => {
+    if (counts[c] >= 2) {
+      mainColors.push(c);
+    } else {
+      singletonColorSet.add(c);
+      otherCount += counts[c];
+    }
+  });
+  mainColors.sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "tr"));
+
+  els.colorSelect.textContent = "";
+  const allOpt = document.createElement("option");
+  allOpt.value = "";
+  allOpt.textContent = t("allColors");
+  els.colorSelect.appendChild(allOpt);
+
+  mainColors.forEach((c) => {
+    const opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = `${c} (${counts[c]})`;
+    els.colorSelect.appendChild(opt);
+  });
+
+  if (otherCount > 0) {
+    const oOpt = document.createElement("option");
+    oOpt.value = "__OTHER__";
+    oOpt.textContent = `${state.lang === "en" ? "Other" : "Diğer"} (${otherCount})`;
+    els.colorSelect.appendChild(oOpt);
+  }
+  els.colorSelect.value = state.selectedColor || "";
+}
+
 function renderTable() {
   const query = els.search.value.trim().toLowerCase();
   const material = state.selectedMaterial;
   const sellerId = state.selectedSeller;
   const brandSel = state.selectedBrand;
+  const colorSel = state.selectedColor;
   const onlyInStock = els.inStockOnly.checked;
   const onlyDrops = Boolean(els.dropsOnly && els.dropsOnly.checked);
 
@@ -1066,6 +1158,14 @@ function renderTable() {
     if (material && item.material !== material) return false;
     if (sellerId && item.seller_id !== sellerId) return false;
     if (brandSel && getCanonicalBrand(item) !== brandSel) return false;
+    if (colorSel) {
+      const cols = getItemColors(item);
+      if (colorSel === "__OTHER__") {
+        if (!cols.some((c) => singletonColorSet.has(c))) return false;
+      } else if (!cols.includes(colorSel)) {
+        return false;
+      }
+    }
     if (onlyInStock && !item.in_stock) return false;
     if (onlyDrops && getItemDropPct(item) < 2) return false;
     if (query) {
@@ -1352,6 +1452,9 @@ function readFiltersFromUrl() {
     const brand = params.get("brand");
     if (brand) state.selectedBrand = brand;
 
+    const color = params.get("color");
+    if (color) state.selectedColor = color;
+
     if (params.get("drops") === "1" && els.dropsOnly) {
       els.dropsOnly.checked = true;
     }
@@ -1386,6 +1489,7 @@ function syncUrlParams() {
     if (state.selectedMaterial) params.set("mat", state.selectedMaterial);
     if (state.selectedSeller) params.set("seller", state.selectedSeller);
     if (state.selectedBrand) params.set("brand", state.selectedBrand);
+    if (state.selectedColor) params.set("color", state.selectedColor);
     if (els.dropsOnly && els.dropsOnly.checked) params.set("drops", "1");
     if (state.sortKey !== "price_per_kg") params.set("sort", state.sortKey);
     if (state.sortDir !== "asc") params.set("dir", state.sortDir);
@@ -1522,12 +1626,20 @@ function bindEvents() {
     });
   }
 
+  if (els.colorSelect) {
+    els.colorSelect.addEventListener("change", () => {
+      state.selectedColor = els.colorSelect.value;
+      renderTable();
+    });
+  }
+
   if (els.dropsOnly) {
     els.dropsOnly.addEventListener("change", renderTable);
   }
 
   els.includeTransition.addEventListener("change", () => {
     populateBrandSelect();
+    populateColorSelect();
     renderMaterialPills();
     renderKpis();
     renderTable();
@@ -1570,6 +1682,7 @@ function bindEvents() {
     state.selectedMaterial = "";
     state.selectedSeller = "";
     state.selectedBrand = "";
+    state.selectedColor = "";
     state.sortKey = "price_per_kg";
     state.sortDir = "asc";
     els.search.value = "";
@@ -1579,6 +1692,7 @@ function bindEvents() {
     els.includeTransition.checked = false;
     populateSellerSelect();
     populateBrandSelect();
+    populateColorSelect();
     renderMaterialPills();
     renderKpis();
     renderTable();
@@ -2005,6 +2119,8 @@ async function init() {
     readFiltersFromUrl();
     state.urlReady = true;
     populateSellerSelect();
+    populateBrandSelect();
+    populateColorSelect();
     renderMaterialPills();
     renderKpis();
     renderTable();
@@ -2017,6 +2133,9 @@ async function init() {
           if (hist) {
             state.historyData = hist;
             renderHistoryPanel();
+            if (els.dropsOnly && els.dropsOnly.checked) {
+              renderTable();
+            }
           }
         })
         .catch(() => {});

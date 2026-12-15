@@ -1,5 +1,15 @@
 [
   {
+    "id": "3boyutshop",
+    "name": "3 Boyut Endüstriyel",
+    "short_name": "3B Shop",
+    "url": "https://www.3boyutshop.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "Cumhuriyet Mah. D100 Karayolu Cad. No:374 Dükkan:96, Büyükçekmece / İstanbul"
+  },
+  {
     "id": "3boyutmarket",
     "name": "3 Boyut Market",
     "short_name": "3B Market",
@@ -8,6 +18,16 @@
     "mode": "auto",
     "city": "İstanbul",
     "address": "Koza Mah. 1644. Sk. No:11, Bahçeşehir, Esenyurt / İstanbul"
+  },
+  {
+    "id": "3datlas",
+    "name": "3D Atlas",
+    "short_name": "3D Atlas",
+    "url": "https://www.atlas3boyut.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Bursa",
+    "address": "Görükle Mah. Boyabat Cad. Erguvan Sk. No:5/A, Nilüfer / Bursa"
   },
   {
     "id": "3dgrande",
@@ -70,6 +90,26 @@
     "short_name": "3D Tekno M.",
     "city": "Denizli",
     "address": "Kale Mah. 352. Sk. No:11/A, Pamukkale / Denizli"
+  },
+  {
+    "id": "3dteknobiz",
+    "name": "3D Teknobiz",
+    "short_name": "3D Teknobiz",
+    "url": "https://3dteknobiz.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "İstanbul (Online Mağaza — 3dteknobiz.com)"
+  },
+  {
+    "id": "3dultra",
+    "name": "3D Ultra",
+    "short_name": "3D Ultra",
+    "url": "https://3dultra.com.tr",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "Esentepe Mah. Kopdağ Sk. No:8, Kartal / İstanbul"
   },
   {
     "id": "3dyaziciantalya",
@@ -152,6 +192,16 @@
     "address": "Sırasöğütler, Muhsin Yazıcıoğlu Cd. No:46 A, 41700 Darıca / Kocaeli"
   },
   {
+    "id": "argerobo",
+    "name": "ArgeRobo",
+    "short_name": "ArgeRobo",
+    "url": "https://argerobo.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Isparta",
+    "address": "Çünür Mah. 102. Cad. No:252, Merkez / Isparta"
+  },
+  {
     "id": "artyteknoloji",
     "name": "Arty Teknoloji",
     "short_name": "Arty Tekno",
@@ -189,6 +239,16 @@
     "mode": "auto",
     "city": "Bursa",
     "address": "Ertuğrul Mah. Göçmen Sk. No:5B, Adil Tükü Apt. B Blok, Nilüfer / Bursa"
+  },
+  {
+    "id": "bisiparisver",
+    "name": "bisiparisver",
+    "short_name": "bisiparisver",
+    "url": "https://www.bisiparisver.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Balıkesir",
+    "address": "Bostancı Mah. Gönen OSB 2 Nolu Cad. No:10, Gönen / Balıkesir"
   },
   {
     "id": "bizimhangar",
@@ -272,6 +332,16 @@
     "address": "Dolunay Mah. Bayındır Sk. No:3/A, Fatsa / Ordu"
   },
   {
+    "id": "filamentvakti",
+    "name": "Filament Vakti",
+    "short_name": "F. Vakti",
+    "url": "https://www.filamentvakti.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Eskişehir",
+    "address": "Zafer Mah. Akkuş Sk. No:8/2, Tepebaşı / Eskişehir"
+  },
+  {
     "id": "filamenteria",
     "name": "Filamenteria",
     "short_name": "Filamenteria",
@@ -350,6 +420,16 @@
     "address": "PTT Mah. Nergiz Cad. No:114/A, Yüreğir / Adana"
   },
   {
+    "id": "ileri3d",
+    "name": "İleri 3D",
+    "short_name": "İleri 3D",
+    "url": "https://www.ileri3d.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "Osmanağa Mah. General Asım Gündüz Cad. Ünertan İş Merkezi, Kadıköy / İstanbul"
+  },
+  {
     "id": "istanbulfilament",
     "name": "İstanbul Filament",
     "short_name": "İst. Filament",
@@ -368,6 +448,16 @@
     "mode": "auto",
     "city": "Ankara",
     "address": "Bahçekapı Mah. 2543. Sk. No:18/A, Etimesgut / Ankara"
+  },
+  {
+    "id": "makerpazar",
+    "name": "MakerPazar",
+    "short_name": "MakerPazar",
+    "url": "https://makerpazar.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "Cevizli Mah. Tınaztepe Sk. No:12/A, Maltepe / İstanbul"
   },
   {
     "id": "makerslab3d",
@@ -420,6 +510,16 @@
     "address": "Cumhuriye Mah. Cengiz Topel Cad. No:76/A, Tepebaşı / Eskişehir"
   },
   {
+    "id": "polyture3d",
+    "name": "Polyture",
+    "short_name": "Polyture",
+    "url": "https://polyture3d.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İzmir",
+    "address": "Osmangazi Mah. 590/3 Sk. No:2, Bayraklı / İzmir"
+  },
+  {
     "id": "porima",
     "name": "Porima 3D",
     "url": "https://www.porima3d.com",
@@ -429,6 +529,16 @@
     "short_name": "Porima",
     "city": "Yalova",
     "address": "Taşköprü Merkez Mah. Sanayi 3. Sk. No:22/1, Çiftlikköy / Yalova"
+  },
+  {
+    "id": "primac",
+    "name": "Primac",
+    "short_name": "Primac",
+    "url": "https://www.primac.com.tr",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Sakarya",
+    "address": "İstiklal Mah. Kirişhane Cad. Kemal Yener İş Merkezi No:15, Serdivan / Sakarya"
   },
   {
     "id": "print3d",
@@ -450,6 +560,16 @@
     "short_name": "Pusula",
     "city": "Kocaeli",
     "address": "Dumlupınar Mah. Ulus Cd. No:59A, Kartepe / Kocaeli"
+  },
+  {
+    "id": "refilfilament",
+    "name": "Refil Filament",
+    "short_name": "Refil",
+    "url": "https://refilfilament.com",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "İkitelli OSB Bedrettin Dalan Blv. Dersan B Blok Trios Sanayi No:149/3, Başakşehir / İstanbul"
   },
   {
     "id": "revofilament",
@@ -515,6 +635,16 @@
     "address": "Ostim OSB Mah. 1193. Cd. No:24, Yenimahalle / Ankara"
   },
   {
+    "id": "robomil",
+    "name": "Robomil",
+    "short_name": "Robomil",
+    "url": "https://www.robomil.com.tr",
+    "enabled": true,
+    "mode": "auto",
+    "city": "Kütahya",
+    "address": "Servi Mah. Kara Ahmet Sk. Gültaş İş Hanı No:14/B, Merkez / Kütahya"
+  },
+  {
     "id": "roboshop",
     "name": "Roboshop",
     "short_name": "Roboshop",
@@ -544,6 +674,16 @@
     "notes": "T-Soft HTML (/3d-filament)",
     "city": "İstanbul",
     "address": "İkitelli Organize Sanayi Atatürk Blv. No:108/8, Başakşehir / İstanbul"
+  },
+  {
+    "id": "robotizmo",
+    "name": "Robotizmo",
+    "short_name": "Robotizmo",
+    "url": "https://www.robotizmo.net",
+    "enabled": true,
+    "mode": "auto",
+    "city": "İstanbul",
+    "address": "Arapcami Mah. Tersane Cad. Selanik Pasajı No:5/B, Karaköy, Beyoğlu / İstanbul"
   },
   {
     "id": "samm",
