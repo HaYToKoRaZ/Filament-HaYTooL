@@ -15,7 +15,8 @@
       "adhesion": "Mükemmel",
       "summary": "Üst düzey sarım kalitesi, yüksek baskı hızlarında bile pürüzsüz yüzey ve neredeyse sıfır ipliklenme. Çok başarılı.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Yok"
     },
     {
       "id": "creality-all",
@@ -31,7 +32,8 @@
       "adhesion": "Çok İyi",
       "summary": "Çap tutarlılığı ve akışı çok başarılı; yüksek hızda bile temiz ve güvenilir baskı sonuçları veriyor.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Yok"
     },
     {
       "id": "porima-pla",
@@ -47,7 +49,8 @@
       "adhesion": "Çok İyi",
       "summary": "Sorunsuz baskı, temiz yüzey ve istikrarlı katman yapışmasıyla yerli PLA tarafında çok başarılı.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Yok"
     },
     {
       "id": "porima-pla-plus",
@@ -63,7 +66,8 @@
       "adhesion": "Çok İyi",
       "summary": "Yüksek akış ve darbe dayanımıyla hızlı baskılarda dahi çok temiz sonuç veriyor.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Yok"
     },
     {
       "id": "porima-petg",
@@ -79,7 +83,8 @@
       "adhesion": "Çok İyi",
       "summary": "Dengeli akış, parlak temiz yüzey ve mekanik parçalarda güvenilir katman tutunması.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Yok"
     },
     {
       "id": "porima-abs",
@@ -95,7 +100,8 @@
       "adhesion": "İyi",
       "summary": "Kapalı kabinde stabil baskı, güçlü katman yapışması ve temiz yüzey kalitesi.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Az (Kapalı kabinde sorunsuz)"
     },
     {
       "id": "porima-tpu",
@@ -111,7 +117,8 @@
       "adhesion": "Orta",
       "summary": "Esnek baskı testinde ipliklenme ve besleme tutarsızlığı yaşandı; TPU serisi beklentinin altında kaldı.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Yok"
     },
     {
       "id": "filamix-petg",
@@ -127,7 +134,8 @@
       "adhesion": "İyi",
       "summary": "Fena değil — fiyat/performans açısından iş görüyor, günlük fonksiyonel baskılarda yeterli.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Çok Az"
     },
     {
       "id": "uzaras3d-all",
@@ -143,7 +151,8 @@
       "adhesion": "Zayıf",
       "summary": "Fiyatı çok ucuz olsa da baskı tutarlılığı, sarım ve yüzey kalitesi zayıf; kritik baskılar için önerilmez.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Orta-Yüksek"
     },
     {
       "id": "polymaker-all",
@@ -159,7 +168,8 @@
       "adhesion": "Mükemmel",
       "summary": "Üst segment ithal filament; üstün çap hassasiyeti, kusursuz sarım ve yüksek mühendislik performansı.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Yok"
     },
     {
       "id": "panchroma-all",
@@ -175,7 +185,8 @@
       "adhesion": "Çok İyi",
       "summary": "Polymaker üretimi üst segment renk ve doku serisi; mat/efekt yüzey kalitesi ve akışı çok başarılı.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Yok"
     },
     {
       "id": "basf-all",
@@ -191,7 +202,8 @@
       "adhesion": "Mükemmel",
       "summary": "Alman endüstriyel sınıf ithal filament (Ultrafuse); zorlu teknik parçalarda üst düzey dayanım ve tutarlılık.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Çok Az"
     },
     {
       "id": "ultimaker-all",
@@ -207,7 +219,8 @@
       "adhesion": "Mükemmel",
       "summary": "Endüstriyel standartta premium ithal filament; profesyonel prototipleme ve mühendislik baskılarında zirve kalite.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Yok"
     },
     {
       "id": "raise3d-all",
@@ -223,7 +236,8 @@
       "adhesion": "Çok İyi",
       "summary": "Yüksek fiyatlı endüstriyel ithal seri; özellikle karbon fiber ve teknik polimerlerde üstün katman tutunması.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Çok Az"
     },
     {
       "id": "snapmaker-all",
@@ -239,7 +253,8 @@
       "adhesion": "Çok İyi",
       "summary": "Premium ithal filament; temiz sarım ve yüksek yüzey kalitesiyle sorunsuz baskı.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Yok"
     },
     {
       "id": "esun-all",
@@ -255,7 +270,8 @@
       "adhesion": "Çok İyi",
       "summary": "Dünya genelinde kendini kanıtlamış güvenilir ithal marka; geniş seri yelpazesi ve dengeli baskı kalitesi.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Çok Az"
     },
     {
       "id": "sunlu-all",
@@ -271,7 +287,8 @@
       "adhesion": "Çok İyi",
       "summary": "Düzgün sarım, pürüzsüz akış ve yüksek hızda tutarlı sonuç veren başarılı ithal filament.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Çok Az"
     },
     {
       "id": "elegoo-all",
@@ -287,7 +304,8 @@
       "adhesion": "Çok İyi",
       "summary": "Özellikle Rapid/High-Speed serilerinde yüksek hızda temiz yüzey ve sorunsuz akış sunan ithal marka.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Yok"
     },
     {
       "id": "flashforge-all",
@@ -303,7 +321,8 @@
       "adhesion": "Çok İyi",
       "summary": "Tutarlı çap ve temiz katman geçişleriyle güvenilir performans sunan ithal filament.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Çok Az"
     },
     {
       "id": "anycubic-all",
@@ -319,7 +338,8 @@
       "adhesion": "Çok İyi",
       "summary": "Düşük ipliklenme ve temiz baskı yüzeyi sunan dengeli ithal filament.",
       "tested_at": "2026-12-15",
-      "active": true
+      "active": true,
+      "warping": "Çok Az"
     }
   ]
 }

@@ -1046,6 +1046,8 @@ function openReviewModal(item, rev) {
       [state.lang === "en" ? "Test Printer" : "Test Yazıcısı", rev.printer || "—"],
       [state.lang === "en" ? "Nozzle / Bed" : "Nozul / Tabla", `${rev.nozzle_temp || "—"} / ${rev.bed_temp || "—"}`],
       [state.lang === "en" ? "Winding / Stringing" : "Sarım / İpliklenme", `${rev.winding || "—"} / ${rev.stringing || "—"}`],
+      [state.lang === "en" ? "Bed Adhesion" : "Tabla Yapışması", rev.adhesion || "—"],
+      [state.lang === "en" ? "Warping / Shrinkage" : "Tablada Büzüşme", rev.warping || "—"],
     ];
     pairs.forEach(([lbl, val]) => {
       const box = document.createElement("div");
