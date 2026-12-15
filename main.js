@@ -343,6 +343,7 @@ const state = {
   historyData: null,
   historyMat: "ALL",
   historyShowMax: false,
+  showUpdatedTime: false,
   filteredRows: [],
   renderedCount: 0,
   bestVisibleKg: Number.POSITIVE_INFINITY,
@@ -716,16 +717,15 @@ function showItemHistoryPopover(item, anchorEl) {
   });
 }
 
-function formatDate(isoStr) {
+function formatDate(isoStr, withTime = false) {
   if (!isoStr) return "—";
   const d = new Date(isoStr);
   if (Number.isNaN(d.getTime())) return isoStr;
   const locale = state.lang === "en" ? "en-GB" : "tr-TR";
-  return new Intl.DateTimeFormat(locale, {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(d);
+  const opts = withTime
+    ? { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }
+    : { day: "2-digit", month: "short", year: "numeric" };
+  return new Intl.DateTimeFormat(locale, opts).format(d);
 }
 
 function applyTheme(theme) {
@@ -744,6 +744,16 @@ function applyLanguage(lang) {
   state.lang = lang === "en" ? "en" : "tr";
   document.documentElement.lang = state.lang;
   document.title = t("pageTitle");
+
+  if (els.kpiUpdated) {
+    const updCard = els.kpiUpdated.closest(".kpi-card");
+    if (updCard) {
+      updCard.addEventListener("click", () => {
+        state.showUpdatedTime = !state.showUpdatedTime;
+        els.kpiUpdated.textContent = formatDate(state.updatedAt, state.showUpdatedTime);
+      });
+    }
+  }
 
   if (els.kpiPlaBtn) {
     els.kpiPlaBtn.addEventListener("click", () => {
@@ -996,7 +1006,7 @@ function renderKpis() {
   els.kpiInStock.textContent = String(inStockItems.length);
   els.kpiTotalMeta.textContent = t("kpiTotalOf", { total: baseItems.length });
   els.kpiSellers.textContent = String(activeSellerCount);
-  els.kpiUpdated.textContent = formatDate(state.updatedAt);
+  els.kpiUpdated.textContent = formatDate(state.updatedAt, state.showUpdatedTime);
   els.kpiUpdatedSub.textContent = state.isSampleData ? t("kpiUpdatedSample") : t("kpiUpdatedLive");
 }
 
@@ -1794,6 +1804,16 @@ function updateFeedbackLinks() {
 }
 
 function bindEvents() {
+  if (els.kpiUpdated) {
+    const updCard = els.kpiUpdated.closest(".kpi-card");
+    if (updCard) {
+      updCard.addEventListener("click", () => {
+        state.showUpdatedTime = !state.showUpdatedTime;
+        els.kpiUpdated.textContent = formatDate(state.updatedAt, state.showUpdatedTime);
+      });
+    }
+  }
+
   if (els.kpiPlaBtn) {
     els.kpiPlaBtn.addEventListener("click", () => {
       state.selectedMaterial = state.selectedMaterial === "PLA" ? "" : "PLA";
