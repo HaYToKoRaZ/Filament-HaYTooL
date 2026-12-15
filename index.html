@@ -357,16 +357,28 @@
     </aside>
 
     <section class="hero">
-      <h1 data-i18n="heroTitle">Türkiye 3D Filament Fiyatları</h1>
-      <p class="hero-desc" data-i18n="heroDesc">
-        Satıcılar arası gerçek birim maliyeti tek tabloda görün. Tüm ürünler ağırlığa göre otomatik olarak TL/kg cinsinden hesaplanır.
-      </p>
+      <div class="hero-head">
+        <h1 data-i18n="heroTitle">Türkiye 3D Filament Fiyatları</h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          Satıcılar arası gerçek birim maliyeti tek tabloda görün. Tüm ürünler ağırlığa göre otomatik olarak TL/kg cinsinden hesaplanır.
+        </p>
+      </div>
 
       <div class="kpi-grid" aria-label="Özet İstatistikler">
         <div class="kpi-card kpi-highlight">
           <span class="kpi-label" data-i18n="kpiCheapest">En Ucuz Stokta (TL/kg)</span>
-          <strong class="kpi-value tabular" id="kpi-cheapest">—</strong>
-          <span class="kpi-meta" id="kpi-cheapest-name">—</span>
+          <div class="kpi-split">
+            <button type="button" class="kpi-split-btn" id="kpi-pla-btn" title="En ucuz PLA ürünlerini filtrele">
+              <span class="kpi-mat-tag kpi-mat-pla">PLA</span>
+              <strong class="kpi-split-price tabular" id="kpi-cheapest-pla">—</strong>
+              <span class="kpi-split-meta" id="kpi-cheapest-pla-meta">—</span>
+            </button>
+            <button type="button" class="kpi-split-btn" id="kpi-petg-btn" title="En ucuz PETG ürünlerini filtrele">
+              <span class="kpi-mat-tag kpi-mat-petg">PETG</span>
+              <strong class="kpi-split-price tabular" id="kpi-cheapest-petg">—</strong>
+              <span class="kpi-split-meta" id="kpi-cheapest-petg-meta">—</span>
+            </button>
+          </div>
         </div>
         <div class="kpi-card">
           <span class="kpi-label" data-i18n="kpiInStock">Stokta Ürün</span>
@@ -530,28 +542,32 @@
           <option value="price_asc" data-i18n="sortPriceAsc">Fiyat (En Ucuz)</option>
           <option value="price_desc" data-i18n="sortPriceDesc">Fiyat (En Pahalı)</option>
         </select>
-
-        <label class="stock-toggle">
-          <input type="checkbox" id="instock-only" checked />
-          <span data-i18n="inStockOnly">Sadece stokta</span>
-        </label>
-
-        <label class="stock-toggle drops-toggle">
-          <input type="checkbox" id="drops-only" />
-          <span data-i18n="dropsOnly">Fiyatı düşenler</span>
-        </label>
-
-        <label class="stock-toggle">
-          <input type="checkbox" id="include-transition" />
-          <span data-i18n="includeTransition">Renk Geçiş / Outlet dahil</span>
-        </label>
-
-        <button type="button" id="reset-filters" class="reset-btn" data-i18n="resetFilters">Sıfırla</button>
       </div>
 
-      <div class="results-bar">
-        <span id="results-count" class="results-count">—</span>
-        <button type="button" id="share-link-btn" class="share-link-btn" data-i18n="shareFilter">Filtre Linkini Kopyala</button>
+      <div class="filter-toolbar">
+        <div class="toolbar-toggles">
+          <label class="stock-toggle">
+            <input type="checkbox" id="instock-only" checked />
+            <span data-i18n="inStockOnly">Sadece stokta</span>
+          </label>
+
+          <label class="stock-toggle drops-toggle">
+            <input type="checkbox" id="drops-only" />
+            <span data-i18n="dropsOnly">Fiyatı düşenler</span>
+          </label>
+
+          <label class="stock-toggle">
+            <input type="checkbox" id="include-transition" />
+            <span data-i18n="includeTransition">Renk Geçiş / Outlet dahil</span>
+          </label>
+
+          <button type="button" id="reset-filters" class="reset-btn" data-i18n="resetFilters">Sıfırla</button>
+        </div>
+
+        <div class="toolbar-meta">
+          <span id="results-count" class="results-count">—</span>
+          <button type="button" id="share-link-btn" class="share-link-btn" data-i18n="shareFilter">Filtre Linkini Kopyala</button>
+        </div>
       </div>
     </section>
 

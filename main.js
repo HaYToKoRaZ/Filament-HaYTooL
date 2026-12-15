@@ -351,8 +351,12 @@ const state = {
 const els = {
   langButtons: document.querySelectorAll(".lang-btn"),
   themeToggle: document.getElementById("theme-toggle"),
-  kpiCheapest: document.getElementById("kpi-cheapest"),
-  kpiCheapestName: document.getElementById("kpi-cheapest-name"),
+  kpiCheapestPla: document.getElementById("kpi-cheapest-pla"),
+  kpiCheapestPlaMeta: document.getElementById("kpi-cheapest-pla-meta"),
+  kpiCheapestPetg: document.getElementById("kpi-cheapest-petg"),
+  kpiCheapestPetgMeta: document.getElementById("kpi-cheapest-petg-meta"),
+  kpiPlaBtn: document.getElementById("kpi-pla-btn"),
+  kpiPetgBtn: document.getElementById("kpi-petg-btn"),
   kpiInStock: document.getElementById("kpi-instock"),
   kpiTotalMeta: document.getElementById("kpi-total-meta"),
   kpiSellers: document.getElementById("kpi-sellers"),
@@ -742,6 +746,21 @@ function applyLanguage(lang) {
   document.documentElement.lang = state.lang;
   document.title = t("pageTitle");
 
+  if (els.kpiPlaBtn) {
+    els.kpiPlaBtn.addEventListener("click", () => {
+      state.selectedMaterial = state.selectedMaterial === "PLA" ? "" : "PLA";
+      renderMaterialPills();
+      renderTable();
+    });
+  }
+  if (els.kpiPetgBtn) {
+    els.kpiPetgBtn.addEventListener("click", () => {
+      state.selectedMaterial = state.selectedMaterial === "PETG" ? "" : "PETG";
+      renderMaterialPills();
+      renderTable();
+    });
+  }
+
   els.langButtons.forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.lang));
   });
@@ -955,16 +974,25 @@ function renderKpis() {
   const inStockItems = baseItems.filter((i) => Boolean(i.in_stock));
   const activeSellerCount = new Set(baseItems.map((i) => i.seller_id)).size;
 
-  if (inStockItems.length > 0) {
-    const best = inStockItems.reduce((min, cur) =>
-      calcPricePerKg(cur) < calcPricePerKg(min) ? cur : min
-    );
-    els.kpiCheapest.textContent = formatTRY(calcPricePerKg(best));
-    els.kpiCheapestName.textContent = cleanDisplayName(best.name);
-  } else {
-    els.kpiCheapest.textContent = "—";
-    els.kpiCheapestName.textContent = "—";
-  }
+  const setMatBest = (mat, priceEl, metaEl) => {
+    if (!priceEl || !metaEl) return;
+    const pool = inStockItems.filter((i) => i.material === mat);
+    if (pool.length > 0) {
+      const best = pool.reduce((min, cur) =>
+        calcPricePerKg(cur) < calcPricePerKg(min) ? cur : min
+      );
+      const seller = state.sellersById[best.seller_id];
+      const sellerLabel = seller ? (seller.short_name || seller.name) : best.seller_id;
+      priceEl.textContent = formatTRY(calcPricePerKg(best));
+      metaEl.textContent = `${sellerLabel} • ${cleanDisplayName(best.name, best.seller_id)}`;
+    } else {
+      priceEl.textContent = "—";
+      metaEl.textContent = "—";
+    }
+  };
+
+  setMatBest("PLA", els.kpiCheapestPla, els.kpiCheapestPlaMeta);
+  setMatBest("PETG", els.kpiCheapestPetg, els.kpiCheapestPetgMeta);
 
   els.kpiInStock.textContent = String(inStockItems.length);
   els.kpiTotalMeta.textContent = t("kpiTotalOf", { total: baseItems.length });
@@ -1767,6 +1795,21 @@ function updateFeedbackLinks() {
 }
 
 function bindEvents() {
+  if (els.kpiPlaBtn) {
+    els.kpiPlaBtn.addEventListener("click", () => {
+      state.selectedMaterial = state.selectedMaterial === "PLA" ? "" : "PLA";
+      renderMaterialPills();
+      renderTable();
+    });
+  }
+  if (els.kpiPetgBtn) {
+    els.kpiPetgBtn.addEventListener("click", () => {
+      state.selectedMaterial = state.selectedMaterial === "PETG" ? "" : "PETG";
+      renderMaterialPills();
+      renderTable();
+    });
+  }
+
   els.langButtons.forEach((btn) => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
   });
