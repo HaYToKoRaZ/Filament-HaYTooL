@@ -417,8 +417,17 @@ const els = {
   kpiCheapestPlaMeta: document.getElementById("kpi-cheapest-pla-meta"),
   kpiCheapestPetg: document.getElementById("kpi-cheapest-petg"),
   kpiCheapestPetgMeta: document.getElementById("kpi-cheapest-petg-meta"),
+  kpiCheapestAbs: document.getElementById("kpi-cheapest-abs"),
+  kpiCheapestAbsMeta: document.getElementById("kpi-cheapest-abs-meta"),
+  kpiCheapestAsa: document.getElementById("kpi-cheapest-asa"),
+  kpiCheapestAsaMeta: document.getElementById("kpi-cheapest-asa-meta"),
+  kpiCheapestTpu: document.getElementById("kpi-cheapest-tpu"),
+  kpiCheapestTpuMeta: document.getElementById("kpi-cheapest-tpu-meta"),
   kpiPlaBtn: document.getElementById("kpi-pla-btn"),
   kpiPetgBtn: document.getElementById("kpi-petg-btn"),
+  kpiAbsBtn: document.getElementById("kpi-abs-btn"),
+  kpiAsaBtn: document.getElementById("kpi-asa-btn"),
+  kpiTpuBtn: document.getElementById("kpi-tpu-btn"),
   kpiInStock: document.getElementById("kpi-instock"),
   kpiTotalMeta: document.getElementById("kpi-total-meta"),
   kpiSellers: document.getElementById("kpi-sellers"),
@@ -630,6 +639,35 @@ const OWN_BRAND_PREFIX = {
   filamentsan: /^filamentsan\b[\s™®\-–|:/]*/i,
 };
 
+const KEEP_UPPER_TOKENS = new Set([
+  "PLA", "PLA+", "PETG", "PETG+", "ABS", "ABS+", "ASA", "TPU", "TPE", "PA", "PA6", "PA12", "PPA",
+  "PC", "CF", "GF", "PEEK", "PEI", "PEBA", "PVA", "HIPS", "PET", "PP", "HS", "HF", "HT", "UV",
+  "3D", "AMS", "RFID", "BASF", "SAVA", "LW", "HR", "FR", "PRO", "MAX", "XL", "SE", "RGB", "XY",
+  "95A", "92A", "90A", "85A", "82A", "75A", "60A", "100A", "CF15", "GF30", "CF08", "V60",
+]);
+const BRAND_CASE_TOKENS = { esun: "eSUN", epla: "ePLA", epc: "ePC", etpu: "eTPU", epetg: "ePETG" };
+const LOWER_CONJUNCTIONS = new Set(["ve", "ile", "için", "icin", "de", "da"]);
+
+function normalizeShoutyCase(text) {
+  const letters = text.match(/[A-Za-zÇĞİÖŞÜçğıöşü]/g);
+  if (!letters || letters.length < 6) return text;
+  const upperCount = letters.filter((ch) => ch === ch.toLocaleUpperCase("tr-TR") && ch !== ch.toLocaleLowerCase("tr-TR")).length;
+  if (upperCount / letters.length < 0.72) return text;
+
+  const lower = text.toLocaleLowerCase("tr-TR");
+  return lower.replace(/[A-Za-zÇĞİÖŞÜçğıöşü0-9+]+/g, (word, offset) => {
+    const upAscii = word.replace(/ı/g, "I").replace(/i/g, "I").toUpperCase();
+    if (KEEP_UPPER_TOKENS.has(upAscii)) return upAscii;
+    if (BRAND_CASE_TOKENS[word]) return BRAND_CASE_TOKENS[word];
+    if (offset > 0 && LOWER_CONJUNCTIONS.has(word)) return word;
+    if (/^\d+(?:[a-z]+)?$/i.test(word)) {
+      if (/^\d+a$/i.test(word)) return word.toUpperCase();
+      return word;
+    }
+    return word.charAt(0).toLocaleUpperCase("tr-TR") + word.slice(1);
+  });
+}
+
 function cleanDisplayName(rawName, sellerId) {
   const original = String(rawName || "").trim();
   if (!original) return "—";
@@ -651,7 +689,7 @@ function cleanDisplayName(rawName, sellerId) {
       s = stripped;
     }
   }
-  return s || original;
+  return normalizeShoutyCase(s || original);
 }
 
 const TR_ASCII_MAP = {
@@ -1091,6 +1129,9 @@ function renderKpis() {
 
   setMatBest("PLA", els.kpiCheapestPla, els.kpiCheapestPlaMeta);
   setMatBest("PETG", els.kpiCheapestPetg, els.kpiCheapestPetgMeta);
+  setMatBest("ABS", els.kpiCheapestAbs, els.kpiCheapestAbsMeta);
+  setMatBest("ASA", els.kpiCheapestAsa, els.kpiCheapestAsaMeta);
+  setMatBest("TPU", els.kpiCheapestTpu, els.kpiCheapestTpuMeta);
 
   els.kpiInStock.textContent = String(inStockItems.length);
   els.kpiTotalMeta.textContent = t("kpiTotalOf", { total: baseItems.length });
@@ -2036,20 +2077,22 @@ function bindEvents() {
     }
   }
 
-  if (els.kpiPlaBtn) {
-    els.kpiPlaBtn.addEventListener("click", () => {
-      state.selectedMaterial = state.selectedMaterial === "PLA" ? "" : "PLA";
+  [
+    [els.kpiPlaBtn, "PLA"],
+    [els.kpiPetgBtn, "PETG"],
+    [els.kpiAbsBtn, "ABS"],
+    [els.kpiAsaBtn, "ASA"],
+    [els.kpiTpuBtn, "TPU"],
+  ].forEach(([btn, mat]) => {
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      state.selectedMaterial = state.selectedMaterial === mat ? "" : mat;
       renderMaterialPills();
       renderTable();
+      const tbl = document.getElementById("price-table");
+      if (tbl) tbl.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-  }
-  if (els.kpiPetgBtn) {
-    els.kpiPetgBtn.addEventListener("click", () => {
-      state.selectedMaterial = state.selectedMaterial === "PETG" ? "" : "PETG";
-      renderMaterialPills();
-      renderTable();
-    });
-  }
+  });
 
   els.langButtons.forEach((btn) => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));

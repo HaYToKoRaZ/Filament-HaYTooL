@@ -584,8 +584,8 @@ main {
 
 .kpi-grid {
   display: grid;
-  grid-template-columns: 1.55fr repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: 3.1fr repeat(3, minmax(0, 0.85fr));
+  gap: 8px;
   margin-top: 12px;
 }
 
@@ -650,6 +650,56 @@ main {
 .kpi-mat-petg {
   background: color-mix(in srgb, var(--ok) 20%, transparent);
   color: var(--ok);
+}
+
+.kpi-mat-abs {
+  background: rgba(168, 85, 247, 0.18);
+  color: #c084fc;
+}
+
+.kpi-mat-asa {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+}
+
+.kpi-mat-tpu {
+  background: rgba(244, 63, 94, 0.18);
+  color: #fb7185;
+}
+
+[data-theme="light"] .kpi-mat-abs {
+  color: #7e22ce;
+}
+
+[data-theme="light"] .kpi-mat-asa {
+  color: #0284c7;
+}
+
+[data-theme="light"] .kpi-mat-tpu {
+  color: #e11d48;
+}
+
+.kpi-split {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.kpi-split-btn {
+  padding: 4px 5px;
+}
+
+.kpi-split-price {
+  font-size: 0.84rem;
+}
+
+.kpi-split-meta {
+  font-size: 0.66rem;
+}
+
+@media (max-width: 900px) {
+  .kpi-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .kpi-split-price {
