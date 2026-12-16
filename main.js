@@ -150,6 +150,7 @@ const I18N = {
     colorSearchPlaceholder: "Renk ara...",
     colorNoMatch: "Renk bulunamadı",
     dropsOnly: "Fiyatı düşenler",
+    lowShipOnly: "≤1.500₺ Kargo",
     testedOnly: "✓ Test edilenler",
     testVerifiedPill: "✓ Bağımsız Baskı Testi",
     testBadgeLabel: "✓ Test Edildi",
@@ -187,6 +188,7 @@ const I18N = {
     dealsAllBtn: "Tüm İndirimler →",
     cmpClear: "Temizle",
     cmpOpen: "Kıyasla",
+    cmpCopy: "Özeti Kopyala",
     cmpTitle: "Yan Yana Filament Karşılaştırma",
     cmpSub: "Birim maliyet (TL/kg), test puanı ve baskı karakteristiği yan yana.",
   },
@@ -337,6 +339,7 @@ const I18N = {
     colorSearchPlaceholder: "Search color...",
     colorNoMatch: "No color found",
     dropsOnly: "Price Drops",
+    lowShipOnly: "≤1,500₺ Shipping",
     testedOnly: "✓ Tested only",
     testVerifiedPill: "✓ Independent Print Test",
     testBadgeLabel: "✓ Tested",
@@ -374,6 +377,7 @@ const I18N = {
     dealsAllBtn: "View All Drops →",
     cmpClear: "Clear",
     cmpOpen: "Compare",
+    cmpCopy: "Copy Summary",
     cmpTitle: "Side-by-Side Filament Comparison",
     cmpSub: "Compare real TRY/kg unit cost, test score, and print specs side by side.",
   },
@@ -446,6 +450,7 @@ const els = {
   inStockOnly: document.getElementById("instock-only"),
   testedOnly: document.getElementById("tested-only"),
   dropsOnly: document.getElementById("drops-only"),
+  lowShipOnly: document.getElementById("low-ship-only"),
   reviewModal: document.getElementById("review-modal"),
   reviewClose: document.getElementById("review-close"),
   reviewTitle: document.getElementById("review-modal-title"),
@@ -464,6 +469,7 @@ const els = {
   compareOpenBtn: document.getElementById("compare-open-btn"),
   compareModal: document.getElementById("compare-modal"),
   compareClose: document.getElementById("compare-close"),
+  compareCopyBtn: document.getElementById("compare-copy-btn"),
   compareGrid: document.getElementById("compare-grid"),
   sellerInfoPopover: document.getElementById("seller-info-popover"),
   includeTransition: document.getElementById("include-transition"),
@@ -539,6 +545,20 @@ function safeUrl(raw) {
     }
   } catch (e) {}
   return "#";
+}
+
+function appendUtm(raw) {
+  const clean = safeUrl(raw);
+  if (clean === "#") return "#";
+  try {
+    const u = new URL(clean);
+    if (!u.searchParams.has("utm_source")) {
+      u.searchParams.set("utm_source", "filamenttest.tr");
+    }
+    return u.toString();
+  } catch (e) {
+    return clean;
+  }
 }
 
 const CUSTOM_FAVICON_URLS = {
@@ -1144,9 +1164,27 @@ function openReviewModal(item, rev) {
   }
   if (els.reviewSummary) els.reviewSummary.textContent = rev.summary || "";
   if (els.reviewFoot) {
-    els.reviewFoot.textContent = rev.tested_at
+    els.reviewFoot.textContent = "";
+    const dtSpan = document.createElement("span");
+    dtSpan.textContent = rev.tested_at
       ? `${state.lang === "en" ? "Tested on" : "Test tarihi"}: ${formatDate(rev.tested_at, false)}`
       : "";
+    const shareBtn = document.createElement("button");
+    shareBtn.type = "button";
+    shareBtn.className = "review-share-btn";
+    const defaultLbl = state.lang === "en" ? "Copy Test Link" : "Test Linkini Kopyala";
+    shareBtn.textContent = defaultLbl;
+    shareBtn.addEventListener("click", () => {
+      const q = encodeURIComponent(rev.brand || getCanonicalBrand(item) || "");
+      const shareUrl = `https://filamenttest.tr/?q=${q}&tested=1`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          shareBtn.textContent = state.lang === "en" ? "Copied ✓" : "Kopyalandı ✓";
+          setTimeout(() => { shareBtn.textContent = defaultLbl; }, 1800);
+        }).catch(() => {});
+      }
+    });
+    els.reviewFoot.append(dtSpan, shareBtn);
   }
   els.reviewModal.hidden = false;
   if (els.reviewClose) els.reviewClose.focus();
@@ -1520,12 +1558,18 @@ function renderTable() {
   const colorSel = state.selectedColor;
   const onlyInStock = els.inStockOnly.checked;
   const onlyDrops = Boolean(els.dropsOnly && els.dropsOnly.checked);
+  const onlyLowShip = Boolean(els.lowShipOnly && els.lowShipOnly.checked);
 
   const baseItems = getBaseItems();
   const filtered = baseItems.filter((item) => {
     if (material && item.material !== material) return false;
     if (sellerId && item.seller_id !== sellerId) return false;
     if (brandSel && getCanonicalBrand(item) !== brandSel) return false;
+    if (onlyLowShip) {
+      const sObj = state.sellersById[item.seller_id];
+      const fmin = Number(sObj?.free_shipping_min_try);
+      if (!Number.isFinite(fmin) || fmin <= 0 || fmin > 1500) return false;
+    }
     if (colorSel) {
       const cols = getItemColors(item);
       if (colorSel === "__OTHER__") {
@@ -1643,7 +1687,7 @@ function appendNextRows(chunkSize) {
     // 2. Seller (clickable homepage link with site favicon)
     const tdSeller = document.createElement("td");
     tdSeller.setAttribute("data-label", t("colSeller"));
-    const sellerHomeUrl = safeUrl(sellerObj?.url || "");
+    const sellerHomeUrl = appendUtm(sellerObj?.url || "");
     const sellerWrap = document.createElement(sellerHomeUrl !== "#" ? "a" : "span");
     sellerWrap.className = "seller-cell seller-link";
     if (sellerHomeUrl !== "#") {
@@ -1816,7 +1860,7 @@ function appendNextRows(chunkSize) {
 
     const link = document.createElement("a");
     link.className = "visit-btn";
-    link.href = safeUrl(item.url);
+    link.href = appendUtm(item.url);
     link.target = "_blank";
     link.rel = "nofollow noopener noreferrer";
     link.title = `${cleanDisplayName(item.name)} — ${sellerName}`;
@@ -2152,6 +2196,9 @@ function bindEvents() {
   if (els.dropsOnly) {
     els.dropsOnly.addEventListener("change", renderTable);
   }
+  if (els.lowShipOnly) {
+    els.lowShipOnly.addEventListener("change", renderTable);
+  }
 
   els.includeTransition.addEventListener("change", () => {
     populateBrandSelect();
@@ -2209,6 +2256,7 @@ function bindEvents() {
     els.inStockOnly.checked = true;
     if (els.testedOnly) els.testedOnly.checked = false;
     if (els.dropsOnly) els.dropsOnly.checked = false;
+    if (els.lowShipOnly) els.lowShipOnly.checked = false;
     els.includeTransition.checked = false;
     populateSellerSelect();
     populateBrandSelect();
@@ -2649,10 +2697,25 @@ function showSellerInfoPopover(seller, item, anchorEl) {
 
   const head = document.createElement("div");
   head.className = "sip-head";
+  const nmWrap = document.createElement("span");
+  nmWrap.className = "sip-name-wrap";
+  const sipFav = getFaviconUrl(seller.url || item?.url);
+  if (sipFav) {
+    const fImg = document.createElement("img");
+    fImg.className = "seller-favicon";
+    fImg.src = sipFav;
+    fImg.alt = "";
+    fImg.width = 18;
+    fImg.height = 18;
+    fImg.decoding = "async";
+    fImg.addEventListener("error", () => { fImg.style.display = "none"; });
+    nmWrap.appendChild(fImg);
+  }
   const nm = document.createElement("span");
   nm.className = "sip-name";
   nm.textContent = seller.name || seller.id;
-  head.appendChild(nm);
+  nmWrap.appendChild(nm);
+  head.appendChild(nmWrap);
   if (seller.city) {
     const ct = document.createElement("span");
     ct.className = "sip-city";
@@ -2709,15 +2772,6 @@ function showSellerInfoPopover(seller, item, anchorEl) {
     fEl.className = "sip-meta tabular";
     fEl.textContent = isEn ? `Standard shipping: ~${formatTRY(fee)}` : `Standart kargo: ~${formatTRY(fee)}`;
     pop.appendChild(fEl);
-  }
-
-  if (typeof seller.whatsapp === "string" && /^90\d{10}$/.test(seller.whatsapp.trim())) {
-    const local = "0" + seller.whatsapp.trim().slice(2);
-    const fmt = `${local.slice(0, 4)} ${local.slice(4, 7)} ${local.slice(7, 9)} ${local.slice(9, 11)}`;
-    const waEl = document.createElement("div");
-    waEl.className = "sip-meta tabular";
-    waEl.textContent = `WhatsApp: ${fmt}`;
-    pop.appendChild(waEl);
   }
 
   const foot = document.createElement("div");
@@ -2851,7 +2905,7 @@ function openCompareModal() {
     go.className = "visit-btn";
     go.style.justifyContent = "center";
     go.style.marginTop = "6px";
-    go.href = safeUrl(item.url);
+    go.href = appendUtm(item.url);
     go.target = "_blank";
     go.rel = "nofollow noopener noreferrer";
     go.textContent = t("goToSeller");
@@ -2892,7 +2946,7 @@ function renderTopDealsStrip() {
     const seller = state.sellersById[item.seller_id];
     const card = document.createElement("a");
     card.className = "deal-card";
-    card.href = safeUrl(item.url);
+    card.href = appendUtm(item.url);
     card.target = "_blank";
     card.rel = "nofollow noopener noreferrer";
     card.title = `${cleanDisplayName(item.name, item.seller_id)} — ${formatTRY(perKg)}/kg`;
@@ -2942,6 +2996,42 @@ function initCompareAndDealsEvents() {
   if (els.compareOpenBtn) {
     els.compareOpenBtn.addEventListener("click", openCompareModal);
   }
+  if (els.compareCopyBtn) {
+    els.compareCopyBtn.addEventListener("click", () => {
+      const items = state.compareKeys.map((k) => state.compareMap[k]).filter(Boolean);
+      if (!items.length || !navigator.clipboard) return;
+      const lines = items.map((it) => {
+        const sObj = state.sellersById[it.seller_id];
+        const rev = getItemReview(it);
+        const rTxt = rev ? ` | Test ★${rev.rating}/10` : "";
+        return `• ${cleanDisplayName(it.name, it.seller_id)} (${sObj ? sObj.name : it.seller_id}) — ${formatTRY(calcPricePerKg(it))}/kg${rTxt}`;
+      });
+      const text = `${state.lang === "en" ? "Filament Comparison" : "Filament Karşılaştırması"}:\n${lines.join("\n")}\nhttps://filamenttest.tr/`;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = t("cmpCopy");
+        els.compareCopyBtn.textContent = state.lang === "en" ? "Copied ✓" : "Kopyalandı ✓";
+        setTimeout(() => { els.compareCopyBtn.textContent = orig; }, 1800);
+      }).catch(() => {});
+    });
+  }
+  // Global '/' shortcut to focus search, Escape to clear when focused
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      const tag = (document.activeElement?.tagName || "").toLowerCase();
+      if (tag !== "input" && tag !== "textarea" && tag !== "select" && els.search) {
+        e.preventDefault();
+        els.search.focus();
+        els.search.select();
+      }
+    } else if (e.key === "Escape" && document.activeElement === els.search && els.search) {
+      if (els.search.value) {
+        els.search.value = "";
+        renderTable();
+      } else {
+        els.search.blur();
+      }
+    }
+  });
   if (els.compareClose && els.compareModal) {
     els.compareClose.addEventListener("click", () => {
       els.compareModal.hidden = true;
@@ -2952,6 +3042,20 @@ function initCompareAndDealsEvents() {
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !els.compareModal.hidden) els.compareModal.hidden = true;
     });
+  }
+}
+
+function initStickyTheadOffset() {
+  const fp = document.querySelector(".filter-panel");
+  if (!fp) return;
+  const sync = () => {
+    const h = Math.round(fp.getBoundingClientRect().height || 152);
+    document.documentElement.style.setProperty("--sticky-thead-top", `${133 + h}px`);
+  };
+  sync();
+  window.addEventListener("resize", sync, { passive: true });
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(sync).observe(fp);
   }
 }
 
@@ -3002,6 +3106,7 @@ async function init() {
   applyLanguage(state.lang);
   initCompareAndDealsEvents();
   initWelcomeModal();
+  initStickyTheadOffset();
 
   try {
     const [sellersRes, pricesRes, reviewsRes] = await Promise.all([

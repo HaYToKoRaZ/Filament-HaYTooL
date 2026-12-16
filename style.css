@@ -901,6 +901,13 @@ main {
     z-index: 35;
     box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.55);
   }
+
+  #price-table thead th {
+    position: sticky;
+    top: var(--sticky-thead-top, 286px);
+    z-index: 20;
+    box-shadow: 0 2px 0 var(--border);
+  }
 }
 
 .material-pills {
@@ -4065,6 +4072,54 @@ a.seller-link:hover {
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--text);
+}
+
+.sip-name-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.search-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .search-kbd {
+    display: none;
+  }
+}
+
+.review-share-btn {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.review-share-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .sip-city {

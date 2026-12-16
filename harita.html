@@ -657,7 +657,15 @@
 
         const site = document.createElement("a");
         site.className = "map-site-btn";
-        site.href = safeUrl(s.url);
+        let siteHref = safeUrl(s.url);
+        try {
+          if (siteHref !== "#") {
+            const u = new URL(siteHref);
+            if (!u.searchParams.has("utm_source")) u.searchParams.set("utm_source", "filamenttest.tr");
+            siteHref = u.toString();
+          }
+        } catch (e) {}
+        site.href = siteHref;
         site.target = "_blank";
         site.rel = "nofollow noopener noreferrer";
         site.title = s.name;
