@@ -1,12 +1,13 @@
 "use strict";
 
-const CONTACT_EMAIL = "korazhayto@gmail.com";
+const CONTACT_EMAIL = "iletisim@filamenttest.tr";
 
 const I18N = {
   tr: {
     pageTitle: "3D Filament Fiyatları & Testleri (TL/kg) | FilamentTest",
     skipToContent: "İçeriğe geç",
-    brandTag: "filamenttest.tr • TL/kg Fiyat & Test",
+    brandTag: "TL/kg Fiyat & Test",
+    aboutBtn: "Amacımız",
     suggestBtn: "Bildir & Öner",
     suggestTitle: "Geri Bildirim, Hata & Öneri",
     suggestDesc:
@@ -184,7 +185,8 @@ const I18N = {
   en: {
     pageTitle: "Turkey 3D Filament Prices & Tests (TRY/kg) | FilamentTest",
     skipToContent: "Skip to content",
-    brandTag: "filamenttest.tr • TRY/kg Price & Test",
+    brandTag: "TRY/kg Price & Test",
+    aboutBtn: "Our Mission",
     suggestBtn: "Feedback & Report",
     suggestTitle: "Feedback, Bug Report & Suggestions",
     suggestDesc:

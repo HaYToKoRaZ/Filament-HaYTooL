@@ -151,6 +151,11 @@ h1, h2, .brand-name, .kpi-value {
   line-height: 1.2;
 }
 
+.brand-tld {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .brand-sub {
   display: block;
   font-size: 0.78rem;

@@ -105,9 +105,9 @@
             "priceCurrency": "TRY"
           },
           "author": {
-            "@type": "Person",
-            "name": "HaYToKoRaZ",
-            "url": "https://haytokoraz.github.io/"
+            "@type": "Organization",
+            "name": "FilamentTest.tr",
+            "url": "https://filamenttest.tr/amacimiz"
           },
           "description": "80+ Türkiye 3D yazıcı filament satıcısında TL/kg fiyat karşılaştırma aracı, bağımsız baskı testleri ve Türkiye filamentçi haritası."
         },
@@ -146,6 +146,13 @@
             {
               "@type": "SiteNavigationElement",
               "position": 5,
+              "name": "Amacımız & Test Metodolojisi",
+              "description": "Giriş seviyesi ve üst düzey 3D yazıcılarda 5 nokta bağımsız filament test metodolojimiz",
+              "url": "https://filamenttest.tr/amacimiz"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 6,
               "name": "Fiyatı Düşen Filamentler",
               "description": "Son günlerde fiyatı düşen indirimli 3D yazıcı filamentleri",
               "url": "https://filamenttest.tr/?drops=1"
@@ -166,8 +173,8 @@
           <img class="brand-logo-img" src="logo-icon.webp" alt="FilamentTest Logo" width="34" height="34" decoding="async" />
         </span>
         <div>
-          <span class="brand-name">FilamentTest</span>
-          <span class="brand-sub" data-i18n="brandTag">filamenttest.tr • TL/kg Fiyat &amp; Test</span>
+          <span class="brand-name">FilamentTest<span class="brand-tld">.tr</span></span>
+          <span class="brand-sub" data-i18n="brandTag">TL/kg Fiyat &amp; Test</span>
         </div>
       </a>
 
@@ -182,11 +189,16 @@
 
         <a
           class="portal-nav-btn"
-          href="https://haytokoraz.github.io/"
-          target="_blank"
-          rel="nofollow noopener noreferrer"
-          title="HaYTooL PoRTaL"
-        >HaYTooL PoRTaL ↗</a>
+          href="amacimiz.html"
+          title="Amacımız &amp; Bağımsız Filament Test Metodolojimiz"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span data-i18n="aboutBtn">Amacımız</span>
+        </a>
 
         <button type="button" id="suggest-btn" class="suggest-btn">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -768,38 +780,8 @@
       </div>
     </section>
 
-    <section class="ecosystem" aria-labelledby="eco-heading">
-      <div class="eco-header">
-        <div>
-          <h2 id="eco-heading" data-i18n="ecoTitle">HaYTooL Ekosistemi</h2>
-          <p class="eco-sub" data-i18n="ecoSub">Ücretsiz ve gizlilik odaklı diğer araçlarım ve projelerim</p>
-        </div>
-        <a class="eco-portal-link" href="https://haytokoraz.github.io/" target="_blank" rel="nofollow noopener noreferrer" title="HaYTooL PoRTaL Ana Sayfası" data-i18n="ecoPortalBtn">
-          HaYTooL PoRTaL ↗
-        </a>
-      </div>
-
-      <div class="eco-grid">
-        <a class="eco-card" href="https://haytokoraz.github.io/" target="_blank" rel="nofollow noopener noreferrer" title="HaYTooL PoRTaL — Tüm Araçlar ve Projeler">
-          <div class="eco-card-top">
-            <span class="eco-badge" data-i18n="ecoBadgeSite">Web Sitesi</span>
-            <span class="eco-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3>HaYTooL PoRTaL</h3>
-          <p data-i18n="ecoPortalDesc">Tüm HaYTooL yazılımları, araçları ve projeleri tek merkezde.</p>
-        </a>
-
-        <a class="eco-card" href="https://github.com/HaYToKoRaZ" target="_blank" rel="nofollow noopener noreferrer" title="GitHub HaYToKoRaZ Açık Kaynak Profili">
-          <div class="eco-card-top">
-            <span class="eco-badge" data-i18n="ecoBadgeCode">Açık Kaynak</span>
-            <span class="eco-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3>GitHub • HaYToKoRaZ</h3>
-          <p data-i18n="ecoGithubDesc">Yeni sürümler, kaynak kodlar ve geliştirilen diğer projeleri takip edin.</p>
-        </a>
-      </div>
-    </section>
     <nav class="seo-quick-links" aria-label="Hızlı Filament Kategorileri">
+      <a href="amacimiz.html" title="Amacımız &amp; Bağımsız Test Metodolojisi">Amacımız &amp; Test Süreci</a>
       <a href="harita.html" title="Türkiye 3D Filamentçi Haritası — 80+ Mağaza">En Yakın Filamentçi</a>
       <a href="?tested=1" title="Bağımsız Test Edilen Filamentler">✓ Test Edilenler</a>
       <a href="?mat=PLA" title="En Ucuz PLA Filament Fiyatları (TL/kg)">En Ucuz PLA</a>
@@ -858,11 +840,11 @@
         <a id="github-issue-link" class="reset-btn modal-link-btn" href="https://github.com/HaYToKoRaZ/Filament-HaYTooL/issues/new" target="_blank" rel="nofollow noopener noreferrer" title="GitHub üzerinden hata veya öneri bildir" data-i18n="fbGithubBtn">
           GitHub'da Bildir ↗
         </a>
-        <a id="mailto-link" class="visit-btn modal-cta" href="mailto:korazhayto@gmail.com" title="korazhayto@gmail.com adresine e-posta gönder" data-i18n="sendEmail">E-posta ile Gönder</a>
+        <a id="mailto-link" class="visit-btn modal-cta" href="mailto:iletisim@filamenttest.tr" title="iletisim@filamenttest.tr adresine e-posta gönder" data-i18n="sendEmail">E-posta ile Gönder</a>
       </div>
 
       <div class="email-box">
-        <code id="contact-email-text">korazhayto@gmail.com</code>
+        <code id="contact-email-text">iletisim@filamenttest.tr</code>
         <button type="button" id="copy-email-btn" class="reset-btn" data-i18n="copyEmail">Kopyala</button>
       </div>
     </div>

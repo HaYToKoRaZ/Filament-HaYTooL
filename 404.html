@@ -210,7 +210,7 @@
 
     <div class="actions">
       <a class="btn-primary" id="t-home" href="/Filament-HaYTooL/" title="Filament HaYTooL Ana Sayfasına Dön">Ana Sayfaya Dön</a>
-      <a class="btn-secondary" id="report-link" href="mailto:korazhayto@gmail.com?subject=Filament%20HaYTooL%20-%20404%20Kirik%20Link" title="Kırık bağlantıyı e-posta ile bildir">Kırık Link Bildir</a>
+      <a class="btn-secondary" id="report-link" href="mailto:iletisim@filamenttest.tr?subject=FilamentTest.tr%20-%20404%20Kirik%20Link" title="Kırık bağlantıyı e-posta ile bildir">Kırık Link Bildir</a>
     </div>
 
     <span class="section-lbl" id="t-quick">Popüler Malzeme Kısayolları</span>
@@ -226,7 +226,7 @@
     <div class="foot">
       <a href="/Filament-HaYTooL/sitemap.xml" id="t-sitemap" title="XML Site Haritası">Site Haritası (Sitemap)</a>
       <a href="https://github.com/HaYToKoRaZ/Filament-HaYTooL/issues/new" id="gh-report" target="_blank" rel="nofollow noopener noreferrer" title="GitHub üzerinden kırık link bildir">GitHub'da Bildir ↗</a>
-      <a href="https://haytokoraz.github.io/" target="_blank" rel="noopener noreferrer" title="HaYTooL PoRTaL">HaYTooL PoRTaL ↗</a>
+      <a href="amacimiz.html" title="Amacımız &amp; Test Metodolojisi">Amacımız</a>
     </div>
   </main>
 
@@ -250,7 +250,7 @@
         var brokenUrl = window.location.href;
         var body = encodeURIComponent("404 URL: " + brokenUrl);
         document.getElementById("report-link").href =
-          "mailto:korazhayto@gmail.com?subject=" + encodeURIComponent("Filament HaYTooL — 404") + "&body=" + body;
+          "mailto:iletisim@filamenttest.tr?subject=" + encodeURIComponent("FilamentTest.tr — 404") + "&body=" + body;
         document.getElementById("gh-report").href =
           "https://github.com/HaYToKoRaZ/Filament-HaYTooL/issues/new?title=" + encodeURIComponent("404 Broken Link") + "&body=" + body;
       } catch (e) {}

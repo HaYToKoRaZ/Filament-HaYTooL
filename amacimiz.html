@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amacımız &amp; Test Metodolojisi | FilamentTest.tr</title>
+  <meta
+    name="description"
+    content="FilamentTest.tr nasıl çalışır? Giriş seviyesi ve üst düzey 3D yazıcılarda 5 nokta bağımsız filament baskı testi metodolojimiz ve şeffaf TL/kg fiyat karşılaştırma ilkelerimiz."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://filamenttest.tr/amacimiz" />
+  <meta name="theme-color" content="#0D1117" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FilamentTest.tr" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://filamenttest.tr/amacimiz" />
+  <meta property="og:title" content="Amacımız &amp; Test Metodolojisi | FilamentTest.tr" />
+  <meta
+    property="og:description"
+    content="Filamentleri sizin yerinize giriş seviyesi ve üst düzey 3D yazıcılarda test ediyor, 80+ mağazanın canlı TL/kg fiyatlarıyla şeffafça paylaşıyoruz."
+  />
+  <meta property="og:image" content="https://filamenttest.tr/og-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Amacımız &amp; Test Metodolojisi | FilamentTest.tr" />
+  <meta name="twitter:image" content="https://filamenttest.tr/og-card.jpg" />
+
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=optional"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=optional"
+      rel="stylesheet"
+    />
+  </noscript>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("fh_theme");
+        var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var theme = saved === "light" || saved === "dark" ? saved : (prefersLight ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.min.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "name": "Amacımız & Test Metodolojisi | FilamentTest.tr",
+      "url": "https://filamenttest.tr/amacimiz",
+      "description": "FilamentTest.tr bağımsız 3D yazıcı filament baskı testi metodolojisi ve Türkiye TL/kg fiyat karşılaştırma ilkeleri.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "FilamentTest.tr",
+        "url": "https://filamenttest.tr/"
+      }
+    }
+  </script>
+
+  <style>
+    .about-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .about-hero {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, #10b981 30%, var(--border));
+      background: var(--surface);
+      margin-bottom: 24px;
+    }
+    .about-hero-media {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+      background: #0b1018;
+    }
+    .about-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .about-hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--surface) 4%, rgba(13, 17, 23, 0.35) 55%, rgba(13, 17, 23, 0.15) 100%);
+    }
+    .about-hero-badge {
+      position: absolute;
+      left: 22px;
+      top: 18px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ecfdf5;
+      background: rgba(10, 15, 24, 0.72);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      backdrop-filter: blur(8px);
+    }
+    .about-hero-body {
+      padding: 18px 26px 26px;
+    }
+    .about-hero-body h1 {
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+    .about-lead {
+      font-size: 0.98rem;
+      line-height: 1.66;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+    .about-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .about-metric {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+    .about-metric strong {
+      display: block;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+    .about-metric span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .about-section {
+      margin-top: 28px;
+    }
+    .about-section h2 {
+      font-size: 1.28rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .about-section-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .method-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .method-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .method-card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+    .method-card p {
+      font-size: 0.86rem;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+    .score-scale {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .score-tier {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .score-tier strong {
+      display: inline-block;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+    }
+    .tier-high strong { color: #10b981; }
+    .tier-mid strong { color: #f59e0b; }
+    .tier-low strong { color: var(--danger); }
+    .score-tier p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .about-cta-box {
+      margin-top: 30px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .about-cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 760px) {
+      .about-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .method-grid, .score-scale { grid-template-columns: 1fr; }
+      .about-hero-body { padding: 16px 18px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./" title="FilamentTest.tr Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <img class="brand-logo-img" src="logo-icon.webp" alt="FilamentTest.tr Logo" width="34" height="34" decoding="async" />
+        </span>
+        <div>
+          <span class="brand-name">FilamentTest<span class="brand-tld">.tr</span></span>
+          <span class="brand-sub">Amacımız &amp; Test Metodolojisi</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="portal-nav-btn" href="./" title="Canlı Filament Fiyat Tablosu">← Fiyat Tablosu</a>
+        <a class="map-nav-btn" href="harita.html" title="Türkiye Filamentçi Haritası">En Yakın Filamentçi</a>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Temayı değiştir" title="Temayı değiştir">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="about-wrap">
+    <section class="about-hero">
+      <div class="about-hero-media">
+        <img src="media/welcome-banner.webp" alt="FilamentTest.tr — Bağımsız 3D Filament Test Laboratuvarı" width="960" height="240" decoding="async" />
+        <span class="about-hero-badge">
+          <span class="welcome-pulse" aria-hidden="true"></span>
+          filamenttest.tr • Bağımsız Test &amp; Fiyat Platformu
+        </span>
+      </div>
+      <div class="about-hero-body">
+        <h1>Filamentleri Sizin Yerinize Biz Test Ediyoruz</h1>
+        <p class="about-lead">
+          3D yazıcı kullanıcılarının en büyük sorunu, yeni bir filament alırken hem gerçek birim fiyatı (TL/kg) karşılaştırmakta zorlanmak hem de o makaranın yazıcıda nasıl davranacağını bilmeden saatlerce kalibrasyon ve başarısız baskı riskine girmektir. <strong>FilamentTest.tr</strong> bu iki sorunu tek merkezde çözer: 80+ Türkiye satıcısındaki fiyatları her sabah otomatik olarak TL/kg standardına çevirir ve makaraları hem giriş seviyesi hem üst düzey 3D yazıcılarda bizzat basarak şeffaf test kartları yayınlar.
+        </p>
+
+        <div class="about-metrics">
+          <div class="about-metric">
+            <strong>80+</strong>
+            <span>Doğrulanmış TR Satıcısı</span>
+          </div>
+          <div class="about-metric">
+            <strong>3.890+</strong>
+            <span>Canlı Filament Serisi</span>
+          </div>
+          <div class="about-metric">
+            <strong>5 Nokta</strong>
+            <span>Gerçek Baskı Kontrolü</span>
+          </div>
+          <div class="about-metric">
+            <strong>%100</strong>
+            <span>Bağımsız &amp; Ücretsiz</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>5 Nokta Bağımsız Baskı Test Metodolojimiz</h2>
+      <p class="about-section-sub">
+        Sitede test puanı gören her filament gerçek baskı aşamalarından geçirilir; test edilmemiş hiçbir ürüne varsayılan puan atanmaz.
+      </p>
+
+      <div class="method-grid">
+        <article class="method-card">
+          <span class="method-num">01</span>
+          <h3>Giriş Seviyesi &amp; Üst Düzey Yazıcı Parkuru</h3>
+          <p>
+            Filamentler yalnızca tek bir yazıcıda değil; Bambu Lab, Creality ve benzeri hem giriş seviyesi (bed-slinger) hem üst düzey yüksek hızlı CoreXY 3D yazıcılarda denenerek farklı ekstrüder ve akış profillerindeki tutarlılığı ölçülür.
+          </p>
+        </article>
+
+        <article class="method-card">
+          <span class="method-num">02</span>
+          <h3>Çap Tutarlılığı &amp; Makara Sarımı</h3>
+          <p>
+            Baskı öncesinde dijital kumpasla 1.75 mm tolerans sapması, makara sarım düzeni, düğümlenme (tangle) riski ve nem/kırılganlık durumu kontrol edilir.
+          </p>
+        </article>
+
+        <article class="method-card">
+          <span class="method-num">03</span>
+          <h3>Katman Kalitesi &amp; İpliklenme (Stringing)</h3>
+          <p>
+            Kalibrasyon küpleri, köprüleme (bridging), çıkıntı (overhang) ve geri çekme testleriyle yüzey pürüzsüzlüğü, mat/parlak homojenlik ve ipliklenme davranışı kaydedilir.
+          </p>
+        </article>
+
+        <article class="method-card">
+          <span class="method-num">04</span>
+          <h3>Tabla Yapışması &amp; Büzüşme (Warping)</h3>
+          <p>
+            Textured PEI ve standart tablalarda ilk katman tutunması test edilir; özellikle PETG, ABS ve ASA filamentlerde köşe kalkması ve tablada büzüşme (warping) davranışı ayrı ayrı puanlanır.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>Şeffaf Puanlama Ölçeğimiz</h2>
+      <p class="about-section-sub">
+        Tablodaki Test Puanı sütununa tıklayarak her filamentin test yazıcısını, önerilen nozul/tabla sıcaklıklarını ve detaylı baskı notlarını görebilirsiniz.
+      </p>
+
+      <div class="score-scale">
+        <div class="score-tier tier-high">
+          <strong>★ 8.0 – 10.0 • Çok İyi</strong>
+          <p>Düşük sapma, temiz yüzey, güçlü tabla yapışması ve neredeyse sıfır ipliklenme ile güvenle önerilen makaralar.</p>
+        </div>
+        <div class="score-tier tier-mid">
+          <strong>★ 6.0 – 7.9 • Orta / Kullanılabilir</strong>
+          <p>Doğru sıcaklık ve kurutma ayarlarıyla iyi sonuç veren, fiyat/performans odaklı günlük baskı filamentleri.</p>
+        </div>
+        <div class="score-tier tier-low">
+          <strong>★ 0.0 – 5.9 • Sorunlu / Zayıf</strong>
+          <p>Yoğun ipliklenme, çap dengesizliği, nozul tıkanması veya yüksek büzüşme/kopma tespit edilen seriler.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <h2>Bağımsızlık &amp; Gizlilik İlkelerimiz</h2>
+      <div class="method-grid">
+        <article class="method-card">
+          <h3>Adil TL/kg Birim Fiyat Standardı</h3>
+          <p>
+            250g, 500g, 750g, 1000g veya 2000g makaraların tamamı otomatik olarak <strong>(Fiyat ÷ Gram) × 1000</strong> formülüyle 1 kg birim maliyetine dönüştürülür. Renk geçişli, defolu ve outlet makaralar normal filament fiyat sıralamasını bozmaması için ayrı filtrelenir.
+          </p>
+        </article>
+        <article class="method-card">
+          <h3>Sıfır Takip, Sıfır Sponsor Etkisi</h3>
+          <p>
+            FilamentTest.tr hiçbir izleme çerezi, reklam ağı veya üçüncü parti analitik kodu barındırmaz. Fiyatlar her sabah 04:17 TR'de otomatik güncellenir; test puanları hiçbir satıcı veya marka tarafından değiştirilemez.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-cta-box">
+      <div>
+        <h2 style="margin:0 0 4px;font-size:1.12rem;">Resmi İletişim &amp; Geri Bildirim</h2>
+        <p style="margin:0;color:var(--muted);font-size:0.86rem;">
+          Satıcı önerisi, hatalı fiyat bildirimi veya iş birliği için:
+          <a href="mailto:iletisim@filamenttest.tr" style="color:var(--accent);font-weight:700;">iletisim@filamenttest.tr</a>
+        </p>
+      </div>
+      <div class="about-cta-actions">
+        <a class="reset-btn" href="./?tested=1">✓ Test Edilen Filamentler</a>
+        <a class="visit-btn" href="./">Canlı Fiyat Tablosuna Dön →</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+        var next = cur === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("fh_theme", next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
