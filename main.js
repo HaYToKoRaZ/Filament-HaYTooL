@@ -465,6 +465,7 @@ const els = {
   compareModal: document.getElementById("compare-modal"),
   compareClose: document.getElementById("compare-close"),
   compareGrid: document.getElementById("compare-grid"),
+  sellerInfoPopover: document.getElementById("seller-info-popover"),
   includeTransition: document.getElementById("include-transition"),
   calcBtn: document.getElementById("calc-btn"),
   calcModal: document.getElementById("calc-modal"),
@@ -1669,6 +1670,39 @@ function appendNextRows(chunkSize) {
     const sellerText = document.createElement("span");
     sellerText.textContent = sellerName;
     sellerWrap.appendChild(sellerText);
+    if (sellerObj && (sellerObj.free_shipping_min_try || sellerObj.shipping_fee_try)) {
+      const sIco = document.createElement("span");
+      sIco.className = "seller-ship-ico";
+      sIco.setAttribute("aria-hidden", "true");
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("width", "13");
+      svg.setAttribute("height", "13");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2.2");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      const p1 = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      p1.setAttribute("x", "1"); p1.setAttribute("y", "3"); p1.setAttribute("width", "15"); p1.setAttribute("height", "13");
+      const p2 = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+      p2.setAttribute("points", "16 8 20 8 23 11 23 16 16 16 16 8");
+      const c1 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c1.setAttribute("cx", "5.5"); c1.setAttribute("cy", "18.5"); c1.setAttribute("r", "2.5");
+      const c2 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c2.setAttribute("cx", "18.5"); c2.setAttribute("cy", "18.5"); c2.setAttribute("r", "2.5");
+      svg.append(p1, p2, c1, c2);
+      sIco.appendChild(svg);
+      sellerWrap.appendChild(sIco);
+    }
+    if (sellerObj && (sellerObj.free_shipping_min_try || sellerObj.shipping_fee_try || sellerObj.city || sellerObj.whatsapp)) {
+      sellerWrap.addEventListener("mouseenter", (e) => {
+        e.stopPropagation();
+        hideItemHistoryPopover();
+        showSellerInfoPopover(sellerObj, item, sellerWrap);
+      });
+      sellerWrap.addEventListener("mouseleave", scheduleHideSellerInfoPopover);
+    }
     tdSeller.appendChild(sellerWrap);
     tr.appendChild(tdSeller);
 
@@ -2589,6 +2623,126 @@ function renderHistoryPanel() {
   if (els.historyNote) {
     els.historyNote.textContent = series.length === 1 ? t("historySingleDayNote") : t("historyMultiDayNote");
   }
+}
+
+let sipHideTimer = null;
+function hideSellerInfoPopover() {
+  if (sipHideTimer) {
+    clearTimeout(sipHideTimer);
+    sipHideTimer = null;
+  }
+  if (els.sellerInfoPopover) els.sellerInfoPopover.hidden = true;
+}
+function scheduleHideSellerInfoPopover() {
+  if (sipHideTimer) clearTimeout(sipHideTimer);
+  sipHideTimer = setTimeout(hideSellerInfoPopover, 90);
+}
+function showSellerInfoPopover(seller, item, anchorEl) {
+  const pop = els.sellerInfoPopover;
+  if (!pop || !seller || !anchorEl) return;
+  if (sipHideTimer) {
+    clearTimeout(sipHideTimer);
+    sipHideTimer = null;
+  }
+  const isEn = state.lang === "en";
+  pop.textContent = "";
+
+  const head = document.createElement("div");
+  head.className = "sip-head";
+  const nm = document.createElement("span");
+  nm.className = "sip-name";
+  nm.textContent = seller.name || seller.id;
+  head.appendChild(nm);
+  if (seller.city) {
+    const ct = document.createElement("span");
+    ct.className = "sip-city";
+    ct.textContent = seller.city;
+    head.appendChild(ct);
+  }
+  pop.appendChild(head);
+
+  const freeMin = Number(seller.free_shipping_min_try);
+  if (Number.isFinite(freeMin) && freeMin > 0) {
+    const box = document.createElement("div");
+    box.className = "sip-box";
+    const lbl = document.createElement("span");
+    lbl.className = "sip-box-lbl";
+    lbl.textContent = isEn ? "Free Shipping Threshold" : "Ücretsiz Kargo Barajı";
+    const val = document.createElement("strong");
+    val.className = "sip-box-val tabular";
+    val.textContent = isEn
+      ? `Free over ${formatTRY(freeMin)}`
+      : `${formatTRY(freeMin)} ve üzeri ücretsiz`;
+    box.append(lbl, val);
+    pop.appendChild(box);
+
+    const itemPrice = Number(item?.price_try);
+    if (Number.isFinite(itemPrice) && itemPrice > 0) {
+      const calc = document.createElement("div");
+      if (itemPrice >= freeMin) {
+        calc.className = "sip-calc sip-calc-ok";
+        calc.textContent = isEn
+          ? "✓ This spool alone qualifies for free shipping"
+          : "✓ Bu ürün tek başına ücretsiz kargo barajını geçiyor";
+      } else {
+        const diff = freeMin - itemPrice;
+        const needSpools = Math.ceil(freeMin / itemPrice);
+        calc.className = "sip-calc";
+        calc.textContent = isEn
+          ? `Add ${formatTRY(diff)} more for free shipping (~${needSpools} spools)`
+          : `Ücretsiz kargo için +${formatTRY(diff)} daha (~${needSpools} makara)`;
+      }
+      pop.appendChild(calc);
+    }
+  } else {
+    const noInfo = document.createElement("div");
+    noInfo.className = "sip-meta";
+    noInfo.textContent = isEn
+      ? "Shipping fee is calculated at seller checkout."
+      : "Kargo ücreti satıcı sepet ekranında hesaplanır.";
+    pop.appendChild(noInfo);
+  }
+
+  const fee = Number(seller.shipping_fee_try);
+  if (Number.isFinite(fee) && fee > 0) {
+    const fEl = document.createElement("div");
+    fEl.className = "sip-meta tabular";
+    fEl.textContent = isEn ? `Standard shipping: ~${formatTRY(fee)}` : `Standart kargo: ~${formatTRY(fee)}`;
+    pop.appendChild(fEl);
+  }
+
+  if (typeof seller.whatsapp === "string" && /^90\d{10}$/.test(seller.whatsapp.trim())) {
+    const local = "0" + seller.whatsapp.trim().slice(2);
+    const fmt = `${local.slice(0, 4)} ${local.slice(4, 7)} ${local.slice(7, 9)} ${local.slice(9, 11)}`;
+    const waEl = document.createElement("div");
+    waEl.className = "sip-meta tabular";
+    waEl.textContent = `WhatsApp: ${fmt}`;
+    pop.appendChild(waEl);
+  }
+
+  const foot = document.createElement("div");
+  foot.className = "sip-foot";
+  foot.textContent = isEn
+    ? "Shipping rules may vary by campaign — verify at checkout."
+    : "Kargo kampanyaları satıcıya göre değişebilir; sepette kontrol edin.";
+  pop.appendChild(foot);
+
+  pop.style.visibility = "hidden";
+  pop.hidden = false;
+  requestAnimationFrame(() => {
+    if (pop.hidden) return;
+    const rect = anchorEl.getBoundingClientRect();
+    const pr = pop.getBoundingClientRect();
+    let left = rect.left + rect.width / 2 - pr.width / 2;
+    left = Math.max(12, Math.min(window.innerWidth - pr.width - 12, left));
+    let top = rect.bottom + 8;
+    if (top + pr.height > window.innerHeight - 12) {
+      top = Math.max(72, rect.top - pr.height - 8);
+    }
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+    pop.style.visibility = "";
+  });
 }
 
 function getCompareKey(item) {

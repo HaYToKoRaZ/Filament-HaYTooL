@@ -666,9 +666,12 @@
         actions.append(gm, pr, site);
 
         if (waClean) {
+          const waMsg = state.lang === "en"
+            ? "Hello, I found your contact number on filamenttest.tr and had a quick question about filaments."
+            : "Merhaba, kolay gelsin. Müsaitseniz bir şey soracaktım; iletişim numaranızı filamenttest.tr üzerinden buldum.";
           const wa = document.createElement("a");
           wa.className = "map-wa-btn";
-          wa.href = `https://wa.me/${waClean}`;
+          wa.href = `https://wa.me/${waClean}?text=${encodeURIComponent(waMsg)}`;
           wa.target = "_blank";
           wa.rel = "nofollow noopener noreferrer";
           wa.title = `${s.name} — WhatsApp`;

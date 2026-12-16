@@ -8,7 +8,8 @@
     "mode": "auto",
     "city": "İstanbul",
     "address": "Cumhuriyet Mah. D100 Karayolu Cad. No:374 Dükkan:96, Büyükçekmece / İstanbul",
-    "whatsapp": "902128735915"
+    "whatsapp": "902128735915",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "3boyutmarket",
@@ -18,7 +19,8 @@
     "enabled": true,
     "mode": "auto",
     "city": "İstanbul",
-    "address": "Koza Mah. 1644. Sk. No:11, Bahçeşehir, Esenyurt / İstanbul"
+    "address": "Koza Mah. 1644. Sk. No:11, Bahçeşehir, Esenyurt / İstanbul",
+    "free_shipping_min_try": 2500
   },
   {
     "id": "3datlas",
@@ -28,7 +30,8 @@
     "enabled": true,
     "mode": "auto",
     "city": "Bursa",
-    "address": "Görükle Mah. Boyabat Cad. Erguvan Sk. No:5/A, Nilüfer / Bursa"
+    "address": "Görükle Mah. Boyabat Cad. Erguvan Sk. No:5/A, Nilüfer / Bursa",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "3dgrande",
@@ -49,7 +52,8 @@
     "mode": "auto",
     "city": "Düzce",
     "address": "Beyciler Mah. 1698. Cad. No:22/1B, Merkez / Düzce",
-    "whatsapp": "905421551266"
+    "whatsapp": "905421551266",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "3dmarketim",
@@ -71,7 +75,8 @@
     "mode": "auto",
     "city": "Ankara",
     "address": "İvedik OSB Özanadolu Sanayi Sitesi No:3, Yenimahalle / Ankara",
-    "whatsapp": "905052555635"
+    "whatsapp": "905052555635",
+    "free_shipping_min_try": 2500
   },
   {
     "id": "3dprintermarketi",
@@ -83,7 +88,8 @@
     "short_name": "3DP Marketi",
     "city": "İstanbul",
     "address": "İçerenköy Mah. Erzurum Sk. No:3/1 A, Ataşehir / İstanbul",
-    "whatsapp": "905385148855"
+    "whatsapp": "905385148855",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "3dteknomarket",
@@ -94,7 +100,8 @@
     "notes": "Shopify JSON (/collections/filamentler)",
     "short_name": "3D Tekno M.",
     "city": "Denizli",
-    "address": "Kale Mah. 352. Sk. No:11/A, Pamukkale / Denizli"
+    "address": "Kale Mah. 352. Sk. No:11/A, Pamukkale / Denizli",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "3dteknobiz",
@@ -115,7 +122,8 @@
     "enabled": true,
     "mode": "auto",
     "city": "İstanbul",
-    "address": "Esentepe Mah. Kopdağ Sk. No:8, Kartal / İstanbul"
+    "address": "Esentepe Mah. Kopdağ Sk. No:8, Kartal / İstanbul",
+    "free_shipping_min_try": 2500
   },
   {
     "id": "3dyaziciantalya",
@@ -147,7 +155,8 @@
     "enabled": true,
     "notes": "Ticimax (/3d-yazici-filament-cesitleri)",
     "city": "İstanbul",
-    "address": "Ferhatpaşa Mah. 1. Sk. No:108 D:3, Ataşehir / İstanbul"
+    "address": "Ferhatpaşa Mah. 1. Sk. No:108 D:3, Ataşehir / İstanbul",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "3dortgen",
@@ -187,7 +196,8 @@
     "mode": "auto",
     "city": "Kahramanmaraş",
     "address": "İsmet Paşa Mah. Cemilbey Plaza, 36009. Sk. Kat:3 No:13, Dulkadiroğlu / Kahramanmaraş",
-    "whatsapp": "905392114608"
+    "whatsapp": "905392114608",
+    "free_shipping_min_try": 2500
   },
   {
     "id": "apex3dtech",
@@ -219,7 +229,8 @@
     "enabled": true,
     "mode": "auto",
     "city": "İzmir",
-    "address": "Halkapınar Mah. Pakistan Bulvarı, Konak / İzmir"
+    "address": "Halkapınar Mah. Pakistan Bulvarı, Konak / İzmir",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "basfilament",
@@ -230,7 +241,8 @@
     "notes": "WooCommerce Store API (cat 30, 750g)",
     "short_name": "Bas",
     "city": "Kayseri",
-    "address": "Erciyes Teknopark, Yıldırım Beyazıt Mah. Aşık Veysel Blv. No:63/M, Melikgazi / Kayseri"
+    "address": "Erciyes Teknopark, Yıldırım Beyazıt Mah. Aşık Veysel Blv. No:63/M, Melikgazi / Kayseri",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "betafilament",
@@ -248,7 +260,8 @@
     "enabled": true,
     "mode": "auto",
     "city": "Bursa",
-    "address": "Ertuğrul Mah. Göçmen Sk. No:5B, Adil Tükü Apt. B Blok, Nilüfer / Bursa"
+    "address": "Ertuğrul Mah. Göçmen Sk. No:5B, Adil Tükü Apt. B Blok, Nilüfer / Bursa",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "bisiparisver",
@@ -259,7 +272,8 @@
     "mode": "auto",
     "city": "Balıkesir",
     "address": "Bostancı Mah. Gönen OSB 2 Nolu Cad. No:10, Gönen / Balıkesir",
-    "whatsapp": "905427131068"
+    "whatsapp": "905427131068",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "bizimhangar",
@@ -271,7 +285,8 @@
     "short_name": "B. Hangar",
     "city": "Kocaeli",
     "address": "İbni Sina Mah. Alaybey Sk. No:15A, Derince / Kocaeli",
-    "whatsapp": "905336624174"
+    "whatsapp": "905336624174",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "ccfilament",
@@ -292,7 +307,8 @@
     "enabled": true,
     "mode": "auto",
     "city": "İstanbul",
-    "address": "Yukarı Dudullu Mah. Eser Sk. No:7/A, Ümraniye / İstanbul"
+    "address": "Yukarı Dudullu Mah. Eser Sk. No:7/A, Ümraniye / İstanbul",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "domirobot",
@@ -311,7 +327,8 @@
     "mode": "auto",
     "city": "Ankara",
     "address": "İvedik OSB 1476. Cad. İvedik İş Merkezi No:8/11, Yenimahalle / Ankara",
-    "whatsapp": "905515131342"
+    "whatsapp": "905515131342",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "elas3d",
@@ -331,7 +348,8 @@
     "enabled": true,
     "notes": "ikas __NEXT_DATA__",
     "city": "İstanbul",
-    "address": "Mehmet Akif Mah. Bahariye Cd. No:115 Utku Plaza Kat:1, Küçükçekmece / İstanbul"
+    "address": "Mehmet Akif Mah. Bahariye Cd. No:115 Utku Plaza Kat:1, Küçükçekmece / İstanbul",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "filamentdepom",
@@ -343,7 +361,8 @@
     "short_name": "F. Depom",
     "city": "İstanbul",
     "address": "Gülbahar Mah. Dönmez Sk. No:8A, Şişli / İstanbul",
-    "whatsapp": "905056531020"
+    "whatsapp": "905056531020",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "filamentmarketim",
@@ -355,7 +374,8 @@
     "short_name": "F. Marketim",
     "city": "Ordu",
     "address": "Dolunay Mah. Bayındır Sk. No:3/A, Fatsa / Ordu",
-    "whatsapp": "908503097660"
+    "whatsapp": "908503097660",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "filamentvakti",
@@ -387,7 +407,8 @@
     "enabled": true,
     "notes": "Shopify JSON (/products.json)",
     "city": "İzmir",
-    "address": "Kazımdirik Mah. 364/1 Sk. No:4K Kılıçoğlu Premium, Bornova / İzmir"
+    "address": "Kazımdirik Mah. 364/1 Sk. No:4K Kılıçoğlu Premium, Bornova / İzmir",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "filamentsan",
@@ -397,7 +418,8 @@
     "enabled": true,
     "notes": "T-Soft JSON-LD (/filament)",
     "city": "Ankara",
-    "address": "Galleria AVM No:12, Çayyolu / Ankara"
+    "address": "Galleria AVM No:12, Çayyolu / Ankara",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "filamentto",
@@ -425,7 +447,8 @@
     "enabled": true,
     "mode": "auto",
     "city": "İzmir",
-    "address": "İsmet Kaptan Mah. Şair Eşref Bulvarı Bese İş Merkezi No:34/B, Konak / İzmir"
+    "address": "İsmet Kaptan Mah. Şair Eşref Bulvarı Bese İş Merkezi No:34/B, Konak / İzmir",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "hepsivar",
@@ -457,7 +480,8 @@
     "mode": "auto",
     "city": "İstanbul",
     "address": "Osmanağa Mah. General Asım Gündüz Cad. Ünertan İş Merkezi, Kadıköy / İstanbul",
-    "whatsapp": "905421943400"
+    "whatsapp": "905421943400",
+    "free_shipping_min_try": 3000
   },
   {
     "id": "istanbulfilament",
@@ -468,7 +492,8 @@
     "mode": "auto",
     "city": "İstanbul",
     "address": "İnkılap Mah. Hamamlıdere Sk. No:63, Ümraniye / İstanbul",
-    "whatsapp": "905439226400"
+    "whatsapp": "905439226400",
+    "free_shipping_min_try": 2500
   },
   {
     "id": "kayseri3d",
@@ -478,7 +503,8 @@
     "enabled": true,
     "mode": "auto",
     "city": "Kayseri",
-    "address": "Kılıçaslan Mah. Müderris Sk. No:14/A, Melikgazi / Kayseri"
+    "address": "Kılıçaslan Mah. Müderris Sk. No:14/A, Melikgazi / Kayseri",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "makerfabrika",
@@ -488,7 +514,8 @@
     "enabled": true,
     "mode": "auto",
     "city": "Ankara",
-    "address": "Bahçekapı Mah. 2543. Sk. No:18/A, Etimesgut / Ankara"
+    "address": "Bahçekapı Mah. 2543. Sk. No:18/A, Etimesgut / Ankara",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "makerpazar",
@@ -498,7 +525,8 @@
     "enabled": true,
     "mode": "auto",
     "city": "İstanbul",
-    "address": "Cevizli Mah. Tınaztepe Sk. No:12/A, Maltepe / İstanbul"
+    "address": "Cevizli Mah. Tınaztepe Sk. No:12/A, Maltepe / İstanbul",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "makerslab3d",
@@ -509,7 +537,8 @@
     "mode": "auto",
     "city": "İstanbul",
     "address": "Sultaniye Mah. Doğan Araslı Blv., Esenyurt / İstanbul",
-    "whatsapp": "902126993995"
+    "whatsapp": "902126993995",
+    "free_shipping_min_try": 2500
   },
   {
     "id": "matersan",
@@ -520,7 +549,8 @@
     "notes": "IdeaSoft (/kategori/3d-yazici-filamentleri)",
     "city": "Kayseri",
     "address": "Yıldırım Beyazıt Mah. Aşık Veysel Blv. Erciyes Teknopark 63/F, Melikgazi / Kayseri",
-    "whatsapp": "905496966166"
+    "whatsapp": "905496966166",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "metatechtr",
@@ -541,7 +571,8 @@
     "enabled": true,
     "notes": "T-Soft JSON-LD (/microzey)",
     "city": "Bilecik",
-    "address": "4 Eylül Mah. 822 Sk. No:8/1, Bozüyük / Bilecik"
+    "address": "4 Eylül Mah. 822 Sk. No:8/1, Bozüyük / Bilecik",
+    "free_shipping_min_try": 2500
   },
   {
     "id": "mintengo",
@@ -552,7 +583,8 @@
     "mode": "auto",
     "city": "Eskişehir",
     "address": "Cumhuriye Mah. Cengiz Topel Cad. No:76/A, Tepebaşı / Eskişehir",
-    "whatsapp": "905010498826"
+    "whatsapp": "905010498826",
+    "free_shipping_min_try": 3500
   },
   {
     "id": "polyture3d",
@@ -563,7 +595,8 @@
     "mode": "auto",
     "city": "İzmir",
     "address": "Osmangazi Mah. 590/3 Sk. No:2, Bayraklı / İzmir",
-    "whatsapp": "902323321591"
+    "whatsapp": "902323321591",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "porima",
@@ -574,7 +607,8 @@
     "notes": "Ilk aktif satici",
     "short_name": "Porima",
     "city": "Yalova",
-    "address": "Taşköprü Merkez Mah. Sanayi 3. Sk. No:22/1, Çiftlikköy / Yalova"
+    "address": "Taşköprü Merkez Mah. Sanayi 3. Sk. No:22/1, Çiftlikköy / Yalova",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "primac",
@@ -585,7 +619,8 @@
     "mode": "auto",
     "city": "Sakarya",
     "address": "İstiklal Mah. Kirişhane Cad. Kemal Yener İş Merkezi No:15, Serdivan / Sakarya",
-    "whatsapp": "905527005454"
+    "whatsapp": "905527005454",
+    "free_shipping_min_try": 950
   },
   {
     "id": "print3d",
@@ -596,7 +631,8 @@
     "mode": "auto",
     "city": "İstanbul",
     "address": "Namık Kemal Mah. 116. Sk. No:22B, Esenyurt / İstanbul",
-    "whatsapp": "905398301556"
+    "whatsapp": "905398301556",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "pusula3d",
@@ -607,7 +643,8 @@
     "notes": "Qukasoft (/filament)",
     "short_name": "Pusula",
     "city": "Kocaeli",
-    "address": "Dumlupınar Mah. Ulus Cd. No:59A, Kartepe / Kocaeli"
+    "address": "Dumlupınar Mah. Ulus Cd. No:59A, Kartepe / Kocaeli",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "refilfilament",
@@ -628,7 +665,8 @@
     "notes": "ikas __NEXT_DATA__",
     "short_name": "Revo",
     "city": "İstanbul",
-    "address": "Akşemsettin Mah. Su Kenarı Cd. No:13/A, Sultanbeyli / İstanbul"
+    "address": "Akşemsettin Mah. Su Kenarı Cd. No:13/A, Sultanbeyli / İstanbul",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "rhino3d",
@@ -639,7 +677,8 @@
     "notes": "Qukasoft (/arama?k=filament)",
     "short_name": "Rhino3D",
     "city": "İstanbul",
-    "address": "Kaynarca Mah. Kıyı Sk. No:10, Pendik / İstanbul"
+    "address": "Kaynarca Mah. Kıyı Sk. No:10, Pendik / İstanbul",
+    "free_shipping_min_try": 2500
   },
   {
     "id": "robiduck",
@@ -650,7 +689,8 @@
     "notes": "IdeaSoft (/kategori/filament)",
     "city": "Antalya",
     "address": "Yenigün Mah. 1054 Sk. İnci Plaza No:15 Kat:3 Ofis:309, Muratpaşa / Antalya",
-    "whatsapp": "908503028138"
+    "whatsapp": "908503028138",
+    "free_shipping_min_try": 1250
   },
   {
     "id": "robitshop",
@@ -661,7 +701,8 @@
     "notes": "IdeaSoft (/kategori/filament-1)",
     "city": "Ankara",
     "address": "Mehmet Akif Ersoy Mah. 329. Cd. No:1A, Yenimahalle / Ankara",
-    "whatsapp": "905538762487"
+    "whatsapp": "905538762487",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "robo90",
@@ -672,7 +713,8 @@
     "notes": "T-Soft JSON-LD (/filament-recine)",
     "city": "Ankara",
     "address": "Ostim OSB Mah. Turan Çiğdem Cd. No:35, Yenimahalle / Ankara",
-    "whatsapp": "903124290190"
+    "whatsapp": "903124290190",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "robolink",
@@ -684,7 +726,8 @@
     "short_name": "Robolink",
     "city": "Ankara",
     "address": "Ostim OSB Mah. 1193. Cd. No:24, Yenimahalle / Ankara",
-    "whatsapp": "908502418751"
+    "whatsapp": "908502418751",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "robomer",
@@ -695,7 +738,8 @@
     "mode": "auto",
     "city": "İstanbul",
     "address": "Halil Rıfat Paşa Mah. Yüzer Havuz Sk. Perpa B Blok Kat:11 No:1827, Şişli / İstanbul",
-    "whatsapp": "908503468361"
+    "whatsapp": "908503468361",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "robomil",
@@ -706,7 +750,8 @@
     "mode": "auto",
     "city": "Kütahya",
     "address": "Servi Mah. Kara Ahmet Sk. Gültaş İş Hanı No:14/B, Merkez / Kütahya",
-    "whatsapp": "905337676523"
+    "whatsapp": "905337676523",
+    "free_shipping_min_try": 2500
   },
   {
     "id": "roboshop",
@@ -717,7 +762,8 @@
     "mode": "auto",
     "city": "Eskişehir",
     "address": "İstiklal Mah. Duru Sk. No:26/A, Tepebaşı / Eskişehir",
-    "whatsapp": "905301678509"
+    "whatsapp": "905301678509",
+    "free_shipping_min_try": 2500
   },
   {
     "id": "robotsepeti",
@@ -739,7 +785,8 @@
     "enabled": true,
     "notes": "T-Soft HTML (/3d-filament)",
     "city": "İstanbul",
-    "address": "İkitelli Organize Sanayi Atatürk Blv. No:108/8, Başakşehir / İstanbul"
+    "address": "İkitelli Organize Sanayi Atatürk Blv. No:108/8, Başakşehir / İstanbul",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "robotizmo",
@@ -750,7 +797,8 @@
     "mode": "auto",
     "city": "İstanbul",
     "address": "Arapcami Mah. Tersane Cad. Selanik Pasajı No:5/B, Karaköy, Beyoğlu / İstanbul",
-    "whatsapp": "905313834527"
+    "whatsapp": "905313834527",
+    "free_shipping_min_try": 2500
   },
   {
     "id": "samm",
@@ -760,7 +808,8 @@
     "enabled": true,
     "notes": "ikas __NEXT_DATA__ (/filamentler)",
     "city": "Kocaeli",
-    "address": "Gebze Organize Sanayi Bölgesi (GOSB) İhsandede Cd. 400. Sk. No:402, Gebze / Kocaeli"
+    "address": "Gebze Organize Sanayi Bölgesi (GOSB) İhsandede Cd. 400. Sk. No:402, Gebze / Kocaeli",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "sanec",
@@ -771,7 +820,8 @@
     "notes": "Custom HTML (.productBox)",
     "city": "Ankara",
     "address": "Kale Mah. Konya Sk. Alkan Plaza 13/54, Altındağ / Ankara",
-    "whatsapp": "905398978526"
+    "whatsapp": "905398978526",
+    "free_shipping_min_try": 1000
   },
   {
     "id": "seninfabrikan",
@@ -793,7 +843,8 @@
     "enabled": true,
     "notes": "Qukasoft (/solvix-pla, /solvix-hyper-petg)",
     "city": "Karaman",
-    "address": "Organize Sanayi Bölgesi 2. Cd. No:13/BC, Merkez / Karaman"
+    "address": "Organize Sanayi Bölgesi 2. Cd. No:13/BC, Merkez / Karaman",
+    "free_shipping_min_try": 3500
   },
   {
     "id": "teknikfilament3d",
@@ -803,7 +854,8 @@
     "enabled": true,
     "mode": "auto",
     "city": "Denizli",
-    "address": "Gerzele Mah. 518. Sk. No:3/B, Merkezefendi / Denizli"
+    "address": "Gerzele Mah. 518. Sk. No:3/B, Merkezefendi / Denizli",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "teknoklinik",
@@ -823,7 +875,8 @@
     "enabled": true,
     "mode": "auto",
     "city": "İstanbul",
-    "address": "Turgut Özal Mah. 67. Sok. No:30/A, Esenyurt / İstanbul"
+    "address": "Turgut Özal Mah. 67. Sok. No:30/A, Esenyurt / İstanbul",
+    "free_shipping_min_try": 1500
   },
   {
     "id": "tou3d",
@@ -833,7 +886,8 @@
     "enabled": true,
     "notes": "ikas __NEXT_DATA__ (/all-products)",
     "city": "İstanbul",
-    "address": "Bahçeşehir 2. Kısım Mah., Başakşehir / İstanbul"
+    "address": "Bahçeşehir 2. Kısım Mah., Başakşehir / İstanbul",
+    "free_shipping_min_try": 2100
   },
   {
     "id": "uzaras3d",
@@ -845,7 +899,8 @@
     "short_name": "Uzaras",
     "city": "Sakarya",
     "address": "Orta Mah. Rüyam Sk. No:1, Adapazarı / Sakarya",
-    "whatsapp": "905343637552"
+    "whatsapp": "905343637552",
+    "free_shipping_min_try": 2500
   },
   {
     "id": "valment",
@@ -867,7 +922,8 @@
     "mode": "auto",
     "city": "Ankara",
     "address": "Akşemsettin Mah. 1080. Sk. No:25/B, Mamak / Ankara",
-    "whatsapp": "905536067704"
+    "whatsapp": "905536067704",
+    "free_shipping_min_try": 3000
   },
   {
     "id": "zaxe",
@@ -889,6 +945,7 @@
     "mode": "auto",
     "city": "Sakarya",
     "address": "Karaman Mah. İrem Sk. No:27/1, Adapazarı / Sakarya",
-    "whatsapp": "905424188258"
+    "whatsapp": "905424188258",
+    "free_shipping_min_try": 2600
   }
 ]

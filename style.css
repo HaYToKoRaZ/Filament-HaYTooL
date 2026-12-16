@@ -4026,3 +4026,104 @@ a.seller-link:hover {
   text-align: right;
   color: var(--text);
 }
+
+/* Seller Shipping Hover Popover */
+.seller-ship-ico {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ok);
+  opacity: 0.85;
+  flex-shrink: 0;
+  margin-left: 2px;
+}
+
+.seller-info-popover {
+  position: fixed;
+  z-index: 95;
+  width: 272px;
+  max-width: calc(100vw - 24px);
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--ok) 45%, var(--border));
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.sip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sip-name {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sip-city {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.sip-box {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--ok-soft);
+  border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent);
+  margin-bottom: 7px;
+}
+
+.sip-box-lbl {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.sip-box-val {
+  display: block;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ok);
+}
+
+.sip-calc {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.sip-calc.sip-calc-ok {
+  color: var(--ok);
+}
+
+.sip-meta {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.sip-foot {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
