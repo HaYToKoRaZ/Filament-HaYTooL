@@ -814,7 +814,44 @@
       const cheapestPrice = group.offers.length ? group.offers[0].price_try : 0;
 
       const alertBar = document.createElement("div");
-      alertBar.style.cssText = "display:flex;justify-content:flex-end;margin-bottom:10px;";
+      alertBar.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;";
+
+      // 3D Yazıcı Fiyat Geçmişi özeti (printer_history.json)
+      const histPts = (state.printerHistory && state.printerHistory[group.key]) || [];
+      if (histPts.length > 0) {
+        const prices = histPts.map((x) => Number(x.p)).filter((n) => n > 0);
+        const minP = Math.min(...prices);
+        const maxP = Math.max(...prices);
+        const histBox = document.createElement("div");
+        histBox.style.cssText = "display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface-elevated);font-size:0.74rem;color:var(--muted);";
+        const lbl = document.createElement("span");
+        lbl.textContent = histPts.length > 1
+          ? `📈 Son ${histPts.length} gün: En ucuz ${fmtTL(minP)} • En yüksek ${fmtTL(maxP)}`
+          : `📈 Fiyat takibi aktif (${histPts[0].d}: ${fmtTL(minP)})`;
+        histBox.appendChild(lbl);
+        if (prices.length >= 2) {
+          const ns = "http://www.w3.org/2000/svg";
+          const svg = document.createElementNS(ns, "svg");
+          svg.setAttribute("viewBox", "0 0 60 18");
+          svg.setAttribute("width", "60");
+          svg.setAttribute("height", "18");
+          const span = Math.max(1, maxP - minP);
+          const pts = prices.map((v, i) => {
+            const x = (i / (prices.length - 1)) * 56 + 2;
+            const y = 16 - ((v - minP) / span) * 14;
+            return `${x.toFixed(1)},${y.toFixed(1)}`;
+          }).join(" ");
+          const poly = document.createElementNS(ns, "polyline");
+          poly.setAttribute("fill", "none");
+          poly.setAttribute("stroke", "#10b981");
+          poly.setAttribute("stroke-width", "1.8");
+          poly.setAttribute("points", pts);
+          svg.appendChild(poly);
+          histBox.appendChild(svg);
+        }
+        alertBar.appendChild(histBox);
+      }
+
       const alertBtn = document.createElement("button");
       alertBtn.type = "button";
       alertBtn.className = "ft-bell-mini";
@@ -1391,15 +1428,20 @@
     loadLiveFilamentKpis();
     (async () => {
       try {
-        const [prRes, spRes] = await Promise.all([
+        const [prRes, spRes, histRes] = await Promise.all([
           fetch("data/printers.json", { cache: "no-store" }),
           fetch("data/printer_specs.json", { cache: "default" }).catch(() => null),
+          fetch("data/printer_history.json", { cache: "no-store" }).catch(() => null),
         ]);
         const data = await prRes.json();
         state.items = Array.isArray(data.items) ? data.items : [];
         state.updatedAt = data.updated_at || "";
         if (spRes && spRes.ok) {
           state.specs = await spRes.json();
+        }
+        if (histRes && histRes.ok) {
+          const hdoc = await histRes.json();
+          state.printerHistory = (hdoc && hdoc.models) || {};
         }
       } catch (e) {
         state.items = [];
