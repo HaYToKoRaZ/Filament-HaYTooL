@@ -8,6 +8,8 @@
 - [Amacımız & Test Metodolojisi](https://filamenttest.tr/amacimiz): Giriş seviyesi ve üst düzey 3D yazıcılarda 5 nokta bağımsız filament baskı testi sürecimiz.
 - [Türkiye Filamentçi, Distribütör & Teknik Servis Haritası](https://filamenttest.tr/harita): 23 şehirdeki 80 doğrulanmış 3D filament satıcısı ve 12 resmi 3D yazıcı distribütörü / teknik servisinin interaktif Türkiye haritası.
 - [Resmi Distribütör & Teknik Servis Haritası](https://filamenttest.tr/harita?tab=servis): Bambu Lab, Creality, Elegoo, Anycubic, Formlabs, UltiMaker, Snapmaker, Flashforge ve Prusa Türkiye distribütör ve servis rehberi.
+- [3D Baskı Araçları Merkezi](https://filamenttest.tr/araclar): Ücretsiz, tarayıcı içi tüm 3D baskı tasarım, kalibrasyon ve STL parçalama araçları tek merkezde.
+- [3D STL Bölücü & Parçalayıcı Stüdyosu](https://filamenttest.tr/stl-bolucu/): Büyük STL dosyalarını 3D yazıcı tablasına göre otomatik bölen, hizalama pimi/yuvası açan ve su geçirmez (watertight) STL/ZIP çıktısı üreten ücretsiz araç.
 - [Gölge Lambası Stüdyosu](https://filamenttest.tr/golge-lambasi/): Tarayıcı tabanlı 3B gölge lambası tasarım aracı.
 - [CalibRing XY Kalibrasyon Stüdyosu](https://filamenttest.tr/calibring/): 3D yazıcı XY hassasiyet kalibrasyon aracı.
 - [Test Edilen Filamentler](https://filamenttest.tr/?tested=1): Gerçek 3D yazıcılarda basılarak puanlanan bağımsız filament test sonuçları.

@@ -254,6 +254,31 @@
           <span>Amacımız</span>
         </a>
 
+        <div class="tools-dd" id="tools-dd">
+          <button type="button" id="tools-dd-btn" class="tools-dd-btn" aria-haspopup="menu" aria-expanded="false" title="Ücretsiz 3D Baskı Araçları">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+            <span>3D Araçlar</span>
+            <span class="lang-dd-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="tools-dd-menu" class="tools-dd-menu" role="menu" hidden>
+            <a class="tools-dd-item" role="menuitem" href="stl-bolucu/">
+              <span class="tools-dd-item-left"><span>✂️</span><span>STL Bölücü &amp; Parçalayıcı</span></span>
+            </a>
+            <a class="tools-dd-item" role="menuitem" href="golge-lambasi/">
+              <span class="tools-dd-item-left"><span>💡</span><span>Gölge Lambası Stüdyosu</span></span>
+            </a>
+            <a class="tools-dd-item" role="menuitem" href="calibring/">
+              <span class="tools-dd-item-left"><span>🎯</span><span>CalibRing XY</span></span>
+            </a>
+            <div class="tools-dd-sep" role="separator"></div>
+            <a class="tools-dd-item tools-dd-all" role="menuitem" href="araclar.html">
+              <span class="tools-dd-item-left"><span>🛠️</span><span>Tüm 3D Araçlar →</span></span>
+            </a>
+          </div>
+        </div>
+
         <a class="suggest-btn" href="mailto:iletisim@filamenttest.tr?subject=FilamentTest.tr%20%E2%80%94%203D%20Yaz%C4%B1c%C4%B1%20Bildir%20%26%20%C3%96ner" title="Bildir &amp; Öner" aria-label="Bildir &amp; Öner">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -280,6 +305,20 @@
     <aside class="tool-rail rail-left" id="rail-left" aria-label="3D Araçlar">
       <button type="button" class="rail-close" data-close-rail="rail-left" aria-label="Kapat">×</button>
       <div class="hw-stack">
+        <a class="tool-card" href="stl-bolucu/" title="STL Bölücü &amp; Parçalayıcı Stüdyosu">
+          <div class="tool-art" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+              <rect width="64" height="64" rx="14" fill="var(--surface-elevated)" />
+              <rect x="11" y="20" width="17" height="24" rx="4" fill="var(--accent)" opacity="0.28" stroke="var(--accent)" stroke-width="2.6" />
+              <rect x="36" y="20" width="17" height="24" rx="4" fill="var(--ok)" opacity="0.24" stroke="var(--ok)" stroke-width="2.6" />
+              <line x1="32" y1="11" x2="32" y2="53" stroke="var(--text)" stroke-width="2.2" stroke-dasharray="4 3" opacity="0.85" />
+            </svg>
+          </div>
+          <span class="tool-tag">3D Araç</span>
+          <strong class="tool-title">STL Bölücü</strong>
+          <p class="tool-desc">Büyük STL dosyalarını 3D yazıcı tablana göre böl, hizalama pimi ekle ve ZIP indir.</p>
+          <span class="tool-cta">Ücretsiz Aç ↗</span>
+        </a>
         <a class="tool-card" href="golge-lambasi/" target="_blank" rel="noopener noreferrer" title="Gölge Lambası Stüdyosu">
           <div class="tool-art" aria-hidden="true">
             <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
@@ -1490,6 +1529,29 @@
         setTimeout(() => { btn.textContent = "📋 Özeti Kopyala"; }, 1800);
       }).catch(() => {});
     });
+
+    const toolsDdBtn = document.getElementById("tools-dd-btn");
+    const toolsDdMenu = document.getElementById("tools-dd-menu");
+    if (toolsDdBtn && toolsDdMenu) {
+      toolsDdBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const opening = toolsDdMenu.hidden;
+        toolsDdMenu.hidden = !opening;
+        toolsDdBtn.setAttribute("aria-expanded", String(opening));
+      });
+      document.addEventListener("click", (e) => {
+        if (!toolsDdMenu.hidden && !toolsDdMenu.contains(e.target) && e.target !== toolsDdBtn) {
+          toolsDdMenu.hidden = true;
+          toolsDdBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !toolsDdMenu.hidden) {
+          toolsDdMenu.hidden = true;
+          toolsDdBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
 
     document.getElementById("theme-toggle").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";

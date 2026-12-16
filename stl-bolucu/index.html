@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D STL Bölücü &amp; Parçalayıcı Stüdyosu | FilamentTest.tr</title>
+  <meta
+    name="description"
+    content="Büyük 3D STL modellerini tarayıcıda ücretsiz bölün: X/Y/Z açılı kesim, yazıcı tablasına göre otomatik parçalama, geçme pimi (dowel) ve ZIP indir."
+  />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="FilamentTest.tr" />
+  <link rel="canonical" href="https://filamenttest.tr/stl-bolucu/" />
+  <meta name="theme-color" content="#0D1117" />
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FilamentTest.tr" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://filamenttest.tr/stl-bolucu/" />
+  <meta property="og:title" content="3D STL Bölücü &amp; Parçalayıcı Stüdyosu | FilamentTest.tr" />
+  <meta property="og:description" content="Büyük STL dosyalarını yazıcı tablanıza göre otomatik bölün, geçme pimi ekleyin ve su geçirmez STL/ZIP indirin." />
+  <meta property="og:image" content="https://filamenttest.tr/og-card.jpg" />
+  <meta property="og:image:secure_url" content="https://filamenttest.tr/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://filamenttest.tr/stl-bolucu/" />
+  <meta name="twitter:title" content="3D STL Bölücü &amp; Parçalayıcı Stüdyosu | FilamentTest.tr" />
+  <meta name="twitter:description" content="Tarayıcıda ücretsiz 3D STL parçalayıcı, geçme pimi (dowel) ve yazıcı tablasına göre otomatik bölme." />
+  <meta name="twitter:image" content="https://filamenttest.tr/og-card.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("fh_theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Analytics 4 (FilamentTest.tr — etkileşim / gecikmeli yükleme) -->
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var l=false;function loadGA(){if(l)return;l=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-FQV7YYS617';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-FQV7YYS617',{anonymize_ip:true});}['pointerdown','scroll','keydown','touchstart','mousemove'].forEach(function(e){window.addEventListener(e,loadGA,{once:true,passive:true});});setTimeout(loadGA,6500);})();</script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #0b1118;
+      --surface: #111923;
+      --elev: #172230;
+      --border: #243244;
+      --text: #eef4fa;
+      --muted: #94a3b8;
+      --ok: #10b981;
+      --ok-bright: #34d399;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --danger: #f87171;
+      --canvas-bg: #090e15;
+      color-scheme: dark;
+    }
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --elev: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --ok: #059669;
+      --ok-bright: #047857;
+      --ok-soft: rgba(5, 150, 105, 0.12);
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --canvas-bg: #e2e8f0;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Topbar */
+    .topbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .logo-nozzle-g { animation: nozzleMove 3.2s ease-in-out infinite; }
+    @keyframes nozzleMove {
+      0%, 100% { transform: translateX(-3px); }
+      50% { transform: translateX(3px); }
+    }
+    .brand-title { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: center; gap: 7px; }
+    .brand-tld { color: var(--ok); }
+    .badge-ver {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--ok);
+      color: #04110b;
+    }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); display: block; }
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color .15s, color .15s;
+    }
+    .nav-pill:hover { border-color: var(--ok); color: var(--ok-bright); }
+    .nav-pill.is-accent { border-color: rgba(16, 185, 129, 0.45); background: var(--ok-soft); color: var(--ok-bright); }
+    .lang-bar {
+      display: inline-flex;
+      gap: 3px;
+      padding: 2px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--elev);
+    }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 28px;
+      padding: 0 7px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--ok); color: #04110b; }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--ok); color: var(--ok-bright); }
+
+    /* Workspace Layout */
+    .workspace {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr) 300px;
+      overflow: hidden;
+    }
+    .panel {
+      background: var(--surface);
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .panel-left { border-right: 1px solid var(--border); }
+    .panel-right { border-left: 1px solid var(--border); }
+
+    .card {
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .card-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ok-bright);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 1.5px dashed rgba(16, 185, 129, 0.5);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--ok-soft);
+      transition: background .15s, border-color .15s;
+    }
+    .dropzone:hover, .dropzone.drag-over {
+      border-color: var(--ok);
+      background: rgba(16, 185, 129, 0.22);
+    }
+    .dropzone strong { display: block; font-size: 0.84rem; margin-bottom: 3px; }
+    .dropzone span { font-size: 0.72rem; color: var(--muted); }
+    .file-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 0.72rem;
+    }
+    .meta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 7px;
+      text-align: center;
+    }
+    .meta-box small { display: block; color: var(--muted); font-size: 0.65rem; }
+    .meta-box b { font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+
+    /* Mode Tabs */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      height: 32px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--ok); color: #04110b; }
+
+    /* Form Controls */
+    .axis-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .axis-btn {
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .axis-btn.active { border-color: var(--ok); background: var(--ok-soft); color: var(--ok-bright); }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field-head { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .field-head b { color: var(--text); font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--ok); cursor: pointer; }
+    select, input[type="number"] {
+      width: 100%;
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+    .btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: filter .15s, border-color .15s;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--ok); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--ok);
+      color: #04110b;
+      border-color: var(--ok);
+      font-weight: 800;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.07); }
+    .btn-amber {
+      background: var(--accent-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--accent);
+    }
+
+    /* 3D Viewport */
+    .viewport-wrap {
+      position: relative;
+      background: var(--canvas-bg);
+      overflow: hidden;
+      min-height: 320px;
+    }
+    #viewport { width: 100%; height: 100%; display: block; }
+    .vp-toolbar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      flex-wrap: wrap;
+    }
+    .vp-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(17, 25, 35, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 9px;
+      pointer-events: auto;
+      font-size: 0.74rem;
+      color: #e2e8f0;
+    }
+    .vp-btn {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.7);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .vp-btn:hover, .vp-btn.active { border-color: #10b981; color: #34d399; }
+    .vp-status {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(17, 25, 35, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+
+    /* Parts List */
+    .parts-list { display: flex; flex-direction: column; gap: 7px; }
+    .part-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color .15s;
+    }
+    .part-item.is-selected { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
+    .part-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .part-name { display: inline-flex; align-items: center; gap: 7px; font-size: 0.82rem; font-weight: 700; }
+    .part-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+    .part-badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+    .part-badge.ok { background: var(--ok-soft); color: var(--ok-bright); }
+    .part-badge.warn { background: var(--accent-soft); color: var(--accent); }
+    .part-sub { font-size: 0.71rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .part-actions { display: flex; gap: 5px; margin-top: 2px; }
+    .part-actions .btn { flex: 1; height: 28px; font-size: 0.72rem; padding: 0 8px; }
+
+    /* Cost Card */
+    .cost-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(245, 158, 11, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 11px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cost-big { font-size: 1.25rem; font-weight: 900; color: var(--ok-bright); font-variant-numeric: tabular-nums; }
+    .cost-sub { font-size: 0.71rem; color: var(--muted); line-height: 1.4; }
+    .cost-link { font-size: 0.74rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+    .cost-link:hover { text-decoration: underline; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 999;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #10b981;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1080px) {
+      body { overflow: auto; }
+      .workspace { grid-template-columns: 1fr; overflow: visible; }
+      .viewport-wrap { height: 420px; order: -1; }
+      .panel-left, .panel-right { border: 0; border-top: 1px solid var(--border); overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" title="FilamentTest.tr Ana Sayfa">
+      <svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="34" height="34" rx="9" fill="#0f1722" stroke="url(#ftStlGrad)" stroke-width="1.6" />
+        <rect x="6" y="8" width="24" height="2.4" rx="1.2" fill="#334155" />
+        <g class="logo-nozzle-g">
+          <rect x="13.5" y="6.5" width="9" height="8.5" rx="2.2" fill="#1e293b" stroke="#10b981" stroke-width="1.4" />
+          <path d="M15.8 15h4.4l-1.2 4h-2l-1.2-4z" fill="#f59e0b" />
+          <circle cx="18" cy="20.4" r="1.4" fill="#34d399" />
+        </g>
+        <path d="M9.5 25.5h17" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" />
+        <rect x="7" y="28" width="22" height="2.4" rx="1.2" fill="#475569" />
+        <defs>
+          <linearGradient id="ftStlGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#10b981" />
+            <stop offset="1" stop-color="#f59e0b" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div>
+        <span class="brand-title">FilamentTest<span class="brand-tld">.tr</span> <span class="badge-ver" data-i18n="toolBadge">STL Bölücü</span></span>
+        <span class="brand-sub" data-i18n="brandSub">%100 Tarayıcıda • Ücretsiz 3D Model Parçalayıcı</span>
+      </div>
+    </a>
+
+    <div class="top-actions">
+      <a class="nav-pill" href="../" data-i18n="navFil">← Filamentler</a>
+      <a class="nav-pill" href="../yazicilar.html" data-i18n="navPr">3D Yazıcılar</a>
+      <a class="nav-pill is-accent" href="../araclar.html" data-i18n="navTools">🛠️ Tüm 3D Araçlar</a>
+      <div class="lang-bar" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="tr" title="Türkçe">
+          <svg viewBox="0 0 24 16" width="16" height="11" aria-hidden="true"><rect width="24" height="16" rx="2" fill="#E30A17"/><circle cx="9.6" cy="8" r="4.1" fill="#fff"/><circle cx="10.7" cy="8" r="3.3" fill="#E30A17"/><polygon points="15.2,5.9 15.8,7.4 17.4,7.4 16.1,8.4 16.6,9.9 15.2,9.0 13.8,9.9 14.3,8.4 13.0,7.4 14.6,7.4" fill="#fff"/></svg>
+          TR
+        </button>
+        <button type="button" class="lang-btn" data-lang="en" title="English">
+          <svg viewBox="0 0 24 16" width="16" height="11" aria-hidden="true"><rect width="24" height="16" rx="2" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.5"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="3"/></svg>
+          EN
+        </button>
+      </div>
+      <button type="button" class="icon-btn" id="theme-btn" title="Tema Değiştir" aria-label="Tema Değiştir">🌓</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- SOL PANEL: Yükleme, Kesim & Pim Ayarları -->
+    <aside class="panel panel-left">
+      <div class="card">
+        <div class="card-title"><span data-i18n="step1">1. STL Model Yükle</span></div>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button">
+          <strong data-i18n="dropTitle">📂 STL Dosyasını Sürükle veya Seç</strong>
+          <span data-i18n="dropSub">Binary / ASCII .stl — dosyalar sunucuya gönderilmez</span>
+          <input type="file" id="stl-file" accept=".stl" hidden />
+        </div>
+        <button type="button" class="btn btn-amber" id="btn-demo" data-i18n="loadDemo">✨ Örnek 320 mm Model Yükle</button>
+        <div class="file-meta">
+          <div class="meta-box"><small data-i18n="metaDim">Ölçü (mm)</small><b id="meta-dim">—</b></div>
+          <div class="meta-box"><small data-i18n="metaTri">Üçgen</small><b id="meta-tri">—</b></div>
+          <div class="meta-box"><small data-i18n="metaVol">Hacim</small><b id="meta-vol">—</b></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span data-i18n="step2">2. Kesim Yöntemi</span></div>
+        <div class="seg-tabs" role="tablist">
+          <button type="button" class="seg-btn active" id="mode-plane" role="tab" aria-selected="true" data-i18n="modePlane">✂️ Düzlem Kesimi</button>
+          <button type="button" class="seg-btn" id="mode-grid" role="tab" aria-selected="false" data-i18n="modeGrid">📐 Tablaya Göre Böl</button>
+        </div>
+
+        <!-- Düzlem Kesimi Kontrolleri -->
+        <div id="plane-controls" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="axis-row">
+            <button type="button" class="axis-btn active" data-axis="x">X Ekseni</button>
+            <button type="button" class="axis-btn" data-axis="y">Y Ekseni</button>
+            <button type="button" class="axis-btn" data-axis="z">Z Ekseni</button>
+          </div>
+          <div class="field">
+            <div class="field-head"><span data-i18n="cutPos">Kesim Konumu</span><b id="val-pos">0.0 mm (%50)</b></div>
+            <input type="range" id="rng-pos" min="5" max="95" step="0.5" value="50" />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <div class="field-head"><span data-i18n="tiltA">Açı 1</span><b id="val-tilt1">0°</b></div>
+              <input type="range" id="rng-tilt1" min="-45" max="45" step="1" value="0" />
+            </div>
+            <div class="field">
+              <div class="field-head"><span data-i18n="tiltB">Açı 2</span><b id="val-tilt2">0°</b></div>
+              <input type="range" id="rng-tilt2" min="-45" max="45" step="1" value="0" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-cut-plane" data-i18n="btnCut">✂️ Seçili Parçayı Kes</button>
+        </div>
+
+        <!-- Tablaya Göre Otomatik Bölme Kontrolleri -->
+        <div id="grid-controls" style="display:none;flex-direction:column;gap:8px;">
+          <div class="field">
+            <div class="field-head"><span data-i18n="bedPreset">Yazıcı Tabla Ön Ayarı</span></div>
+            <select id="sel-bed">
+              <option value="180,180,180">Bambu Lab A1 mini (180×180×180 mm)</option>
+              <option value="220,220,250">Creality Ender 3 / K1C (220×220×250 mm)</option>
+              <option value="256,256,256" selected>Bambu Lab A1 / P1S / P2S (256×256×256 mm)</option>
+              <option value="325,325,325">Bambu Lab A2L (325×325×325 mm)</option>
+              <option value="400,400,400">Creality Ender-5 Max (400×400×400 mm)</option>
+            </select>
+          </div>
+          <div class="grid-3">
+            <div class="field"><div class="field-head"><span>X (mm)</span></div><input type="number" id="bed-x" value="256" min="50" max="600" /></div>
+            <div class="field"><div class="field-head"><span>Y (mm)</span></div><input type="number" id="bed-y" value="256" min="50" max="600" /></div>
+            <div class="field"><div class="field-head"><span>Z (mm)</span></div><input type="number" id="bed-z" value="256" min="50" max="600" /></div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-auto-grid" data-i18n="btnAutoGrid">⚡ Tablaya Göre Otomatik Böl</button>
+        </div>
+
+        <div class="grid-2">
+          <button type="button" class="btn" id="btn-undo" disabled data-i18n="btnUndo">↩️ Geri Al</button>
+          <button type="button" class="btn" id="btn-reset" disabled data-i18n="btnReset">↺ Orijinale Dön</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span data-i18n="step3">3. Geçme Pimi (Dowel Konektör)</span></div>
+        <select id="sel-pin-type">
+          <option value="circle" selected data-i18n="pinCircle">Silindirik Geçme Pimi + Yuva (Önerilen)</option>
+          <option value="square" data-i18n="pinSquare">Kare Geçme Pimi + Yuva</option>
+          <option value="none" data-i18n="pinNone">Pim Yok (Düz Kesim)</option>
+        </select>
+        <div id="pin-opts" style="display:flex;flex-direction:column;gap:7px;">
+          <div class="grid-2">
+            <div class="field">
+              <div class="field-head"><span data-i18n="pinDia">Çap</span><b id="val-pin-dia">6 mm</b></div>
+              <input type="range" id="rng-pin-dia" min="4" max="10" step="0.5" value="6" />
+            </div>
+            <div class="field">
+              <div class="field-head"><span data-i18n="pinDep">Derinlik</span><b id="val-pin-dep">10 mm</b></div>
+              <input type="range" id="rng-pin-dep" min="6" max="16" step="1" value="10" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <div class="field-head"><span data-i18n="pinTol">Tolerans</span><b id="val-pin-tol">0.20 mm</b></div>
+              <input type="range" id="rng-pin-tol" min="0.1" max="0.4" step="0.05" value="0.2" />
+            </div>
+            <div class="field">
+              <div class="field-head"><span data-i18n="pinCnt">Pim Adedi</span><b id="val-pin-cnt">2</b></div>
+              <input type="range" id="rng-pin-cnt" min="1" max="4" step="1" value="2" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ORTA ALAN: 3D Önizleme -->
+    <main class="viewport-wrap">
+      <canvas id="viewport"></canvas>
+      <div class="vp-toolbar">
+        <div class="vp-group">
+          <span data-i18n="explodeLbl">Patlatma:</span>
+          <input type="range" id="rng-explode" min="0" max="60" step="1" value="16" style="width:90px;" />
+          <b id="val-explode">16 mm</b>
+        </div>
+        <div class="vp-group">
+          <button type="button" class="vp-btn active" id="tog-bed" data-i18n="togBed">Tabla Sınırı</button>
+          <button type="button" class="vp-btn active" id="tog-plane" data-i18n="togPlane">Kesim Düzlemi</button>
+          <button type="button" class="vp-btn" id="tog-wire" data-i18n="togWire">Tel Kafes</button>
+          <button type="button" class="vp-btn" id="btn-cam-reset" data-i18n="camReset">Kamera</button>
+        </div>
+      </div>
+      <div class="vp-status" id="vp-status">Sol tık: Döndür • Sağ tık: Kaydır • Tekerlek: Yakınlaştır</div>
+    </main>
+
+    <!-- SAĞ PANEL: Parçalar, Maliyet & İndirme -->
+    <aside class="panel panel-right">
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="partsTitle">Bölünen Parçalar</span>
+          <span id="parts-count-badge" style="color:var(--text);">0</span>
+        </div>
+        <div class="parts-list" id="parts-list">
+          <div style="font-size:0.78rem;color:var(--muted);padding:8px 2px;" data-i18n="partsEmpty">
+            Önce bir STL dosyası yükleyin veya Örnek Model'e tıklayın.
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-zip" disabled data-i18n="btnZip">📦 Tümünü ZIP Olarak İndir</button>
+      </div>
+
+      <div class="cost-card">
+        <div class="card-title" style="margin-bottom:2px;"><span data-i18n="costTitle">💰 Canlı Filament Maliyeti</span></div>
+        <div class="grid-2">
+          <select id="sel-mat" aria-label="Malzeme">
+            <option value="PLA" selected>PLA</option>
+            <option value="PETG">PETG</option>
+            <option value="ABS">ABS</option>
+          </select>
+          <select id="sel-infill" aria-label="Doluluk">
+            <option value="0.22">Doluluk %15</option>
+            <option value="0.28" selected>Doluluk %20</option>
+            <option value="0.38">Doluluk %30</option>
+            <option value="0.55">Doluluk %50</option>
+          </select>
+        </div>
+        <div class="cost-big" id="cost-val">—</div>
+        <div class="cost-sub" id="cost-sub">Canlı Türkiye filament fiyatları yükleniyor…</div>
+        <a class="cost-link" id="cost-link" href="../?mat=PLA" data-i18n="costLink">En Ucuz Filamentleri Gör ↗</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import {
+      parseSTL,
+      writeBinarySTL,
+      makeDemoModel,
+      centerAndDropToBed,
+      computeBBox,
+      computeVolumeCm3,
+      clipMeshByPlane,
+      autoGridSplit,
+      buildPrintablePinsSTL,
+      buildZip,
+    } from "./stl-engine.js";
+
+    const PART_COLORS = [0x10b981, 0xf59e0b, 0x38bdf8, 0xa855f7, 0xf43f5e, 0x22c55e, 0xeab308, 0x06b6d4];
+    const DENSITY = { PLA: 1.24, PETG: 1.27, ABS: 1.04 };
+
+    const I18N = {
+      tr: {
+        toolBadge: "STL Bölücü",
+        brandSub: "%100 Tarayıcıda • Ücretsiz 3D Model Parçalayıcı",
+        navFil: "← Filamentler",
+        navPr: "3D Yazıcılar",
+        navTools: "🛠️ Tüm 3D Araçlar",
+        step1: "1. STL Model Yükle",
+        dropTitle: "📂 STL Dosyasını Sürükle veya Seç",
+        dropSub: "Binary / ASCII .stl — dosyalar sunucuya gönderilmez",
+        loadDemo: "✨ Örnek 320 mm Model Yükle",
+        metaDim: "Ölçü (mm)",
+        metaTri: "Üçgen",
+        metaVol: "Hacim",
+        step2: "2. Kesim Yöntemi",
+        modePlane: "✂️ Düzlem Kesimi",
+        modeGrid: "📐 Tablaya Göre Böl",
+        cutPos: "Kesim Konumu",
+        tiltA: "Açı 1",
+        tiltB: "Açı 2",
+        btnCut: "✂️ Seçili Parçayı Kes",
+        bedPreset: "Yazıcı Tabla Ön Ayarı",
+        btnAutoGrid: "⚡ Tablaya Göre Otomatik Böl",
+        btnUndo: "↩️ Geri Al",
+        btnReset: "↺ Orijinale Dön",
+        step3: "3. Geçme Pimi (Dowel Konektör)",
+        pinCircle: "Silindirik Geçme Pimi + Yuva (Önerilen)",
+        pinSquare: "Kare Geçme Pimi + Yuva",
+        pinNone: "Pim Yok (Düz Kesim)",
+        pinDia: "Çap",
+        pinDep: "Derinlik",
+        pinTol: "Tolerans",
+        pinCnt: "Pim Adedi",
+        explodeLbl: "Patlatma:",
+        togBed: "Tabla Sınırı",
+        togPlane: "Kesim Düzlemi",
+        togWire: "Tel Kafes",
+        camReset: "Kamera",
+        partsTitle: "Bölünen Parçalar",
+        partsEmpty: "Önce bir STL dosyası yükleyin veya Örnek Model'e tıklayın.",
+        btnZip: "📦 Tümünü ZIP Olarak İndir",
+        costTitle: "💰 Canlı Filament Maliyeti",
+        costLink: "En Ucuz Filamentleri Gör ↗",
+        fitsBed: "✓ Tablaya Sığar",
+        overBed: "⚠ Tabladan Büyük",
+        dlStl: "STL İndir",
+        pinsName: "Hizalama Pimleri",
+      },
+      en: {
+        toolBadge: "STL Splitter",
+        brandSub: "100% In-Browser • Free 3D Mesh Splitter",
+        navFil: "← Filaments",
+        navPr: "3D Printers",
+        navTools: "🛠️ All 3D Tools",
+        step1: "1. Load STL Model",
+        dropTitle: "📂 Drop STL File or Browse",
+        dropSub: "Binary / ASCII .stl — processed 100% locally",
+        loadDemo: "✨ Load 320 mm Demo Model",
+        metaDim: "Size (mm)",
+        metaTri: "Triangles",
+        metaVol: "Volume",
+        step2: "2. Split Method",
+        modePlane: "✂️ Plane Cut",
+        modeGrid: "📐 Auto Bed Grid",
+        cutPos: "Cut Position",
+        tiltA: "Tilt 1",
+        tiltB: "Tilt 2",
+        btnCut: "✂️ Cut Selected Part",
+        bedPreset: "Printer Build Volume",
+        btnAutoGrid: "⚡ Auto Split to Fit Bed",
+        btnUndo: "↩️ Undo",
+        btnReset: "↺ Reset Model",
+        step3: "3. Alignment Dowel Connectors",
+        pinCircle: "Round Dowel Pin + Socket (Recommended)",
+        pinSquare: "Square Dowel Pin + Socket",
+        pinNone: "No Pins (Flat Cut)",
+        pinDia: "Diameter",
+        pinDep: "Depth",
+        pinTol: "Tolerance",
+        pinCnt: "Pin Count",
+        explodeLbl: "Explode:",
+        togBed: "Build Plate",
+        togPlane: "Cut Plane",
+        togWire: "Wireframe",
+        camReset: "Camera",
+        partsTitle: "Split Parts",
+        partsEmpty: "Upload an STL file or click Load Demo Model first.",
+        btnZip: "📦 Download All as ZIP",
+        costTitle: "💰 Live Filament Cost",
+        costLink: "Browse Cheapest Filaments ↗",
+        fitsBed: "✓ Fits Bed",
+        overBed: "⚠ Exceeds Bed",
+        dlStl: "Download STL",
+        pinsName: "Alignment Pins",
+      },
+    };
+
+    const state = {
+      lang: "tr",
+      fileName: "model",
+      originalTris: null,
+      parts: [], // Array<{ tris: Float32Array, name: string, color: number }>
+      pins: [],  // Array<{ radius, height, shape }>
+      history: [],
+      selectedIdx: 0,
+      mode: "plane", // "plane" | "grid"
+      axis: "x",
+      posPct: 50,
+      tilt1: 0,
+      tilt2: 0,
+      explodeMm: 16,
+      showBed: true,
+      showPlane: true,
+      wireframe: false,
+      livePrices: { PLA: { price: 370, seller: "Canlı Piyasa" }, PETG: { price: 250, seller: "Canlı Piyasa" }, ABS: { price: 400, seller: "Canlı Piyasa" } },
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.tr[key] || key; }
+
+    function applyLang(lang) {
+      state.lang = lang === "en" ? "en" : "tr";
+      document.documentElement.lang = state.lang;
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
+      document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+      renderPartsList();
+      updateCostCard();
+    }
+
+    // --- Three.js Sahnesi ---
+    const canvas = $("viewport");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(42, 1, 1, 5000);
+    camera.position.set(260, -320, 240);
+    camera.up.set(0, 0, 1);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+
+    scene.add(new THREE.HemisphereLight(0xeef6ff, 0x1e293b, 1.1));
+    const dir1 = new THREE.DirectionalLight(0xffffff, 1.15);
+    dir1.position.set(220, -240, 360);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0x94a3b8, 0.55);
+    dir2.position.set(-240, 220, 140);
+    scene.add(dir2);
+
+    const partsGroup = new THREE.Group();
+    scene.add(partsGroup);
+
+    const bedGroup = new THREE.Group();
+    scene.add(bedGroup);
+
+    const cutPlaneMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, 1),
+      new THREE.MeshBasicMaterial({
+        color: 0x10b981,
+        transparent: true,
+        opacity: 0.28,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      })
+    );
+    const cutPlaneBorder = new THREE.LineLoop(
+      new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(-0.5, -0.5, 0),
+        new THREE.Vector3(0.5, -0.5, 0),
+        new THREE.Vector3(0.5, 0.5, 0),
+        new THREE.Vector3(-0.5, 0.5, 0),
+      ]),
+      new THREE.LineBasicMaterial({ color: 0x34d399 })
+    );
+    cutPlaneMesh.add(cutPlaneBorder);
+    scene.add(cutPlaneMesh);
+
+    function syncSceneTheme() {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      scene.background = new THREE.Color(isLight ? 0xe2e8f0 : 0x090e15);
+    }
+
+    function getBedSize() {
+      return [
+        Math.max(50, Number($("bed-x").value) || 256),
+        Math.max(50, Number($("bed-y").value) || 256),
+        Math.max(50, Number($("bed-z").value) || 256),
+      ];
+    }
+
+    function rebuildBedHelper() {
+      bedGroup.clear();
+      const [bx, by, bz] = getBedSize();
+      const grid = new THREE.GridHelper(Math.max(bx, by), 16, 0x10b981, 0x334155);
+      grid.rotation.x = Math.PI / 2;
+      bedGroup.add(grid);
+
+      const boxGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(bx, by, bz));
+      const boxLine = new THREE.LineSegments(boxGeo, new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.45 }));
+      boxLine.position.set(0, 0, bz / 2);
+      bedGroup.add(boxLine);
+      bedGroup.visible = state.showBed;
+    }
+
+    function computeCutPlane() {
+      const part = state.parts[state.selectedIdx];
+      if (!part) return null;
+      const bb = computeBBox(part.tris);
+      const axIdx = state.axis === "x" ? 0 : state.axis === "y" ? 1 : 2;
+      const p = state.posPct / 100;
+      const origin = bb.center.slice();
+      origin[axIdx] = bb.min[axIdx] + bb.size[axIdx] * p;
+
+      let normal = new THREE.Vector3(axIdx === 0 ? 1 : 0, axIdx === 1 ? 1 : 0, axIdx === 2 ? 1 : 0);
+      const r1 = THREE.MathUtils.degToRad(state.tilt1);
+      const r2 = THREE.MathUtils.degToRad(state.tilt2);
+      if (state.axis === "x") {
+        normal.applyAxisAngle(new THREE.Vector3(0, 1, 0), r1);
+        normal.applyAxisAngle(new THREE.Vector3(0, 0, 1), r2);
+      } else if (state.axis === "y") {
+        normal.applyAxisAngle(new THREE.Vector3(1, 0, 0), r1);
+        normal.applyAxisAngle(new THREE.Vector3(0, 0, 1), r2);
+      } else {
+        normal.applyAxisAngle(new THREE.Vector3(1, 0, 0), r1);
+        normal.applyAxisAngle(new THREE.Vector3(0, 1, 0), r2);
+      }
+      normal.normalize();
+      return {
+        origin,
+        normal: [normal.x, normal.y, normal.z],
+        bb,
+        axisPosMm: origin[axIdx] - bb.min[axIdx],
+      };
+    }
+
+    function updateCutPlaneHelper() {
+      const cp = computeCutPlane();
+      if (!cp || state.mode !== "plane" || !state.showPlane) {
+        cutPlaneMesh.visible = false;
+        return;
+      }
+      cutPlaneMesh.visible = true;
+      const span = Math.max(cp.bb.size[0], cp.bb.size[1], cp.bb.size[2], 60) * 1.25;
+      cutPlaneMesh.scale.set(span, span, 1);
+      cutPlaneMesh.position.set(cp.origin[0], cp.origin[1], cp.origin[2]);
+      const q = new THREE.Quaternion().setFromUnitVectors(
+        new THREE.Vector3(0, 0, 1),
+        new THREE.Vector3(cp.normal[0], cp.normal[1], cp.normal[2])
+      );
+      cutPlaneMesh.quaternion.copy(q);
+      $("val-pos").textContent = `${cp.axisPosMm.toFixed(1)} mm (%${state.posPct})`;
+    }
+
+    function rebuildSceneParts() {
+      partsGroup.clear();
+      if (!state.parts.length) return;
+      const allBB = computeBBox(state.originalTris || state.parts[0].tris);
+      const globalCenter = allBB.center;
+
+      state.parts.forEach((pt, idx) => {
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.BufferAttribute(pt.tris, 3));
+        geo.computeVertexNormals();
+        const isSel = idx === state.selectedIdx && state.parts.length > 1;
+        const mat = new THREE.MeshStandardMaterial({
+          color: pt.color,
+          roughness: 0.42,
+          metalness: 0.08,
+          wireframe: state.wireframe,
+          emissive: isSel ? new THREE.Color(0x10b981) : new THREE.Color(0x000000),
+          emissiveIntensity: isSel ? 0.16 : 0,
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        if (state.parts.length > 1 && state.explodeMm > 0) {
+          const pbb = computeBBox(pt.tris);
+          const dir = [
+            pbb.center[0] - globalCenter[0],
+            pbb.center[1] - globalCenter[1],
+            pbb.center[2] - globalCenter[2],
+          ];
+          const len = Math.hypot(dir[0], dir[1], dir[2]);
+          if (len > 1e-3) {
+            mesh.position.set(
+              (dir[0] / len) * state.explodeMm,
+              (dir[1] / len) * state.explodeMm,
+              (dir[2] / len) * state.explodeMm
+            );
+          }
+        }
+        partsGroup.add(mesh);
+      });
+      updateCutPlaneHelper();
+    }
+
+    function fitCamera() {
+      const tris = state.originalTris || (state.parts[0] && state.parts[0].tris);
+      if (!tris) return;
+      const bb = computeBBox(tris);
+      const maxDim = Math.max(bb.size[0], bb.size[1], bb.size[2], 80);
+      controls.target.set(bb.center[0], bb.center[1], bb.center[2]);
+      camera.position.set(bb.center[0] + maxDim * 1.15, bb.center[1] - maxDim * 1.45, bb.center[2] + maxDim * 0.95);
+      controls.update();
+    }
+
+    function getConnectorOpts() {
+      const type = $("sel-pin-type").value;
+      if (type === "none") return { type: "none" };
+      return {
+        type,
+        diameter: Number($("rng-pin-dia").value) || 6,
+        depth: Number($("rng-pin-dep").value) || 10,
+        tolerance: Number($("rng-pin-tol").value) || 0.2,
+        count: Number($("rng-pin-cnt").value) || 2,
+      };
+    }
+
+    function estimateGrams(volCm3) {
+      const mat = $("sel-mat").value || "PLA";
+      const fill = Number($("sel-infill").value) || 0.28;
+      return volCm3 * (DENSITY[mat] || 1.24) * fill;
+    }
+
+    function updateMetaAndCost() {
+      if (!state.originalTris) {
+        $("meta-dim").textContent = "—";
+        $("meta-tri").textContent = "—";
+        $("meta-vol").textContent = "—";
+        updateCostCard();
+        return;
+      }
+      const bb = computeBBox(state.originalTris);
+      const vol = computeVolumeCm3(state.originalTris);
+      $("meta-dim").textContent = `${Math.round(bb.size[0])}×${Math.round(bb.size[1])}×${Math.round(bb.size[2])}`;
+      $("meta-tri").textContent = (state.originalTris.length / 9).toLocaleString("tr-TR");
+      $("meta-vol").textContent = `${vol.toFixed(1)} cm³`;
+      updateCostCard();
+    }
+
+    function updateCostCard() {
+      const mat = $("sel-mat").value || "PLA";
+      $("cost-link").href = `../?mat=${encodeURIComponent(mat)}`;
+      const lp = state.livePrices[mat] || { price: 370, seller: "Canlı Piyasa" };
+      if (!state.parts.length) {
+        $("cost-val").textContent = `${Math.round(lp.price)} ₺/kg`;
+        $("cost-sub").textContent = `En ucuz canlı ${mat} (${lp.seller}) — model yükleyince tahmini baskı maliyeti hesaplanır.`;
+        return;
+      }
+      let totalVol = 0;
+      for (const p of state.parts) totalVol += computeVolumeCm3(p.tris);
+      const grams = estimateGrams(totalVol);
+      const costTl = (grams / 1000) * lp.price;
+      $("cost-val").textContent = `~${costTl.toFixed(1)} ₺ (${Math.round(grams)} g)`;
+      $("cost-sub").textContent = `En ucuz canlı ${mat}: ${Math.round(lp.price)} ₺/kg (${lp.seller}) • ${state.parts.length} parça toplamı.`;
+    }
+
+    function downloadBytes(u8, filename, mime = "application/octet-stream") {
+      const blob = new Blob([u8], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function renderPartsList() {
+      const box = $("parts-list");
+      box.textContent = "";
+      const [bx, by, bz] = getBedSize();
+      $("parts-count-badge").textContent = String(state.parts.length);
+      $("btn-zip").disabled = state.parts.length === 0;
+      $("btn-undo").disabled = state.history.length === 0;
+      $("btn-reset").disabled = !state.originalTris || state.parts.length <= 1;
+
+      if (!state.parts.length) {
+        const em = document.createElement("div");
+        em.style.cssText = "font-size:0.78rem;color:var(--muted);padding:8px 2px;";
+        em.textContent = t("partsEmpty");
+        box.appendChild(em);
+        return;
+      }
+
+      state.parts.forEach((pt, idx) => {
+        const bb = computeBBox(pt.tris);
+        const vol = computeVolumeCm3(pt.tris);
+        const g = Math.round(estimateGrams(vol));
+        const fits = bb.size[0] <= bx + 0.5 && bb.size[1] <= by + 0.5 && bb.size[2] <= bz + 0.5;
+
+        const row = document.createElement("div");
+        row.className = "part-item" + (idx === state.selectedIdx ? " is-selected" : "");
+        row.addEventListener("click", () => {
+          state.selectedIdx = idx;
+          renderPartsList();
+          rebuildSceneParts();
+        });
+
+        const top = document.createElement("div");
+        top.className = "part-top";
+        const nm = document.createElement("span");
+        nm.className = "part-name";
+        const dot = document.createElement("span");
+        dot.className = "part-dot";
+        dot.style.background = "#" + pt.color.toString(16).padStart(6, "0");
+        const txt = document.createElement("span");
+        txt.textContent = pt.name;
+        nm.append(dot, txt);
+
+        const bd = document.createElement("span");
+        bd.className = "part-badge " + (fits ? "ok" : "warn");
+        bd.textContent = fits ? t("fitsBed") : t("overBed");
+        top.append(nm, bd);
+
+        const sub = document.createElement("div");
+        sub.className = "part-sub";
+        sub.textContent = `${bb.size[0].toFixed(1)} × ${bb.size[1].toFixed(1)} × ${bb.size[2].toFixed(1)} mm • ~${g} g`;
+
+        const acts = document.createElement("div");
+        acts.className = "part-actions";
+        const dlBtn = document.createElement("button");
+        dlBtn.type = "button";
+        dlBtn.className = "btn";
+        dlBtn.textContent = "⬇ " + t("dlStl");
+        dlBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const dropped = centerAndDropToBed(pt.tris);
+          const stl = writeBinarySTL(dropped, `FilamentTest.tr - ${pt.name}`);
+          downloadBytes(stl, `${state.fileName}-parca-${idx + 1}.stl`);
+        });
+        acts.appendChild(dlBtn);
+
+        row.append(top, sub, acts);
+        box.appendChild(row);
+      });
+
+      if (state.pins.length > 0) {
+        const prow = document.createElement("div");
+        prow.className = "part-item";
+        prow.style.borderStyle = "dashed";
+        const top = document.createElement("div");
+        top.className = "part-top";
+        const nm = document.createElement("span");
+        nm.className = "part-name";
+        nm.textContent = `🔩 ${t("pinsName")} (${state.pins.length} adet)`;
+        const bd = document.createElement("span");
+        bd.className = "part-badge ok";
+        bd.textContent = "STL Hazır";
+        top.append(nm, bd);
+
+        const dlPin = document.createElement("button");
+        dlPin.type = "button";
+        dlPin.className = "btn";
+        dlPin.style.height = "28px";
+        dlPin.style.fontSize = "0.72rem";
+        dlPin.textContent = "⬇ hizalama-pimleri.stl";
+        dlPin.addEventListener("click", () => {
+          const pinTris = buildPrintablePinsSTL(state.pins);
+          if (pinTris) downloadBytes(writeBinarySTL(pinTris, "FilamentTest.tr Dowel Pins"), `${state.fileName}-hizalama-pimleri.stl`);
+        });
+        prow.append(top, dlPin);
+        box.appendChild(prow);
+      }
+    }
+
+    function loadModelTris(tris, name) {
+      const clean = centerAndDropToBed(tris);
+      state.fileName = (name || "model").replace(/\.stl$/i, "").replace(/[^a-zA-Z0-9_-]+/g, "-").slice(0, 40) || "model";
+      state.originalTris = clean;
+      state.parts = [{ tris: clean, name: "Parça 1", color: PART_COLORS[0] }];
+      state.pins = [];
+      state.history = [];
+      state.selectedIdx = 0;
+      updateMetaAndCost();
+      renderPartsList();
+      rebuildSceneParts();
+      fitCamera();
+      showToast(`✅ Model yüklendi (${(clean.length / 9).toLocaleString("tr-TR")} üçgen)`);
+    }
+
+    function pushHistory() {
+      state.history.push({
+        parts: state.parts.map((p) => ({ ...p })),
+        pins: state.pins.slice(),
+        selectedIdx: state.selectedIdx,
+      });
+      if (state.history.length > 15) state.history.shift();
+    }
+
+    // --- Event Listeners ---
+    const dz = $("dropzone");
+    const fileInp = $("stl-file");
+    dz.addEventListener("click", () => fileInp.click());
+    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("drag-over"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("drag-over"));
+    dz.addEventListener("drop", async (e) => {
+      e.preventDefault();
+      dz.classList.remove("drag-over");
+      const f = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleFile(f);
+    });
+    fileInp.addEventListener("change", () => {
+      if (fileInp.files && fileInp.files[0]) handleFile(fileInp.files[0]);
+      fileInp.value = "";
+    });
+
+    async function handleFile(file) {
+      try {
+        const buf = await file.arrayBuffer();
+        const res = parseSTL(buf);
+        if (!res.count) { showToast("Geçerli STL üçgeni bulunamadı."); return; }
+        loadModelTris(res.triangles, file.name);
+      } catch (err) {
+        showToast("STL okunamadı: " + err.message);
+      }
+    }
+
+    $("btn-demo").addEventListener("click", () => loadModelTris(makeDemoModel(), "ornek-konsol-320mm"));
+
+    $("mode-plane").addEventListener("click", () => {
+      state.mode = "plane";
+      $("mode-plane").classList.add("active");
+      $("mode-grid").classList.remove("active");
+      $("plane-controls").style.display = "flex";
+      $("grid-controls").style.display = "none";
+      updateCutPlaneHelper();
+    });
+    $("mode-grid").addEventListener("click", () => {
+      state.mode = "grid";
+      $("mode-grid").classList.add("active");
+      $("mode-plane").classList.remove("active");
+      $("plane-controls").style.display = "none";
+      $("grid-controls").style.display = "flex";
+      updateCutPlaneHelper();
+    });
+
+    document.querySelectorAll(".axis-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.axis = b.dataset.axis;
+        document.querySelectorAll(".axis-btn").forEach((x) => x.classList.toggle("active", x === b));
+        updateCutPlaneHelper();
+      });
+    });
+
+    $("rng-pos").addEventListener("input", (e) => { state.posPct = Number(e.target.value); updateCutPlaneHelper(); });
+    $("rng-tilt1").addEventListener("input", (e) => { state.tilt1 = Number(e.target.value); $("val-tilt1").textContent = `${state.tilt1}°`; updateCutPlaneHelper(); });
+    $("rng-tilt2").addEventListener("input", (e) => { state.tilt2 = Number(e.target.value); $("val-tilt2").textContent = `${state.tilt2}°`; updateCutPlaneHelper(); });
+
+    $("sel-bed").addEventListener("change", (e) => {
+      const [x, y, z] = e.target.value.split(",").map(Number);
+      $("bed-x").value = x; $("bed-y").value = y; $("bed-z").value = z;
+      rebuildBedHelper();
+      renderPartsList();
+    });
+    ["bed-x", "bed-y", "bed-z"].forEach((id) => $(id).addEventListener("change", () => { rebuildBedHelper(); renderPartsList(); }));
+
+    $("sel-pin-type").addEventListener("change", (e) => { $("pin-opts").style.display = e.target.value === "none" ? "none" : "flex"; });
+    $("rng-pin-dia").addEventListener("input", (e) => { $("val-pin-dia").textContent = `${e.target.value} mm`; });
+    $("rng-pin-dep").addEventListener("input", (e) => { $("val-pin-dep").textContent = `${e.target.value} mm`; });
+    $("rng-pin-tol").addEventListener("input", (e) => { $("val-pin-tol").textContent = `${Number(e.target.value).toFixed(2)} mm`; });
+    $("rng-pin-cnt").addEventListener("input", (e) => { $("val-pin-cnt").textContent = e.target.value; });
+
+    $("btn-cut-plane").addEventListener("click", () => {
+      const cp = computeCutPlane();
+      if (!cp) { showToast("Önce bir STL model yükleyin."); return; }
+      const target = state.parts[state.selectedIdx];
+      const res = clipMeshByPlane(target.tris, cp.origin, cp.normal, getConnectorOpts());
+      if (!res.didSplit) {
+        showToast("Kesim düzlemi seçili parçayı bölemedi — konumu değiştirin.");
+        return;
+      }
+      pushHistory();
+      const nextColor = PART_COLORS[state.parts.length % PART_COLORS.length];
+      const newParts = state.parts.slice();
+      newParts.splice(
+        state.selectedIdx,
+        1,
+        { tris: res.neg, name: `Parça ${state.selectedIdx + 1}A`, color: target.color },
+        { tris: res.pos, name: `Parça ${state.selectedIdx + 1}B`, color: nextColor }
+      );
+      newParts.forEach((p, i) => { p.name = `Parça ${i + 1}`; });
+      state.parts = newParts;
+      state.pins.push(...res.pins);
+      renderPartsList();
+      rebuildSceneParts();
+      updateCostCard();
+      showToast(`✂️ Kesildi! Toplam ${state.parts.length} parça` + (res.pins.length ? ` (+${res.pins.length} geçme pimi)` : ""));
+    });
+
+    $("btn-auto-grid").addEventListener("click", () => {
+      if (!state.originalTris) { showToast("Önce bir STL model yükleyin."); return; }
+      const [bx, by, bz] = getBedSize();
+      pushHistory();
+      const res = autoGridSplit(state.originalTris, bx, by, bz, getConnectorOpts());
+      if (res.pieces.length <= 1) {
+        state.history.pop();
+        showToast("✓ Model zaten seçili yazıcı tablasına sığıyor!");
+        return;
+      }
+      state.parts = res.pieces.map((tris, i) => ({
+        tris,
+        name: `Parça ${i + 1}`,
+        color: PART_COLORS[i % PART_COLORS.length],
+      }));
+      state.pins = res.pins;
+      state.selectedIdx = 0;
+      renderPartsList();
+      rebuildSceneParts();
+      updateCostCard();
+      showToast(`⚡ ${res.grid.join("×")} ızgara ile ${state.parts.length} parçaya bölündü` + (state.pins.length ? ` (+${state.pins.length} pim)` : ""));
+    });
+
+    $("btn-undo").addEventListener("click", () => {
+      const prev = state.history.pop();
+      if (!prev) return;
+      state.parts = prev.parts;
+      state.pins = prev.pins;
+      state.selectedIdx = prev.selectedIdx;
+      renderPartsList();
+      rebuildSceneParts();
+      updateCostCard();
+    });
+
+    $("btn-reset").addEventListener("click", () => {
+      if (!state.originalTris) return;
+      loadModelTris(state.originalTris, state.fileName);
+    });
+
+    $("btn-zip").addEventListener("click", () => {
+      if (!state.parts.length) return;
+      const files = state.parts.map((pt, idx) => ({
+        name: `${state.fileName}-parca-${idx + 1}.stl`,
+        data: writeBinarySTL(centerAndDropToBed(pt.tris), `FilamentTest.tr - Parca ${idx + 1}`),
+      }));
+      if (state.pins.length > 0) {
+        const pinTris = buildPrintablePinsSTL(state.pins);
+        if (pinTris) {
+          files.push({
+            name: `${state.fileName}-hizalama-pimleri.stl`,
+            data: writeBinarySTL(pinTris, "FilamentTest.tr Dowel Pins"),
+          });
+        }
+      }
+      const zip = buildZip(files);
+      downloadBytes(zip, `${state.fileName}-filamenttest-parcalar.zip`, "application/zip");
+      showToast(`📦 ${files.length} STL dosyası ZIP olarak indirildi!`);
+    });
+
+    $("rng-explode").addEventListener("input", (e) => {
+      state.explodeMm = Number(e.target.value);
+      $("val-explode").textContent = `${state.explodeMm} mm`;
+      rebuildSceneParts();
+    });
+    $("tog-bed").addEventListener("click", (e) => { state.showBed = !state.showBed; e.currentTarget.classList.toggle("active", state.showBed); bedGroup.visible = state.showBed; });
+    $("tog-plane").addEventListener("click", (e) => { state.showPlane = !state.showPlane; e.currentTarget.classList.toggle("active", state.showPlane); updateCutPlaneHelper(); });
+    $("tog-wire").addEventListener("click", (e) => { state.wireframe = !state.wireframe; e.currentTarget.classList.toggle("active", state.wireframe); rebuildSceneParts(); });
+    $("btn-cam-reset").addEventListener("click", fitCamera);
+
+    $("sel-mat").addEventListener("change", () => { updateCostCard(); renderPartsList(); });
+    $("sel-infill").addEventListener("change", () => { updateCostCard(); renderPartsList(); });
+
+    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    $("theme-btn").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("fh_theme", next); } catch {}
+      syncSceneTheme();
+    });
+
+    // Canlı filament fiyatlarını çek
+    (async () => {
+      try {
+        const res = await fetch("../data/prices.json", { cache: "no-store" });
+        const doc = await res.json();
+        const items = (doc && doc.items) || [];
+        for (const mat of ["PLA", "PETG", "ABS"]) {
+          const pool = items.filter((i) => i.in_stock && i.material === mat && i.weight_g > 0 && i.price_try > 0);
+          if (pool.length) {
+            const best = pool.reduce((a, b) => ((a.price_try / a.weight_g) < (b.price_try / b.weight_g) ? a : b));
+            state.livePrices[mat] = {
+              price: (best.price_try / best.weight_g) * 1000,
+              seller: best.seller_id || "Canlı Mağaza",
+            };
+          }
+        }
+        updateCostCard();
+      } catch {}
+    })();
+
+    // Resize & Render Loop
+    function onResize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = Math.max(200, rect.width);
+      const h = Math.max(260, rect.height);
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener("resize", onResize);
+    syncSceneTheme();
+    rebuildBedHelper();
+    onResize();
+    // İlk açılışta hemen 320mm örnek modeli yükle ki kullanıcı 3D sahneyi canlı görsün
+    loadModelTris(makeDemoModel(), "ornek-konsol-320mm");
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

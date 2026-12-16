@@ -329,6 +329,114 @@ h1, h2, .brand-name, .kpi-value {
   flex-shrink: 0;
 }
 
+.tools-dd {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.tools-dd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-elevated));
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.tools-dd-btn:hover,
+.tools-dd-btn[aria-expanded="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.tools-dd-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 620;
+  min-width: 226px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tools-dd-menu[hidden] {
+  display: none;
+}
+
+.tools-dd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.tools-dd-item:hover {
+  background: var(--surface-elevated);
+  color: var(--accent);
+}
+
+.tools-dd-item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tools-dd-new {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ok) 18%, transparent);
+  color: var(--ok);
+  border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent);
+}
+
+.tools-dd-sep {
+  height: 1px;
+  margin: 3px 6px;
+  background: var(--border);
+}
+
+.tools-dd-all {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .lang-dd-btn {
   display: inline-flex;
   align-items: center;

@@ -75,6 +75,13 @@ const I18N = {
     ecoPortalDesc: "Tüm HaYTooL yazılımları, araçları ve projeleri tek merkezde.",
     ecoGithubDesc: "Yeni sürümler, kaynak kodlar ve geliştirilen diğer projeleri takip edin.",
     rail3dTag: "3D Araç",
+    railStlTitle: "STL Bölücü",
+    railStlDesc: "Büyük STL dosyalarını 3D tablaya göre böl, hizalama pimi ekle ve ZIP indir.",
+    toolsNavBtn: "3D Araçlar",
+    toolsStlName: "STL Bölücü & Parçalayıcı",
+    toolsGolgeName: "Gölge Lambası Stüdyosu",
+    toolsCalibName: "CalibRing XY",
+    toolsAllLink: "Tüm 3D Araçlar →",
     railGolgeTitle: "Gölge Lambası",
     railGolgeDesc: "Tarayıcıda çalışan, %100 çevrimdışı 3B Gölge Lambası & STL/3MF/SVG tasarım stüdyosu.",
     railCalibDesc: "Orca Slicer & Bambu Studio için hassas XY Kontur ve Delik Telafisi kalibrasyon stüdyosu.",
@@ -264,6 +271,13 @@ const I18N = {
     ecoPortalDesc: "All HaYTooL apps, tools, and projects in one portal.",
     ecoGithubDesc: "Follow new releases, source code, and upcoming open-source projects.",
     rail3dTag: "3D Tool",
+    railStlTitle: "STL Splitter",
+    railStlDesc: "Split oversized STL models to fit your build plate with dowel pins & ZIP export.",
+    toolsNavBtn: "3D Tools",
+    toolsStlName: "STL Splitter Studio",
+    toolsGolgeName: "Shadow Lamp Studio",
+    toolsCalibName: "CalibRing XY",
+    toolsAllLink: "All 3D Tools →",
     railGolgeTitle: "Shadow Lamp Studio",
     railGolgeDesc: "100% offline browser-based 3D Shadow Lamp & STL/3MF/SVG design studio.",
     railCalibDesc: "Precision XY Contour & Hole Compensation calibration studio for Orca & Bambu Studio.",
@@ -2148,6 +2162,35 @@ function bindEvents() {
       if (tbl) tbl.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
+
+  const toolsDdBtn = document.getElementById("tools-dd-btn");
+  const toolsDdMenu = document.getElementById("tools-dd-menu");
+  if (toolsDdBtn && toolsDdMenu) {
+    toolsDdBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const opening = toolsDdMenu.hidden;
+      toolsDdMenu.hidden = !opening;
+      toolsDdBtn.setAttribute("aria-expanded", String(opening));
+    });
+    document.addEventListener("click", (e) => {
+      if (!toolsDdMenu.hidden && !toolsDdMenu.contains(e.target) && e.target !== toolsDdBtn) {
+        toolsDdMenu.hidden = true;
+        toolsDdBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !toolsDdMenu.hidden) {
+        toolsDdMenu.hidden = true;
+        toolsDdBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    if (els.calcBtn) {
+      els.calcBtn.addEventListener("click", () => {
+        toolsDdMenu.hidden = true;
+        toolsDdBtn.setAttribute("aria-expanded", "false");
+      });
+    }
+  }
 
   const langDdBtn = document.getElementById("lang-dd-btn");
   const langDdMenu = document.getElementById("lang-dd-menu");
