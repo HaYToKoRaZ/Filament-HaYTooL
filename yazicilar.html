@@ -85,8 +85,11 @@
     .pr-dd-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text); font-family: inherit; font-size: 0.81rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .pr-dd-btn:hover, .pr-dd-btn[aria-expanded="true"] { border-color: var(--accent); }
     .pr-dd-btn img, .pr-dd-opt img { width: 16px; height: 16px; border-radius: 3px; background: #fff; object-fit: contain; flex-shrink: 0; }
-    .pr-dd-menu { position: absolute; top: calc(100% + 5px); left: 0; z-index: 60; min-width: 220px; max-height: 320px; overflow-y: auto; padding: 5px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42); display: flex; flex-direction: column; gap: 2px; }
+    .pr-dd-menu { position: absolute; top: calc(100% + 5px); left: 0; z-index: 60; min-width: 240px; max-height: 350px; overflow: hidden; padding: 6px; border-radius: 11px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42); display: flex; flex-direction: column; gap: 5px; }
     .pr-dd-menu[hidden] { display: none; }
+    .pr-dd-search { width: 100%; min-height: 32px; padding: 0 9px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text); font-family: inherit; font-size: 0.79rem; }
+    .pr-dd-search:focus { outline: 1.5px solid var(--accent); border-color: var(--accent); }
+    .pr-dd-list { overflow-y: auto; max-height: 280px; display: flex; flex-direction: column; gap: 2px; }
     .pr-dd-opt { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 9px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font-family: inherit; font-size: 0.81rem; font-weight: 600; text-align: left; cursor: pointer; }
     .pr-dd-opt:hover { background: var(--surface-elevated); }
     .pr-dd-opt[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
@@ -992,34 +995,70 @@
       };
 
       menu.textContent = "";
-      const makeOpt = (id, label, cnt, url) => {
-        const opt = document.createElement("button");
-        opt.type = "button";
-        opt.className = "pr-dd-opt";
-        opt.setAttribute("role", "option");
-        opt.setAttribute("aria-selected", String(state.seller === id));
-        if (url) {
-          const im = document.createElement("img");
-          im.src = storeFavUrl(url);
-          im.alt = "";
-          im.loading = "lazy";
-          im.addEventListener("error", () => { im.style.display = "none"; });
-          opt.appendChild(im);
+      const searchInp = document.createElement("input");
+      searchInp.type = "search";
+      searchInp.className = "pr-dd-search";
+      searchInp.placeholder = "Mağaza ara...";
+      searchInp.autocomplete = "off";
+      searchInp.addEventListener("click", (e) => e.stopPropagation());
+      const listWrap = document.createElement("div");
+      listWrap.className = "pr-dd-list";
+      menu.append(searchInp, listWrap);
+
+      const renderOpts = (filterText) => {
+        listWrap.textContent = "";
+        const q = String(filterText || "").trim().toLocaleLowerCase("tr");
+        const makeOpt = (id, label, cnt, url) => {
+          const opt = document.createElement("button");
+          opt.type = "button";
+          opt.className = "pr-dd-opt";
+          opt.setAttribute("role", "option");
+          opt.setAttribute("aria-selected", String(state.seller === id));
+          if (url) {
+            const im = document.createElement("img");
+            im.src = storeFavUrl(url);
+            im.alt = "";
+            im.loading = "lazy";
+            im.addEventListener("error", () => { im.style.display = "none"; });
+            opt.appendChild(im);
+          }
+          const sp = document.createElement("span"); sp.textContent = label;
+          const cn = document.createElement("span"); cn.className = "pr-dd-cnt"; cn.textContent = cnt;
+          opt.append(sp, cn);
+          opt.addEventListener("click", () => {
+            state.seller = id;
+            menu.hidden = true;
+            btn.setAttribute("aria-expanded", "false");
+            populateSellerSelect();
+            render();
+          });
+          return opt;
+        };
+        if (!q || "tüm mağazalar".includes(q)) {
+          listWrap.appendChild(makeOpt("", "Tüm Mağazalar", String(ids.length), ""));
         }
-        const sp = document.createElement("span"); sp.textContent = label;
-        const cn = document.createElement("span"); cn.className = "pr-dd-cnt"; cn.textContent = cnt;
-        opt.append(sp, cn);
-        opt.addEventListener("click", () => {
-          state.seller = id;
+        const matchedIds = ids.filter((id) => !q || names[id].toLocaleLowerCase("tr").includes(q));
+        matchedIds.forEach((id) => listWrap.appendChild(makeOpt(id, names[id], String(counts[id]), urls[id])));
+        if (!listWrap.children.length) {
+          const empty = document.createElement("div");
+          empty.style.cssText = "padding:8px 10px;font-size:0.78rem;color:var(--muted);";
+          empty.textContent = "Mağaza bulunamadı";
+          listWrap.appendChild(empty);
+        }
+      };
+
+      searchInp.addEventListener("input", () => renderOpts(searchInp.value));
+      searchInp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const first = listWrap.querySelector("button.pr-dd-opt");
+          if (first) first.click();
+        } else if (e.key === "Escape") {
           menu.hidden = true;
           btn.setAttribute("aria-expanded", "false");
-          populateSellerSelect();
-          render();
-        });
-        return opt;
-      };
-      menu.appendChild(makeOpt("", "Tüm Mağazalar", String(ids.length), ""));
-      ids.forEach((id) => menu.appendChild(makeOpt(id, names[id], String(counts[id]), urls[id])));
+        }
+      });
+      renderOpts("");
       updateBtn();
     }
 
@@ -1212,6 +1251,10 @@
       const open = sddMenu.hidden;
       sddMenu.hidden = !open;
       sddBtn.setAttribute("aria-expanded", String(open));
+      if (open) {
+        const si = sddMenu.querySelector(".pr-dd-search");
+        if (si) { si.value = ""; si.dispatchEvent(new Event("input")); setTimeout(() => si.focus(), 10); }
+      }
     });
     document.addEventListener("click", (e) => {
       if (!sddMenu.hidden && !e.target.closest("#seller-dd")) {
