@@ -1945,9 +1945,6 @@ function updateFeedbackLinks() {
   if (els.mailtoLink) {
     els.mailtoLink.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
   }
-  if (els.githubIssueLink) {
-    els.githubIssueLink.href = `https://github.com/HaYToKoRaZ/Filament-HaYTooL/issues/new?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-  }
 }
 
 function bindEvents() {

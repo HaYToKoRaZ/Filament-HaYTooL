@@ -27,5 +27,4 @@
 - Sıfır takip, sıfır çerez analitiği, Türkçe / İngilizce dil ve Koyu / Açık tema desteği.
 
 ## Optional
-- [Hata / Satıcı Bildirimi (GitHub Issues)](https://github.com/HaYToKoRaZ/Filament-HaYTooL/issues/new): Yeni satıcı önerisi, fiyat düzeltmesi veya hata bildirimi.
-- [Resmi İletişim (E-posta)](mailto:iletisim@filamenttest.tr): Doğrudan resmi iletişim adresi.
+- [Resmi İletişim (E-posta)](mailto:iletisim@filamenttest.tr): Satıcı önerisi, fiyat düzeltmesi, hata bildirimi ve resmi iletişim adresi.
