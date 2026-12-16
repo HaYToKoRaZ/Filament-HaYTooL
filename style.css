@@ -908,6 +908,37 @@ main {
     z-index: 20;
     box-shadow: 0 2px 0 var(--border);
   }
+
+  .filter-toolbar {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .toolbar-toggles {
+    flex-wrap: nowrap;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .toolbar-toggles .stock-toggle {
+    min-height: 31px;
+    padding: 0 8px;
+    gap: 5px;
+    font-size: 0.75rem;
+  }
+
+  .toolbar-toggles .reset-btn {
+    min-height: 31px;
+    padding: 0 10px;
+    font-size: 0.75rem;
+  }
+
+  .toolbar-meta {
+    gap: 7px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
 }
 
 .material-pills {
