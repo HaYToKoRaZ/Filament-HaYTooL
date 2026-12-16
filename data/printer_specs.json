@@ -442,5 +442,148 @@
     "power_max_w": 350,
     "official_url": "https://www.flashforge.com/products/ad5x-3d-printer",
     "official_image": "https://cdn.shopify.com/s/files/1/0591/8641/3646/files/AD5X7.28.webp?v=1785232913"
+  },
+  "anycubic-kobra-x": {
+    "build_volume": "260 × 260 × 260 mm",
+    "kinematics": "Bed Slinger (Yüksek Hız)",
+    "enclosure": "Açık",
+    "max_speed": "600 mm/s",
+    "max_nozzle_c": 300,
+    "max_bed_c": 100,
+    "power_avg_w": 180,
+    "power_max_w": 1450,
+    "official_url": "https://store.anycubic.com/products/kobra-x"
+  },
+  "anycubic-mono-m7": {
+    "build_volume": "223 × 126 × 230 mm",
+    "kinematics": "MSLA (14K)",
+    "enclosure": "Kapalı (UV Kapak)",
+    "max_speed": "150 mm/saat",
+    "max_nozzle_c": null,
+    "max_bed_c": null,
+    "power_avg_w": 90,
+    "power_max_w": 135,
+    "official_url": "https://store.anycubic.com/products/photon-mono-m7"
+  },
+  "anycubic-mono-m7-max": {
+    "build_volume": "298 × 164 × 300 mm",
+    "kinematics": "MSLA (7K Büyük Hacim)",
+    "enclosure": "Kapalı (UV Kapak)",
+    "max_speed": "86 mm/saat",
+    "max_nozzle_c": null,
+    "max_bed_c": null,
+    "power_avg_w": 120,
+    "power_max_w": 180,
+    "official_url": "https://store.anycubic.com/products/photon-mono-m7-max"
+  },
+  "anycubic-mono-4": {
+    "build_volume": "153.4 × 87 × 165 mm",
+    "kinematics": "MSLA (10K)",
+    "enclosure": "Kapalı (UV Kapak)",
+    "max_speed": "70 mm/saat",
+    "max_nozzle_c": null,
+    "max_bed_c": null,
+    "power_avg_w": 45,
+    "power_max_w": 60,
+    "official_url": "https://store.anycubic.com/products/photon-mono-4"
+  },
+  "creality-hi": {
+    "build_volume": "260 × 260 × 300 mm",
+    "kinematics": "Bed Slinger (Direct Drive)",
+    "enclosure": "Açık",
+    "max_speed": "500 mm/s",
+    "max_nozzle_c": 300,
+    "max_bed_c": 100,
+    "power_avg_w": 160,
+    "power_max_w": 1150,
+    "official_url": "https://www.creality.com/products/creality-hi-3d-printer"
+  },
+  "creality-ender-5-max": {
+    "build_volume": "400 × 400 × 400 mm",
+    "kinematics": "CoreXY",
+    "enclosure": "Açık",
+    "max_speed": "700 mm/s",
+    "max_nozzle_c": 300,
+    "max_bed_c": 100,
+    "power_avg_w": 260,
+    "power_max_w": 1250,
+    "official_url": "https://www.creality.com/products/creality-ender-5-max-3d-printer"
+  },
+  "flsun-t1-pro": {
+    "build_volume": "Ø260 × 330 mm",
+    "kinematics": "Delta (Yüksek Hız)",
+    "enclosure": "Kapalı",
+    "max_speed": "1000 mm/s",
+    "max_nozzle_c": 300,
+    "max_bed_c": 110,
+    "power_avg_w": 220,
+    "power_max_w": 450,
+    "official_url": "https://flsun3d.com/pages/flsun-t1-pro"
+  },
+  "flsun-s1-pro": {
+    "build_volume": "Ø320 × 430 mm",
+    "kinematics": "Delta (Yüksek Hız)",
+    "enclosure": "Kapalı (Aktif Isıtmalı)",
+    "max_speed": "1200 mm/s",
+    "max_nozzle_c": 350,
+    "max_bed_c": 120,
+    "power_avg_w": 320,
+    "power_max_w": 1000,
+    "official_url": "https://flsun3d.com/pages/flsun-s1-pro"
+  },
+  "voxelab-aquila-d1": {
+    "build_volume": "235 × 235 × 250 mm",
+    "kinematics": "Bed Slinger (Direct Drive)",
+    "enclosure": "Açık",
+    "max_speed": "180 mm/s",
+    "max_nozzle_c": 300,
+    "max_bed_c": 110,
+    "power_avg_w": 130,
+    "power_max_w": 350,
+    "official_url": "https://www.voxelab3dp.com/product/aquila-d1-fdm-3d-printer"
+  },
+  "voxelab-aquila-pro": {
+    "build_volume": "235 × 235 × 250 mm",
+    "kinematics": "Bed Slinger",
+    "enclosure": "Açık",
+    "max_speed": "180 mm/s",
+    "max_nozzle_c": 250,
+    "max_bed_c": 100,
+    "power_avg_w": 120,
+    "power_max_w": 350,
+    "official_url": "https://www.voxelab3dp.com/product/aquila-pro-fdm-3d-printer"
+  },
+  "elegoo-saturn-3-12k": {
+    "build_volume": "218.88 × 122.88 × 250 mm",
+    "kinematics": "MSLA (12K)",
+    "enclosure": "Kapalı (UV Kapak)",
+    "max_speed": "70 mm/saat",
+    "max_nozzle_c": null,
+    "max_bed_c": null,
+    "power_avg_w": 95,
+    "power_max_w": 144,
+    "official_url": "https://www.elegoo.com/products/elegoo-saturn-3-resin-3d-printer-12k"
+  },
+  "elegoo-jupiter-2": {
+    "build_volume": "302 × 162 × 300 mm",
+    "kinematics": "MSLA (Büyük Hacim)",
+    "enclosure": "Kapalı (Isıtmalı Hazne)",
+    "max_speed": "70 mm/saat",
+    "max_nozzle_c": null,
+    "max_bed_c": null,
+    "power_avg_w": 150,
+    "power_max_w": 220,
+    "official_url": "https://www.elegoo.com/collections/resin-3d-printers"
+  },
+  "zaxe-x4": {
+    "build_volume": "250 × 250 × 260 mm",
+    "kinematics": "CoreXY",
+    "enclosure": "Kapalı",
+    "max_speed": "600 mm/s",
+    "max_nozzle_c": 350,
+    "max_bed_c": 120,
+    "power_avg_w": 220,
+    "power_max_w": 850,
+    "official_url": "https://www.zaxe.com/"
   }
 }
