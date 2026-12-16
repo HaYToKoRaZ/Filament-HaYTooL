@@ -8,7 +8,8 @@
     "max_bed_c": 80,
     "power_avg_w": 60,
     "power_max_w": 150,
-    "official_url": "https://bambulab.com/en/a1-mini"
+    "official_url": "https://bambulab.com/en/a1-mini",
+    "official_image": "https://portal.bblmw.com/nav/product/A1mini.png"
   },
   "bambu-lab-a1": {
     "build_volume": "256 × 256 × 256 mm",
@@ -19,7 +20,8 @@
     "max_bed_c": 100,
     "power_avg_w": 95,
     "power_max_w": 1300,
-    "official_url": "https://bambulab.com/en/a1"
+    "official_url": "https://bambulab.com/en/a1",
+    "official_image": "https://portal.bblmw.com/nav/product/A1.png"
   },
   "bambu-lab-a2l": {
     "build_volume": "325 × 325 × 325 mm",
@@ -30,7 +32,8 @@
     "max_bed_c": 100,
     "power_avg_w": 150,
     "power_max_w": 1400,
-    "official_url": "https://bambulab.com/en/a2l"
+    "official_url": "https://bambulab.com/en/a2l",
+    "official_image": "https://portal.bblmw.com/nav/product/a2l-hl38wbwrmum.png"
   },
   "bambu-lab-p1p": {
     "build_volume": "256 × 256 × 256 mm",
@@ -41,7 +44,8 @@
     "max_bed_c": 100,
     "power_avg_w": 100,
     "power_max_w": 1000,
-    "official_url": "https://bambulab.com/en/p1"
+    "official_url": "https://bambulab.com/en/p1",
+    "official_image": "https://portal.bblmw.com/nav/product/P1S.png"
   },
   "bambu-lab-p1s": {
     "build_volume": "256 × 256 × 256 mm",
@@ -52,7 +56,8 @@
     "max_bed_c": 100,
     "power_avg_w": 105,
     "power_max_w": 1000,
-    "official_url": "https://bambulab.com/en/p1"
+    "official_url": "https://bambulab.com/en/p1",
+    "official_image": "https://portal.bblmw.com/nav/product/P1S.png"
   },
   "bambu-lab-p2s": {
     "build_volume": "256 × 256 × 256 mm",
@@ -63,7 +68,8 @@
     "max_bed_c": 110,
     "power_avg_w": 200,
     "power_max_w": 1200,
-    "official_url": "https://bambulab.com/en/p2s"
+    "official_url": "https://bambulab.com/en/p2s",
+    "official_image": "https://portal.bblmw.com/nav/product/P2S-qw75b7il1t.png"
   },
   "bambu-lab-p3c": {
     "build_volume": "256 × 256 × 256 mm",
@@ -74,7 +80,8 @@
     "max_bed_c": 110,
     "power_avg_w": 210,
     "power_max_w": 1200,
-    "official_url": "https://bambulab.com/en/p3c"
+    "official_url": "https://bambulab.com/en/p3c",
+    "official_image": "https://portal.bblmw.com/public/n11/launch/kv-banner-poster-mo-en_egvfegsvfl.jpg"
   },
   "bambu-lab-x1-carbon": {
     "build_volume": "256 × 256 × 256 mm",
@@ -85,7 +92,8 @@
     "max_bed_c": 110,
     "power_avg_w": 105,
     "power_max_w": 1000,
-    "official_url": "https://bambulab.com/en/x1"
+    "official_url": "https://bambulab.com/en/x1",
+    "official_image": "https://portal.bblmw.com/nav/product/X1C.png"
   },
   "bambu-lab-x1e": {
     "build_volume": "256 × 256 × 256 mm",
@@ -96,7 +104,8 @@
     "max_bed_c": 120,
     "power_avg_w": 180,
     "power_max_w": 1450,
-    "official_url": "https://bambulab.com/en/x1e"
+    "official_url": "https://bambulab.com/en/x1e",
+    "official_image": "https://portal.bblmw.com/nav/product/X1E.png"
   },
   "bambu-lab-x2d": {
     "build_volume": "256 × 256 × 260 mm",
@@ -107,7 +116,8 @@
     "max_bed_c": 120,
     "power_avg_w": 250,
     "power_max_w": 1600,
-    "official_url": "https://bambulab.com/en/x2d"
+    "official_url": "https://bambulab.com/en/x2d",
+    "official_image": "https://portal.bblmw.com/x2d/x2dvfg8fqh6fx/product/1/x2d-sm.jpg"
   },
   "bambu-lab-h2s": {
     "build_volume": "340 × 320 × 340 mm",
@@ -118,7 +128,8 @@
     "max_bed_c": 120,
     "power_avg_w": 200,
     "power_max_w": 1800,
-    "official_url": "https://bambulab.com/en/h2s"
+    "official_url": "https://bambulab.com/en/h2s",
+    "official_image": "https://portal.bblmw.com/nav/product/h2s-xpubc97t53.png"
   },
   "bambu-lab-h2d": {
     "build_volume": "325 × 320 × 325 mm",
@@ -129,7 +140,8 @@
     "max_bed_c": 120,
     "power_avg_w": 220,
     "power_max_w": 1800,
-    "official_url": "https://bambulab.com/en/h2d"
+    "official_url": "https://bambulab.com/en/h2d",
+    "official_image": "https://portal.bblmw.com/nav/product/H2D-d64281665b97b.png"
   },
   "bambu-lab-h2c": {
     "build_volume": "325 × 320 × 325 mm",
@@ -140,7 +152,8 @@
     "max_bed_c": 120,
     "power_avg_w": 230,
     "power_max_w": 1800,
-    "official_url": "https://bambulab.com/en/h2c"
+    "official_url": "https://bambulab.com/en/h2c",
+    "official_image": "https://portal.bblmw.com/nav/product/h2c-h2e4s63566c.png"
   },
   "bambu-lab-h3c": {
     "build_volume": "340 × 320 × 340 mm",
@@ -217,7 +230,8 @@
     "max_bed_c": 110,
     "power_avg_w": 160,
     "power_max_w": 1100,
-    "official_url": "https://www.elegoo.com/products/centauri-carbon"
+    "official_url": "https://www.elegoo.com/products/centauri-carbon",
+    "official_image": "https://cdn.shopify.com/s/files/1/0296/9026/5648/files/CC2CEMJ-_-260811.jpg?v=1786595049"
   },
   "elegoo-saturn-4-ultra": {
     "build_volume": "211.7 × 118.4 × 220 mm",
@@ -228,7 +242,8 @@
     "max_bed_c": null,
     "power_avg_w": 75,
     "power_max_w": 144,
-    "official_url": "https://www.elegoo.com/products/saturn-4-ultra-16k"
+    "official_url": "https://www.elegoo.com/products/saturn-4-ultra-16k",
+    "official_image": "https://cdn.shopify.com/s/files/1/0296/9026/5648/files/S4U16K-_01.jpg?v=1792580753"
   },
   "elegoo-orangestorm-giga": {
     "build_volume": "800 × 800 × 1000 mm",
@@ -239,7 +254,8 @@
     "max_bed_c": 100,
     "power_avg_w": 650,
     "power_max_w": 1530,
-    "official_url": "https://www.elegoo.com/products/elegoo-orangestorm-giga"
+    "official_url": "https://www.elegoo.com/products/elegoo-orangestorm-giga",
+    "official_image": "https://cdn.shopify.com/s/files/1/0296/9026/5648/files/1--OrangeStorm_Giga_frontview-1024x1024_e50160b9-19d8-4710-b387-98d7271555f0.jpg?v=1729163952"
   },
   "anycubic-kobra-s1": {
     "build_volume": "250 × 250 × 250 mm",
@@ -250,7 +266,8 @@
     "max_bed_c": 120,
     "power_avg_w": 180,
     "power_max_w": 1500,
-    "official_url": "https://www.anycubic.com/products/kobra-s1-combo"
+    "official_url": "https://www.anycubic.com/products/kobra-s1-combo",
+    "official_image": "https://cdn.shopify.com/s/files/1/0245/5519/2380/files/en_07b4d47c-1bc2-4538-90ce-cccc91a16dc7.jpg?v=1778842526"
   },
   "anycubic-mono-m7-pro": {
     "build_volume": "223 × 126 × 230 mm",
@@ -261,7 +278,8 @@
     "max_bed_c": null,
     "power_avg_w": 110,
     "power_max_w": 240,
-    "official_url": "https://www.anycubic.com/products/photon-mono-m7-pro"
+    "official_url": "https://www.anycubic.com/products/photon-mono-m7-pro",
+    "official_image": "https://cdn.shopify.com/s/files/1/0245/5519/2380/files/M7P_2.0_3e74746c-9baa-4b53-8c94-d7a882eabaa9.jpg?v=1773312919"
   },
   "anycubic-mono-4-ultra": {
     "build_volume": "153.4 × 87 × 165 mm",
@@ -272,7 +290,8 @@
     "max_bed_c": null,
     "power_avg_w": 55,
     "power_max_w": 100,
-    "official_url": "https://www.anycubic.com/products/photon-mono-4-ultra"
+    "official_url": "https://www.anycubic.com/products/photon-mono-4-ultra",
+    "official_image": "https://cdn.shopify.com/s/files/1/0245/5519/2380/files/PhotonMono4Ultra_2.jpg?v=1764930898"
   },
   "snapmaker-u1": {
     "build_volume": "270 × 270 × 270 mm",
@@ -283,7 +302,8 @@
     "max_bed_c": 100,
     "power_avg_w": 220,
     "power_max_w": 1150,
-    "official_url": "https://www.snapmaker.com/en-US/snapmaker-u1"
+    "official_url": "https://www.snapmaker.com/en-US/snapmaker-u1",
+    "official_image": "https://cdn.shopify.com/s/files/1/0063/3552/9029/files/SnapmakerU13DPrinter_1.webp?v=1784886369"
   },
   "flashforge-adventurer-5m": {
     "build_volume": "220 × 220 × 220 mm",
@@ -294,7 +314,8 @@
     "max_bed_c": 110,
     "power_avg_w": 160,
     "power_max_w": 350,
-    "official_url": "https://www.flashforge.com/products/adventurer-5m-3d-printer"
+    "official_url": "https://www.flashforge.com/products/adventurer-5m-3d-printer",
+    "official_image": "https://cdn.shopify.com/s/files/1/0591/8641/3646/files/1_20af666d-49f8-4819-bbcd-ed868b64cc21.png?v=1778234609"
   },
   "original-prusa-core-one": {
     "build_volume": "250 × 220 × 270 mm",
@@ -305,7 +326,8 @@
     "max_bed_c": 120,
     "power_avg_w": 140,
     "power_max_w": 240,
-    "official_url": "https://www.prusa3d.com/product/prusa-core-one/"
+    "official_url": "https://www.prusa3d.com/product/prusa-core-one/",
+    "official_image": "https://www.prusa3d.com/content/images/product/58f89477-b54f-4708-81c2-421fb32bef40.jpg"
   },
   "original-prusa-xl": {
     "build_volume": "360 × 360 × 360 mm",
@@ -317,5 +339,108 @@
     "power_avg_w": 240,
     "power_max_w": 480,
     "official_url": "https://www.prusa3d.com/category/original-prusa-xl/"
+  },
+  "qidi-q1-pro": {
+    "build_volume": "245 × 245 × 240 mm",
+    "kinematics": "CoreXY",
+    "enclosure": "Kapalı (Aktif 60°C)",
+    "max_speed": "600 mm/s",
+    "max_nozzle_c": 350,
+    "max_bed_c": 120,
+    "power_avg_w": 200,
+    "power_max_w": 1000,
+    "official_url": "https://qidi3d.com/products/qidi-q1-pro"
+  },
+  "qidi-plus-4": {
+    "build_volume": "305 × 305 × 280 mm",
+    "kinematics": "CoreXY",
+    "enclosure": "Kapalı (Aktif 65°C)",
+    "max_speed": "600 mm/s",
+    "max_nozzle_c": 370,
+    "max_bed_c": 120,
+    "power_avg_w": 260,
+    "power_max_w": 1150,
+    "official_url": "https://qidi3d.com/products/plus4-3d-printer"
+  },
+  "qidi-q2": {
+    "build_volume": "270 × 270 × 256 mm",
+    "kinematics": "CoreXY",
+    "enclosure": "Kapalı (Aktif 65°C)",
+    "max_speed": "600 mm/s",
+    "max_nozzle_c": 370,
+    "max_bed_c": 120,
+    "power_avg_w": 230,
+    "power_max_w": 1000,
+    "official_url": "https://qidi3d.com/collections/3d-printers",
+    "official_image": "https://cdn.shopify.com/s/files/1/0587/5282/7532/files/Q2_67e31d12-f228-4823-bfd7-1eb54ff4c8e2.png?v=1773378656"
+  },
+  "qidi-x-max-3": {
+    "build_volume": "325 × 325 × 315 mm",
+    "kinematics": "CoreXY",
+    "enclosure": "Kapalı (Aktif 65°C)",
+    "max_speed": "600 mm/s",
+    "max_nozzle_c": 350,
+    "max_bed_c": 120,
+    "power_avg_w": 280,
+    "power_max_w": 1150,
+    "official_url": "https://qidi3d.com/products/qidi-x-max-3"
+  },
+  "qidi-x-plus-3": {
+    "build_volume": "280 × 280 × 270 mm",
+    "kinematics": "CoreXY",
+    "enclosure": "Kapalı (Aktif 65°C)",
+    "max_speed": "600 mm/s",
+    "max_nozzle_c": 350,
+    "max_bed_c": 120,
+    "power_avg_w": 240,
+    "power_max_w": 1000,
+    "official_url": "https://qidi3d.com/products/qidi-x-plus-3"
+  },
+  "qidi-x-smart-3": {
+    "build_volume": "175 × 180 × 170 mm",
+    "kinematics": "CoreXY",
+    "enclosure": "Kapalı",
+    "max_speed": "500 mm/s",
+    "max_nozzle_c": 300,
+    "max_bed_c": 120,
+    "power_avg_w": 140,
+    "power_max_w": 350,
+    "official_url": "https://qidi3d.com/products/qidi-x-smart-3"
+  },
+  "elegoo-mars-5-ultra": {
+    "build_volume": "153.4 × 77.8 × 165 mm",
+    "kinematics": "MSLA (9K)",
+    "enclosure": "Kapalı (UV Kapak)",
+    "max_speed": "150 mm/saat",
+    "max_nozzle_c": null,
+    "max_bed_c": null,
+    "power_avg_w": 60,
+    "power_max_w": 72,
+    "official_url": "https://www.elegoo.com/products/mars-5-ultra-9k-7inch-monochrome-lcd-resin-3d-printer",
+    "official_image": "https://cdn.shopify.com/s/files/1/0296/9026/5648/files/f91c887f39b07095c6453b328b4b84cd_89b6a8ea-eb64-49b7-a161-96c53389bb6d.jpg?v=1748253800"
+  },
+  "anycubic-kobra-3": {
+    "build_volume": "250 × 250 × 260 mm",
+    "kinematics": "Bed Slinger",
+    "enclosure": "Açık",
+    "max_speed": "600 mm/s",
+    "max_nozzle_c": 300,
+    "max_bed_c": 110,
+    "power_avg_w": 150,
+    "power_max_w": 400,
+    "official_url": "https://store.anycubic.com/products/kobra-3-combo",
+    "official_image": "https://cdn.shopify.com/s/files/1/0245/5519/2380/files/K3MV2.jpg?v=1793958111"
+  },
+  "flashforge-ad5x": {
+    "build_volume": "220 × 220 × 220 mm",
+    "kinematics": "CoreXY (Çok Renkli)",
+    "enclosure": "Açık",
+    "max_speed": "600 mm/s",
+    "max_nozzle_c": 300,
+    "max_bed_c": 110,
+    "power_avg_w": 170,
+    "power_max_w": 350,
+    "official_url": "https://www.flashforge.com/products/ad5x-3d-printer",
+    "official_image": "https://cdn.shopify.com/s/files/1/0591/8641/3646/files/AD5X7.28.webp?v=1785232913"
   }
 }

@@ -331,6 +331,7 @@
           <option value="price_desc">Fiyat (En Pahalı)</option>
           <option value="fp_first">Önerilenler Önce</option>
         </select>
+        <button type="button" id="pr-reset" class="pr-toggle" title="Tüm filtreleri sıfırla">↺ Sıfırla</button>
       </div>
       <div class="pr-pills" id="brand-pills" role="group" aria-label="Marka Filtresi"></div>
     </section>
@@ -366,6 +367,7 @@
         <div class="pr-modal-title-wrap">
           <h2 id="cmp-modal-title" class="pr-modal-title">⚖️ 3D Yazıcı Yan Yana Karşılaştırma</h2>
         </div>
+        <button type="button" id="cmp-copy-btn" class="pr-toggle" title="Karşılaştırma özetini panoya kopyala">📋 Özeti Kopyala</button>
         <button type="button" id="cmp-modal-close" class="pr-modal-close" aria-label="Kapat">×</button>
       </div>
       <div id="cmp-grid" class="pr-cmp-grid"></div>
@@ -449,10 +451,62 @@
         const u = new URL(String(raw || ""));
         if (u.protocol === "https:" || u.protocol === "http:") {
           if (!u.searchParams.has("utm_source")) u.searchParams.set("utm_source", "filamenttest.tr");
+          if (!u.searchParams.has("utm_medium")) u.searchParams.set("utm_medium", "referral");
           return u.toString();
         }
       } catch (e) {}
       return "#";
+    }
+
+    function resolveModelImage(group) {
+      const sp = findSpec(group.key);
+      const off = sp && sp.official_image ? safeImg(sp.official_image) : "";
+      const store = safeImg(group.image);
+      return { primary: off || store || "/favicon.svg", fallback: store || "/favicon.svg" };
+    }
+
+    function applyModelImg(imgEl, group) {
+      const { primary, fallback } = resolveModelImage(group);
+      imgEl.src = primary;
+      imgEl.addEventListener("error", function onErr() {
+        if (imgEl.src !== fallback && fallback) {
+          imgEl.src = fallback;
+        } else {
+          imgEl.removeEventListener("error", onErr);
+          imgEl.src = "/favicon.svg";
+        }
+      });
+    }
+
+    function syncUrlFromState() {
+      try {
+        const p = new URLSearchParams();
+        if (state.q) p.set("q", state.q);
+        if (state.seller) p.set("seller", state.seller);
+        if (state.brand) p.set("brand", state.brand);
+        if (state.tech) p.set("tech", state.tech);
+        if (state.stockMode && state.stockMode !== "available") p.set("stock", state.stockMode);
+        if (state.sort && state.sort !== "price_asc") p.set("sort", state.sort);
+        const qs = p.toString();
+        const next = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+        window.history.replaceState(null, "", next);
+      } catch (e) {}
+    }
+
+    function readStateFromUrl() {
+      const p = new URLSearchParams(window.location.search);
+      state.q = (p.get("q") || "").trim();
+      state.seller = (p.get("seller") || "").trim();
+      state.brand = (p.get("brand") || "").trim();
+      state.tech = (p.get("tech") || "").trim();
+      const st = (p.get("stock") || "").trim();
+      if (["available", "in_stock", "pre_order", "all"].includes(st)) state.stockMode = st;
+      const so = (p.get("sort") || "").trim();
+      if (["price_asc", "price_desc", "fp_first"].includes(so)) state.sort = so;
+      document.getElementById("pr-search").value = state.q;
+      document.getElementById("pr-tech").value = state.tech;
+      document.getElementById("pr-stock").value = state.stockMode;
+      document.getElementById("pr-sort").value = state.sort;
     }
 
     function safeImg(raw) {
@@ -569,7 +623,7 @@
 
         const img = document.createElement("img");
         img.className = "pr-cmp-img";
-        img.src = safeImg(m.image) || "/favicon.svg";
+        applyModelImg(img, m);
         img.alt = m.name;
 
         const h = document.createElement("h3");
@@ -635,7 +689,7 @@
     function openOffersModal(group) {
       const modal = document.getElementById("offers-modal");
       const img = document.getElementById("modal-img");
-      img.src = safeImg(group.image) || "/favicon.svg";
+      applyModelImg(img, group);
       img.alt = group.name;
       document.getElementById("modal-title").textContent = group.name;
 
@@ -839,11 +893,10 @@
           btn.addEventListener("click", () => openOffersModal(g));
           const img = document.createElement("img");
           img.className = "pr-fp-thumb";
-          img.src = safeImg(g.image) || "/favicon.svg";
+          applyModelImg(img, g);
           img.alt = g.name;
           img.loading = "lazy";
           img.decoding = "async";
-          img.addEventListener("error", () => { img.src = "/favicon.svg"; });
           const body = document.createElement("div");
           body.className = "pr-fp-body";
           const tag = document.createElement("span");
@@ -919,6 +972,7 @@
     }
 
     function render() {
+      syncUrlFromState();
       let filteredItems = state.items.slice();
       if (state.seller) filteredItems = filteredItems.filter((i) => i.seller_id === state.seller);
       if (state.stockMode === "available") filteredItems = filteredItems.filter((i) => i.stock_status === "in_stock" || i.stock_status === "pre_order");
@@ -974,11 +1028,10 @@
         imgWrap.className = "pr-img-wrap";
         const img = document.createElement("img");
         img.className = "pr-img";
-        img.src = safeImg(g.image) || "/favicon.svg";
+        applyModelImg(img, g);
         img.alt = g.name;
         img.loading = "lazy";
         img.decoding = "async";
-        img.addEventListener("error", () => { img.src = "/favicon.svg"; });
         imgWrap.appendChild(img);
 
         const badges = document.createElement("div");
@@ -1104,6 +1157,44 @@
     document.getElementById("pr-tech").addEventListener("change", (e) => { state.tech = e.target.value; render(); });
     document.getElementById("pr-stock").addEventListener("change", (e) => { state.stockMode = e.target.value; render(); });
     document.getElementById("pr-sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+    document.getElementById("pr-reset").addEventListener("click", () => {
+      state.q = ""; state.seller = ""; state.brand = ""; state.tech = ""; state.stockMode = "available"; state.sort = "price_asc";
+      document.getElementById("pr-search").value = "";
+      document.getElementById("pr-seller").value = "";
+      document.getElementById("pr-tech").value = "";
+      document.getElementById("pr-stock").value = "available";
+      document.getElementById("pr-sort").value = "price_asc";
+      render();
+    });
+    // "/" kısayolu ile hızlı arama (index.html ile aynı)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+          e.preventDefault();
+          const s = document.getElementById("pr-search");
+          if (s) { s.focus(); s.select(); }
+        }
+      }
+    });
+    // Karşılaştırma özetini panoya kopyala
+    document.getElementById("cmp-copy-btn").addEventListener("click", () => {
+      const models = state.compareKeys.map((k) => state.allModelsMap.get(k)).filter(Boolean);
+      if (!models.length) return;
+      const lines = ["FilamentTest.tr — 3D Yazıcı Karşılaştırma:"];
+      models.forEach((m) => {
+        const sp = findSpec(m.key);
+        const pw = sp && sp.power_avg_w ? ` | ~${sp.power_avg_w}W` : "";
+        const vol = sp && sp.build_volume ? ` | ${sp.build_volume}` : "";
+        lines.push(`• ${m.name} (${m.tech}${vol}${pw}) — En ucuz: ${fmtTL(m.bestPrice)} (${m.bestSeller})`);
+      });
+      lines.push("https://filamenttest.tr/yazicilar");
+      navigator.clipboard?.writeText(lines.join("\n")).then(() => {
+        const btn = document.getElementById("cmp-copy-btn");
+        btn.textContent = "✓ Kopyalandı";
+        setTimeout(() => { btn.textContent = "📋 Özeti Kopyala"; }, 1800);
+      }).catch(() => {});
+    });
 
     document.getElementById("theme-toggle").addEventListener("click", () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -1127,6 +1218,7 @@
       } catch (e) {
         state.items = [];
       }
+      readStateFromUrl();
       populateSellerSelect();
       renderKpisAndFp();
       render();
