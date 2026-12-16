@@ -79,7 +79,7 @@
     .pr-fp-price { font-size: 0.86rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
     .pr-controls { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
     .pr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .pr-search { flex: 1; min-width: 210px; min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text); font-family: inherit; font-size: 0.85rem; }
+    .pr-search { flex: 1 1 200px; max-width: 280px; min-width: 170px; min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text); font-family: inherit; font-size: 0.84rem; }
     .pr-select { min-height: 36px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text); font-family: inherit; font-size: 0.81rem; font-weight: 600; cursor: pointer; }
     .pr-toggle { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.14s ease; }
     .pr-toggle[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
@@ -311,7 +311,10 @@
     <!-- Filtre Paneli -->
     <section class="pr-controls" aria-label="Filtreler">
       <div class="pr-row">
-        <input type="search" id="pr-search" class="pr-search" placeholder="Model, marka veya satıcı ara (Bambu Lab A1, P1S, K1C...)" autocomplete="off" />
+        <input type="search" id="pr-search" class="pr-search" placeholder="Model veya marka ara..." autocomplete="off" />
+        <select id="pr-seller" class="pr-select" aria-label="Mağaza Filtresi">
+          <option value="">Tüm Mağazalar</option>
+        </select>
         <select id="pr-tech" class="pr-select" aria-label="Teknoloji">
           <option value="">FDM + SLA</option>
           <option value="FDM">FDM</option>
@@ -404,6 +407,7 @@
       allModelsMap: new Map(),
       updatedAt: "",
       q: "",
+      seller: "",
       brand: "",
       tech: "",
       stockMode: "available",
@@ -889,8 +893,34 @@
       brands.forEach((b) => box.appendChild(make(b, `${b} (${counts[b]})`, brandLogoUrl(b))));
     }
 
+    function populateSellerSelect() {
+      const sel = document.getElementById("pr-seller");
+      if (!sel) return;
+      const counts = {};
+      const names = {};
+      state.items.forEach((it) => {
+        if (!it.seller_id) return;
+        counts[it.seller_id] = (counts[it.seller_id] || 0) + 1;
+        names[it.seller_id] = it.seller_name || it.seller_id;
+      });
+      const ids = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || names[a].localeCompare(names[b], "tr"));
+      sel.textContent = "";
+      const allOpt = document.createElement("option");
+      allOpt.value = "";
+      allOpt.textContent = `Tüm Mağazalar (${ids.length})`;
+      sel.appendChild(allOpt);
+      ids.forEach((id) => {
+        const opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = `${names[id]} (${counts[id]})`;
+        sel.appendChild(opt);
+      });
+      sel.value = state.seller;
+    }
+
     function render() {
       let filteredItems = state.items.slice();
+      if (state.seller) filteredItems = filteredItems.filter((i) => i.seller_id === state.seller);
       if (state.stockMode === "available") filteredItems = filteredItems.filter((i) => i.stock_status === "in_stock" || i.stock_status === "pre_order");
       else if (state.stockMode === "in_stock") filteredItems = filteredItems.filter((i) => i.stock_status === "in_stock");
       else if (state.stockMode === "pre_order") filteredItems = filteredItems.filter((i) => i.stock_status === "pre_order");
@@ -1070,6 +1100,7 @@
 
     // Controls
     document.getElementById("pr-search").addEventListener("input", (e) => { state.q = e.target.value.trim(); render(); });
+    document.getElementById("pr-seller").addEventListener("change", (e) => { state.seller = e.target.value; render(); });
     document.getElementById("pr-tech").addEventListener("change", (e) => { state.tech = e.target.value; render(); });
     document.getElementById("pr-stock").addEventListener("change", (e) => { state.stockMode = e.target.value; render(); });
     document.getElementById("pr-sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
@@ -1096,6 +1127,7 @@
       } catch (e) {
         state.items = [];
       }
+      populateSellerSelect();
       renderKpisAndFp();
       render();
     })();
