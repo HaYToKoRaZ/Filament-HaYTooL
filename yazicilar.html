@@ -559,6 +559,8 @@
         if (state.enclosure) p.set("kasa", state.enclosure);
         if (state.stockMode && state.stockMode !== "available") p.set("stock", state.stockMode);
         if (state.sort && state.sort !== "price_asc") p.set("sort", state.sort);
+        const curModel = new URLSearchParams(window.location.search).get("model");
+        if (curModel && !document.getElementById("offers-modal").hidden) p.set("model", curModel);
         const qs = p.toString();
         const next = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
         window.history.replaceState(null, "", next);
@@ -1516,19 +1518,19 @@
       } catch (e) {
         state.items = [];
       }
+      // Doğrudan paylaşılan ?model=<model_key> parametresini render() silmeden ÖNCE oku!
+      const reqModel = (new URLSearchParams(window.location.search).get("model") || "").trim().toLowerCase();
       readStateFromUrl();
       populateSellerSelect();
       renderKpisAndFp();
       render();
-      // Doğrudan paylaşılan ?model=<model_key> varsa ilgili yazıcının fiyat penceresini otomatik aç
-      try {
-        const reqModel = (new URLSearchParams(window.location.search).get("model") || "").trim().toLowerCase();
-        if (reqModel) {
+      if (reqModel) {
+        try {
           const allGroups = groupModels(state.items);
           const hit = allGroups.find((g) => String(g.key || "").toLowerCase() === reqModel);
           if (hit) openOffersModal(hit);
-        }
-      } catch (e) {}
+        } catch (e) {}
+      }
     })();
   </script>
   <script type="module" src="auth.min.js"></script>
