@@ -143,6 +143,85 @@ h1, h2, .brand-name, .kpi-value {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 
+.brand-logo-svg {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+@keyframes logoNozzleGlide {
+  0%, 100% {
+    transform: translateX(-4.5px);
+  }
+  50% {
+    transform: translateX(4.5px);
+  }
+}
+
+.logo-nozzle-g {
+  animation: logoNozzleGlide 3s ease-in-out infinite;
+}
+
+@keyframes labNozzleGlide {
+  0%, 100% {
+    transform: translateX(-28px);
+  }
+  50% {
+    transform: translateX(28px);
+  }
+}
+
+@keyframes labSpoolSpin {
+  from {
+    transform: translate(88px, 126px) rotate(0deg);
+  }
+  to {
+    transform: translate(88px, 126px) rotate(360deg);
+  }
+}
+
+@keyframes labLayerPulse {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.welcome-hero-svg::after {
+  background: linear-gradient(to top, var(--surface) 2%, rgba(11, 16, 24, 0.14) 36%, transparent 100%);
+}
+
+.welcome-lab-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lab-nozzle-g {
+  animation: labNozzleGlide 3.2s ease-in-out infinite;
+}
+
+.lab-spool-g {
+  animation: labSpoolSpin 14s linear infinite;
+}
+
+.lab-layer-glow {
+  animation: labLayerPulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-nozzle-g,
+  .lab-nozzle-g,
+  .lab-spool-g,
+  .lab-layer-glow {
+    animation: none;
+  }
+}
+
 .brand-name {
   display: block;
   font-size: 1.125rem;
