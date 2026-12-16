@@ -3066,10 +3066,49 @@ function initWelcomeModal() {
   const neverBtn = document.getElementById("welcome-never-btn");
   const startBtn = document.getElementById("welcome-start-btn");
   const STORAGE_KEY = "ft_welcome_dismissed";
+  const reel = document.getElementById("welcome-reel");
+  const wScenes = reel ? Array.from(reel.querySelectorAll(".w-scene")) : [];
+  const wTabs = reel ? Array.from(reel.querySelectorAll(".w-tab")) : [];
+  let wIdx = 0;
+  let wTimer = null;
+
+  const showWScene = (idx) => {
+    if (!wScenes.length) return;
+    wIdx = ((idx % wScenes.length) + wScenes.length) % wScenes.length;
+    wScenes.forEach((sc, i) => sc.classList.toggle("is-active", i === wIdx));
+    wTabs.forEach((tb, i) => {
+      tb.classList.remove("is-active", "is-done");
+      if (i < wIdx) tb.classList.add("is-done");
+      if (i === wIdx) {
+        void tb.offsetWidth;
+        tb.classList.add("is-active");
+      }
+    });
+  };
+
+  const startWReel = () => {
+    if (!wScenes.length) return;
+    if (wTimer) clearInterval(wTimer);
+    showWScene(wIdx);
+    wTimer = setInterval(() => {
+      if (!modal.hidden) showWScene(wIdx + 1);
+    }, 4000);
+  };
+
+  wTabs.forEach((tb, i) => {
+    tb.addEventListener("click", () => {
+      wIdx = i;
+      startWReel();
+    });
+  });
 
   const hideModal = (persist) => {
     modal.hidden = true;
     document.body.style.overflow = "";
+    if (wTimer) {
+      clearInterval(wTimer);
+      wTimer = null;
+    }
     if (persist) {
       try {
         localStorage.setItem(STORAGE_KEY, "1");
@@ -3097,6 +3136,7 @@ function initWelcomeModal() {
   setTimeout(() => {
     modal.hidden = false;
     document.body.style.overflow = "hidden";
+    startWReel();
   }, 500);
 }
 
