@@ -386,6 +386,11 @@
           <option value="FDM">FDM</option>
           <option value="SLA">SLA</option>
         </select>
+        <select id="pr-enclosure" class="pr-select" aria-label="Kasa Tipi">
+          <option value="">Tüm Kasalar</option>
+          <option value="kapali">🔒 Kapalı Kasa</option>
+          <option value="acik">🔓 Açık Kasa</option>
+        </select>
         <select id="pr-stock" class="pr-select" aria-label="Stok Durumu">
           <option value="available" selected>Stokta + Ön Sipariş</option>
           <option value="in_stock">Sadece Stokta</option>
@@ -551,6 +556,7 @@
         if (state.seller) p.set("seller", state.seller);
         if (state.brand) p.set("brand", state.brand);
         if (state.tech) p.set("tech", state.tech);
+        if (state.enclosure) p.set("kasa", state.enclosure);
         if (state.stockMode && state.stockMode !== "available") p.set("stock", state.stockMode);
         if (state.sort && state.sort !== "price_asc") p.set("sort", state.sort);
         const qs = p.toString();
@@ -565,12 +571,15 @@
       state.seller = (p.get("seller") || "").trim();
       state.brand = (p.get("brand") || "").trim();
       state.tech = (p.get("tech") || "").trim();
+      const enc = (p.get("kasa") || "").trim();
+      state.enclosure = ["kapali", "acik"].includes(enc) ? enc : "";
       const st = (p.get("stock") || "").trim();
       if (["available", "in_stock", "pre_order", "all"].includes(st)) state.stockMode = st;
       const so = (p.get("sort") || "").trim();
       if (["price_asc", "price_desc", "fp_first"].includes(so)) state.sort = so;
       document.getElementById("pr-search").value = state.q;
       document.getElementById("pr-tech").value = state.tech;
+      document.getElementById("pr-enclosure").value = state.enclosure;
       document.getElementById("pr-stock").value = state.stockMode;
       document.getElementById("pr-sort").value = state.sort;
     }
@@ -865,6 +874,24 @@
         alertBar.appendChild(histBox);
       }
 
+      const btnGroup = document.createElement("div");
+      btnGroup.style.cssText = "display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;";
+
+      const shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.className = "ft-bell-mini";
+      shareBtn.textContent = "🔗 Paylaş";
+      shareBtn.title = "Bu yazıcının doğrudan karşılaştırma linkini kopyala";
+      shareBtn.addEventListener("click", () => {
+        const shareUrl = `https://filamenttest.tr/yazicilar?model=${encodeURIComponent(group.key)}`;
+        navigator.clipboard?.writeText(shareUrl).then(() => {
+          shareBtn.textContent = "✓ Link Kopyalandı";
+          setTimeout(() => { shareBtn.textContent = "🔗 Paylaş"; }, 1800);
+        }).catch(() => {
+          window.prompt("Paylaşım linki:", shareUrl);
+        });
+      });
+
       const alertBtn = document.createElement("button");
       alertBtn.type = "button";
       alertBtn.className = "ft-bell-mini";
@@ -881,7 +908,8 @@
           });
         }
       });
-      alertBar.appendChild(alertBtn);
+      btnGroup.append(shareBtn, alertBtn);
+      alertBar.appendChild(btnGroup);
       listEl.appendChild(alertBar);
 
       group.offers.forEach((o, idx) => {
@@ -951,12 +979,24 @@
 
       modal.hidden = false;
       document.body.style.overflow = "hidden";
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set("model", group.key);
+        window.history.replaceState(null, "", u.pathname + u.search);
+      } catch (e) {}
     }
 
     function closeModals() {
       document.getElementById("offers-modal").hidden = true;
       document.getElementById("compare-modal").hidden = true;
       document.body.style.overflow = "";
+      try {
+        const u = new URL(window.location.href);
+        if (u.searchParams.has("model")) {
+          u.searchParams.delete("model");
+          window.history.replaceState(null, "", u.pathname + u.search);
+        }
+      } catch (e) {}
     }
 
     document.getElementById("modal-close").addEventListener("click", closeModals);
@@ -1186,6 +1226,20 @@
       if (state.fpOnly) list = list.filter((g) => Boolean(g.fp_badge));
       if (state.brand) list = list.filter((g) => g.brand === state.brand);
       if (state.tech) list = list.filter((g) => g.tech === state.tech);
+      if (state.enclosure) {
+        const ENC_RE = /\b(p1s|p2s|p3c|x1|x1c|x1e|x2d|h2c|h2d|h2s|h3c|k1|k1c|k1\s*max|k2|kobra\s*s1|centauri|adventurer\s*5m|creator\s*5|qidi|q2|plus\s*4|plus\s*5|max\s*4|x-smart|ultimaker|raise3d|core\s*one|zaxe|bcn3d|md-400d|j1s|artisan|flsun\s*s1|flsun\s*t1)\b/i;
+        const isEnc = (g) => {
+          const sp = findSpec(g.key);
+          if (sp && sp.enclosure) {
+            const e = String(sp.enclosure).toLowerCase();
+            if (e.includes("kapal") || e.includes("enclosed")) return true;
+            if (e.includes("açık") || e.includes("acik") || e.includes("open")) return false;
+          }
+          if (g.tech === "SLA") return true;
+          return ENC_RE.test(`${g.brand || ""} ${g.name || ""}`);
+        };
+        list = list.filter((g) => (state.enclosure === "kapali" ? isEnc(g) : !isEnc(g)));
+      }
       if (state.q) {
         const tokens = state.q.toLocaleLowerCase("tr").split(/\s+/).filter(Boolean);
         list = list.filter((g) => {
@@ -1392,12 +1446,14 @@
       }
     });
     document.getElementById("pr-tech").addEventListener("change", (e) => { state.tech = e.target.value; render(); });
+    document.getElementById("pr-enclosure").addEventListener("change", (e) => { state.enclosure = e.target.value; render(); });
     document.getElementById("pr-stock").addEventListener("change", (e) => { state.stockMode = e.target.value; render(); });
     document.getElementById("pr-sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
     document.getElementById("pr-reset").addEventListener("click", () => {
-      state.q = ""; state.seller = ""; state.brand = ""; state.tech = ""; state.stockMode = "available"; state.sort = "price_asc";
+      state.q = ""; state.seller = ""; state.brand = ""; state.tech = ""; state.enclosure = ""; state.stockMode = "available"; state.sort = "price_asc";
       document.getElementById("pr-search").value = "";
       document.getElementById("pr-tech").value = "";
+      document.getElementById("pr-enclosure").value = "";
       document.getElementById("pr-stock").value = "available";
       document.getElementById("pr-sort").value = "price_asc";
       populateSellerSelect();
@@ -1464,6 +1520,15 @@
       populateSellerSelect();
       renderKpisAndFp();
       render();
+      // Doğrudan paylaşılan ?model=<model_key> varsa ilgili yazıcının fiyat penceresini otomatik aç
+      try {
+        const reqModel = (new URLSearchParams(window.location.search).get("model") || "").trim().toLowerCase();
+        if (reqModel) {
+          const allGroups = groupModels(state.items);
+          const hit = allGroups.find((g) => String(g.key || "").toLowerCase() === reqModel);
+          if (hit) openOffersModal(hit);
+        }
+      } catch (e) {}
     })();
   </script>
   <script type="module" src="auth.min.js"></script>
