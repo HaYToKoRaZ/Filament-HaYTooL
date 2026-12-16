@@ -880,7 +880,7 @@ function formatDate(isoStr, withTime = false) {
   return new Intl.DateTimeFormat(locale, opts).format(d);
 }
 
-function applyTheme(theme) {
+function applyTheme(theme, silent = false) {
   state.theme = theme === "light" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", state.theme);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -890,9 +890,25 @@ function applyTheme(theme) {
   try {
     localStorage.setItem("fh_theme", state.theme);
   } catch (e) {}
+  if (!silent) {
+    window.dispatchEvent(new CustomEvent("ft-pref-changed", { detail: { theme: state.theme } }));
+  }
 }
 
-function applyLanguage(lang) {
+function updateLangDropdownUI() {
+  const codeEl = document.getElementById("lang-dd-code");
+  const flagEl = document.getElementById("lang-dd-flag");
+  if (codeEl) codeEl.textContent = state.lang.toUpperCase();
+  if (flagEl) {
+    const activeBtn = document.querySelector(`.lang-btn[data-lang="${state.lang}"] svg.flag-icon`);
+    if (activeBtn) {
+      flagEl.textContent = "";
+      flagEl.appendChild(activeBtn.cloneNode(true));
+    }
+  }
+}
+
+function applyLanguage(lang, silent = false) {
   state.lang = lang === "en" ? "en" : "tr";
   document.documentElement.lang = state.lang;
   document.title = t("pageTitle");
@@ -900,6 +916,14 @@ function applyLanguage(lang) {
   els.langButtons.forEach((btn) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.lang === state.lang));
   });
+  updateLangDropdownUI();
+
+  const suggestBtn = document.getElementById("suggest-btn");
+  if (suggestBtn) {
+    const sbLbl = t("suggestBtn");
+    suggestBtn.setAttribute("title", sbLbl);
+    suggestBtn.setAttribute("aria-label", sbLbl);
+  }
 
   if (els.themeToggle) {
     const label = t("themeToggleLabel");
@@ -929,6 +953,9 @@ function applyLanguage(lang) {
   try {
     localStorage.setItem("fh_lang", state.lang);
   } catch (e) {}
+  if (!silent) {
+    window.dispatchEvent(new CustomEvent("ft-pref-changed", { detail: { lang: state.lang } }));
+  }
 
   populateSellerSelect();
   populateBrandSelect();
@@ -1899,6 +1926,26 @@ function appendNextRows(chunkSize) {
       toggleCompareItem(item);
     });
 
+    const alertBtn = document.createElement("button");
+    alertBtn.type = "button";
+    alertBtn.className = "cmp-toggle-btn";
+    alertBtn.textContent = "🔔";
+    alertBtn.title = state.lang === "en" ? "Set price drop alert" : "Fiyat düşünce e-posta ile haber ver";
+    alertBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (window.FTAuth && typeof window.FTAuth.openAlertModal === "function") {
+        const perKg = item.weight_g > 0 ? Math.round((item.price_try / item.weight_g) * 1000) : Math.round(item.price_try || 0);
+        window.FTAuth.openAlertModal({
+          itemType: "filament",
+          itemId: cmpKey,
+          itemName: cleanDisplayName(item.name),
+          sellerName,
+          currentPrice: perKg,
+          unit: "TL/kg",
+        });
+      }
+    });
+
     const link = document.createElement("a");
     link.className = "visit-btn";
     link.href = appendUtm(item.url);
@@ -1906,7 +1953,7 @@ function appendNextRows(chunkSize) {
     link.rel = "nofollow noopener noreferrer";
     link.title = `${cleanDisplayName(item.name)} — ${sellerName}`;
     link.textContent = t("goToSeller");
-    actWrap.append(cmpBtn, link);
+    actWrap.append(cmpBtn, alertBtn, link);
     tdLink.appendChild(actWrap);
     tr.appendChild(tdLink);
 
@@ -2009,7 +2056,7 @@ function syncUrlParams() {
 
 function initPreferences() {
   const initialTheme = document.documentElement.getAttribute("data-theme") || "dark";
-  applyTheme(initialTheme);
+  applyTheme(initialTheme, true);
 
   let savedLang = "tr";
   try {
@@ -2020,12 +2067,19 @@ function initPreferences() {
       const stored = localStorage.getItem("fh_lang");
       if (stored === "en" || stored === "tr") {
         savedLang = stored;
-      } else if (navigator.language && navigator.language.toLowerCase().startsWith("en")) {
-        savedLang = "en";
+      } else {
+        const navLang = (navigator.language || (navigator.languages && navigator.languages[0]) || "tr").toLowerCase();
+        savedLang = navLang.startsWith("tr") ? "tr" : "en";
       }
     }
   } catch (e) {}
   state.lang = savedLang;
+  window.FTPrefs = {
+    applyTheme: (th) => applyTheme(th, true),
+    applyLanguage: (lg) => applyLanguage(lg, true),
+    getTheme: () => state.theme,
+    getLang: () => state.lang,
+  };
 }
 
 function syncSortUI() {
@@ -2094,8 +2148,31 @@ function bindEvents() {
     });
   });
 
+  const langDdBtn = document.getElementById("lang-dd-btn");
+  const langDdMenu = document.getElementById("lang-dd-menu");
+  if (langDdBtn && langDdMenu) {
+    langDdBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const opening = langDdMenu.hidden;
+      langDdMenu.hidden = !opening;
+      langDdBtn.setAttribute("aria-expanded", String(opening));
+    });
+    document.addEventListener("click", (e) => {
+      if (!langDdMenu.hidden && !langDdMenu.contains(e.target) && e.target !== langDdBtn) {
+        langDdMenu.hidden = true;
+        langDdBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
   els.langButtons.forEach((btn) => {
-    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    btn.addEventListener("click", () => {
+      applyLanguage(btn.dataset.lang);
+      if (langDdMenu && langDdBtn) {
+        langDdMenu.hidden = true;
+        langDdBtn.setAttribute("aria-expanded", "false");
+      }
+    });
   });
 
   els.themeToggle.addEventListener("click", () => {

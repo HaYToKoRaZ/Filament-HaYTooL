@@ -777,6 +777,27 @@
       listEl.textContent = "";
       const cheapestPrice = group.offers.length ? group.offers[0].price_try : 0;
 
+      const alertBar = document.createElement("div");
+      alertBar.style.cssText = "display:flex;justify-content:flex-end;margin-bottom:10px;";
+      const alertBtn = document.createElement("button");
+      alertBtn.type = "button";
+      alertBtn.className = "ft-bell-mini";
+      alertBtn.textContent = "🔔 Fiyat Düşünce Haber Ver";
+      alertBtn.addEventListener("click", () => {
+        if (window.FTAuth && typeof window.FTAuth.openAlertModal === "function") {
+          window.FTAuth.openAlertModal({
+            itemType: "printer",
+            itemId: group.key,
+            itemName: group.name,
+            sellerName: group.bestSeller || "",
+            currentPrice: cheapestPrice,
+            unit: "TL",
+          });
+        }
+      });
+      alertBar.appendChild(alertBtn);
+      listEl.appendChild(alertBar);
+
       group.offers.forEach((o, idx) => {
         const row = document.createElement("div");
         row.className = idx === 0 && o.stock_status !== "out_of_stock" ? "pr-offer-row is-best" : "pr-offer-row";
@@ -1332,5 +1353,6 @@
       render();
     })();
   </script>
+  <script type="module" src="auth.js"></script>
 </body>
 </html>

@@ -244,24 +244,26 @@ h1, h2, .brand-name, .kpi-value {
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 7px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 
 .map-nav-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 13px;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 11px;
   border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--ok) 45%, var(--border));
   background: var(--ok-soft);
   color: var(--ok);
   text-decoration: none;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
@@ -276,15 +278,17 @@ h1, h2, .brand-name, .kpi-value {
 .portal-nav-btn {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 14px;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 11px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface-elevated);
   color: var(--text);
   text-decoration: none;
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 700;
+  white-space: nowrap;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 
@@ -296,17 +300,19 @@ h1, h2, .brand-name, .kpi-value {
 .suggest-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 14px;
+  justify-content: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
   border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
   background: var(--accent-soft);
   color: var(--accent);
   font-family: inherit;
-  font-size: 0.86rem;
-  font-weight: 700;
   cursor: pointer;
+  flex-shrink: 0;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
 
@@ -318,30 +324,79 @@ h1, h2, .brand-name, .kpi-value {
 }
 
 .lang-switch {
+  position: relative;
   display: inline-flex;
-  background: var(--surface-elevated);
-  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.lang-dd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 40px;
+  padding: 0 9px;
   border-radius: 10px;
-  padding: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-dd-btn:hover {
+  border-color: var(--accent);
+}
+
+.lang-dd-caret {
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+
+.lang-dd-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 600;
+  min-width: 144px;
+  padding: 5px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lang-dd-menu[hidden] {
+  display: none;
 }
 
 .lang-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-width: 58px;
-  min-height: 36px;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
   padding: 0 10px;
   border: none;
   background: transparent;
-  color: var(--muted);
+  color: var(--text);
   font-family: inherit;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   border-radius: 7px;
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:hover {
+  background: var(--surface-elevated);
 }
 
 .flag-icon {
@@ -357,7 +412,7 @@ h1, h2, .brand-name, .kpi-value {
 }
 
 .icon-btn {
-  width: 44px;
+  width: 40px;
   height: 44px;
   display: inline-flex;
   align-items: center;
