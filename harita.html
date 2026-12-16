@@ -213,6 +213,62 @@
       color: var(--muted);
       font-variant-numeric: tabular-nums;
     }
+    .map-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .map-search-input {
+      flex: 1;
+      min-width: 220px;
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+    .map-search-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .map-wa-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .map-wa-filter-btn[aria-pressed="true"] {
+      background: rgba(37, 211, 102, 0.18);
+      border-color: rgba(37, 211, 102, 0.55);
+      color: #25d366;
+    }
+    [data-theme="light"] .map-wa-filter-btn[aria-pressed="true"] {
+      color: #15803d;
+      background: rgba(22, 163, 74, 0.14);
+      border-color: rgba(22, 163, 74, 0.5);
+    }
+    .map-empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
@@ -272,6 +328,21 @@
         <span class="map-legend-item"><span class="map-legend-dot" style="background: var(--ok);"></span><span id="t-leg-active">Satıcı bulunan il (tıklanabilir)</span></span>
         <span class="map-legend-item"><span class="map-legend-dot" style="background: var(--accent);"></span><span id="t-leg-sel">Seçili il</span></span>
         <span class="map-legend-item"><span class="map-legend-dot" style="background: var(--border);"></span><span id="t-leg-none">Henüz satıcı yok</span></span>
+      </div>
+      <div class="map-filter-bar">
+        <input
+          type="search"
+          id="map-search-input"
+          class="map-search-input"
+          placeholder="Mağaza adı, ilçe veya şehir ara..."
+          autocomplete="off"
+        />
+        <button type="button" id="map-wa-only-btn" class="map-wa-filter-btn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.84 11.84 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zm-8.46 18.3a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.8 9.8 0 0 1 2.89 6.98c0 5.45-4.43 9.87-9.84 9.87z"/>
+          </svg>
+          <span id="t-wa-filter">WhatsApp'lılar</span>
+        </button>
       </div>
       <div class="map-toolbar">
         <div class="map-city-pills" id="map-city-pills" role="group" aria-label="Şehir Seçimi"></div>
@@ -361,6 +432,8 @@
       sellers: [],
       selectedCity: "",
       svgMounted: false,
+      searchQuery: "",
+      waOnly: false,
     };
 
     function tr(key, vars) {
@@ -479,9 +552,29 @@
       pills.appendChild(makePill("", `${tr("allCities")} (${total})`));
       cities.forEach((c) => pills.appendChild(makePill(c, `${c} (${byCity[c].length})`)));
 
+      const waTotal = state.sellers.filter((s) => s && s.enabled !== false && s.city && typeof s.whatsapp === "string" && /^90\d{10}$/.test(s.whatsapp.trim())).length;
+      const waLbl = document.getElementById("t-wa-filter");
+      if (waLbl) waLbl.textContent = `${state.lang === "en" ? "WhatsApp only" : "WhatsApp'lılar"} (${waTotal})`;
+
       const list = document.getElementById("map-store-list");
       list.textContent = "";
-      const target = state.selectedCity && byCity[state.selectedCity] ? byCity[state.selectedCity] : cities.flatMap((c) => byCity[c]);
+      let target = state.selectedCity && byCity[state.selectedCity] ? byCity[state.selectedCity] : cities.flatMap((c) => byCity[c]);
+      if (state.waOnly) {
+        target = target.filter((s) => typeof s.whatsapp === "string" && /^90\d{10}$/.test(s.whatsapp.trim()));
+      }
+      if (state.searchQuery) {
+        const q = state.searchQuery.toLocaleLowerCase("tr");
+        target = target.filter((s) =>
+          `${s.name || ""} ${s.city || ""} ${s.address || ""}`.toLocaleLowerCase("tr").includes(q)
+        );
+      }
+      if (target.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "map-empty-msg";
+        empty.textContent = state.lang === "en" ? "No matching stores found." : "Aramanıza uygun satıcı bulunamadı.";
+        list.appendChild(empty);
+        return;
+      }
       const frag = document.createDocumentFragment();
 
       target.forEach((s) => {
@@ -588,6 +681,21 @@
     }
 
     document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    const mapSearchInp = document.getElementById("map-search-input");
+    if (mapSearchInp) {
+      mapSearchInp.addEventListener("input", () => {
+        state.searchQuery = mapSearchInp.value.trim();
+        render();
+      });
+    }
+    const mapWaBtn = document.getElementById("map-wa-only-btn");
+    if (mapWaBtn) {
+      mapWaBtn.addEventListener("click", () => {
+        state.waOnly = !state.waOnly;
+        mapWaBtn.setAttribute("aria-pressed", String(state.waOnly));
+        render();
+      });
+    }
     document.getElementById("theme-toggle").addEventListener("click", () => {
       state.theme = state.theme === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", state.theme);

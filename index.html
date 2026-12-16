@@ -444,6 +444,14 @@
           <span class="spotlight-action">İncele ↗</span>
         </a>
       </div>
+
+      <div class="deals-strip" id="deals-strip" hidden>
+        <div class="deals-strip-head">
+          <span class="deals-strip-title" data-i18n="dealsStripTitle">▼ Günün En Büyük İndirimleri</span>
+          <button type="button" id="deals-all-btn" class="deals-all-btn" data-i18n="dealsAllBtn">Tümünü Göster →</button>
+        </div>
+        <div class="deals-grid" id="deals-grid"></div>
+      </div>
     </section>
 
     <section class="hero">
@@ -485,6 +493,14 @@
           <strong class="kpi-value kpi-value-sm tabular" id="kpi-updated">—</strong>
           <span class="kpi-meta" id="kpi-updated-sub">—</span>
         </div>
+      </div>
+
+      <div class="deals-strip" id="deals-strip" hidden>
+        <div class="deals-strip-head">
+          <span class="deals-strip-title" data-i18n="dealsStripTitle">▼ Günün En Büyük İndirimleri</span>
+          <button type="button" id="deals-all-btn" class="deals-all-btn" data-i18n="dealsAllBtn">Tümünü Göster →</button>
+        </div>
+        <div class="deals-grid" id="deals-grid"></div>
       </div>
     </section>
 
@@ -533,6 +549,14 @@
           <div class="history-tooltip" id="history-tooltip" hidden></div>
         </div>
         <p class="history-note" id="history-note"></p>
+      </div>
+
+      <div class="deals-strip" id="deals-strip" hidden>
+        <div class="deals-strip-head">
+          <span class="deals-strip-title" data-i18n="dealsStripTitle">▼ Günün En Büyük İndirimleri</span>
+          <button type="button" id="deals-all-btn" class="deals-all-btn" data-i18n="dealsAllBtn">Tümünü Göster →</button>
+        </div>
+        <div class="deals-grid" id="deals-grid"></div>
       </div>
     </section>
 
@@ -664,6 +688,14 @@
           <button type="button" id="share-link-btn" class="share-link-btn" data-i18n="shareFilter">Filtre Linkini Kopyala</button>
         </div>
       </div>
+
+      <div class="deals-strip" id="deals-strip" hidden>
+        <div class="deals-strip-head">
+          <span class="deals-strip-title" data-i18n="dealsStripTitle">▼ Günün En Büyük İndirimleri</span>
+          <button type="button" id="deals-all-btn" class="deals-all-btn" data-i18n="dealsAllBtn">Tümünü Göster →</button>
+        </div>
+        <div class="deals-grid" id="deals-grid"></div>
+      </div>
     </section>
 
     <section class="table-wrap" aria-live="polite">
@@ -791,6 +823,14 @@
             Tablodaki Test Puanı sütununda yeşil (8.0–10), sarı (6.0–7.9) veya kırmızı (0–5.9) yıldızlı rozet bulunan filamentler bizzat basılarak değerlendirilmiş ürünlerdir. Herhangi bir test puanına tıkladığınızda test yazıcısı, önerilen nozul ve tabla sıcaklığı, tabla yapışması, tablada büzüşme (warping) durumu ve kısa baskı notunu içeren detaylı Baskı Test Kartı açılır.
           </p>
         </details>
+      </div>
+
+      <div class="deals-strip" id="deals-strip" hidden>
+        <div class="deals-strip-head">
+          <span class="deals-strip-title" data-i18n="dealsStripTitle">▼ Günün En Büyük İndirimleri</span>
+          <button type="button" id="deals-all-btn" class="deals-all-btn" data-i18n="dealsAllBtn">Tümünü Göster →</button>
+        </div>
+        <div class="deals-grid" id="deals-grid"></div>
       </div>
     </section>
 
@@ -969,6 +1009,9 @@
         </div>
         <button type="button" id="review-close" class="icon-btn modal-close" aria-label="Kapat">✕</button>
       </div>
+      <div class="review-photo-wrap" id="review-photo-wrap" hidden>
+        <img id="review-photo-img" class="review-photo-img" src="" alt="Gerçek 3D Baskı Test Fotoğrafı" loading="lazy" decoding="async" />
+      </div>
       <div class="review-specs" id="review-specs"></div>
       <p class="review-summary" id="review-summary"></p>
       <div class="review-foot" id="review-foot"></div>
@@ -1058,6 +1101,30 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Spool Compare Floating Bar & Modal -->
+  <div id="compare-bar" class="compare-bar" role="region" aria-label="Filament Kıyaslama" hidden>
+    <div class="compare-bar-inner">
+      <div class="compare-pills" id="compare-pills"></div>
+      <div class="compare-bar-actions">
+        <button type="button" id="compare-clear-btn" class="reset-btn compare-clear-btn" data-i18n="cmpClear">Temizle</button>
+        <button type="button" id="compare-open-btn" class="visit-btn compare-open-btn" disabled data-i18n="cmpOpen">Kıyasla</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="compare-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" hidden>
+    <div class="modal-card compare-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="compare-modal-title" data-i18n="cmpTitle">Yan Yana Filament Karşılaştırma</h2>
+          <p class="modal-sub" data-i18n="cmpSub">Birim maliyet (TL/kg), test puanı ve baskı karakteristiği yan yana.</p>
+        </div>
+        <button type="button" id="compare-close" class="icon-btn modal-close" aria-label="Kapat">✕</button>
+      </div>
+      <div class="compare-grid" id="compare-grid"></div>
     </div>
   </div>
 

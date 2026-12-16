@@ -183,6 +183,12 @@ const I18N = {
     welcomeFeat3D: "Her sabah otomatik, %100 bağımsız",
     welcomeNever: "Bir daha gösterme",
     welcomeStart: "Testleri & Fiyatları Gör →",
+    dealsStripTitle: "▼ Günün En Büyük İndirimleri",
+    dealsAllBtn: "Tüm İndirimler →",
+    cmpClear: "Temizle",
+    cmpOpen: "Kıyasla",
+    cmpTitle: "Yan Yana Filament Karşılaştırma",
+    cmpSub: "Birim maliyet (TL/kg), test puanı ve baskı karakteristiği yan yana.",
   },
   en: {
     pageTitle: "Turkey 3D Filament Prices & Tests (TRY/kg) | FilamentTest",
@@ -364,6 +370,12 @@ const I18N = {
     welcomeFeat3D: "Updated daily, 100% independent",
     welcomeNever: "Don't show again",
     welcomeStart: "Explore Tests & Prices →",
+    dealsStripTitle: "▼ Biggest Price Drops Today",
+    dealsAllBtn: "View All Drops →",
+    cmpClear: "Clear",
+    cmpOpen: "Compare",
+    cmpTitle: "Side-by-Side Filament Comparison",
+    cmpSub: "Compare real TRY/kg unit cost, test score, and print specs side by side.",
   },
 };
 
@@ -389,6 +401,8 @@ const state = {
   showUpdatedTime: false,
   filteredRows: [],
   renderedCount: 0,
+  compareKeys: [],
+  compareMap: {},
   bestVisibleKg: Number.POSITIVE_INFINITY,
 };
 
@@ -439,6 +453,18 @@ const els = {
   reviewSpecs: document.getElementById("review-specs"),
   reviewSummary: document.getElementById("review-summary"),
   reviewFoot: document.getElementById("review-foot"),
+  reviewPhotoWrap: document.getElementById("review-photo-wrap"),
+  reviewPhotoImg: document.getElementById("review-photo-img"),
+  dealsStrip: document.getElementById("deals-strip"),
+  dealsGrid: document.getElementById("deals-grid"),
+  dealsAllBtn: document.getElementById("deals-all-btn"),
+  compareBar: document.getElementById("compare-bar"),
+  comparePills: document.getElementById("compare-pills"),
+  compareClearBtn: document.getElementById("compare-clear-btn"),
+  compareOpenBtn: document.getElementById("compare-open-btn"),
+  compareModal: document.getElementById("compare-modal"),
+  compareClose: document.getElementById("compare-close"),
+  compareGrid: document.getElementById("compare-grid"),
   includeTransition: document.getElementById("include-transition"),
   calcBtn: document.getElementById("calc-btn"),
   calcModal: document.getElementById("calc-modal"),
@@ -1081,6 +1107,17 @@ function openReviewModal(item, rev) {
   if (!els.reviewModal || !rev) return;
   if (els.reviewTitle) els.reviewTitle.textContent = `${rev.brand || getCanonicalBrand(item)} ${rev.material || item.material || ""}`.trim();
   if (els.reviewSub) els.reviewSub.textContent = cleanDisplayName(item.name, item.seller_id);
+  if (els.reviewPhotoWrap && els.reviewPhotoImg) {
+    const rawPhoto = typeof rev.photo === "string" ? rev.photo.trim() : "";
+    if (rawPhoto && /^media\/[a-zA-Z0-9._/-]+$/.test(rawPhoto)) {
+      els.reviewPhotoImg.src = rawPhoto;
+      els.reviewPhotoImg.alt = `${rev.brand || getCanonicalBrand(item)} ${rev.material || ""} — Baskı Test Fotoğrafı`.trim();
+      els.reviewPhotoWrap.hidden = false;
+    } else {
+      els.reviewPhotoImg.removeAttribute("src");
+      els.reviewPhotoWrap.hidden = true;
+    }
+  }
   if (els.reviewSpecs) {
     els.reviewSpecs.textContent = "";
     const pairs = [
@@ -1723,9 +1760,26 @@ function appendNextRows(chunkSize) {
     tdStock.appendChild(badge);
     tr.appendChild(tdStock);
 
-    // 8. Link
+    // 8. Link + Compare toggle
     const tdLink = document.createElement("td");
     tdLink.className = "action-col";
+    const actWrap = document.createElement("div");
+    actWrap.className = "action-col-wrap";
+
+    const cmpKey = getCompareKey(item);
+    const isCmp = state.compareKeys.includes(cmpKey);
+    const cmpBtn = document.createElement("button");
+    cmpBtn.type = "button";
+    cmpBtn.className = "cmp-toggle-btn";
+    cmpBtn.setAttribute("data-cmp-key", cmpKey);
+    cmpBtn.setAttribute("aria-pressed", String(isCmp));
+    cmpBtn.textContent = isCmp ? "✓" : "+";
+    cmpBtn.title = state.lang === "en" ? "Add to compare (max 3)" : "Kıyaslamaya ekle (en fazla 3)";
+    cmpBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleCompareItem(item);
+    });
+
     const link = document.createElement("a");
     link.className = "visit-btn";
     link.href = safeUrl(item.url);
@@ -1733,7 +1787,8 @@ function appendNextRows(chunkSize) {
     link.rel = "nofollow noopener noreferrer";
     link.title = `${cleanDisplayName(item.name)} — ${sellerName}`;
     link.textContent = t("goToSeller");
-    tdLink.appendChild(link);
+    actWrap.append(cmpBtn, link);
+    tdLink.appendChild(actWrap);
     tr.appendChild(tdLink);
 
     tr.addEventListener("mouseenter", () => showItemHistoryPopover(item, tdKg));
@@ -2539,6 +2594,216 @@ function renderHistoryPanel() {
   }
 }
 
+function getCompareKey(item) {
+  return String(item.id || `${item.seller_id || ""}::${item.url || ""}::${item.weight_g || ""}`);
+}
+
+function toggleCompareItem(item) {
+  const key = getCompareKey(item);
+  const idx = state.compareKeys.indexOf(key);
+  if (idx >= 0) {
+    state.compareKeys.splice(idx, 1);
+    delete state.compareMap[key];
+  } else {
+    if (state.compareKeys.length >= 3) {
+      const oldest = state.compareKeys.shift();
+      delete state.compareMap[oldest];
+    }
+    state.compareKeys.push(key);
+    state.compareMap[key] = item;
+  }
+  syncCompareButtons();
+  renderCompareBar();
+}
+
+function syncCompareButtons() {
+  document.querySelectorAll(".cmp-toggle-btn[data-cmp-key]").forEach((btn) => {
+    const active = state.compareKeys.includes(btn.getAttribute("data-cmp-key"));
+    btn.setAttribute("aria-pressed", String(active));
+    btn.textContent = active ? "✓" : "+";
+  });
+}
+
+function renderCompareBar() {
+  if (!els.compareBar || !els.comparePills || !els.compareOpenBtn) return;
+  if (state.compareKeys.length === 0) {
+    els.compareBar.hidden = true;
+    return;
+  }
+  els.compareBar.hidden = false;
+  els.comparePills.textContent = "";
+  state.compareKeys.forEach((key) => {
+    const item = state.compareMap[key];
+    if (!item) return;
+    const pill = document.createElement("span");
+    pill.className = "compare-pill";
+    const lbl = document.createElement("span");
+    lbl.textContent = `${getCanonicalBrand(item)} ${item.material || ""} (${formatTRY(calcPricePerKg(item))}/kg)`.trim();
+    const rm = document.createElement("button");
+    rm.type = "button";
+    rm.textContent = "×";
+    rm.setAttribute("aria-label", "Kaldır");
+    rm.addEventListener("click", () => toggleCompareItem(item));
+    pill.append(lbl, rm);
+    els.comparePills.appendChild(pill);
+  });
+  els.compareOpenBtn.disabled = state.compareKeys.length < 2;
+  els.compareOpenBtn.textContent = `${t("cmpOpen")} (${state.compareKeys.length}/3)`;
+}
+
+function openCompareModal() {
+  if (!els.compareModal || !els.compareGrid || state.compareKeys.length < 2) return;
+  const items = state.compareKeys.map((k) => state.compareMap[k]).filter(Boolean);
+  const minKg = Math.min(...items.map((i) => calcPricePerKg(i)));
+  els.compareGrid.textContent = "";
+
+  items.forEach((item) => {
+    const perKg = calcPricePerKg(item);
+    const rev = getItemReview(item);
+    const seller = state.sellersById[item.seller_id];
+    const col = document.createElement("article");
+    col.className = perKg === minKg ? "compare-col compare-best" : "compare-col";
+
+    const title = document.createElement("div");
+    title.className = "compare-col-title";
+    title.textContent = cleanDisplayName(item.name, item.seller_id);
+
+    const price = document.createElement("div");
+    price.className = "compare-col-price tabular";
+    price.textContent = `${formatTRY(perKg)} / kg`;
+
+    const rows = document.createElement("div");
+    rows.className = "compare-rows";
+    const specs = [
+      [state.lang === "en" ? "Seller" : "Satıcı", seller ? seller.name : item.seller_id],
+      [state.lang === "en" ? "Material" : "Malzeme", item.material || "—"],
+      [state.lang === "en" ? "Weight" : "Ağırlık", formatWeight(item.weight_g)],
+      [state.lang === "en" ? "Pack Price" : "Paket Fiyatı", formatTRY(item.price_try)],
+      [state.lang === "en" ? "Test Score" : "Test Puanı", rev ? `★ ${rev.rating}/10` : "—"],
+      [state.lang === "en" ? "Nozzle / Bed" : "Nozul / Tabla", rev ? `${rev.nozzle_temp || "—"} / ${rev.bed_temp || "—"}` : "—"],
+      [state.lang === "en" ? "Bed Adhesion" : "Tabla Yapışması", rev ? (rev.adhesion || "—") : "—"],
+      [state.lang === "en" ? "Warping" : "Büzüşme (Warp)", rev ? (rev.warping || "—") : "—"],
+      [state.lang === "en" ? "Stock" : "Stok", item.in_stock ? t("inStock") : t("outOfStock")],
+    ];
+    specs.forEach(([k, v]) => {
+      const r = document.createElement("div");
+      r.className = "compare-row";
+      const s1 = document.createElement("span");
+      s1.textContent = k;
+      const s2 = document.createElement("strong");
+      s2.textContent = v;
+      r.append(s1, s2);
+      rows.appendChild(r);
+    });
+
+    const go = document.createElement("a");
+    go.className = "visit-btn";
+    go.style.justifyContent = "center";
+    go.style.marginTop = "6px";
+    go.href = safeUrl(item.url);
+    go.target = "_blank";
+    go.rel = "nofollow noopener noreferrer";
+    go.textContent = t("goToSeller");
+
+    col.append(title, price, rows, go);
+    els.compareGrid.appendChild(col);
+  });
+
+  els.compareModal.hidden = false;
+  if (els.compareClose) els.compareClose.focus();
+}
+
+function renderTopDealsStrip() {
+  if (!els.dealsStrip || !els.dealsGrid || !state.historyData) return;
+  const pool = getBaseItems()
+    .filter((i) => i.in_stock)
+    .map((item) => ({ item, drop: getItemDropPct(item), perKg: calcPricePerKg(item) }))
+    .filter((x) => x.drop >= 3 && Number.isFinite(x.perKg))
+    .sort((a, b) => b.drop - a.drop || a.perKg - b.perKg);
+
+  const picked = [];
+  const seen = new Set();
+  for (const x of pool) {
+    const sig = `${x.item.seller_id}::${getCanonicalBrand(x.item)}::${x.item.material || ""}`;
+    if (seen.has(sig)) continue;
+    seen.add(sig);
+    picked.push(x);
+    if (picked.length >= 4) break;
+  }
+
+  if (picked.length === 0) {
+    els.dealsStrip.hidden = true;
+    return;
+  }
+
+  els.dealsGrid.textContent = "";
+  picked.forEach(({ item, drop, perKg }) => {
+    const seller = state.sellersById[item.seller_id];
+    const card = document.createElement("a");
+    card.className = "deal-card";
+    card.href = safeUrl(item.url);
+    card.target = "_blank";
+    card.rel = "nofollow noopener noreferrer";
+    card.title = `${cleanDisplayName(item.name, item.seller_id)} — ${formatTRY(perKg)}/kg`;
+
+    const top = document.createElement("div");
+    top.className = "deal-top";
+    const pill = document.createElement("span");
+    pill.className = "deal-drop-pill";
+    pill.textContent = `▼ -%${drop}`;
+    const pr = document.createElement("strong");
+    pr.className = "deal-price tabular";
+    pr.textContent = `${formatTRY(perKg)}/kg`;
+    top.append(pill, pr);
+
+    const nm = document.createElement("span");
+    nm.className = "deal-name";
+    nm.textContent = `${getCanonicalBrand(item)} ${item.material || ""}`.trim();
+
+    const sl = document.createElement("span");
+    sl.className = "deal-seller";
+    sl.textContent = seller ? seller.name : item.seller_id;
+
+    card.append(top, nm, sl);
+    els.dealsGrid.appendChild(card);
+  });
+
+  els.dealsStrip.hidden = false;
+}
+
+function initCompareAndDealsEvents() {
+  if (els.dealsAllBtn && els.dropsOnly) {
+    els.dealsAllBtn.addEventListener("click", () => {
+      els.dropsOnly.checked = true;
+      renderTable();
+      const tbl = document.getElementById("price-table");
+      if (tbl) tbl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+  if (els.compareClearBtn) {
+    els.compareClearBtn.addEventListener("click", () => {
+      state.compareKeys = [];
+      state.compareMap = {};
+      syncCompareButtons();
+      renderCompareBar();
+    });
+  }
+  if (els.compareOpenBtn) {
+    els.compareOpenBtn.addEventListener("click", openCompareModal);
+  }
+  if (els.compareClose && els.compareModal) {
+    els.compareClose.addEventListener("click", () => {
+      els.compareModal.hidden = true;
+    });
+    els.compareModal.addEventListener("click", (e) => {
+      if (e.target === els.compareModal) els.compareModal.hidden = true;
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !els.compareModal.hidden) els.compareModal.hidden = true;
+    });
+  }
+}
+
 function initWelcomeModal() {
   const modal = document.getElementById("welcome-modal");
   if (!modal) return;
@@ -2584,6 +2849,7 @@ async function init() {
   initPreferences();
   bindEvents();
   applyLanguage(state.lang);
+  initCompareAndDealsEvents();
   initWelcomeModal();
 
   try {
@@ -2629,6 +2895,7 @@ async function init() {
           if (hist) {
             state.historyData = hist;
             renderHistoryPanel();
+            renderTopDealsStrip();
             if (els.dropsOnly && els.dropsOnly.checked) {
               renderTable();
             }
