@@ -1,26 +1,8 @@
 /**
  * FilamentTest.tr — Firebase Auth (Google ile Giriş) + Fiyat Alarmı + Haftalık Bülten
- * Sıfır takip / sıfır analytics; yalnızca açık kullanıcı işlemiyle çalışır.
+ * Performans optimizasyonu: Firebase SDK (~270 KiB) yalnızca oturum açmış kullanıcılar
+ * veya Giriş/Alarm/Bülten etkileşimi anında dinamik (lazy-load) olarak yüklenir.
  */
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-import {
-  getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signOut,
-  onAuthStateChanged,
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc,
-  updateDoc,
-  deleteDoc,
-  collection,
-  getDocs,
-  serverTimestamp,
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyDZvGCD0RGVJyNbpHLWJSmX9GuJQ7PHV3w",
@@ -31,16 +13,65 @@ const FIREBASE_CONFIG = {
   appId: "1:770454714912:web:90863be580dbc649279a45",
 };
 
-const app = initializeApp(FIREBASE_CONFIG);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({ prompt: "select_account" });
+const FB_VER = "11.6.0";
+let fbPromise = null;
+let fb = null; // { auth, db, googleProvider, signInWithPopup, signOut, onAuthStateChanged, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, serverTimestamp }
 
 let currentUser = null;
 let userProfile = null;
 let userAlerts = [];
 let pendingAlertItem = null;
+
+async function ensureFirebase() {
+  if (fb) return fb;
+  if (!fbPromise) {
+    fbPromise = Promise.all([
+      import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-app.js`),
+      import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-auth.js`),
+      import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-firestore.js`),
+    ]).then(([appMod, authMod, fsMod]) => {
+      const app = appMod.initializeApp(FIREBASE_CONFIG);
+      const auth = authMod.getAuth(app);
+      const db = fsMod.getFirestore(app);
+      const googleProvider = new authMod.GoogleAuthProvider();
+      googleProvider.setCustomParameters({ prompt: "select_account" });
+      fb = {
+        auth,
+        db,
+        googleProvider,
+        signInWithPopup: authMod.signInWithPopup,
+        signOut: authMod.signOut,
+        onAuthStateChanged: authMod.onAuthStateChanged,
+        doc: fsMod.doc,
+        getDoc: fsMod.getDoc,
+        setDoc: fsMod.setDoc,
+        updateDoc: fsMod.updateDoc,
+        deleteDoc: fsMod.deleteDoc,
+        collection: fsMod.collection,
+        getDocs: fsMod.getDocs,
+        serverTimestamp: fsMod.serverTimestamp,
+      };
+      fb.onAuthStateChanged(fb.auth, async (user) => {
+        currentUser = user;
+        try {
+          if (user) localStorage.setItem("ft_signed_in", "1");
+          else localStorage.removeItem("ft_signed_in");
+        } catch {}
+        renderHeaderButton();
+        if (user) {
+          await syncUserProfile(user);
+          await loadUserAlerts(user.uid);
+        } else {
+          userProfile = null;
+          userAlerts = [];
+          renderHeaderButton();
+        }
+      });
+      return fb;
+    });
+  }
+  return fbPromise;
+}
 
 function safeAvatarUrl(u) {
   try {
@@ -95,49 +126,50 @@ function injectStyles() {
   style.id = "ft-auth-css";
   style.textContent = `
     .ft-auth-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 11px;border-radius:10px;border:1px solid var(--border,#2d3748);background:var(--surface,#151c27);color:var(--text,#f1f5f9);font:600 0.82rem/1 inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;white-space:nowrap;flex-shrink:0}
-    .ft-auth-btn:hover{border-color:var(--accent,#10b981);transform:translateY(-1px)}
+    .ft-auth-btn:hover{border-color:#10b981;transform:translateY(-1px)}
     .ft-auth-btn.is-signed{padding:0 10px 0 6px}
     .ft-auth-avatar{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1px solid var(--border,#334155)}
-    .ft-auth-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent,#10b981);color:#04110b;font-size:0.7rem;font-weight:800}
+    .ft-auth-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#10b981;color:#04110b;font-size:0.7rem;font-weight:800}
     .ft-modal-backdrop{position:fixed;inset:0;z-index:9990;background:rgba(4,8,16,.72);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px}
     .ft-modal-backdrop.is-open{display:flex}
     .ft-modal-card{width:100%;max-width:460px;background:var(--surface,#111827);color:var(--text,#f8fafc);border:1px solid var(--border,#273449);border-radius:16px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.45);max-height:88vh;overflow-y:auto}
     .ft-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
     .ft-modal-title{margin:0;font-size:1.05rem;font-weight:700}
-    .ft-modal-close{width:30px;height:30px;border-radius:8px;border:1px solid var(--border,#273449);background:transparent;color:var(--text-muted,#94a3b8);font-size:1.15rem;cursor:pointer;line-height:1}
-    .ft-modal-close:hover{color:var(--text,#fff);border-color:var(--accent,#10b981)}
-    .ft-field-lbl{display:block;font-size:0.78rem;color:var(--text-muted,#94a3b8);margin:10px 0 5px;font-weight:600}
+    .ft-modal-close{width:32px;height:32px;border-radius:8px;border:1px solid var(--border,#273449);background:transparent;color:var(--muted,#94a3b8);font-size:1.15rem;cursor:pointer;line-height:1}
+    .ft-modal-close:hover{color:var(--text,#fff);border-color:#10b981}
+    .ft-field-lbl{display:block;font-size:0.78rem;color:var(--muted,#94a3b8);margin:10px 0 5px;font-weight:600}
     .ft-input{width:100%;box-sizing:border-box;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--border,#334155);background:var(--bg,#0b111c);color:var(--text,#f8fafc);font-size:0.92rem}
-    .ft-input:focus{outline:none;border-color:var(--accent,#10b981)}
+    .ft-input:focus{outline:none;border-color:#10b981}
     .ft-presets{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-    .ft-preset-btn{padding:5px 10px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--surface-elevated,#1a2333);color:var(--text,#e2e8f0);font-size:0.76rem;font-weight:600;cursor:pointer}
-    .ft-preset-btn:hover{border-color:var(--accent,#10b981);color:var(--accent,#10b981)}
-    .ft-primary-btn{width:100%;height:42px;margin-top:14px;border-radius:10px;border:0;background:var(--accent,#10b981);color:#04110b;font:700 0.9rem/1 inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-    .ft-primary-btn:hover{filter:brightness(1.08)}
-    .ft-secondary-btn{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--border,#334155);background:transparent;color:var(--text,#e2e8f0);font:600 0.82rem/1 inherit;cursor:pointer}
+    .ft-preset-btn{padding:6px 10px;border-radius:8px;border:1px solid var(--border,#334155);background:var(--surface-elevated,#1a2333);color:var(--text,#e2e8f0);font-size:0.76rem;font-weight:600;cursor:pointer}
+    .ft-preset-btn:hover{border-color:#10b981;color:#10b981}
+    .ft-primary-btn{width:100%;height:42px;margin-top:14px;border-radius:10px;border:0;background:#10b981;color:#04110b;font:700 0.9rem/1 inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    .ft-primary-btn:hover{filter:brightness(1.06)}
+    .ft-secondary-btn{height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--border,#334155);background:transparent;color:var(--text,#e2e8f0);font:600 0.82rem/1 inherit;cursor:pointer}
     .ft-secondary-btn:hover{border-color:#ef4444;color:#ef4444}
     .ft-alert-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
     .ft-alert-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--border,#273449);background:var(--bg,#0b111c)}
     .ft-alert-meta{min-width:0;flex:1}
     .ft-alert-name{font-size:0.84rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .ft-alert-sub{font-size:0.74rem;color:var(--text-muted,#94a3b8);margin-top:2px}
-    .ft-alert-del{border:1px solid var(--border,#334155);background:transparent;color:var(--text-muted,#94a3b8);border-radius:8px;padding:4px 8px;font-size:0.76rem;cursor:pointer}
+    .ft-alert-sub{font-size:0.74rem;color:var(--muted,#94a3b8);margin-top:2px}
+    .ft-alert-del{border:1px solid var(--border,#334155);background:transparent;color:var(--muted,#94a3b8);border-radius:8px;padding:5px 9px;font-size:0.76rem;cursor:pointer}
     .ft-alert-del:hover{border-color:#ef4444;color:#ef4444}
-    .ft-optin-row{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--border,#273449);background:var(--bg,#0b111c);margin:10px 0;font-size:0.8rem;color:var(--text-muted,#cbd5e1);cursor:pointer}
-    .ft-optin-row input{margin-top:2px;accent-color:var(--accent,#10b981)}
-    .ft-bell-mini{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 8px;border-radius:8px;border:1px solid var(--border,#334155);background:transparent;color:var(--text-muted,#94a3b8);font-size:0.74rem;font-weight:600;cursor:pointer;transition:all .15s}
-    .ft-bell-mini:hover,.ft-bell-mini.is-active{border-color:var(--accent,#10b981);color:var(--accent,#10b981);background:rgba(16,185,129,.08)}
+    .ft-optin-row{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--border,#273449);background:var(--bg,#0b111c);margin:10px 0;font-size:0.8rem;color:var(--text,#cbd5e1);cursor:pointer}
+    .ft-optin-row input{margin-top:2px;accent-color:#10b981}
+    .ft-bell-mini{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;padding:4px 9px;border-radius:8px;border:1px solid var(--border,#334155);background:transparent;color:var(--muted,#94a3b8);font-size:0.74rem;font-weight:600;cursor:pointer;transition:all .15s}
+    .ft-bell-mini:hover,.ft-bell-mini.is-active{border-color:#10b981;color:#10b981;background:rgba(16,185,129,.08)}
     .ft-nl-box{margin:24px auto 12px;max-width:1180px;padding:18px 20px;border-radius:16px;border:1px solid var(--border,#273449);background:linear-gradient(135deg,rgba(16,185,129,.09),rgba(245,158,11,.06));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
     .ft-nl-info{flex:1 1 280px}
     .ft-nl-info h3{margin:0 0 4px;font-size:1rem;color:var(--text,#f8fafc)}
-    .ft-nl-info p{margin:0;font-size:0.82rem;color:var(--text-muted,#94a3b8)}
+    .ft-nl-info p{margin:0;font-size:0.82rem;color:var(--muted,#94a3b8)}
     .ft-nl-form{flex:1 1 360px;display:flex;flex-direction:column;gap:8px}
     .ft-nl-row{display:flex;gap:8px;flex-wrap:wrap}
-    .ft-nl-row .ft-input{flex:1 1 200px;height:38px}
-    .ft-nl-submit{height:38px;padding:0 16px;border-radius:10px;border:0;background:var(--accent,#10b981);color:#04110b;font:700 0.84rem/1 inherit;cursor:pointer;white-space:nowrap}
-    .ft-nl-consent{display:flex;align-items:center;gap:7px;font-size:0.74rem;color:var(--text-muted,#94a3b8);cursor:pointer}
-    .ft-nl-consent input{accent-color:var(--accent,#10b981)}
-    .ft-auth-toast{position:fixed;bottom:20px;right:20px;z-index:10000;padding:11px 16px;border-radius:12px;background:#0f172a;color:#f8fafc;border:1px solid var(--accent,#10b981);box-shadow:0 12px 32px rgba(0,0,0,.45);font-size:0.84rem;font-weight:600;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
+    .ft-nl-row .ft-input{flex:1 1 200px;height:40px}
+    .ft-nl-submit{height:40px;padding:0 18px;border-radius:10px;border:0;background:#10b981;color:#04110b;font:800 0.85rem/1 inherit;cursor:pointer;white-space:nowrap}
+    .ft-nl-submit:hover{filter:brightness(1.06)}
+    .ft-nl-consent{display:flex;align-items:center;gap:7px;font-size:0.75rem;color:var(--muted,#94a3b8);cursor:pointer}
+    .ft-nl-consent input{accent-color:#10b981}
+    .ft-auth-toast{position:fixed;bottom:20px;right:20px;z-index:10000;padding:11px 16px;border-radius:12px;background:#0f172a;color:#f8fafc;border:1px solid #10b981;box-shadow:0 12px 32px rgba(0,0,0,.45);font-size:0.84rem;font-weight:600;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}
     .ft-auth-toast.is-err{border-color:#ef4444}
     .ft-auth-toast.is-show{opacity:1;transform:translateY(0)}
     @media (max-width:640px){.ft-auth-btn .ft-auth-label{display:none}}
@@ -194,13 +226,13 @@ function applySavedUserPrefs(prof) {
 }
 
 async function saveUserPrefsToCloud(patch) {
-  if (!currentUser) return;
-  const clean = { updatedAt: serverTimestamp() };
+  if (!currentUser || !fb) return;
+  const clean = { updatedAt: fb.serverTimestamp() };
   if (patch.theme === "light" || patch.theme === "dark") clean.theme = patch.theme;
   if (patch.lang === "tr" || patch.lang === "en") clean.lang = patch.lang;
   if (Object.keys(clean).length <= 1) return;
   try {
-    await updateDoc(doc(db, "users", currentUser.uid), clean);
+    await fb.updateDoc(fb.doc(fb.db, "users", currentUser.uid), clean);
     if (userProfile) Object.assign(userProfile, clean);
   } catch (err) {
     console.warn("[FTAuth] Pref save warning:", err.code || err.message);
@@ -208,10 +240,11 @@ async function saveUserPrefsToCloud(patch) {
 }
 
 async function syncUserProfile(user) {
-  const ref = doc(db, "users", user.uid);
+  const f = await ensureFirebase();
+  const ref = f.doc(f.db, "users", user.uid);
   const localPrefs = getCurrentLocalPrefs();
   try {
-    const snap = await getDoc(ref);
+    const snap = await f.getDoc(ref);
     if (!snap.exists()) {
       const payload = {
         email: String(user.email || "").slice(0, 254),
@@ -220,18 +253,18 @@ async function syncUserProfile(user) {
         newsletterOptIn: true,
         lang: localPrefs.lang,
         theme: localPrefs.theme,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+        createdAt: f.serverTimestamp(),
+        updatedAt: f.serverTimestamp(),
       };
-      await setDoc(ref, payload);
+      await f.setDoc(ref, payload);
       userProfile = payload;
     } else {
       userProfile = snap.data();
       applySavedUserPrefs(userProfile);
-      await updateDoc(ref, {
+      await f.updateDoc(ref, {
         displayName: String(user.displayName || "").slice(0, 120),
         photoURL: safeAvatarUrl(user.photoURL).slice(0, 500),
-        updatedAt: serverTimestamp(),
+        updatedAt: f.serverTimestamp(),
       });
     }
   } catch (err) {
@@ -240,8 +273,9 @@ async function syncUserProfile(user) {
 }
 
 async function loadUserAlerts(uid) {
+  const f = await ensureFirebase();
   try {
-    const snap = await getDocs(collection(db, "users", uid, "alerts"));
+    const snap = await f.getDocs(f.collection(f.db, "users", uid, "alerts"));
     userAlerts = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
   } catch (err) {
     console.warn("[FTAuth] Alerts load warning:", err.code || err.message);
@@ -253,7 +287,8 @@ async function loadUserAlerts(uid) {
 
 async function handleGoogleSignIn() {
   try {
-    const res = await signInWithPopup(auth, googleProvider);
+    const f = await ensureFirebase();
+    const res = await f.signInWithPopup(f.auth, f.googleProvider);
     showToast(`Hoş geldin, ${(res.user.displayName || res.user.email || "").split(" ")[0]}!`);
     if (pendingAlertItem) {
       const item = pendingAlertItem;
@@ -355,11 +390,10 @@ function openAccountModal() {
   card.appendChild(head);
 
   const emailP = document.createElement("div");
-  emailP.style.cssText = "font-size:0.82rem;color:var(--text-muted,#94a3b8);margin-bottom:8px;";
+  emailP.style.cssText = "font-size:0.82rem;color:var(--muted,#94a3b8);margin-bottom:8px;";
   emailP.textContent = `Oturum: ${currentUser.email || ""}`;
   card.appendChild(emailP);
 
-  // Newsletter KVKK toggle
   const optLbl = document.createElement("label");
   optLbl.className = "ft-optin-row";
   const optCb = document.createElement("input");
@@ -367,14 +401,15 @@ function openAccountModal() {
   optCb.checked = userProfile ? Boolean(userProfile.newsletterOptIn) : true;
   optCb.onchange = async () => {
     try {
-      await updateDoc(doc(db, "users", currentUser.uid), {
+      const f = await ensureFirebase();
+      await f.updateDoc(f.doc(f.db, "users", currentUser.uid), {
         newsletterOptIn: optCb.checked,
-        updatedAt: serverTimestamp(),
+        updatedAt: f.serverTimestamp(),
       });
       if (userProfile) userProfile.newsletterOptIn = optCb.checked;
       showToast(optCb.checked ? "Haftalık fırsat bülteni açıldı." : "Haftalık bülten kapatıldı.");
-    } catch (e) {
-      showToast("Ayar kaydedilemedi (Firestore kurulumunu kontrol edin).", true);
+    } catch {
+      showToast("Ayar kaydedilemedi.", true);
     }
   };
   const optTxt = document.createElement("span");
@@ -391,7 +426,7 @@ function openAccountModal() {
   list.className = "ft-alert-list";
   if (userAlerts.length === 0) {
     const empty = document.createElement("div");
-    empty.style.cssText = "font-size:0.82rem;color:var(--text-muted,#94a3b8);padding:12px 0;";
+    empty.style.cssText = "font-size:0.82rem;color:var(--muted,#94a3b8);padding:12px 0;";
     empty.textContent = "Henüz fiyat alarmın yok. Herhangi bir filament veya 3D yazıcıda 🔔 butonuna basarak hedef fiyat belirleyebilirsin.";
     list.appendChild(empty);
   } else {
@@ -413,7 +448,8 @@ function openAccountModal() {
       del.textContent = "Sil";
       del.onclick = async () => {
         try {
-          await deleteDoc(doc(db, "users", currentUser.uid, "alerts", al.id));
+          const f = await ensureFirebase();
+          await f.deleteDoc(f.doc(f.db, "users", currentUser.uid, "alerts", al.id));
           await loadUserAlerts(currentUser.uid);
           openAccountModal();
           showToast("Fiyat alarmı silindi.");
@@ -434,7 +470,8 @@ function openAccountModal() {
   outBtn.className = "ft-secondary-btn";
   outBtn.textContent = "Çıkış Yap";
   outBtn.onclick = async () => {
-    await signOut(auth);
+    const f = await ensureFirebase();
+    await f.signOut(f.auth);
     bd.classList.remove("is-open");
     showToast("Çıkış yapıldı.");
   };
@@ -465,7 +502,7 @@ function openAlertModal(item) {
     card.appendChild(head);
 
     const p = document.createElement("p");
-    p.style.cssText = "font-size:0.86rem;color:var(--text-muted,#cbd5e1);margin:0 0 10px;line-height:1.5;";
+    p.style.cssText = "font-size:0.86rem;color:var(--muted,#cbd5e1);margin:0 0 10px;line-height:1.5;";
     p.textContent = `"${item.itemName}" (${fmtTL(item.currentPrice, item.unit)}) fiyatı düştüğünde e-posta ile haber almak için Google hesabınla tek tıkla giriş yap.`;
     card.appendChild(p);
 
@@ -503,7 +540,7 @@ function openAlertModal(item) {
   info.style.cssText = "font-size:0.85rem;font-weight:600;margin-bottom:4px;";
   info.textContent = item.itemName;
   const curInfo = document.createElement("div");
-  curInfo.style.cssText = "font-size:0.78rem;color:var(--text-muted,#94a3b8);";
+  curInfo.style.cssText = "font-size:0.78rem;color:var(--muted,#94a3b8);";
   curInfo.textContent = `Şu anki en düşük fiyat: ${fmtTL(item.currentPrice, item.unit)}`;
   card.append(info, curInfo);
 
@@ -544,21 +581,22 @@ function openAlertModal(item) {
     }
     const alertId = sanitizeAlertId(item.itemType || "filament", item.itemId);
     try {
-      const ref = doc(db, "users", currentUser.uid, "alerts", alertId);
-      const existing = await getDoc(ref);
+      const f = await ensureFirebase();
+      const ref = f.doc(f.db, "users", currentUser.uid, "alerts", alertId);
+      const existing = await f.getDoc(ref);
       const unitVal = item.unit === "TL/kg" ? "TL/kg" : "TL";
       if (existing.exists()) {
-        await updateDoc(ref, {
+        await f.updateDoc(ref, {
           itemName: String(item.itemName || "").slice(0, 200),
           sellerName: String(item.sellerName || "").slice(0, 100),
           currentPrice: Number(item.currentPrice || 0),
           targetPrice: target,
           unit: unitVal,
           active: true,
-          updatedAt: serverTimestamp(),
+          updatedAt: f.serverTimestamp(),
         });
       } else {
-        await setDoc(ref, {
+        await f.setDoc(ref, {
           itemType: item.itemType === "printer" ? "printer" : "filament",
           itemId: String(item.itemId).slice(0, 150),
           itemName: String(item.itemName || "").slice(0, 200),
@@ -567,8 +605,8 @@ function openAlertModal(item) {
           targetPrice: target,
           unit: unitVal,
           active: true,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp(),
+          createdAt: f.serverTimestamp(),
+          updatedAt: f.serverTimestamp(),
         });
       }
       await loadUserAlerts(currentUser.uid);
@@ -632,20 +670,21 @@ function injectNewsletterBanner() {
     if (!email || !cCb.checked) return;
     subBtn.disabled = true;
     try {
+      const f = await ensureFirebase();
       const hash = await sha256Hex(email);
       const source = location.pathname.includes("yazicilar") ? "yazicilar" : "homepage";
-      await setDoc(doc(db, "newsletter_subscribers", hash), {
+      await f.setDoc(f.doc(f.db, "newsletter_subscribers", hash), {
         email: email.slice(0, 254),
         consent: true,
         source,
-        createdAt: serverTimestamp(),
+        createdAt: f.serverTimestamp(),
       });
       emailInp.value = "";
       cCb.checked = false;
       showToast("✅ Bültene kaydın alındı! Haftalık fırsatları e-postana ileteceğiz.");
     } catch (err) {
       if (err.code === "permission-denied") {
-        showToast("Bu e-posta zaten kayıtlı veya veritabanı henüz aktif değil.", true);
+        showToast("Bu e-posta zaten kayıtlı.", true);
       } else {
         showToast("Kayıt sırasında hata: " + (err.code || err.message), true);
       }
@@ -677,25 +716,18 @@ function boot() {
   window.addEventListener("ft-pref-changed", (e) => {
     if (e && e.detail) saveUserPrefsToCloud(e.detail);
   });
-  // yazicilar.html gibi main.js olmayan sayfalarda tema değişimini de yakala
   const thBtn = document.getElementById("theme-toggle");
   if (thBtn && !window.FTPrefs) {
     thBtn.addEventListener("click", () => {
       setTimeout(() => saveUserPrefsToCloud({ theme: getCurrentLocalPrefs().theme }), 60);
     });
   }
-  onAuthStateChanged(auth, async (user) => {
-    currentUser = user;
-    renderHeaderButton();
-    if (user) {
-      await syncUserProfile(user);
-      await loadUserAlerts(user.uid);
-    } else {
-      userProfile = null;
-      userAlerts = [];
-      renderHeaderButton();
+  // Yalnızca daha önce oturum açmış kullanıcılar için Firebase'i arka planda otomatik yükle
+  try {
+    if (localStorage.getItem("ft_signed_in") === "1") {
+      ensureFirebase().catch(() => {});
     }
-  });
+  } catch {}
 }
 
 if (document.readyState === "loading") {

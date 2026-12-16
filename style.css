@@ -713,25 +713,25 @@ main {
 }
 
 .kpi-mat-asa {
-  background: rgba(56, 189, 248, 0.18);
-  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
 }
 
 .kpi-mat-tpu {
-  background: rgba(244, 63, 94, 0.18);
-  color: #fb7185;
+  background: rgba(244, 63, 94, 0.16);
+  color: #fda4af;
 }
 
 [data-theme="light"] .kpi-mat-abs {
-  color: #7e22ce;
+  color: #6b21a8;
 }
 
 [data-theme="light"] .kpi-mat-asa {
-  color: #0284c7;
+  color: #0369a1;
 }
 
 [data-theme="light"] .kpi-mat-tpu {
-  color: #e11d48;
+  color: #be123c;
 }
 
 .kpi-split {
@@ -2189,6 +2189,8 @@ tbody tr:hover {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 28px;
+  padding: 3px 2px;
   white-space: nowrap;
 }
 
