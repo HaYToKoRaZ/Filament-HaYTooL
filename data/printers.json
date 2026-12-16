@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-16T20:35:45+03:00",
-  "total_printers": 420,
-  "sources_count": 20,
+  "updated_at": "2026-12-16T20:41:16+03:00",
+  "total_printers": 479,
+  "sources_count": 21,
   "items": [
     {
       "id": "robotsepeti-voxelab-aquila-d1-lineer-k-lavuz-rayl-hassas",
@@ -497,6 +497,40 @@
       "fp_badge": "En İyi Çok Renkli F/P"
     },
     {
+      "id": "3dteknomarket-elegoo-mars-5-ultra-9k",
+      "model_key": "elegoo-mars-5-ultra-9k",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Mars 5 Ultra 9K",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 22153.18,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ElegooMars5Ultra9K3DYazici.jpg?v=1790779357",
+      "url": "https://www.3dteknomarket.com/products/elegoo-mars-5-ultra-9k-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-a1-combo",
+      "model_key": "bambu-lab-a1-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab A1 Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 22301.47,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabA1Combo3DYazici_3.jpg?v=1790693623",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-a1-combo-3d-yazici",
+      "fp_badge": "En İyi Çok Renkli F/P"
+    },
+    {
       "id": "filamentmarketim-anycubic-photon-mono-m7-pro",
       "model_key": "anycubic-mono-m7-pro",
       "seller_id": "filamentmarketim",
@@ -752,6 +786,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-flashforge-adventurer-5x",
+      "model_key": "flashforge-ad5x",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": false,
+      "brand": "Flashforge",
+      "name": "Flashforge Adventurer 5X",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 23383.91,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/FLASHFORGEAdventurer5X3DYazici.jpg?v=1790775294",
+      "url": "https://www.3dteknomarket.com/products/flashforge-adventurer-5x-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "robolinkmarket-elegoo-centauri-carbon-2-combo",
       "model_key": "elegoo-centauri-carbon-2-combo",
       "seller_id": "robolinkmarket",
@@ -886,6 +937,23 @@
       "image": "https://cdn.qukasoft.com/f/711254/cG96YWFtNG0vcUp3ZUdGdkdzOG5hcjBQYmNFPQ/p/bambu-lab-p1s-3d-printer-87817147-sw600sh600.png",
       "url": "https://www.bizimhangar.com/bambu-lab-p1s-3d-printer",
       "fp_badge": "Kapalı Kasa F/P"
+    },
+    {
+      "id": "3dteknomarket-elegoo-centauri-carbon-2-combo",
+      "model_key": "elegoo-centauri-carbon-2-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Centauri Carbon 2 Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 24602.59,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOCentauriCarbon2Combo3DYazici_2.jpg?v=1793002075",
+      "url": "https://www.3dteknomarket.com/products/elegoo-centauri-carbon-2-combo-3d-yazici",
+      "fp_badge": ""
     },
     {
       "id": "robolinkmarket-bambu-lab-a2l",
@@ -1381,6 +1449,40 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-elegoo-saturn-4-ultra-16k",
+      "model_key": "elegoo-saturn-4-ultra-16k",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Saturn 4 Ultra 16K",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 29472.95,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOSaturn4Ultra16K3DYazici.jpg?v=1791209754",
+      "url": "https://www.3dteknomarket.com/products/elegoo-saturn-4-ultra-16k-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-a2l-combo",
+      "model_key": "bambu-lab-a2l-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab A2L Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 29551.12,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabA2LCombo3DYazici_5.jpg?v=1790693664",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-a2l-combo-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "robotsepeti-bambu-lab-a1-combo",
       "model_key": "bambu-lab-a1-combo",
       "seller_id": "robotsepeti",
@@ -1515,6 +1617,23 @@
       "image": "https://cdn.qukasoft.com/f/893231/b3NDVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/anycubic-photon-m7-sla-yazici-10090456-sw1000sh1000.png",
       "url": "https://www.rhino3dprinter.com/anycubic-photon-m7-sla-yazici",
       "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-p1s-combo",
+      "model_key": "bambu-lab-p1s-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab P1S Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 30954.29,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabP1SCombo3DYazici.jpg?v=1790773610",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-p1s-combo-3d-yazici",
+      "fp_badge": "Kapalı Kasa Lideri"
     },
     {
       "id": "direnc-elegoo-saturn-3-12k",
@@ -1874,6 +1993,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-elegoo-saturn-4-ultra-16k-mercury-bundle",
+      "model_key": "elegoo-saturn-4-ultra-16k-mercury-bundle",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Saturn 4 Ultra 16K & Mercury Bundle",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 36903.89,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOO_Saturn_4_Ultra_16K_Mercury_Bundle_jpg.jpg?v=1797111197",
+      "url": "https://www.3dteknomarket.com/products/elegoo-saturn-4-ultra-16k-mercury-bundle",
+      "fp_badge": ""
+    },
+    {
       "id": "rhino3d-creality-k1-max",
       "model_key": "creality-k1-max",
       "seller_id": "rhino3d",
@@ -1976,6 +2112,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-flashforge-creator-5",
+      "model_key": "flashforge-creator-5",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": false,
+      "brand": "Flashforge",
+      "name": "Flashforge Creator 5",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 39302.64,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/FLASHFORGECreator53DYazici.jpg?v=1790777367",
+      "url": "https://www.3dteknomarket.com/products/flashforge-creator-5-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "filamentmarketim-flashforge-creator-5",
       "model_key": "flashforge-creator-5",
       "seller_id": "filamentmarketim",
@@ -1991,6 +2144,23 @@
       "image": "https://cdn.qukasoft.com/f/443764/b3NXVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/6a05864eb4c3a-11391378-sw1600sh1600.png",
       "url": "https://www.filamentmarketim.com/flashforge-creator-5-3d-yazici",
       "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-p2s-combo",
+      "model_key": "bambu-lab-p2s-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab P2S Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 39461.3,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabP2SCombo3DYazici.jpg?v=1790773865",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-p2s-combo-3d-yazici",
+      "fp_badge": "Yeni Nesil Çok Renkli"
     },
     {
       "id": "direnc-flashforge-creator-5",
@@ -2435,6 +2605,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-flashforge-creator-5-pro",
+      "model_key": "flashforge-creator-5-pro",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": false,
+      "brand": "Flashforge",
+      "name": "Flashforge Creator 5 Pro",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 47052.46,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/FLASHFORGECreator53DYazici_e715cf61-7b03-46c0-940c-4b13e7ce86b0.jpg?v=1790777912",
+      "url": "https://www.3dteknomarket.com/products/flashforge-creator-5-pro-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "robolinkmarket-creality-ender-3-mega",
       "model_key": "creality-ender-3-mega",
       "seller_id": "robolinkmarket",
@@ -2537,23 +2724,6 @@
       "fp_badge": ""
     },
     {
-      "id": "hepsivar-snapmaker-u1",
-      "model_key": "snapmaker-u1",
-      "seller_id": "hepsivar",
-      "seller_name": "Hepsivar",
-      "seller_role": "Yetkili Satıcı",
-      "is_official_distributor": false,
-      "brand": "Snapmaker",
-      "name": "Snapmaker U1",
-      "tech": "FDM",
-      "is_combo": false,
-      "price_try": 47500.0,
-      "stock_status": "in_stock",
-      "image": "https://hepsivar.tsoftstatic.com/snapmaker-u1-3d-yazici-creality-fdm-3d-yazicilar-snapmaker-46225-19-O.jpg",
-      "url": "https://www.hepsivar.com/snapmaker-u1-3d-yazici",
-      "fp_badge": ""
-    },
-    {
       "id": "filamentmarketim-snapmaker-u1",
       "model_key": "snapmaker-u1",
       "seller_id": "filamentmarketim",
@@ -2568,6 +2738,23 @@
       "stock_status": "in_stock",
       "image": "https://cdn.qukasoft.com/f/443764/b3NXVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/snapmaker-u1-3d-printer-72637718-sw2400sh2400.png",
       "url": "https://www.filamentmarketim.com/snapmaker-u1-3d-printer",
+      "fp_badge": ""
+    },
+    {
+      "id": "hepsivar-snapmaker-u1",
+      "model_key": "snapmaker-u1",
+      "seller_id": "hepsivar",
+      "seller_name": "Hepsivar",
+      "seller_role": "Yetkili Satıcı",
+      "is_official_distributor": false,
+      "brand": "Snapmaker",
+      "name": "Snapmaker U1",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 47500.0,
+      "stock_status": "in_stock",
+      "image": "https://hepsivar.tsoftstatic.com/snapmaker-u1-3d-yazici-creality-fdm-3d-yazicilar-snapmaker-46225-19-O.jpg",
+      "url": "https://www.hepsivar.com/snapmaker-u1-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -2979,6 +3166,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-bambu-lab-x2d-ams-combo",
+      "model_key": "bambu-lab-x2d-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab X2D AMS Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 55424.43,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabX2DAMSCombo3DYazici.jpg?v=1790775131",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-x2d-ams-combo-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "filamentmarketim-creality-ender-3-v3-mega-combo",
       "model_key": "creality-ender-3-v3-mega-combo",
       "seller_id": "filamentmarketim",
@@ -3010,6 +3214,23 @@
       "stock_status": "in_stock",
       "image": "https://cdn.qukasoft.com/f/373008/b2NXVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/creality-ender-3-v3-mega-combo-1-1277022-sw500sh383.png",
       "url": "https://www.filatekmarket.com/creality-ender-3-v3-mega-combo",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-heygears-ultracraft-rs-turbo",
+      "model_key": "heygears-ultracraft-rs-turbo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": false,
+      "brand": "HeyGears",
+      "name": "HeyGears UltraCraft RS Turbo",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 56585.96,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/HEYGEARSUltraCraftRSTurbo3DYazici_2.jpg?v=1790680881",
+      "url": "https://www.3dteknomarket.com/products/heygears-ultracraft-rs-turbo-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -3112,6 +3333,23 @@
       "stock_status": "in_stock",
       "image": "https://www.robotsepeti.com/snapmaker-u1-cok-renkli-3d-yazici-3d-yazici-snapmaker-30687-13-O.webp",
       "url": "https://www.robotsepeti.com/snapmaker-u1-cok-renkli-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-elegoo-jupiter-2",
+      "model_key": "elegoo-jupiter-2",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Jupiter 2",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 64581.8,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOJupiter2SLA3DYazici.jpg?v=1790778889",
+      "url": "https://www.3dteknomarket.com/products/elegoo-jupiter-2-sla-3d-yazici-on-siparis",
       "fp_badge": ""
     },
     {
@@ -3248,6 +3486,23 @@
       "stock_status": "in_stock",
       "image": "https://robolinkmarket.tsoftcdn.com/bambu-lab-h2s-3d-yazici-robolink-market-21249-11-O.jpg",
       "url": "https://www.robolinkmarket.com/bambu-lab-h2s-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-p3c-combo",
+      "model_key": "bambu-lab-p3c-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab P3C Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 72882.61,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabP3C3DYazici_1.jpg?v=1795593326",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-p3c-combo-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -3574,6 +3829,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-heygears-ultracraft-reflex-turbo",
+      "model_key": "heygears-ultracraft-reflex-turbo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": false,
+      "brand": "HeyGears",
+      "name": "HeyGears UltraCraft Reflex Turbo",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 107636.34,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/HEYGEARSUltraCraftReflexTurbo3DYazici.jpg?v=1790680801",
+      "url": "https://www.3dteknomarket.com/products/heygears-ultracraft-reflex-turbo-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "metatechtr-bambu-lab-h2d-combo-ams-ht-bundle",
       "model_key": "bambu-lab-h2d-combo-ams-ht-bundle",
       "seller_id": "metatechtr",
@@ -3795,6 +4067,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-heygears-ultracraft-reflex-2",
+      "model_key": "heygears-ultracraft-reflex-2",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": false,
+      "brand": "HeyGears",
+      "name": "HeyGears UltraCraft Reflex 2",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 123012.96,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/HEYGEARSUltraCraftReflex23DYazici_2.jpg?v=1790680606",
+      "url": "https://www.3dteknomarket.com/products/heygears-ultracraft-reflex-2-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "metatechtr-bambu-lab-h2d-laser-combo-10w",
       "model_key": "bambu-lab-h2d-laser-combo-10w",
       "seller_id": "metatechtr",
@@ -3945,6 +4234,23 @@
       "stock_status": "in_stock",
       "image": "https://metatechtr.tsoftstatic.com/bambu-lab-h3c-bambu-lab-bambu-lab-11140-82-O.webp",
       "url": "https://store.metatechtr.com/bambu-lab-h3c",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-h3c-combo",
+      "model_key": "bambu-lab-h3c-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab H3C Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 159577.5,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabH3C3DYazici_8.png?v=1794381951",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-h3c-combo-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -4101,6 +4407,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-elegoo-orangestorm-giga",
+      "model_key": "elegoo-orangestorm-giga",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo OrangeStorm Giga",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 199993.95,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/elegoo-orangestorm-giga-3d-yazici-66a723.jpg?v=1787040091",
+      "url": "https://www.3dteknomarket.com/products/elegoo-orangestorm-giga-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "robotsepeti-bambu-lab-x1e-combo",
       "model_key": "bambu-lab-x1e-combo",
       "seller_id": "robotsepeti",
@@ -4149,6 +4472,23 @@
       "stock_status": "in_stock",
       "image": "https://hepsivar.tsoftstatic.com/bambulab-h2d-pro-ams-combo-endustriyel-ozellikleri-masaustune-getiren-bir-3d-yazici-bambu-lab-fdm-3d-yazicilar-bambu-46368-19-O.webp",
       "url": "https://www.hepsivar.com/bambulab-h2d-pro-ams-combo-endustriyel-ozellikleri-masaustune-getiren-bir-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-heygears-ultracraft-reflex-2-pro",
+      "model_key": "heygears-ultracraft-reflex-2-pro",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": false,
+      "brand": "HeyGears",
+      "name": "HeyGears UltraCraft Reflex 2 Pro",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 215272.68,
+      "stock_status": "in_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/HEYGEARSUltraCraftReflex2Pro3DYazici_3.jpg?v=1790680717",
+      "url": "https://www.3dteknomarket.com/products/heygears-ultracraft-reflex-2-pro-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -4696,6 +5036,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-bambu-lab-a1-mini",
+      "model_key": "bambu-lab-a1-mini",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab A1 Mini",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 11775.35,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabA1Mini3DYazici.jpg?v=1790691305",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-a1-mini-3d-yazici",
+      "fp_badge": "Giriş Seviyesi F/P"
+    },
+    {
       "id": "samm-anycubic-photon-mono-4",
       "model_key": "anycubic-mono-4",
       "seller_id": "samm",
@@ -4798,6 +5155,23 @@
       "fp_badge": "Giriş Seviyesi F/P"
     },
     {
+      "id": "3dteknomarket-bambu-lab-a1",
+      "model_key": "bambu-lab-a1",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab A1",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 15611.03,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabA13DYazici.jpg?v=1790691239",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-a1-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "3dmarketim-bambu-lab-a1-mini",
       "model_key": "bambu-lab-a1-mini",
       "seller_id": "3dmarketim",
@@ -4832,6 +5206,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-elegoo-mars-4-9k",
+      "model_key": "elegoo-mars-4-9k",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Mars 4 9K",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 16774.36,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ElegooMars49K3DYazici.jpg?v=1790779054",
+      "url": "https://www.3dteknomarket.com/products/elegoo-mars-4-9k-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "3dmarketim-bambu-lab-a1",
       "model_key": "bambu-lab-a1",
       "seller_id": "3dmarketim",
@@ -4846,6 +5237,23 @@
       "stock_status": "out_of_stock",
       "image": "https://3dmarketim.tsoftstatic.com/bambu-lab-a1-3d-yazici-3d-yazicilar-bambu-lab-918-80-O.png",
       "url": "https://3dmarketim.com/bambu-lab-a1-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-elegoo-neptune-4-pro",
+      "model_key": "elegoo-neptune-4-pro",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Neptune 4 Pro",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 17230.25,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOONeptune4Pro3DYazici.jpg?v=1791209247",
+      "url": "https://www.3dteknomarket.com/products/elegoo-neptune-4-pro-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -4883,6 +5291,40 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-elegoo-neptune-4",
+      "model_key": "elegoo-neptune-4",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Neptune 4",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 18131.25,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOONeptune43DYazici.jpg?v=1790952640",
+      "url": "https://www.3dteknomarket.com/products/elegoo-neptune-4-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-a1-mini-combo",
+      "model_key": "bambu-lab-a1-mini-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab A1 Mini Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 18287.1,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabA1MiniCombo3DYazici_3.jpg?v=1790693576",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-a1-mini-combo-3d-yazici",
+      "fp_badge": "Kompakt Çok Renkli F/P"
+    },
+    {
       "id": "robo90-anycubic-kobra-x",
       "model_key": "anycubic-kobra-x",
       "seller_id": "robo90",
@@ -4917,6 +5359,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-flashforge-adventurer-5m",
+      "model_key": "flashforge-adventurer-5m",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": false,
+      "brand": "Flashforge",
+      "name": "Flashforge Adventurer 5M",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 19691.71,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/FLASHFORGEAdventurer5M3DYazici.jpg?v=1790777089",
+      "url": "https://www.3dteknomarket.com/products/flashforge-adventurer-5m-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "rhino3d-anycubic-kobra-x",
       "model_key": "anycubic-kobra-x",
       "seller_id": "rhino3d",
@@ -4931,6 +5390,23 @@
       "stock_status": "out_of_stock",
       "image": "https://cdn.qukasoft.com/f/893231/b3NDVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/anycubic-kobra-x-3d-yazici-54514728-sw528sh720.png",
       "url": "https://www.rhino3dprinter.com/anycubic-kobra-x-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-elegoo-mars-5-4k",
+      "model_key": "elegoo-mars-5-4k",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Mars 5 4K",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 19948.12,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ElegooMars54K3DYazici.jpg?v=1790779314",
+      "url": "https://www.3dteknomarket.com/products/elegoo-mars-5-4k-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -4999,6 +5475,23 @@
       "stock_status": "out_of_stock",
       "image": "https://www.robo90.com/elegoo-mars-5-ultra-9k-3d-yazici-3d-yazici-modelleri-elegoo-robo90-51696-42-O.jpg",
       "url": "https://www.robo90.com/elegoo-mars-5-ultra-9k-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-elegoo-mars-4-max-6k",
+      "model_key": "elegoo-mars-4-max-6k",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Mars 4 Max 6K",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 20860.9,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOMars4Max6KMSLA3DYazici_2.jpg?v=1790779198",
+      "url": "https://www.3dteknomarket.com/products/elegoo-mars-4-max-6k-msla-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -5121,6 +5614,23 @@
       "fp_badge": "Kompakt Çok Renkli F/P"
     },
     {
+      "id": "3dteknomarket-bambu-lab-p1s",
+      "model_key": "bambu-lab-p1s",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab P1S",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 23015.16,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabP1S3DYazici.jpg?v=1790773380",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-p1s-3d-yazici",
+      "fp_badge": "Kapalı Kasa F/P"
+    },
+    {
       "id": "filatekmarket-bambu-lab-a1-combo",
       "model_key": "bambu-lab-a1-combo",
       "seller_id": "filatekmarket",
@@ -5136,6 +5646,23 @@
       "image": "https://cdn.qukasoft.com/f/373008/b2NXVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/bambu-lab-a1-combo-3d-yazici-urun-1-35513934-sw1200sh1200.png",
       "url": "https://www.filatekmarket.com/bambulab-a1-combo",
       "fp_badge": "En İyi Çok Renkli F/P"
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-a2l",
+      "model_key": "bambu-lab-a2l",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab A2L",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 23034.04,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabA2L3DYazici.jpg?v=1790692128",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-a2l-3d-yazici",
+      "fp_badge": ""
     },
     {
       "id": "samm-creality-sparkx-i7-nano-combo",
@@ -5325,6 +5852,40 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-bambu-lab-p1p",
+      "model_key": "bambu-lab-p1p",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab P1P",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 25996.39,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabP1P3DYazici.jpg?v=1790773332",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-p1p-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-flashforge-adventurer-5m-pro",
+      "model_key": "flashforge-adventurer-5m-pro",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": false,
+      "brand": "Flashforge",
+      "name": "Flashforge Adventurer 5M Pro",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 26460.74,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/FLASHFORGEAdventurer5MPro3DYazici.jpg?v=1790777218",
+      "url": "https://www.3dteknomarket.com/products/flashforge-adventurer-5m-pro-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "metatechtr-bambu-lab-p1p",
       "model_key": "bambu-lab-p1p",
       "seller_id": "metatechtr",
@@ -5359,6 +5920,23 @@
       "fp_badge": "Kompakt Çok Renkli F/P"
     },
     {
+      "id": "3dteknomarket-elegoo-neptune-4-plus",
+      "model_key": "elegoo-neptune-4-plus",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Neptune 4 Plus",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 27588.91,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOONeptune4Plus3DYazici.jpg?v=1791209184",
+      "url": "https://www.3dteknomarket.com/products/elegoo-neptune-4-plus-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "teknikfilament3d-creality-sparkx-i7-combo",
       "model_key": "creality-sparkx-i7-combo",
       "seller_id": "teknikfilament3d",
@@ -5373,6 +5951,40 @@
       "stock_status": "out_of_stock",
       "image": "https://percdn.com/f/385967/bzR6YWFtNG0vcUp3ZUdGdkdzOG5hcjBQYmNFPQ/p/69d79b7861899-96581981-sw1600sh1600.png",
       "url": "https://www.teknikfilament3d.com/creality-sparkx-i7-combo-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-elegoo-saturn-2-8k",
+      "model_key": "elegoo-saturn-2-8k",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Saturn 2 8K",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 28134.53,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOSaturn28K3DYazici_956ada90-d63b-4b88-a139-c35482e8839a.jpg?v=1791209378",
+      "url": "https://www.3dteknomarket.com/products/elegoo-saturn-2-8k-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-elegoo-centauri-carbon",
+      "model_key": "elegoo-centauri-carbon",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Centauri Carbon",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 28306.84,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOCentauriCarbon3DYazici.jpg?v=1790778396",
+      "url": "https://www.3dteknomarket.com/products/elegoo-centauri-carbon-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -5407,6 +6019,23 @@
       "stock_status": "out_of_stock",
       "image": "https://www.direnc.net/elegoo-saturn-4-ultra-16k-recineli-msla-3d-yazici-3d-printer-cesitleri-elegoo-69025-23-O.jpg",
       "url": "https://www.direnc.net/elegoo-saturn-4-ultra-16k-recineli-msla-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-p2s",
+      "model_key": "bambu-lab-p2s",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab P2S",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 29551.12,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabP2S3DYazici.jpg?v=1790773750",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-p2s-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -5458,6 +6087,23 @@
       "stock_status": "out_of_stock",
       "image": "https://www.robo90.com/anycubic-kobra-s1-ace-2-pro-combo-3d-yazici-modelleri-anycubic-robo90-57062-66-O.jpg",
       "url": "https://www.robo90.com/anycubic-kobra-s1-ace-2-pro-combo",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-elegoo-saturn-3-12k",
+      "model_key": "elegoo-saturn-3-12k",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Saturn 3 12K",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 30204.21,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOSaturn312K3DYazici.jpg?v=1791209470",
+      "url": "https://www.3dteknomarket.com/products/elegoo-saturn-3-12k-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -5526,6 +6172,23 @@
       "stock_status": "out_of_stock",
       "image": "https://filamentsan.tsoftstatic.com/bambu-lab-a2l-3d-yazici-combosuz-fdm-filament-yazicilar-bambu-lab-3658-21-O.webp",
       "url": "https://filamentsan.com/bambu-lab-a2l-3d-yazici-combosuz",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-elegoo-saturn-4-12k",
+      "model_key": "elegoo-saturn-4-12k",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Saturn 4 12K",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 31793.91,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOSaturn412K3DYazici.jpg?v=1791209607",
+      "url": "https://www.3dteknomarket.com/products/elegoo-saturn-4-12k-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -5614,6 +6277,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-elegoo-mars-4",
+      "model_key": "elegoo-mars-4",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Mars 4",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 32971.31,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOMars4DLP3DYazici.jpg?v=1790779123",
+      "url": "https://www.3dteknomarket.com/products/elegoo-mars-4-dlp-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "hepsivar-creality-k2",
       "model_key": "creality-k2",
       "seller_id": "hepsivar",
@@ -5628,6 +6308,23 @@
       "stock_status": "out_of_stock",
       "image": "https://hepsivar.tsoftstatic.com/creality-k2-3d-yazici-creality-fdm-3d-yazicilar-creality-46436-20-O.jpg",
       "url": "https://www.hepsivar.com/creality-k2-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-elegoo-neptune-4-max",
+      "model_key": "elegoo-neptune-4-max",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Neptune 4 Max",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 33229.76,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOONeptune4Max3DYazici.jpg?v=1790952713",
+      "url": "https://www.3dteknomarket.com/products/elegoo-neptune-4-max-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -5699,6 +6396,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-elegoo-saturn-3-ultra-12k",
+      "model_key": "elegoo-saturn-3-ultra-12k",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Saturn 3 Ultra 12K",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 34952.79,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOSaturn3Ultra12K3DYazici.jpg?v=1791209524",
+      "url": "https://www.3dteknomarket.com/products/elegoo-saturn-3-ultra-12k-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "bizimhangar-bambu-lab-p2s",
       "model_key": "bambu-lab-p2s",
       "seller_id": "bizimhangar",
@@ -5747,6 +6461,23 @@
       "stock_status": "out_of_stock",
       "image": "https://hepsivar.tsoftstatic.com/bambu-lab-p2s-3d-yazici-bambu-lab-fdm-3d-yazicilar-bambu-46401-20-O.webp",
       "url": "https://www.hepsivar.com/bambu-lab-p2s-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-elegoo-saturn-4-ultra-12k",
+      "model_key": "elegoo-saturn-4-ultra-12k",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Saturn 4 Ultra 12K",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 36921.96,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOSaturn4Ultra12K3DYazici.jpg?v=1791209682",
+      "url": "https://www.3dteknomarket.com/products/elegoo-saturn-4-ultra-12k-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -6277,6 +7008,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-elegoo-jupiter-se",
+      "model_key": "elegoo-jupiter-se",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Jupiter SE",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 52306.11,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOJupiterSESLA3DYazici.jpg?v=1790778960",
+      "url": "https://www.3dteknomarket.com/products/elegoo-jupiter-se-sla-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "hepsivar-creality-ender-5-max",
       "model_key": "creality-ender-5-max",
       "seller_id": "hepsivar",
@@ -6498,6 +7246,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-bambu-lab-h2s",
+      "model_key": "bambu-lab-h2s",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab H2S",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 69996.89,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabH2S3DYazici_2.jpg?v=1790772399",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-h2s-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "rhino3d-anycubic-photon-p1-max",
       "model_key": "anycubic-photon-p1-max",
       "seller_id": "rhino3d",
@@ -6546,6 +7311,23 @@
       "stock_status": "out_of_stock",
       "image": "https://cdn.qukasoft.com/f/876133/cG96YWFtNG0vcUp3ZUdGdkdNb25hcjhLYmNFPQ/p/snapmaker-20-moduler-3-in-1-a250t-3d-yazici-22837924-sw1500sh1500.png",
       "url": "https://www.istanbulfilament.com/snapmaker-2.0-moduler-3-in-1-a250t-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-x1-carbon",
+      "model_key": "bambu-lab-x1-carbon",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab X1 Carbon",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 74554.87,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabX1Carbon3DYazici.jpg?v=1790774156",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-x1-carbon-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -6668,6 +7450,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-bambu-lab-h2s-ams-combo",
+      "model_key": "bambu-lab-h2s-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab H2S AMS Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 82741.6,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabH2SAMSCombo3DYazici_4.jpg?v=1790772581",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-h2s-ams-combo-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "3dmarketim-bambu-lab-x1-carbon",
       "model_key": "bambu-lab-x1-carbon",
       "seller_id": "3dmarketim",
@@ -6702,6 +7501,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-bambu-lab-x1-carbon-combo",
+      "model_key": "bambu-lab-x1-carbon-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab X1 - Carbon Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 88984.84,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabX1-CarbonCombo3DYazici.jpg?v=1790774110",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-x1-carbon-combo-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "filatekmarket-bambu-lab-h2d",
       "model_key": "bambu-lab-h2d",
       "seller_id": "filatekmarket",
@@ -6733,6 +7549,23 @@
       "stock_status": "out_of_stock",
       "image": "https://robolinkmarket.tsoftcdn.com/bambulab-h2d-3d-yazici-robolink-market-20700-10-O.jpg",
       "url": "https://www.robolinkmarket.com/bambulab-h2d-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-h2d",
+      "model_key": "bambu-lab-h2d",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab H2D",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 96991.6,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabH2D3DYazici.jpg?v=1790759837",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-h2d-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -6838,6 +7671,40 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-bambu-lab-h2s-lazer-full-combo",
+      "model_key": "bambu-lab-h2s-laser-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab H2S Lazer Full Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 108231.04,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabH2SLazerFullCombo.jpg?v=1790772686",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-h2s-lazer-full-combo-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-h2d-ams-combo",
+      "model_key": "bambu-lab-h2d-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab H2D AMS Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 109617.77,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabH2DAMSCombo3DYazici_2.jpg?v=1790759768",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-h2d-ams-combo-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "filamentsan-bambu-lab-h2d-ams-combo",
       "model_key": "bambu-lab-h2d-combo",
       "seller_id": "filamentsan",
@@ -6906,6 +7773,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-bambu-lab-h2d-laser-full-combo-10w",
+      "model_key": "bambu-lab-h2d-laser-combo-10w",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab H2D Laser Full Combo 10W",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 128767.86,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabH2DLaserFullCombo.jpg?v=1790771928",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-h2d-laser-full-combo-10w-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "istanbulfilament-snapmaker-artisan-3-in-1",
       "model_key": "snapmaker-artisan",
       "seller_id": "istanbulfilament",
@@ -6920,6 +7804,23 @@
       "stock_status": "out_of_stock",
       "image": "https://cdn.qukasoft.com/f/876133/cG96YWFtNG0vcUp3ZUdGdkdNb25hcjhLYmNFPQ/p/snapmaker-artisan-3-in-1-3d-yazici-10556595-sw1500sh1500.png",
       "url": "https://www.istanbulfilament.com/snapmaker-artisan-3-in-1-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-h2c-combo",
+      "model_key": "bambu-lab-h2c-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab H2C Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 131607.36,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabH2CCombo3DYazici_3.jpg?v=1790693793",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-h2c-combo-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -6971,6 +7872,57 @@
       "stock_status": "out_of_stock",
       "image": "https://cdn.qukasoft.com/f/373008/b2NXVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/bambu-lab-h2d-lazer-full-combo-10w-3d-yazici-urun-1-84392597-sw1200sh1200.png",
       "url": "https://www.filatekmarket.com/bambulab-h2d-laser-full-combo-10w",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-h2d-laser-full-combo-40w",
+      "model_key": "bambu-lab-h2d-laser-combo-40w",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab H2D Laser Full Combo 40W",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 148578.3,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabH2DLaserFullCombo_00e7ea9e-d74f-42b6-a7f1-379017b79d8b.jpg?v=1790772257",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-h2d-laser-full-combo-40w-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-h2c-laser-10w-full-combo",
+      "model_key": "bambu-lab-h2c-laser-combo-10w",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab H2C Laser 10W Full Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 156040.23,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabH2CLaser_4.jpg?v=1790693460",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-h2c-laser-10w-full-combo-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-bambu-lab-x1e-combo",
+      "model_key": "bambu-lab-x1e-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab X1E Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 158881.48,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabX1ECombo3DYazici.jpg?v=1790774803",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-x1e-combo-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -7110,6 +8062,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-bambu-lab-h2c-laser-40w-full-combo",
+      "model_key": "bambu-lab-h2c-laser-combo-40w",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab H2C Laser 40W Full Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 180539.14,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabH2CLaser_4_2d139381-c99d-4cf4-b0a4-5254b8373fda.jpg?v=1790693502",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-h2c-laser-40w-full-combo-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "metatechtr-bambu-lab-h2c-laser-full-combo-40w",
       "model_key": "bambu-lab-h2c-laser-combo-40w",
       "seller_id": "metatechtr",
@@ -7127,6 +8096,23 @@
       "fp_badge": ""
     },
     {
+      "id": "3dteknomarket-bambu-lab-h2d-ams-pro",
+      "model_key": "bambu-lab-h2d-ams-pro-combo",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab H2D AMS Pro",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 205262.57,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabH2DAMSPro3DYazici.jpg?v=1790771444",
+      "url": "https://www.3dteknomarket.com/products/bambu-lab-h2d-ams-pro-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "rhino3d-bambu-lab-h2c-lazer-full-combo-40w",
       "model_key": "bambu-lab-h2c-laser-combo-40w",
       "seller_id": "rhino3d",
@@ -7141,6 +8127,23 @@
       "stock_status": "out_of_stock",
       "image": "https://cdn.qukasoft.com/f/893231/b3NDVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/bambu-lab-h2c-lazer-full-combo-40w-3d-yazici-94979845-sw800sh800.png",
       "url": "https://www.rhino3dprinter.com/bambu-lab-h2c-lazer-full-combo-40w-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-flashforge-guider-3-ultra",
+      "model_key": "flashforge-guider-3-ultra",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": false,
+      "brand": "Flashforge",
+      "name": "Flashforge Guider 3 Ultra",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 215378.1,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/FLASHFORGEGuider3Ultra3DYazici.jpg?v=1790777993",
+      "url": "https://www.3dteknomarket.com/products/flashforge-guider-3-ultra-3d-yazici",
       "fp_badge": ""
     }
   ]
