@@ -11,10 +11,10 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="HaYTo" />
   <meta name="publisher" content="HaYTooL" />
-  <link rel="canonical" href="https://filamenttest.pages.dev/" />
-  <link rel="alternate" hreflang="tr" href="https://filamenttest.pages.dev/" />
-  <link rel="alternate" hreflang="en" href="https://filamenttest.pages.dev/?lang=en" />
-  <link rel="alternate" hreflang="x-default" href="https://filamenttest.pages.dev/" />
+  <link rel="canonical" href="https://filamenttest.tr/" />
+  <link rel="alternate" hreflang="tr" href="https://filamenttest.tr/" />
+  <link rel="alternate" hreflang="en" href="https://filamenttest.tr/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://filamenttest.tr/" />
   <meta name="theme-color" content="#0D1117" />
 
   <!-- Open Graph / Social -->
@@ -22,13 +22,13 @@
   <meta property="og:site_name" content="FilamentTest" />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:locale:alternate" content="en_US" />
-  <meta property="og:url" content="https://filamenttest.pages.dev/" />
+  <meta property="og:url" content="https://filamenttest.tr/" />
   <meta property="og:title" content="3D Filament Fiyatları &amp; Testleri (TL/kg) | FilamentTest" />
   <meta
     property="og:description"
     content="80+ Türkiye 3D yazıcı satıcısında PLA, PETG, ABS ve TPU fiyatlarını TL/kg bazında anlık karşılaştırın ve bağımsız test sonuçlarını görün."
   />
-  <meta property="og:image" content="https://filamenttest.pages.dev/og-card.jpg" />
+  <meta property="og:image" content="https://filamenttest.tr/og-card.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -39,7 +39,7 @@
     name="twitter:description"
     content="80+ Türkiye 3D yazıcı satıcısında PLA, PETG, ABS, ASA ve TPU fiyatlarını TL/kg bazında anlık karşılaştırın."
   />
-  <meta name="twitter:image" content="https://filamenttest.pages.dev/og-card.jpg" />
+  <meta name="twitter:image" content="https://filamenttest.tr/og-card.jpg" />
   <meta name="twitter:image:alt" content="FilamentTest — Türkiye 3D Filament Fiyat Karşılaştırma &amp; Bağımsız Baskı Testleri" />
 
   <!-- Favicons (Root ICO + 32x32 PNG + Apple Touch) -->
@@ -94,7 +94,7 @@
           "name": "3D Filament Fiyatları & Testleri (TL/kg) | FilamentTest",
           "headline": "Türkiye 3D Filament Fiyatları & Bağımsız Testler",
           "alternateName": ["FilamentTest", "Filament HaYTooL"],
-          "url": "https://filamenttest.pages.dev/",
+          "url": "https://filamenttest.tr/",
           "applicationCategory": "ShoppingApplication",
           "operatingSystem": "Web",
           "inLanguage": ["tr", "en"],
@@ -120,35 +120,35 @@
               "position": 1,
               "name": "En Yakın Filamentçi Haritası",
               "description": "23 şehirde 80+ doğrulanmış 3D filament satıcısının interaktif Türkiye haritası",
-              "url": "https://filamenttest.pages.dev/harita"
+              "url": "https://filamenttest.tr/harita"
             },
             {
               "@type": "SiteNavigationElement",
               "position": 2,
               "name": "Test Edilen Filamentler",
               "description": "Gerçek 3D yazıcılarda basılıp bağımsız olarak test edilen filamentler",
-              "url": "https://filamenttest.pages.dev/?tested=1"
+              "url": "https://filamenttest.tr/?tested=1"
             },
             {
               "@type": "SiteNavigationElement",
               "position": 3,
               "name": "En Ucuz PLA Filament Fiyatları",
               "description": "Türkiye satıcılarındaki en ucuz PLA filamentlerin canlı TL/kg sıralaması",
-              "url": "https://filamenttest.pages.dev/?mat=PLA"
+              "url": "https://filamenttest.tr/?mat=PLA"
             },
             {
               "@type": "SiteNavigationElement",
               "position": 4,
               "name": "En Ucuz PETG Filament Fiyatları",
               "description": "Türkiye satıcılarındaki en ucuz PETG filamentlerin canlı TL/kg sıralaması",
-              "url": "https://filamenttest.pages.dev/?mat=PETG"
+              "url": "https://filamenttest.tr/?mat=PETG"
             },
             {
               "@type": "SiteNavigationElement",
               "position": 5,
               "name": "Fiyatı Düşen Filamentler",
               "description": "Son günlerde fiyatı düşen indirimli 3D yazıcı filamentleri",
-              "url": "https://filamenttest.pages.dev/?drops=1"
+              "url": "https://filamenttest.tr/?drops=1"
             }
           ]
         }
@@ -167,7 +167,7 @@
         </span>
         <div>
           <span class="brand-name">FilamentTest</span>
-          <span class="brand-sub" data-i18n="brandTag">TL/kg Fiyat &amp; Test</span>
+          <span class="brand-sub" data-i18n="brandTag">filamenttest.tr • TL/kg Fiyat &amp; Test</span>
         </div>
       </a>
 
@@ -952,6 +952,92 @@
       <div class="review-specs" id="review-specs"></div>
       <p class="review-summary" id="review-summary"></p>
       <div class="review-foot" id="review-foot"></div>
+    </div>
+  </div>
+
+  <!-- First-Visit Welcome Modal -->
+  <div id="welcome-modal" class="modal-backdrop welcome-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title" hidden>
+    <div class="modal-card welcome-modal-card">
+      <div class="welcome-hero">
+        <img
+          id="welcome-banner-img"
+          class="welcome-banner-img"
+          src="media/welcome-banner.webp"
+          alt="FilamentTest — Bağımsız 3D Filament Baskı Testi"
+          width="580"
+          height="268"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="welcome-pill">
+          <span class="welcome-pulse" aria-hidden="true"></span>
+          <span data-i18n="welcomePill">filamenttest.tr • Bağımsız Test Laboratuvarı</span>
+        </span>
+        <button type="button" id="welcome-close" class="icon-btn welcome-close-btn" aria-label="Kapat">✕</button>
+        <div class="welcome-stats-bar" aria-label="Platform Özeti">
+          <div class="welcome-stat">
+            <strong>80+</strong>
+            <span data-i18n="welcomeStatSellers">Türkiye Satıcısı</span>
+          </div>
+          <span class="welcome-stat-sep" aria-hidden="true"></span>
+          <div class="welcome-stat">
+            <strong>3.890+</strong>
+            <span data-i18n="welcomeStatSpools">Canlı Filament</span>
+          </div>
+          <span class="welcome-stat-sep" aria-hidden="true"></span>
+          <div class="welcome-stat">
+            <strong>TL/kg</strong>
+            <span data-i18n="welcomeStatUnit">Gerçek Birim Fiyat</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="welcome-body">
+        <h2 id="welcome-modal-title" data-i18n="welcomeTitle">Filamentleri Sizin Yerinize Biz Test Ediyoruz</h2>
+        <p class="welcome-text" data-i18n="welcomeDesc">
+          Yeni bir makarada saatlerce kalibrasyon yapmak, tıkanan nozul ve çöpe giden baskılarla zaman kaybetmeyin diye filamentleri hem giriş seviyesi hem üst düzey 3D yazıcılarda (Bambu Lab, Creality vb.) bizzat basıyoruz. Çap tutarlılığı, katman kalitesi, ipliklenme (stringing), tabla yapışması ve PETG/ABS/ASA'da büzüşme (warping) sonuçlarını 80+ Türkiye satıcısındaki canlı TL/kg fiyatlarıyla tek tabloda paylaşıyoruz.
+        </p>
+
+        <div class="welcome-features">
+          <div class="welcome-feat">
+            <span class="welcome-feat-ico feat-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 12l2 2 4-4"></path>
+                <circle cx="12" cy="12" r="9"></circle>
+              </svg>
+            </span>
+            <strong data-i18n="welcomeFeat1T">Giriş &amp; Üst Düzey Yazıcılar</strong>
+            <span data-i18n="welcomeFeat1D">Bambu Lab, Creality vb. gerçek baskı</span>
+          </div>
+          <div class="welcome-feat">
+            <span class="welcome-feat-ico feat-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+            </span>
+            <strong data-i18n="welcomeFeat2T">5 Nokta Teknik Kontrol</strong>
+            <span data-i18n="welcomeFeat2D">Yapışma, büzüşme, ipliklenme &amp; çap</span>
+          </div>
+          <div class="welcome-feat">
+            <span class="welcome-feat-ico feat-cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </span>
+            <strong data-i18n="welcomeFeat3T">80+ Mağaza Canlı TL/kg</strong>
+            <span data-i18n="welcomeFeat3D">Her sabah otomatik, %100 bağımsız</span>
+          </div>
+        </div>
+
+        <div class="welcome-actions">
+          <button type="button" id="welcome-never-btn" class="welcome-never-btn" data-i18n="welcomeNever">
+            Bir daha gösterme
+          </button>
+          <button type="button" id="welcome-start-btn" class="welcome-start-btn" data-i18n="welcomeStart">
+            Testleri &amp; Fiyatları Gör →
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 

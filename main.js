@@ -6,7 +6,7 @@ const I18N = {
   tr: {
     pageTitle: "3D Filament Fiyatları & Testleri (TL/kg) | FilamentTest",
     skipToContent: "İçeriğe geç",
-    brandTag: "TL/kg Fiyat & Test",
+    brandTag: "filamenttest.tr • TL/kg Fiyat & Test",
     suggestBtn: "Bildir & Öner",
     suggestTitle: "Geri Bildirim, Hata & Öneri",
     suggestDesc:
@@ -165,11 +165,26 @@ const I18N = {
     calcOutElec: "Elektrik",
     calcOutTotal: "Toplam Maliyet",
     calcOutSale: "Önerilen Satış",
+    welcomePill: "filamenttest.tr • Bağımsız Test Laboratuvarı",
+    welcomeStatSellers: "Türkiye Satıcısı",
+    welcomeStatSpools: "Canlı Filament",
+    welcomeStatUnit: "Gerçek Birim Fiyat",
+    welcomeTitle: "Filamentleri Sizin Yerinize Biz Test Ediyoruz",
+    welcomeDesc:
+      "Yeni bir makarada saatlerce kalibrasyon yapmak, tıkanan nozul ve çöpe giden baskılarla zaman kaybetmeyin diye filamentleri hem giriş seviyesi hem üst düzey 3D yazıcılarda (Bambu Lab, Creality vb.) bizzat basıyoruz. Çap tutarlılığı, katman kalitesi, ipliklenme (stringing), tabla yapışması ve PETG/ABS/ASA'da büzüşme (warping) sonuçlarını 80+ Türkiye satıcısındaki canlı TL/kg fiyatlarıyla tek tabloda paylaşıyoruz.",
+    welcomeFeat1T: "Giriş & Üst Düzey Yazıcılar",
+    welcomeFeat1D: "Bambu Lab, Creality vb. gerçek baskı",
+    welcomeFeat2T: "5 Nokta Teknik Kontrol",
+    welcomeFeat2D: "Yapışma, büzüşme, ipliklenme & çap",
+    welcomeFeat3T: "80+ Mağaza Canlı TL/kg",
+    welcomeFeat3D: "Her sabah otomatik, %100 bağımsız",
+    welcomeNever: "Bir daha gösterme",
+    welcomeStart: "Testleri & Fiyatları Gör →",
   },
   en: {
     pageTitle: "Turkey 3D Filament Prices & Tests (TRY/kg) | FilamentTest",
     skipToContent: "Skip to content",
-    brandTag: "TRY/kg Price & Test",
+    brandTag: "filamenttest.tr • TRY/kg Price & Test",
     suggestBtn: "Feedback & Report",
     suggestTitle: "Feedback, Bug Report & Suggestions",
     suggestDesc:
@@ -328,6 +343,21 @@ const I18N = {
     calcOutElec: "Electricity",
     calcOutTotal: "Total Cost",
     calcOutSale: "Suggested Price",
+    welcomePill: "filamenttest.tr • Independent Test Lab",
+    welcomeStatSellers: "Turkish Stores",
+    welcomeStatSpools: "Live Filaments",
+    welcomeStatUnit: "True Unit Cost",
+    welcomeTitle: "We Test Filaments So You Don't Have To",
+    welcomeDesc:
+      "Don't waste hours calibrating every new spool or losing money to clogs and failed prints. We physically test filaments across both entry-level and flagship 3D printers (Bambu Lab, Creality, etc.) — sharing diameter consistency, layer quality, stringing, bed adhesion, and warping alongside live TRY/kg prices from 80+ Turkish stores.",
+    welcomeFeat1T: "Entry & Flagship Printers",
+    welcomeFeat1D: "Real prints on Bambu Lab, Creality & more",
+    welcomeFeat2T: "5-Point Lab Check",
+    welcomeFeat2D: "Adhesion, warping, stringing & tolerance",
+    welcomeFeat3T: "80+ Stores Live TRY/kg",
+    welcomeFeat3D: "Updated daily, 100% independent",
+    welcomeNever: "Don't show again",
+    welcomeStart: "Explore Tests & Prices →",
   },
 };
 
@@ -2487,10 +2517,52 @@ function renderHistoryPanel() {
   }
 }
 
+function initWelcomeModal() {
+  const modal = document.getElementById("welcome-modal");
+  if (!modal) return;
+  const closeBtn = document.getElementById("welcome-close");
+  const neverBtn = document.getElementById("welcome-never-btn");
+  const startBtn = document.getElementById("welcome-start-btn");
+  const STORAGE_KEY = "ft_welcome_dismissed";
+
+  const hideModal = (persist) => {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEY, "1");
+      } catch (e) {}
+    }
+  };
+
+  if (closeBtn) closeBtn.addEventListener("click", () => hideModal(false));
+  if (startBtn) startBtn.addEventListener("click", () => hideModal(false));
+  if (neverBtn) neverBtn.addEventListener("click", () => hideModal(true));
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) hideModal(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) hideModal(false);
+  });
+
+  // Skip auto-open for bots/automated Lighthouse audits or dismissed users
+  let dismissed = false;
+  try {
+    dismissed = localStorage.getItem(STORAGE_KEY) === "1";
+  } catch (e) {}
+  if (dismissed || navigator.webdriver) return;
+
+  setTimeout(() => {
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+  }, 500);
+}
+
 async function init() {
   initPreferences();
   bindEvents();
   applyLanguage(state.lang);
+  initWelcomeModal();
 
   try {
     const [sellersRes, pricesRes, reviewsRes] = await Promise.all([

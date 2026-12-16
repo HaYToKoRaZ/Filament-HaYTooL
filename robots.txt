@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://filamenttest.pages.dev/sitemap.xml
+Sitemap: https://filamenttest.tr/sitemap.xml
