@@ -1174,10 +1174,11 @@
       if (state.brand) list = list.filter((g) => g.brand === state.brand);
       if (state.tech) list = list.filter((g) => g.tech === state.tech);
       if (state.q) {
-        const q = state.q.toLocaleLowerCase("tr");
-        list = list.filter((g) =>
-          `${g.name} ${g.brand} ${g.fp_badge || ""} ${g.offers.map((o) => o.seller_name).join(" ")}`.toLocaleLowerCase("tr").includes(q)
-        );
+        const tokens = state.q.toLocaleLowerCase("tr").split(/\s+/).filter(Boolean);
+        list = list.filter((g) => {
+          const hay = `${g.name} ${g.brand} ${g.fp_badge || ""} ${g.offers.map((o) => o.seller_name).join(" ")}`.toLocaleLowerCase("tr");
+          return tokens.every((tok) => hay.includes(tok));
+        });
       }
 
       if (state.sort === "price_desc") list.sort((a, b) => b.bestPrice - a.bestPrice);

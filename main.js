@@ -1651,8 +1651,9 @@ function renderTable() {
     if (onlyDrops && getItemDropPct(item) < 2) return false;
     if (query) {
       const sellerName = state.sellersById[item.seller_id]?.name || "";
-      const hay = `${item.brand || ""} ${item.name || ""} ${item.color || ""} ${item.material || ""} ${sellerName}`.toLowerCase();
-      if (!hay.includes(query)) return false;
+      const hay = `${item.brand || ""} ${item.name || ""} ${cleanDisplayName(item.name)} ${item.color || ""} ${item.material || ""} ${sellerName}`.toLocaleLowerCase("tr");
+      const tokens = query.toLocaleLowerCase("tr").split(/\s+/).filter(Boolean);
+      if (!tokens.every((tok) => hay.includes(tok))) return false;
     }
     return true;
   });
