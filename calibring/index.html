@@ -1,0 +1,3109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalibRing — 3D Yazıcı XY Kalibrasyon Stüdyosu | FilamentTest.tr</title>
+<link rel="canonical" href="https://filamenttest.tr/calibring/" />
+  <style>
+    :root {
+      --bg-plate: #121519;
+      --surface-bench: #1a1f26;
+      --surface-raised: #212832;
+      --surface-well: #0d1014;
+      --border-hair: #2b333e;
+      --border-strong: #3a4554;
+      --ink-primary: #edf2f7;
+      --ink-secondary: #b5c0cd;
+      --ink-muted: #7f8c9b;
+      --accent-hole: #00b853;
+      --accent-hole-dim: rgba(0, 184, 83, 0.14);
+      --accent-contour: #29a8df;
+      --accent-contour-dim: rgba(41, 168, 223, 0.14);
+      --accent-warn: #e5a024;
+      --accent-warn-dim: rgba(229, 160, 36, 0.14);
+      --accent-err: #ef5350;
+      --grid-line: rgba(255, 255, 255, 0.02);
+      --input-focus-bg: #0a0d10;
+      --comp-input-bg: #141920;
+      --status-ready-ink: #a7f3d0;
+      --status-warn-ink: #fde68a;
+      --promo-ink: #6ee7b7;
+      --promo-ink-hover: #d1fae5;
+      --tip-bg: #0b0e12;
+      --tip-border: #3a4554;
+      --tip-ink: #edf2f7;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --font-ui: "Segoe UI", "Ubuntu", "Cantarell", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", "Liberation Mono", ui-monospace, monospace;
+    }
+
+    :root[data-theme="light"] {
+      --bg-plate: #eef2f6;
+      --surface-bench: #ffffff;
+      --surface-raised: #f6f8fb;
+      --surface-well: #edf1f6;
+      --border-hair: #d4dce6;
+      --border-strong: #aebbc9;
+      --ink-primary: #141c24;
+      --ink-secondary: #374655;
+      --ink-muted: #5a6a7b;
+      --accent-hole: #008f41;
+      --accent-hole-dim: rgba(0, 143, 65, 0.11);
+      --accent-contour: #0284c7;
+      --accent-contour-dim: rgba(2, 132, 199, 0.11);
+      --accent-warn: #b45309;
+      --accent-warn-dim: rgba(217, 119, 6, 0.12);
+      --accent-err: #dc2626;
+      --grid-line: rgba(20, 28, 36, 0.04);
+      --input-focus-bg: #ffffff;
+      --comp-input-bg: #e6ecf3;
+      --status-ready-ink: #065f46;
+      --status-warn-ink: #92400e;
+      --promo-ink: #047857;
+      --promo-ink-hover: #064e3b;
+      --tip-bg: #18202a;
+      --tip-border: #334155;
+      --tip-ink: #f8fafc;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-plate);
+      color: var(--ink-primary);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-hair);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .version-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--accent-contour-dim);
+      color: var(--accent-contour);
+      border: 1px solid rgba(41, 168, 223, 0.35);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Language Selector with inline SVG flags */
+    .lang-switcher {
+      position: relative;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-bench);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-hair);
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lang-btn:hover {
+      background: var(--surface-raised);
+      border-color: var(--border-strong);
+    }
+
+    .flag-icon {
+      width: 20px;
+      height: 14px;
+      border-radius: 2px;
+      display: block;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .lang-chevron {
+      width: 12px;
+      height: 12px;
+      color: var(--ink-muted);
+      transition: transform 0.14s ease;
+    }
+
+    .lang-switcher.open .lang-chevron {
+      transform: rotate(180deg);
+    }
+
+    .lang-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      min-width: 168px;
+      background: var(--surface-raised);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 5px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      z-index: 60;
+      display: none;
+    }
+
+    .lang-switcher.open .lang-menu {
+      display: block;
+    }
+
+    .lang-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: transparent;
+      color: var(--ink-secondary);
+      border: none;
+      border-radius: 4px;
+      padding: 7px 9px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .lang-option:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink-primary);
+    }
+
+    .lang-option.active {
+      background: var(--accent-contour-dim);
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .lang-option-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .lang-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    /* Buttons */
+    button {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent-contour);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--accent-contour);
+      color: #ffffff;
+      padding: 9px 15px;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.09);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 34px;
+      background: var(--surface-bench);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-sm);
+      padding: 0;
+    }
+
+    .theme-btn:hover {
+      background: var(--surface-raised);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .theme-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .btn-ghost {
+      background: var(--surface-bench);
+      color: var(--ink-secondary);
+      border-color: var(--border-hair);
+      padding: 8px 13px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-raised);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-copy {
+      background: var(--surface-raised);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+      padding: 7px 12px;
+      min-width: 92px;
+    }
+
+    .btn-copy:hover {
+      background: #2b3441;
+    }
+
+    .btn-copy.copied {
+      background: var(--accent-hole-dim);
+      border-color: var(--accent-hole);
+      color: var(--accent-hole);
+    }
+
+    /* Main two-column workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workbench {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface-bench);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .panel + .panel {
+      margin-top: 18px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .panel-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Segmented mode toggle for 4-Ring vs 1-Ring STL */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: var(--surface-well);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+    }
+
+    .mode-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .mode-btn.active {
+      background: var(--surface-raised);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    /* Live SVG Blueprint */
+    .blueprint-box {
+      background: var(--surface-well);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .blueprint-svg {
+      display: block;
+      width: 100%;
+      height: 204px;
+    }
+
+    .blueprint-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hair);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .blueprint-meta strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* Form grids */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .label-contour {
+      color: var(--accent-contour) !important;
+    }
+
+    .label-hole {
+      color: var(--accent-hole) !important;
+    }
+
+    .num-input {
+      width: 100%;
+      background: var(--surface-well);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-sm);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 8px 10px;
+      text-align: center;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .num-input:hover {
+      border-color: var(--border-strong);
+    }
+
+    .num-input:focus {
+      border-color: var(--accent-contour);
+      background: var(--input-focus-bg);
+    }
+
+    .num-input.input-contour {
+      color: var(--accent-contour);
+    }
+
+    .num-input.input-hole {
+      color: var(--accent-hole);
+    }
+
+    .num-input.input-invalid {
+      border-color: var(--accent-err);
+    }
+
+    .num-input::placeholder {
+      color: #4b5563;
+      font-weight: 400;
+    }
+
+    .stl-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stl-actions .btn-primary {
+      width: 100%;
+      padding: 10px 14px;
+    }
+
+    .stl-hint {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .inline-error {
+      font-size: 12px;
+      color: var(--accent-err);
+      min-height: 17px;
+    }
+
+    /* Result Readout Card (directly under Ring 4) */
+    .result-panel {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(0, 184, 83, 0.45);
+      border-left: 4px solid var(--accent-hole);
+      background: linear-gradient(180deg, rgba(0, 184, 83, 0.06) 0%, var(--surface-raised) 55%);
+    }
+
+    .result-panel .panel-head {
+      margin-bottom: 10px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .result-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--surface-well);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-sm);
+    }
+
+    .result-label {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 3px;
+    }
+
+    .result-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .result-value.val-hole {
+      color: var(--accent-hole);
+    }
+
+    .result-value.val-contour {
+      color: var(--accent-contour);
+    }
+
+    .result-unit {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-left: 4px;
+    }
+
+    .result-status {
+      margin-top: 12px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-well);
+      border: 1px solid var(--border-hair);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .result-status.is-ready {
+      border-color: rgba(0, 184, 83, 0.35);
+      color: var(--status-ready-ink);
+    }
+
+    .result-status.is-warn {
+      border-color: rgba(229, 160, 36, 0.45);
+      background: var(--accent-warn-dim);
+      color: var(--status-warn-ink);
+    }
+
+    /* Preset toolbar on right column */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .preset-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .btn-chip {
+      background: var(--surface-well);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hair);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .btn-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    .btn-chip.active {
+      border-color: var(--accent-hole);
+      background: var(--accent-hole-dim);
+      color: var(--accent-hole);
+    }
+
+    /* 4 Ring rows */
+    .ring-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ring-card {
+      background: var(--surface-raised);
+      border: 1px solid var(--border-hair);
+      border-left: 4px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+    }
+
+    .ring-card[data-ring="1"] { border-left-color: #8b95a1; }
+    .ring-card[data-ring="2"] { border-left-color: var(--accent-hole); }
+    .ring-card[data-ring="3"] { border-left-color: var(--accent-contour); }
+    .ring-card[data-ring="4"] { border-left-color: var(--accent-warn); }
+
+    .ring-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ring-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ring-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .ring-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      background: var(--surface-well);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .ring-card[data-ring="2"] .ring-badge { color: var(--accent-hole); border-color: rgba(0, 184, 83, 0.45); }
+    .ring-card[data-ring="3"] .ring-badge { color: var(--accent-contour); border-color: rgba(41, 168, 223, 0.45); }
+    .ring-card[data-ring="4"] .ring-badge { color: var(--accent-warn); border-color: rgba(229, 160, 36, 0.45); }
+
+    .ring-output {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      display: flex;
+      gap: 14px;
+    }
+
+    .ring-output .out-c.has-val { color: var(--accent-contour); font-weight: 600; }
+    .ring-output .out-h.has-val { color: var(--accent-hole); font-weight: 600; }
+
+    .ring-inputs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .ring-inputs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .ring-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ring-field label {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ring-field .num-input {
+      padding: 7px 6px;
+      font-size: 13.5px;
+    }
+
+    .ring-field.comp-field .num-input {
+      background: var(--comp-input-bg);
+      color: var(--ink-secondary);
+    }
+
+    /* Guide details */
+    details.guide {
+      margin-top: 16px;
+      background: var(--surface-well);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+    }
+
+    details.guide summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      user-select: none;
+    }
+
+    details.guide ol {
+      margin: 10px 0 2px;
+      padding-left: 18px;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+    }
+
+    details.guide li + li {
+      margin-top: 5px;
+    }
+
+    details.guide code {
+      font-family: var(--font-mono);
+      color: var(--ink-primary);
+      background: var(--surface-raised);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Porima 3D Partner Card */
+    .partner-card {
+      margin-top: 22px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.10) 0%, var(--surface-bench) 55%);
+      border: 1px solid rgba(249, 115, 22, 0.38);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .partner-card:hover {
+      border-color: #f97316;
+      transform: translateY(-1px);
+    }
+
+    .partner-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 240px;
+      flex: 1;
+    }
+
+    .partner-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #ea580c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.18);
+    }
+
+    .partner-mark img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .partner-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .partner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .partner-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(249, 115, 22, 0.16);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+
+    :root[data-theme="light"] .partner-tag {
+      color: #c2410c;
+    }
+
+    .partner-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .partner-text {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .partner-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      background: #f97316;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .partner-card:hover .partner-action {
+      background: #ea580c;
+    }
+
+    /* How-to-Use 4-step section */
+    .howto-section {
+      margin-top: 22px;
+      background: var(--surface-bench);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .howto-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .howto-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .howto-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .howto-step {
+      background: var(--surface-well);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+    }
+
+    .howto-step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .howto-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--surface-raised);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-contour);
+      flex-shrink: 0;
+    }
+
+    .howto-step h3 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .howto-step p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .howto-step code {
+      font-family: var(--font-mono);
+      color: var(--ink-primary);
+      background: var(--surface-raised);
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 11.5px;
+    }
+
+    /* Footer & FilamentTest.tr promo bar */
+    .site-footer {
+      margin-top: 22px;
+      padding: 16px 20px;
+      background: var(--surface-bench);
+      border: 1px solid var(--border-hair);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-meta strong {
+      color: var(--ink-primary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .promo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-hole-dim);
+      border: 1px solid rgba(0, 184, 83, 0.45);
+      color: var(--promo-ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .promo-link:hover {
+      background: rgba(0, 184, 83, 0.24);
+      border-color: var(--accent-hole);
+      color: var(--promo-ink-hover);
+    }
+
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-well);
+      border: 1px solid var(--border-hair);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .repo-link:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+
+    /* Hover tooltip */
+    [data-i18n-tip] {
+      cursor: help;
+    }
+
+    button[data-i18n-tip] {
+      cursor: pointer;
+    }
+
+    .floating-tip {
+      position: fixed;
+      z-index: 100;
+      max-width: 280px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--tip-bg);
+      color: var(--tip-ink);
+      border: 1px solid var(--tip-border);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      font-size: 12px;
+      line-height: 1.45;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .floating-tip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--tip-bg);
+      color: var(--tip-ink);
+      border: 1px solid var(--tip-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <circle cx="22" cy="22" r="18" stroke="#29a8df" stroke-width="3.5" />
+          <circle cx="22" cy="22" r="9.5" stroke="#00b853" stroke-width="3" />
+          <line x1="22" y1="1" x2="22" y2="7" stroke="#7f8c9b" stroke-width="1.5" />
+          <line x1="22" y1="37" x2="22" y2="43" stroke="#7f8c9b" stroke-width="1.5" />
+          <line x1="1" y1="22" x2="7" y2="22" stroke="#7f8c9b" stroke-width="1.5" />
+          <line x1="37" y1="22" x2="43" y2="22" stroke="#7f8c9b" stroke-width="1.5" />
+        </svg>
+        <div>
+          <h1><span data-i18n="appTitle">CalibRing — XY Kalibrasyon Stüdyosu</span><span class="version-pill" id="appVersionBadge">v1.0.1</span></h1>
+          <p data-i18n="appSubtitle">Orca Slicer ve Bambu Studio için offline kontur &amp; delik telafisi (Windows / Linux)</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="theme-btn" id="btnThemeToggle" data-i18n-tip="tipTheme" aria-label="Toggle theme"></button>
+
+        <div class="lang-switcher" id="langSwitcher">
+          <button type="button" class="lang-btn" id="langToggle" aria-haspopup="listbox" aria-expanded="false">
+            <span id="activeFlag"></span>
+            <span id="activeLangName">Türkçe</span>
+            <svg class="lang-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language"></div>
+        </div>
+
+        <button type="button" class="btn-ghost" id="btnClearMeasurements" data-i18n="clearBtn" data-i18n-tip="tipClear">Ölçümleri temizle</button>
+        <button type="button" class="btn-ghost" id="btnResetAll" data-i18n="resetAllBtn" data-i18n-tip="tipReset">Varsayılanlara dön</button>
+        <button type="button" class="btn-primary" id="btnQuickStl" data-i18n="quickStlBtn" data-i18n-tip="tipModeQuad">4 halkalı 3MF indir</button>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <!-- LEFT COLUMN -->
+      <div>
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title" data-i18n="refPanelTitle">Kalibrasyon 3MF / STL üretici</h2>
+            <span class="panel-note" data-i18n="unitNote">Birim: mm</span>
+          </div>
+
+          <div class="mode-switch" role="tablist" aria-label="Export mode">
+            <button type="button" class="mode-btn active" id="modeQuad" data-mode="quad" data-i18n="modeQuad" data-i18n-tip="tipModeQuad">4 Halka .3MF (Orca / Bambu)</button>
+            <button type="button" class="mode-btn" id="modeSingle" data-mode="single" data-i18n="modeSingle" data-i18n-tip="tipModeSingle">Tek Halka .STL (Referans)</button>
+          </div>
+
+          <div class="blueprint-box">
+            <svg class="blueprint-svg" id="ringBlueprint" viewBox="0 0 330 204" role="img" aria-label="Calibration ring blueprint"></svg>
+
+            <div class="blueprint-meta">
+              <span><span data-i18n="metaWallLabel">Et kalınlığı:</span> <strong id="metaWall">5.00 mm</strong></span>
+              <span><span data-i18n="metaHeightLabel">Yükseklik:</span> <strong id="metaHeight">2.0 mm</strong></span>
+              <span><span data-i18n="metaSegLabel">Segment:</span> <strong id="metaSeg">128</strong></span>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="targetOut" class="label-contour" data-i18n="targetOutLabel" data-i18n-tip="tipTargetOut">Hedef dış çap (mm)</label>
+              <input id="targetOut" class="num-input input-contour" type="text" inputmode="decimal" value="20.00" />
+            </div>
+            <div class="field">
+              <label for="targetIn" class="label-hole" data-i18n="targetInLabel" data-i18n-tip="tipTargetIn">Hedef iç çap (mm)</label>
+              <input id="targetIn" class="num-input input-hole" type="text" inputmode="decimal" value="10.00" />
+            </div>
+            <div class="field">
+              <label for="ringHeight" data-i18n="heightLabel" data-i18n-tip="tipHeight">Yükseklik (mm)</label>
+              <input id="ringHeight" class="num-input" type="text" inputmode="decimal" value="2.0" />
+            </div>
+            <div class="field">
+              <label for="ringSegments" data-i18n="segmentsLabel" data-i18n-tip="tipSegments">Segment sayısı</label>
+              <input id="ringSegments" class="num-input" type="number" min="16" max="512" step="16" value="128" />
+            </div>
+          </div>
+
+          <div class="stl-actions">
+            <button type="button" class="btn-primary" id="btnDownloadStl" data-i18n="downloadStlQuadBtn">4 halkalı hazır 3MF indir</button>
+            <div class="stl-hint" id="stlHint"></div>
+            <div class="inline-error" id="stlError" role="alert"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="matrixTitle">4 halkalı ölçüm matrisi</h2>
+          <span class="panel-note" data-i18n="matrixNote">Telafi değerleri 3MF nesnelerine otomatik atanır</span>
+        </div>
+
+        <div class="preset-bar">
+          <div class="preset-group" role="group" aria-label="Presets">
+            <span class="preset-label" data-i18n="presetLabel">Şablon:</span>
+            <button type="button" class="btn-chip active" data-preset="0.20" data-i18n="presetStd" data-i18n-tip="tipPresetStd">Standart (0 / +0.20)</button>
+            <button type="button" class="btn-chip" data-preset="0.10" data-i18n="presetFine" data-i18n-tip="tipPresetFine">İnce (0 / +0.10)</button>
+            <button type="button" class="btn-chip" data-preset="0.15" data-i18n="presetMed" data-i18n-tip="tipPresetMed">Orta (0 / +0.15)</button>
+            <button type="button" class="btn-chip" data-preset="0.00" data-i18n="presetZero" data-i18n-tip="tipPresetZero">Tümü 0.00</button>
+          </div>
+        </div>
+
+        <div class="ring-list" id="ringList"></div>
+
+        <div class="result-panel" aria-label="Recommended slicer values">
+          <div class="panel-head">
+            <h2 class="panel-title" data-i18n="resultPanelTitle">Önerilen slicer değerleri</h2>
+            <span class="panel-note">Quality / Precision</span>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-row" data-i18n-tip="tipHoleResult">
+              <div>
+                <div class="result-label" data-i18n="holeResultLabel">X-Y hole compensation (Delik)</div>
+                <div class="result-value val-hole"><span id="finalHole">0.000</span><span class="result-unit">mm</span></div>
+              </div>
+              <button type="button" class="btn-copy" id="btnCopyHole" data-i18n="copyBtn">Kopyala</button>
+            </div>
+
+            <div class="result-row" data-i18n-tip="tipContourResult">
+              <div>
+                <div class="result-label" data-i18n="contourResultLabel">X-Y contour compensation (Kontur)</div>
+                <div class="result-value val-contour"><span id="finalContour">0.000</span><span class="result-unit">mm</span></div>
+              </div>
+              <button type="button" class="btn-copy" id="btnCopyContour" data-i18n="copyBtn">Kopyala</button>
+            </div>
+          </div>
+
+          <div class="result-status" id="calcStatus"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- PORIMA 3D FEATURED PARTNER -->
+    <a class="partner-card" href="https://porima3d.com/" target="_blank" rel="noopener noreferrer" aria-label="Porima 3D">
+      <div class="partner-info">
+        <div class="partner-mark" aria-hidden="true">
+          <img src="https://www.google.com/s2/favicons?domain=porima3d.com&amp;sz=64" alt="Porima 3D" width="30" height="30" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <span style="display:none;">P</span>
+        </div>
+        <div class="partner-copy">
+          <div class="partner-top">
+            <span class="partner-tag" data-i18n="sponsorBadge">Sponsor</span>
+            <span class="partner-name">PORİMA 3D</span>
+          </div>
+          <p class="partner-text" data-i18n="sponsorDesc">PLA, PETG, ABS, ASA ve mühendislik filamentlerinde ±0.02 mm çap tutarlılığı ile yüksek hassasiyetli baskılar.</p>
+        </div>
+      </div>
+      <span class="partner-action" data-i18n="sponsorCta">porima3d.com'u incele</span>
+    </a>
+
+    <!-- HOW TO USE SECTION -->
+    <section class="howto-section" aria-label="How to use">
+      <div class="panel-head" style="margin-bottom: 0;">
+        <h2 class="panel-title" data-i18n="guideSummary">Nasıl kullanılır? (4 adım)</h2>
+        <span class="panel-note" data-i18n="guideFormulaNote">Formül: Mevcut Telafi + (Hedef − Ölçülen) / 2</span>
+      </div>
+      <div class="howto-grid">
+        <div class="howto-step">
+          <div class="howto-step-head">
+            <span class="howto-num">1</span>
+            <h3 data-i18n="guideStep1Title">Hedef ve telafileri ayarla</h3>
+          </div>
+          <p data-i18n-html="guideStep1"></p>
+        </div>
+        <div class="howto-step">
+          <div class="howto-step-head">
+            <span class="howto-num">2</span>
+            <h3 data-i18n="guideStep2Title">4 nesneli .3MF dosyasını indir</h3>
+          </div>
+          <p data-i18n-html="guideStep2"></p>
+        </div>
+        <div class="howto-step">
+          <div class="howto-step-head">
+            <span class="howto-num">3</span>
+            <h3 data-i18n="guideStep3Title">Tek baskıda çıkar ve ölç</h3>
+          </div>
+          <p data-i18n-html="guideStep3"></p>
+        </div>
+        <div class="howto-step">
+          <div class="howto-step-head">
+            <span class="howto-num">4</span>
+            <h3 data-i18n="guideStep4Title">Slicer'a kopyala</h3>
+          </div>
+          <p data-i18n-html="guideStep4"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER & PROMO -->
+    <footer class="site-footer">
+      <div class="footer-meta">
+        <strong>CalibRing • FilamentTest.tr</strong>
+        <span class="version-pill">v1.0.1</span>
+        <span data-i18n="footerTagline">FilamentTest.tr tarafından geliştirildi — Windows &amp; Linux offline 3D kalibrasyon aracı</span>
+      </div>
+      <div class="footer-links">
+        <a class="promo-link" href="../" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="footerPromo">Diğer projelerim: filamenttest.tr</span>
+        </a>
+        <a class="repo-link" href="../" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="floating-tip" id="floatingTip" role="tooltip"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "calibring_state_v3";
+      const LANG_KEY = "calibring_lang_v1";
+      const THEME_KEY = "calibring_theme_v1";
+
+      // Crisp inline SVG flags (works identically on Windows & Linux)
+      const FLAGS = {
+        tr: `<svg class="flag-icon" viewBox="0 0 24 16"><rect width="24" height="16" fill="#E30A17"/><circle cx="10" cy="8" r="4.2" fill="#fff"/><circle cx="11.2" cy="8" r="3.4" fill="#E30A17"/><polygon points="14.2,8 16.4,8.7 15,6.8 15,9.2 16.4,7.3" fill="#fff"/></svg>`,
+        en: `<svg class="flag-icon" viewBox="0 0 24 16"><rect width="24" height="16" fill="#012169"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#fff" stroke-width="3"/><path d="M0,0 L24,16 M24,0 L0,16" stroke="#C8102E" stroke-width="1.6"/><path d="M12,0 V16 M0,8 H24" stroke="#fff" stroke-width="5"/><path d="M12,0 V16 M0,8 H24" stroke="#C8102E" stroke-width="3"/></svg>`,
+        de: `<svg class="flag-icon" viewBox="0 0 24 16"><rect width="24" height="5.34" y="0" fill="#111"/><rect width="24" height="5.34" y="5.33" fill="#DD0000"/><rect width="24" height="5.34" y="10.66" fill="#FFCE00"/></svg>`,
+        es: `<svg class="flag-icon" viewBox="0 0 24 16"><rect width="24" height="4" y="0" fill="#AA151B"/><rect width="24" height="8" y="4" fill="#F1BF00"/><rect width="24" height="4" y="12" fill="#AA151B"/></svg>`,
+        fr: `<svg class="flag-icon" viewBox="0 0 24 16"><rect width="8" height="16" x="0" fill="#0055A4"/><rect width="8" height="16" x="8" fill="#fff"/><rect width="8" height="16" x="16" fill="#EF4135"/></svg>`,
+        ru: `<svg class="flag-icon" viewBox="0 0 24 16"><rect width="24" height="5.34" y="0" fill="#fff"/><rect width="24" height="5.34" y="5.33" fill="#0039A6"/><rect width="24" height="5.34" y="10.66" fill="#D52B1E"/></svg>`
+      };
+
+      const I18N = {
+        tr: {
+          name: "Türkçe",
+          pageTitle: "CalibRing — XY Kontur & Delik Kalibrasyon Stüdyosu",
+          appTitle: "CalibRing — XY Kalibrasyon Stüdyosu",
+          appSubtitle: "Orca Slicer ve Bambu Studio için offline kontur & delik telafisi (Windows / Linux)",
+          clearBtn: "Ölçümleri temizle",
+          resetAllBtn: "Varsayılanlara dön",
+          quickStlBtn: "4 halkalı 3MF indir",
+          refPanelTitle: "Kalibrasyon 3MF / STL üretici",
+          unitNote: "Birim: mm",
+          modeQuad: "4 Halka .3MF (Orca / Bambu)",
+          modeSingle: "Tek Halka .STL (Referans)",
+          svgOuterPrefix: "Dış",
+          svgInnerPrefix: "İç",
+          metaWallLabel: "Et kalınlığı:",
+          metaHeightLabel: "Yükseklik:",
+          metaSegLabel: "Segment:",
+          targetOutLabel: "Hedef dış çap (mm)",
+          targetInLabel: "Hedef iç çap (mm)",
+          heightLabel: "Yükseklik (mm)",
+          segmentsLabel: "Segment sayısı",
+          downloadStlQuadBtn: "4 halkalı hazır 3MF indir",
+          downloadStlSingleBtn: "Tek halka STL indir",
+          stlHintQuad: "Orca Slicer / Bambu Studio için 4 ayrı nesneli .3mf üretir. Her nesnenin X-Y delik ve kontur telafisi ayarlara otomatik işlenir, üstünde 1–4 kabartma numara yazar.",
+          stlHintSingle: "Sadece hedef dış/iç çaplı tek referans halka STL üretir.",
+          resultPanelTitle: "Önerilen slicer değerleri",
+          holeResultLabel: "X-Y hole compensation (Delik)",
+          contourResultLabel: "X-Y contour compensation (Kontur)",
+          copyBtn: "Kopyala",
+          copiedBtn: "Kopyalandı",
+          matrixTitle: "4 halkalı ölçüm matrisi",
+          matrixNote: "Telafi değerleri 3MF nesnelerine otomatik atanır",
+          presetLabel: "Şablon:",
+          presetStd: "Standart (0 / +0.20)",
+          presetFine: "İnce (0 / +0.10)",
+          presetMed: "Orta (0 / +0.15)",
+          presetZero: "Tümü 0.00",
+          ringTitles: [
+            "1. Halka — Referans",
+            "2. Halka — Delik telafili",
+            "3. Halka — Kontur telafili",
+            "4. Halka — Çift telafili"
+          ],
+          appliedHoleLabel: "Uygulanan delik (mm)",
+          appliedContourLabel: "Uygulanan kontur (mm)",
+          measuredOutLabel: "Ölçülen dış çap (mm)",
+          measuredInLabel: "Ölçülen iç çap (mm)",
+          placeholderOut: "ör. 19.92",
+          placeholderIn: "ör. 9.85",
+          shortContour: "Kontur",
+          shortHole: "Delik",
+          guideSummary: "Nasıl kullanılır? (4 adım)",
+          guideFormulaNote: "Formül: Mevcut Telafi + (Hedef − Ölçülen) / 2",
+          guideStep1Title: "Ölçü ve şablonu seç",
+          guideStep1: "Sol taraftan hedef dış/iç çapı (varsayılan <code>20 / 10 mm</code>) ve sağdan 4 halkanın test telafi değerlerini belirleyin.",
+          guideStep2Title: "4 nesneli .3MF indir",
+          guideStep2: "<strong>4 halkalı hazır 3MF indir</strong> butonuna tıklayın ve dosyayı Orca Slicer veya Bambu Studio'da açın. 4 halka ayrı nesne ve kendi <code>X-Y</code> ayarlarıyla hazır gelir.",
+          guideStep3Title: "Tek baskıda çıkar ve ölç",
+          guideStep3: "Parçalar soğuyunca üstteki kabartma numaralara (<code>1–4</code>) göre her halkanın dış ve iç çapını kumpasla ölçüp ilgili karta girin.",
+          guideStep4Title: "Slicer'a kopyala",
+          guideStep4: "4. halkanın altında hesaplanan ortalama <code>X-Y hole</code> ve <code>X-Y contour</code> değerlerini kopyalayıp slicer'daki <strong>Quality → Precision</strong> alanına yapıştırın.",
+          footerTagline: "FilamentTest.tr tarafından geliştirildi — Windows & Linux offline 3D kalibrasyon aracı",
+          footerPromo: "Diğer araçlarım ve projelerim: filamenttest.tr",
+          sponsorBadge: "Sponsor",
+          sponsorDesc: "PLA, PETG, ABS, ASA ve mühendislik filamentlerinde ±0.02 mm çap tutarlılığı ile yüksek hassasiyetli baskılar.",
+          sponsorCta: "porima3d.com'u incele",
+          tipTheme: "Açık / koyu tema arasında geçiş yap",
+          tipClear: "Sadece girdiğiniz kumpas ölçümlerini temizler; telafi ayarları korunur.",
+          tipReset: "Tüm hedef ölçüleri, telafileri ve ölçümleri varsayılana sıfırlar.",
+          tipModeQuad: "Orca Slicer / Bambu Studio için 4 ayrı nesneli, telafileri önceden ayarlanmış .3mf indirir.",
+          tipModeSingle: "Sadece hedef dış/iç çaplı tek referans halka ASCII STL indirir.",
+          tipPresetStd: "İlk kalibrasyon için önerilen standart aralık: 4 halkaya 0.00 ve +0.20 kombinasyonlarını atar.",
+          tipPresetFine: "Hassas toleranslı parçalar (rulman/vida) için ince ayar adımı: 0.00 ve +0.10 kombinasyonları.",
+          tipPresetMed: "Yazıcınız hedefe yakınsa orta adım: 0.00 ve +0.15 kombinasyonlarını atar.",
+          tipPresetZero: "4 halkanın tamamını 0.00 yapar (telafisiz baz ölçüm veya kendi değerlerinizi yazmak için).",
+          tipTargetOut: "Kalibrasyon halkasının ideal dış çapı (mm). Kumpasla dış kenardan ölçülür.",
+          tipTargetIn: "Kalibrasyon halkasının ideal iç delik çapı (mm). Kumpasın iç ölçüm çenesiyle ölçülür.",
+          tipHeight: "Halkanın Z ekseni yüksekliği (varsayılan 2.0 mm). Üstteki kabartma numara +0.6 mm ekler.",
+          tipSegments: "Daire pürüzsüzlüğü (128 önerilir). Daha yüksek değer daha yuvarlak halka ve daha büyük dosya üretir.",
+          tipHoleResult: "İç deliklerin daralmasını telafi eder. Pozitif (+) değer deliği büyütür.",
+          tipContourResult: "Dış duvar boyutunu telafi eder. Pozitif (+) değer parçanın dışını büyütür.",
+          errGeom: "Dış çap > İç çap > 0 olacak şekilde geçerli ölçüler girin.",
+          errRingGeom: (n) => `${n}. halkanın telafili dış çapı iç çapından büyük ve 0'dan büyük olmalıdır.`,
+          errHeight: "Yükseklik 0'dan büyük bir sayı olmalıdır.",
+          statusEmpty: "Kumpas ölçümlerini girin (nokta veya virgül kabul edilir). Değer girdikçe canlı hesaplanır.",
+          statusInvalidTarget: "Hedef dış çap iç çaptan büyük ve 0'dan büyük olmalıdır.",
+          statusHighSpread: (h, c, half) => `${h} delik, ${c} kontur ölçümü alındı. Halkalar arası fark yüksek (±${half} mm); kumpas ölçümlerini ve halka numaralarını kontrol edin.`,
+          statusReady: (h, c, spread) => `${h} delik ve ${c} kontur ölçümünün ortalaması alındı.` + (spread !== null ? ` Tutarlılık farkı: ${spread} mm.` : ""),
+          toastStl: (f) => `Dosya indirildi: ${f}`,
+          toastCopied: (lbl, val) => `${lbl} (${val}) kopyalandı`,
+          toastCopyFail: "Kopyalama başarısız — değeri elle seçebilirsiniz.",
+          toastCleared: "Tüm kumpas ölçümleri temizlendi",
+          toastResetAll: "Tüm ayarlar ve telafiler varsayılanlara sıfırlandı",
+          stlPrefixQuad: "XY_4Halka_Kalibrasyon",
+          stlPrefixSingle: "XY_TekHalka_Kalibrasyon"
+        },
+        en: {
+          name: "English",
+          pageTitle: "CalibRing — XY Contour & Hole Calibration Studio",
+          appTitle: "CalibRing — XY Calibration Studio",
+          appSubtitle: "Offline contour & hole compensation tool for Orca Slicer & Bambu Studio (Windows / Linux)",
+          clearBtn: "Clear measurements",
+          resetAllBtn: "Reset defaults",
+          quickStlBtn: "Download 4-ring 3MF",
+          refPanelTitle: "Calibration 3MF / STL generator",
+          unitNote: "Unit: mm",
+          modeQuad: "4 Rings .3MF (Orca / Bambu)",
+          modeSingle: "Single Ring .STL (Reference)",
+          svgOuterPrefix: "Outer",
+          svgInnerPrefix: "Inner",
+          metaWallLabel: "Wall:",
+          metaHeightLabel: "Height:",
+          metaSegLabel: "Segments:",
+          targetOutLabel: "Target outer Ø (mm)",
+          targetInLabel: "Target inner Ø (mm)",
+          heightLabel: "Height (mm)",
+          segmentsLabel: "Segments",
+          downloadStlQuadBtn: "Download 4-ring ready 3MF",
+          downloadStlSingleBtn: "Download single-ring STL",
+          stlHintQuad: "Exports a native Orca Slicer / Bambu Studio .3mf with 4 separate objects, embossed 1–4 numbers on top, and per-object X-Y hole & contour settings pre-filled.",
+          stlHintSingle: "Generates a single reference ring STL with target diameters.",
+          resultPanelTitle: "Recommended slicer values",
+          holeResultLabel: "X-Y hole compensation",
+          contourResultLabel: "X-Y contour compensation",
+          copyBtn: "Copy",
+          copiedBtn: "Copied",
+          matrixTitle: "4-ring measurement matrix",
+          matrixNote: "Offsets are saved per object inside the 3MF",
+          presetLabel: "Preset:",
+          presetStd: "Standard (0 / +0.20)",
+          presetFine: "Fine (0 / +0.10)",
+          presetMed: "Medium (0 / +0.15)",
+          presetZero: "All 0.00",
+          ringTitles: [
+            "Ring 1 — Reference",
+            "Ring 2 — Hole compensated",
+            "Ring 3 — Contour compensated",
+            "Ring 4 — Dual compensated"
+          ],
+          appliedHoleLabel: "Applied hole (mm)",
+          appliedContourLabel: "Applied contour (mm)",
+          measuredOutLabel: "Measured outer Ø (mm)",
+          measuredInLabel: "Measured inner Ø (mm)",
+          placeholderOut: "e.g. 19.92",
+          placeholderIn: "e.g. 9.85",
+          shortContour: "Contour",
+          shortHole: "Hole",
+          guideSummary: "How to use (4 steps)",
+          guideFormulaNote: "Formula: Applied Offset + (Target − Measured) / 2",
+          guideStep1Title: "Set target & offsets",
+          guideStep1: "Choose your target outer/inner diameters (default <code>20 / 10 mm</code>) on the left and pick a preset or custom offsets for the 4 rings.",
+          guideStep2Title: "Download 4-object .3MF",
+          guideStep2: "Click <strong>Download 4-ring ready 3MF</strong> and open it in Orca Slicer or Bambu Studio. All 4 rings load as separate objects with their <code>X-Y</code> settings pre-filled.",
+          guideStep3Title: "Print once & measure",
+          guideStep3: "Let the print cool, match each ring by its embossed number (<code>1–4</code>) on top, and enter the caliper outer & inner readings into cards 1–4.",
+          guideStep4Title: "Copy to slicer",
+          guideStep4: "Copy the averaged <code>X-Y hole</code> and <code>X-Y contour</code> values shown right below Ring 4 into your slicer's <strong>Quality → Precision</strong> settings.",
+          footerTagline: "Built by FilamentTest.tr — Offline 3D printer calibration tool for Windows & Linux",
+          footerPromo: "More tools & projects: filamenttest.tr",
+          sponsorBadge: "Sponsor",
+          sponsorDesc: "High-precision PLA, PETG, ABS, ASA & engineering 3D filaments with ±0.02 mm diameter tolerance for accurate prints.",
+          sponsorCta: "Visit porima3d.com",
+          tipTheme: "Switch between Light and Dark theme",
+          tipClear: "Clears only your caliper readings; target sizes and ring offsets stay intact.",
+          tipReset: "Resets all target diameters, ring offsets, and measurements back to defaults.",
+          tipModeQuad: "Exports a native Orca Slicer / Bambu Studio .3mf with 4 separate objects and per-object X-Y offsets.",
+          tipModeSingle: "Exports a single reference ring as a plain ASCII .stl file.",
+          tipPresetStd: "Recommended default range for first calibration: fills the 4 rings with 0.00 and +0.20 combinations.",
+          tipPresetFine: "Fine-tuning step for tight mechanical fits (bearings/bolts): fills 0.00 and +0.10 combinations.",
+          tipPresetMed: "Medium calibration step when your printer is already close: fills 0.00 and +0.15 combinations.",
+          tipPresetZero: "Sets all 4 rings to 0.00 (baseline repeatability test or starting custom offsets from scratch).",
+          tipTargetOut: "Target outer diameter of the ring (mm), measured across the outside wall with calipers.",
+          tipTargetIn: "Target inner hole diameter (mm), measured with inside caliper jaws.",
+          tipHeight: "Ring height along Z axis (default 2.0 mm). Embossed top number adds +0.6 mm.",
+          tipSegments: "Circle resolution (128 recommended). Higher values produce smoother circles and larger files.",
+          tipHoleResult: "Compensates for inner hole shrinkage. Positive (+) values make holes larger.",
+          tipContourResult: "Compensates for outer wall size. Positive (+) values expand outer dimensions.",
+          errGeom: "Enter valid diameters where Outer > Inner > 0.",
+          errRingGeom: (n) => `Ring ${n} baked outer diameter must be greater than its inner diameter and 0.`,
+          errHeight: "Height must be greater than 0.",
+          statusEmpty: "Enter caliper readings (dot or comma accepted). Results update live.",
+          statusInvalidTarget: "Target outer diameter must be greater than inner diameter and 0.",
+          statusHighSpread: (h, c, half) => `${h} hole, ${c} contour readings averaged. High variance between rings (±${half} mm); double-check measurements and ring IDs.`,
+          statusReady: (h, c, spread) => `Averaged ${h} hole and ${c} contour readings.` + (spread !== null ? ` Spread: ${spread} mm.` : ""),
+          toastStl: (f) => `Downloaded: ${f}`,
+          toastCopied: (lbl, val) => `${lbl} (${val}) copied`,
+          toastCopyFail: "Copy failed — select the value manually.",
+          toastCleared: "All caliper measurements cleared",
+          toastResetAll: "All settings and compensations reset to defaults",
+          stlPrefixQuad: "XY_4Ring_Calibration",
+          stlPrefixSingle: "XY_SingleRing_Calibration"
+        },
+        de: {
+          name: "Deutsch",
+          pageTitle: "CalibRing — XY Kontur- & Lochkalibrierung",
+          appTitle: "CalibRing — XY Kalibrierungsstudio",
+          appSubtitle: "Offline Kontur- & Lochkompensation für Orca Slicer und Bambu Studio (Windows / Linux)",
+          clearBtn: "Messwerte löschen",
+          resetAllBtn: "Zurücksetzen",
+          quickStlBtn: "4-Ring-3MF laden",
+          refPanelTitle: "Kalibrierungs-3MF / STL",
+          unitNote: "Einheit: mm",
+          modeQuad: "4 Ringe .3MF (Orca / Bambu)",
+          modeSingle: "Einzelring .STL (Referenz)",
+          svgOuterPrefix: "Außen",
+          svgInnerPrefix: "Innen",
+          metaWallLabel: "Wand:",
+          metaHeightLabel: "Höhe:",
+          metaSegLabel: "Segmente:",
+          targetOutLabel: "Soll-Außendurchmesser (mm)",
+          targetInLabel: "Soll-Innendurchmesser (mm)",
+          heightLabel: "Höhe (mm)",
+          segmentsLabel: "Segmente",
+          downloadStlQuadBtn: "4-Ring-Fertig-3MF laden",
+          downloadStlSingleBtn: "Einzelring-STL laden",
+          stlHintQuad: "Erzeugt eine .3mf-Datei für Orca Slicer / Bambu Studio mit 4 separaten Objekten, Nummern 1–4 oben und voreingestellter X-Y-Kompensation je Objekt.",
+          stlHintSingle: "Erzeugt einen einzelnen Referenzring als STL.",
+          resultPanelTitle: "Empfohlene Slicer-Werte",
+          holeResultLabel: "X-Y hole compensation (Loch)",
+          contourResultLabel: "X-Y contour compensation (Kontur)",
+          copyBtn: "Kopieren",
+          copiedBtn: "Kopiert",
+          matrixTitle: "4-Ring-Messmatrix",
+          matrixNote: "Werte werden pro Objekt in der 3MF gespeichert",
+          presetLabel: "Vorlage:",
+          presetStd: "Standard (0 / +0.20)",
+          presetFine: "Fein (0 / +0.10)",
+          presetMed: "Mittel (0 / +0.15)",
+          presetZero: "Alle 0.00",
+          ringTitles: [
+            "Ring 1 — Referenz",
+            "Ring 2 — Loch kompensiert",
+            "Ring 3 — Kontur kompensiert",
+            "Ring 4 — Beide kompensiert"
+          ],
+          appliedHoleLabel: "Eingestellt Loch (mm)",
+          appliedContourLabel: "Eingestellt Kontur (mm)",
+          measuredOutLabel: "Gemessen Außen (mm)",
+          measuredInLabel: "Gemessen Innen (mm)",
+          placeholderOut: "z.B. 19.92",
+          placeholderIn: "z.B. 9.85",
+          shortContour: "Kontur",
+          shortHole: "Loch",
+          guideSummary: "Anleitung (4 Schritte)",
+          guideFormulaNote: "Formel: Eingestellt + (Soll − Gemessen) / 2",
+          guideStep1Title: "Maße & Vorlage wählen",
+          guideStep1: "Soll-Durchmesser (Standard <code>20 / 10 mm</code>) links und Kompensationswerte für die 4 Ringe rechts festlegen.",
+          guideStep2Title: "4-Objekt-.3MF laden",
+          guideStep2: "<strong>4-Ring-Fertig-3MF laden</strong> klicken und in Orca Slicer oder Bambu Studio öffnen. Alle 4 Ringe haben eigene <code>X-Y</code>-Werte voreingestellt.",
+          guideStep3Title: "Drucken & messen",
+          guideStep3: "Nach dem Abkühlen die Ringe anhand der Nummern (<code>1–4</code>) oben zuordnen, mit dem Messschieber messen und eintragen.",
+          guideStep4Title: "In Slicer kopieren",
+          guideStep4: "Die berechneten Mittelwerte für <code>X-Y hole</code> und <code>X-Y contour</code> kopieren und im Slicer unter <strong>Quality → Precision</strong> einfügen.",
+          footerTagline: "Entwickelt von FilamentTest.tr — Offline 3D-Kalibrierung für Windows & Linux",
+          footerPromo: "Weitere Tools & Projekte: filamenttest.tr",
+          sponsorBadge: "Sponsor",
+          sponsorDesc: "Präzise PLA-, PETG-, ABS-, ASA- & technische 3D-Filamente mit ±0.02 mm Durchmessertoleranz.",
+          sponsorCta: "porima3d.com besuchen",
+          tipTheme: "Zwischen hellem und dunklem Design wechseln",
+          tipClear: "Löscht nur die Messwerte; Sollmaße und Ring-Kompensationen bleiben erhalten.",
+          tipReset: "Setzt alle Sollmaße, Kompensationen und Messwerte auf Standard zurück.",
+          tipModeQuad: "Erzeugt eine .3mf für Orca Slicer / Bambu Studio mit 4 separaten Objekten und X-Y-Werten.",
+          tipModeSingle: "Erzeugt einen einzelnen Referenzring als einfache ASCII-.stl-Datei.",
+          tipPresetStd: "Empfohlener Standardbereich: füllt die 4 Ringe mit 0.00 und +0.20 Kombinationen.",
+          tipPresetFine: "Feinabstimmung für enge Passungen: füllt 0.00 und +0.10 Kombinationen.",
+          tipPresetMed: "Mittlere Schrittweite: füllt 0.00 und +0.15 Kombinationen.",
+          tipPresetZero: "Setzt alle 4 Ringe auf 0.00 (Basis-Test oder eigene Werte).",
+          tipTargetOut: "Soll-Außendurchmesser des Rings (mm).",
+          tipTargetIn: "Soll-Innendurchmesser des Lochs (mm).",
+          tipHeight: "Ringhöhe in Z (Standard 2.0 mm). Die erhabene Zahl fügt +0.6 mm hinzu.",
+          tipSegments: "Kreisauflösung (128 empfohlen). Höhere Werte ergeben rundere Kreise.",
+          tipHoleResult: "Gleicht geschrumpfte Innenlöcher aus. Positive (+) Werte vergrößern Löcher.",
+          tipContourResult: "Gleicht Außenmaße aus. Positive (+) Werte vergrößern die Außenkontur.",
+          errGeom: "Gültige Maße eingeben: Außen > Innen > 0.",
+          errRingGeom: (n) => `Ring ${n}: Kompensierter Außendurchmesser muss größer als Innendurchmesser und 0 sein.`,
+          errHeight: "Die Höhe muss größer als 0 sein.",
+          statusEmpty: "Messwerte eingeben (Punkt oder Komma möglich). Berechnung erfolgt live.",
+          statusInvalidTarget: "Soll-Außendurchmesser muss größer als Innendurchmesser und 0 sein.",
+          statusHighSpread: (h, c, half) => `${h} Loch-, ${c} Konturwerte gemittelt. Hohe Abweichung (±${half} mm); Messwerte und Ring-Nummern prüfen.`,
+          statusReady: (h, c, spread) => `Mittelwert aus ${h} Loch- und ${c} Konturmessungen.` + (spread !== null ? ` Streuung: ${spread} mm.` : ""),
+          toastStl: (f) => `Heruntergeladen: ${f}`,
+          toastCopied: (lbl, val) => `${lbl} (${val}) kopiert`,
+          toastCopyFail: "Kopieren fehlgeschlagen — Wert manuell markieren.",
+          toastCleared: "Alle Messwerte zurückgesetzt",
+          toastResetAll: "Alle Einstellungen auf Standard zurückgesetzt",
+          stlPrefixQuad: "XY_4Ring_Kalibrierung",
+          stlPrefixSingle: "XY_Einzelring_Kalibrierung"
+        },
+        es: {
+          name: "Español",
+          pageTitle: "CalibRing — Estudio de Calibración XY",
+          appTitle: "CalibRing — Estudio de Calibración XY",
+          appSubtitle: "Compensación offline de contorno y agujeros para Orca Slicer y Bambu Studio (Windows / Linux)",
+          clearBtn: "Limpiar medidas",
+          resetAllBtn: "Restablecer todo",
+          quickStlBtn: "Descargar 3MF 4 anillos",
+          refPanelTitle: "Generador 3MF / STL",
+          unitNote: "Unidad: mm",
+          modeQuad: "4 Anillos .3MF (Orca / Bambu)",
+          modeSingle: "1 Anillo .STL (Referencia)",
+          svgOuterPrefix: "Ext.",
+          svgInnerPrefix: "Int.",
+          metaWallLabel: "Pared:",
+          metaHeightLabel: "Altura:",
+          metaSegLabel: "Segmentos:",
+          targetOutLabel: "Ø exterior objetivo (mm)",
+          targetInLabel: "Ø interior objetivo (mm)",
+          heightLabel: "Altura (mm)",
+          segmentsLabel: "Segmentos",
+          downloadStlQuadBtn: "Descargar 3MF de 4 anillos",
+          downloadStlSingleBtn: "Descargar STL de 1 anillo",
+          stlHintQuad: "Genera un .3mf para Orca Slicer / Bambu Studio con 4 objetos separados, números 1–4 arriba y compensaciones X-Y configuradas en cada objeto.",
+          stlHintSingle: "Genera un solo anillo de referencia en STL.",
+          resultPanelTitle: "Valores recomendados",
+          holeResultLabel: "X-Y hole compensation (Agujero)",
+          contourResultLabel: "X-Y contour compensation (Contorno)",
+          copyBtn: "Copiar",
+          copiedBtn: "Copiado",
+          matrixTitle: "Matriz de medición de 4 anillos",
+          matrixNote: "Valores guardados por objeto en el 3MF",
+          presetLabel: "Plantilla:",
+          presetStd: "Estándar (0 / +0.20)",
+          presetFine: "Fino (0 / +0.10)",
+          presetMed: "Medio (0 / +0.15)",
+          presetZero: "Todo 0.00",
+          ringTitles: [
+            "Anillo 1 — Referencia",
+            "Anillo 2 — Solo agujero",
+            "Anillo 3 — Solo contorno",
+            "Anillo 4 — Compensación doble"
+          ],
+          appliedHoleLabel: "Agujero aplicado (mm)",
+          appliedContourLabel: "Contorno aplicado (mm)",
+          measuredOutLabel: "Ø exterior medido (mm)",
+          measuredInLabel: "Ø interior medido (mm)",
+          placeholderOut: "ej. 19.92",
+          placeholderIn: "ej. 9.85",
+          shortContour: "Contorno",
+          shortHole: "Agujero",
+          guideSummary: "Cómo usar (4 pasos)",
+          guideFormulaNote: "Fórmula: Aplicado + (Objetivo − Medido) / 2",
+          guideStep1Title: "Define medidas y plantilla",
+          guideStep1: "Ajusta los diámetros objetivo (por defecto <code>20 / 10 mm</code>) a la izquierda y las compensaciones de los 4 anillos a la derecha.",
+          guideStep2Title: "Descarga el .3MF",
+          guideStep2: "Pulsa <strong>Descargar 3MF de 4 anillos</strong> y ábrelo en Orca Slicer o Bambu Studio. Los 4 anillos vienen separados con sus ajustes <code>X-Y</code>.",
+          guideStep3Title: "Imprime y mide",
+          guideStep3: "Cuando se enfríen, identifica cada anillo por su número (<code>1–4</code>) arriba, mide con calibre e introduce los valores.",
+          guideStep4Title: "Copia al slicer",
+          guideStep4: "Copia los promedios de <code>X-Y hole</code> y <code>X-Y contour</code> y pégalos en <strong>Quality → Precision</strong> de tu slicer.",
+          footerTagline: "Creado por FilamentTest.tr — Herramienta offline de calibración 3D para Windows y Linux",
+          footerPromo: "Más herramientas y proyectos: filamenttest.tr",
+          sponsorBadge: "Patrocinador",
+          sponsorDesc: "Filamentos 3D PLA, PETG, ABS, ASA e ingeniería con tolerancia de diámetro de ±0.02 mm para impresiones precisas.",
+          sponsorCta: "Visitar porima3d.com",
+          tipTheme: "Cambiar entre tema claro y oscuro",
+          tipClear: "Borra solo las medidas del calibre; mantiene los objetivos y compensaciones.",
+          tipReset: "Restablece todos los diámetros, compensaciones y medidas a sus valores iniciales.",
+          tipModeQuad: "Genera un .3mf para Orca Slicer / Bambu Studio con 4 objetos independientes y ajustes X-Y.",
+          tipModeSingle: "Genera un solo anillo de referencia en formato STL.",
+          tipPresetStd: "Rango estándar recomendado: aplica combinaciones de 0.00 y +0.20 a los 4 anillos.",
+          tipPresetFine: "Paso fino para ajustes precisos: aplica combinaciones de 0.00 y +0.10.",
+          tipPresetMed: "Paso intermedio: aplica combinaciones de 0.00 y +0.15.",
+          tipPresetZero: "Pone los 4 anillos en 0.00 (prueba base o valores personalizados).",
+          tipTargetOut: "Diámetro exterior objetivo del anillo (mm).",
+          tipTargetIn: "Diámetro interior objetivo del agujero (mm).",
+          tipHeight: "Altura del anillo en Z (2.0 mm por defecto). El número en relieve añade +0.6 mm.",
+          tipSegments: "Resolución del círculo (128 recomendado).",
+          tipHoleResult: "Compensa la contracción de agujeros internos. Valores positivos (+) agrandan el agujero.",
+          tipContourResult: "Compensa el tamaño exterior. Valores positivos (+) expanden el contorno.",
+          errGeom: "Introduce medidas válidas: Exterior > Interior > 0.",
+          errRingGeom: (n) => `Anillo ${n}: el diámetro exterior compensado debe ser mayor que el interior y que 0.`,
+          errHeight: "La altura debe ser mayor que 0.",
+          statusEmpty: "Introduce las medidas del calibre (punto o coma). Se calcula en vivo.",
+          statusInvalidTarget: "El diámetro exterior objetivo debe ser mayor que el interior y que 0.",
+          statusHighSpread: (h, c, half) => `${h} medidas de agujero y ${c} de contorno. Alta variación (±${half} mm); revisa las lecturas y números de anillo.`,
+          statusReady: (h, c, spread) => `Promedio de ${h} agujeros y ${c} contornos.` + (spread !== null ? ` Dispersión: ${spread} mm.` : ""),
+          toastStl: (f) => `Descargado: ${f}`,
+          toastCopied: (lbl, val) => `${lbl} (${val}) copiado`,
+          toastCopyFail: "Error al copiar — selecciona el valor manualmente.",
+          toastCleared: "Medidas borradas",
+          toastResetAll: "Todos los ajustes restablecidos a valores predeterminados",
+          stlPrefixQuad: "XY_4Anillos_Calibracion",
+          stlPrefixSingle: "XY_Anillo_Calibracion"
+        },
+        fr: {
+          name: "Français",
+          pageTitle: "CalibRing — Studio de Calibration XY",
+          appTitle: "CalibRing — Studio de Calibration XY",
+          appSubtitle: "Compensation contour & trou hors ligne pour Orca Slicer et Bambu Studio (Windows / Linux)",
+          clearBtn: "Effacer les mesures",
+          resetAllBtn: "Réinitialiser",
+          quickStlBtn: "Télécharger 3MF 4 anneaux",
+          refPanelTitle: "Générateur 3MF / STL",
+          unitNote: "Unité : mm",
+          modeQuad: "4 Anneaux .3MF (Orca / Bambu)",
+          modeSingle: "1 Anneau .STL (Référence)",
+          svgOuterPrefix: "Ext.",
+          svgInnerPrefix: "Int.",
+          metaWallLabel: "Paroi :",
+          metaHeightLabel: "Hauteur :",
+          metaSegLabel: "Segments :",
+          targetOutLabel: "Ø extérieur cible (mm)",
+          targetInLabel: "Ø intérieur cible (mm)",
+          heightLabel: "Hauteur (mm)",
+          segmentsLabel: "Segments",
+          downloadStlQuadBtn: "Télécharger 3MF 4 anneaux prêt",
+          downloadStlSingleBtn: "Télécharger STL 1 anneau",
+          stlHintQuad: "Génère un .3mf pour Orca Slicer / Bambu Studio avec 4 objets distincts, numéros 1–4 dessus et compensations X-Y préremplies par objet.",
+          stlHintSingle: "Génère un seul anneau de référence en STL.",
+          resultPanelTitle: "Valeurs slicer recommandées",
+          holeResultLabel: "X-Y hole compensation (Trou)",
+          contourResultLabel: "X-Y contour compensation (Contour)",
+          copyBtn: "Copier",
+          copiedBtn: "Copié",
+          matrixTitle: "Matrice de mesure 4 anneaux",
+          matrixNote: "Valeurs enregistrées par objet dans le 3MF",
+          presetLabel: "Modèle :",
+          presetStd: "Standard (0 / +0.20)",
+          presetFine: "Fin (0 / +0.10)",
+          presetMed: "Moyen (0 / +0.15)",
+          presetZero: "Tout 0.00",
+          ringTitles: [
+            "Anneau 1 — Référence",
+            "Anneau 2 — Trou compensé",
+            "Anneau 3 — Contour compensé",
+            "Anneau 4 — Double compensation"
+          ],
+          appliedHoleLabel: "Trou appliqué (mm)",
+          appliedContourLabel: "Contour appliqué (mm)",
+          measuredOutLabel: "Ø extérieur mesuré (mm)",
+          measuredInLabel: "Ø intérieur mesuré (mm)",
+          placeholderOut: "ex. 19.92",
+          placeholderIn: "ex. 9.85",
+          shortContour: "Contour",
+          shortHole: "Trou",
+          guideSummary: "Mode d'emploi (4 étapes)",
+          guideFormulaNote: "Formule : Appliqué + (Cible − Mesuré) / 2",
+          guideStep1Title: "Réglez cibles et décalages",
+          guideStep1: "Choisissez les diamètres cibles (<code>20 / 10 mm</code> par défaut) à gauche et les compensations des 4 anneaux à droite.",
+          guideStep2Title: "Téléchargez le .3MF",
+          guideStep2: "Cliquez sur <strong>Télécharger 3MF 4 anneaux prêt</strong> et ouvrez-le dans Orca Slicer ou Bambu Studio : les 4 objets ont déjà leurs réglages <code>X-Y</code>.",
+          guideStep3Title: "Imprimez et mesurez",
+          guideStep3: "Après refroidissement, repérez chaque anneau par son numéro (<code>1–4</code>) dessus, mesurez au pied à coulisse et saisissez les mesures.",
+          guideStep4Title: "Copiez dans le slicer",
+          guideStep4: "Copiez les moyennes <code>X-Y hole</code> et <code>X-Y contour</code> dans <strong>Quality → Precision</strong> de votre slicer.",
+          footerTagline: "Créé par FilamentTest.tr — Outil de calibration 3D hors ligne pour Windows et Linux",
+          footerPromo: "Autres outils et projets : filamenttest.tr",
+          sponsorBadge: "Sponsor",
+          sponsorDesc: "Filaments 3D PLA, PETG, ABS, ASA et techniques avec tolérance de diamètre ±0.02 mm pour des impressions précises.",
+          sponsorCta: "Visiter porima3d.com",
+          tipTheme: "Basculer entre thème clair et sombre",
+          tipClear: "Efface uniquement vos mesures ; les cibles et compensations restent intactes.",
+          tipReset: "Réinitialise tous les diamètres, compensations et mesures par défaut.",
+          tipModeQuad: "Exporte un .3mf pour Orca Slicer / Bambu Studio avec 4 objets séparés et réglages X-Y.",
+          tipModeSingle: "Exporte un seul anneau de référence en fichier STL simple.",
+          tipPresetStd: "Plage standard recommandée : remplit les 4 anneaux avec 0.00 et +0.20.",
+          tipPresetFine: "Pas fin pour ajustements serrés : remplit 0.00 et +0.10.",
+          tipPresetMed: "Pas intermédiaire : remplit 0.00 et +0.15.",
+          tipPresetZero: "Met les 4 anneaux à 0.00 (test de base ou saisie personnalisée).",
+          tipTargetOut: "Diamètre extérieur cible de l'anneau (mm).",
+          tipTargetIn: "Diamètre intérieur cible du trou (mm).",
+          tipHeight: "Hauteur de l'anneau en Z (2.0 mm par défaut). Le numéro en relief ajoute +0.6 mm.",
+          tipSegments: "Résolution du cercle (128 recommandé).",
+          tipHoleResult: "Compense le retrait des trous internes. Les valeurs positives (+) agrandissent le trou.",
+          tipContourResult: "Compense la taille extérieure. Les valeurs positives (+) élargissent le contour.",
+          errGeom: "Saisissez des diamètres valides : Extérieur > Intérieur > 0.",
+          errRingGeom: (n) => `Anneau ${n} : le diamètre extérieur compensé doit être supérieur à l'intérieur et à 0.`,
+          errHeight: "La hauteur doit être supérieure à 0.",
+          statusEmpty: "Saisissez les mesures au pied à coulisse (point ou virgule). Calcul en direct.",
+          statusInvalidTarget: "Le diamètre extérieur cible doit être supérieur à l'intérieur et à 0.",
+          statusHighSpread: (h, c, half) => `${h} mesures trou, ${c} contour. Écart élevé (±${half} mm) ; vérifiez les mesures et numéros d'anneaux.`,
+          statusReady: (h, c, spread) => `Moyenne de ${h} trous et ${c} contours.` + (spread !== null ? ` Écart : ${spread} mm.` : ""),
+          toastStl: (f) => `Téléchargé : ${f}`,
+          toastCopied: (lbl, val) => `${lbl} (${val}) copié`,
+          toastCopyFail: "Échec de la copie — sélectionnez manuellement.",
+          toastCleared: "Toutes les mesures effacées",
+          toastResetAll: "Tous les paramètres réinitialisés par défaut",
+          stlPrefixQuad: "XY_4Anneaux_Calibration",
+          stlPrefixSingle: "XY_Anneau_Calibration"
+        },
+        ru: {
+          name: "Русский",
+          pageTitle: "CalibRing — Студия XY-калибровки",
+          appTitle: "CalibRing — Студия XY-калибровки",
+          appSubtitle: "Офлайн-калибровка контура и отверстий для Orca Slicer и Bambu Studio (Windows / Linux)",
+          clearBtn: "Очистить замеры",
+          resetAllBtn: "Сбросить всё",
+          quickStlBtn: "Скачать 3MF (4 кольца)",
+          refPanelTitle: "Генератор 3MF / STL",
+          unitNote: "Ед.: мм",
+          modeQuad: "4 кольца .3MF (Orca / Bambu)",
+          modeSingle: "1 кольцо .STL (Эталон)",
+          svgOuterPrefix: "Внеш.",
+          svgInnerPrefix: "Внут.",
+          metaWallLabel: "Стенка:",
+          metaHeightLabel: "Высота:",
+          metaSegLabel: "Сегменты:",
+          targetOutLabel: "Целевой внеш. Ø (мм)",
+          targetInLabel: "Целевой внут. Ø (мм)",
+          heightLabel: "Высота (мм)",
+          segmentsLabel: "Сегменты",
+          downloadStlQuadBtn: "Скачать готовый 3MF (4 кольца)",
+          downloadStlSingleBtn: "Скачать STL (1 кольцо)",
+          stlHintQuad: "Создаёт .3mf для Orca Slicer / Bambu Studio с 4 отдельными объектами, цифрами 1–4 сверху и готовыми настройками X-Y компенсации для каждого объекта.",
+          stlHintSingle: "Создаёт одно эталонное кольцо в формате STL.",
+          resultPanelTitle: "Рекомендуемые значения",
+          holeResultLabel: "X-Y hole compensation (Отверстие)",
+          contourResultLabel: "X-Y contour compensation (Контур)",
+          copyBtn: "Копировать",
+          copiedBtn: "Скопировано",
+          matrixTitle: "Матрица замеров (4 кольца)",
+          matrixNote: "Компенсации сохраняются отдельно для каждого объекта 3MF",
+          presetLabel: "Шаблон:",
+          presetStd: "Стандарт (0 / +0.20)",
+          presetFine: "Точный (0 / +0.10)",
+          presetMed: "Средний (0 / +0.15)",
+          presetZero: "Все 0.00",
+          ringTitles: [
+            "Кольцо 1 — Эталон",
+            "Кольцо 2 — Компенсация отверстия",
+            "Кольцо 3 — Компенсация контура",
+            "Кольцо 4 — Двойная компенсация"
+          ],
+          appliedHoleLabel: "Задано отв. (мм)",
+          appliedContourLabel: "Задано контур (мм)",
+          measuredOutLabel: "Измерен внеш. Ø (мм)",
+          measuredInLabel: "Измерен внут. Ø (мм)",
+          placeholderOut: "напр. 19.92",
+          placeholderIn: "напр. 9.85",
+          shortContour: "Контур",
+          shortHole: "Отв.",
+          guideSummary: "Как использовать (4 шага)",
+          guideFormulaNote: "Формула: Задано + (Цель − Измерено) / 2",
+          guideStep1Title: "Задайте размеры",
+          guideStep1: "Укажите целевые диаметры (по умолчанию <code>20 / 10 мм</code>) слева и шаблон компенсаций для 4 колец справа.",
+          guideStep2Title: "Скачайте 3MF",
+          guideStep2: "Нажмите <strong>Скачать готовый 3MF (4 кольца)</strong> и откройте в Orca Slicer или Bambu Studio — 4 отдельных объекта уже имеют настройки <code>X-Y</code>.",
+          guideStep3Title: "Напечатайте и измерьте",
+          guideStep3: "После остывания определите кольца по цифрам (<code>1–4</code>) сверху, измерьте штангенциркулем и введите данные в карточки.",
+          guideStep4Title: "Скопируйте в слайсер",
+          guideStep4: "Скопируйте средние значения <code>X-Y hole</code> и <code>X-Y contour</code> в раздел <strong>Quality → Precision</strong> вашего слайсера.",
+          footerTagline: "Создано FilamentTest.tr — Офлайн-инструмент XY-калибровки для Windows и Linux",
+          footerPromo: "Другие проекты и инструменты: filamenttest.tr",
+          sponsorBadge: "Спонсор",
+          sponsorDesc: "Точные 3D-филаменты PLA, PETG, ABS, ASA и инженерные пластики с допуском диаметра ±0.02 мм.",
+          sponsorCta: "Перейти на porima3d.com",
+          tipTheme: "Переключить светлую / тёмную тему",
+          tipClear: "Очищает только введённые замеры; размеры и компенсации сохраняются.",
+          tipReset: "Сбрасывает все размеры, компенсации и замеры к значениям по умолчанию.",
+          tipModeQuad: "Создаёт .3mf для Orca Slicer / Bambu Studio с 4 отдельными объектами и настройками X-Y.",
+          tipModeSingle: "Создаёт одно эталонное кольцо в формате STL.",
+          tipPresetStd: "Рекомендуемый стандартный шаг: заполняет 4 кольца комбинациями 0.00 и +0.20.",
+          tipPresetFine: "Точный шаг для плотных посадок: заполняет 0.00 и +0.10.",
+          tipPresetMed: "Средний шаг калибровки: заполняет 0.00 и +0.15.",
+          tipPresetZero: "Устанавливает 0.00 для всех 4 колец (базовый тест или ручной ввод).",
+          tipTargetOut: "Целевой внешний диаметр кольца (мм).",
+          tipTargetIn: "Целевой внутренний диаметр отверстия (мм).",
+          tipHeight: "Высота кольца по Z (по умолчанию 2.0 мм). Выпуклая цифра добавляет +0.6 мм.",
+          tipSegments: "Детализация окружности (рекомендуется 128).",
+          tipHoleResult: "Компенсирует усадку отверстий. Положительные (+) значения увеличивают отверстие.",
+          tipContourResult: "Компенсирует внешний размер. Положительные (+) значения увеличивают контур.",
+          errGeom: "Введите корректные размеры: Внешний > Внутренний > 0.",
+          errRingGeom: (n) => `Кольцо ${n}: внешний диаметр с компенсацией должен быть больше внутреннего и больше 0.`,
+          errHeight: "Высота должна быть больше 0.",
+          statusEmpty: "Введите замеры штангенциркуля (точка или запятая). Расчёт идёт автоматически.",
+          statusInvalidTarget: "Целевой внешний диаметр должен быть больше внутреннего и больше 0.",
+          statusHighSpread: (h, c, half) => `Отверстия: ${h}, контуры: ${c}. Большой разброс (±${half} мм); проверьте замеры и номера колец.`,
+          statusReady: (h, c, spread) => `Среднее по ${h} замерам отверстий и ${c} контуров.` + (spread !== null ? ` Разброс: ${spread} мм.` : ""),
+          toastStl: (f) => `Скачано: ${f}`,
+          toastCopied: (lbl, val) => `${lbl} (${val}) скопировано`,
+          toastCopyFail: "Не удалось скопировать — выделите вручную.",
+          toastCleared: "Все замеры очищены",
+          toastResetAll: "Все настройки сброшены к значениям по умолчанию",
+          stlPrefixQuad: "XY_4Ring_Calibration",
+          stlPrefixSingle: "XY_SingleRing_Calibration"
+        }
+      };
+
+      const LANG_ORDER = ["tr", "en", "de", "es", "fr", "ru"];
+
+      const RING_DEFS = [
+        { id: 1, defaultHole: 0.0, defaultContour: 0.0, accent: "#8b95a1" },
+        { id: 2, defaultHole: 0.2, defaultContour: 0.0, accent: "#00b853" },
+        { id: 3, defaultHole: 0.0, defaultContour: 0.2, accent: "#29a8df" },
+        { id: 4, defaultHole: 0.2, defaultContour: 0.2, accent: "#e5a024" }
+      ];
+
+      // DOM refs
+      const elTargetOut = document.getElementById("targetOut");
+      const elTargetIn = document.getElementById("targetIn");
+      const elHeight = document.getElementById("ringHeight");
+      const elSegments = document.getElementById("ringSegments");
+      const elStlError = document.getElementById("stlError");
+      const elStlHint = document.getElementById("stlHint");
+      const elBtnDownloadStl = document.getElementById("btnDownloadStl");
+      const elFinalHole = document.getElementById("finalHole");
+      const elFinalContour = document.getElementById("finalContour");
+      const elCalcStatus = document.getElementById("calcStatus");
+      const elRingList = document.getElementById("ringList");
+      const elToast = document.getElementById("toast");
+      const elFloatingTip = document.getElementById("floatingTip");
+      const elBtnTheme = document.getElementById("btnThemeToggle");
+
+      const elLangSwitcher = document.getElementById("langSwitcher");
+      const elLangToggle = document.getElementById("langToggle");
+      const elLangMenu = document.getElementById("langMenu");
+      const elActiveFlag = document.getElementById("activeFlag");
+      const elActiveLangName = document.getElementById("activeLangName");
+
+      const elBlueprint = document.getElementById("ringBlueprint");
+      const metaWall = document.getElementById("metaWall");
+      const metaHeight = document.getElementById("metaHeight");
+      const metaSeg = document.getElementById("metaSeg");
+
+      const rowRefs = [];
+      let toastTimer = null;
+      let currentLang = detectInitialLang();
+      let stlMode = "quad"; // "quad" (4 auto-compensated rings) | "single"
+
+      function detectInitialLang() {
+        try {
+          const saved = localStorage.getItem(LANG_KEY);
+          if (saved && I18N[saved]) return saved;
+        } catch { /* ignore */ }
+        const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+        return I18N[nav] ? nav : "en";
+      }
+
+      function t() {
+        return I18N[currentLang] || I18N.en;
+      }
+
+      function parseNum(raw) {
+        if (raw === null || raw === undefined) return null;
+        const cleaned = String(raw).trim().replace(/,/g, ".");
+        if (cleaned === "" || cleaned === "-" || cleaned === "+" || cleaned === ".") return null;
+        const n = Number(cleaned);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      // Strips letters and invalid characters so accidental typos never stick
+      function sanitizeDecimalInput(raw, allowNegative) {
+        let s = String(raw ?? "");
+        let neg = "";
+        if (allowNegative && s.startsWith("-")) {
+          neg = "-";
+          s = s.slice(1);
+        }
+        s = s.replace(/[^0-9.,]/g, "");
+        let hasSep = false;
+        let out = "";
+        for (const ch of s) {
+          if (ch === "." || ch === ",") {
+            if (!hasSep) {
+              out += ch;
+              hasSep = true;
+            }
+          } else {
+            out += ch;
+          }
+        }
+        return neg + out;
+      }
+
+      function bindNumericInput(inputEl, { allowNegative = false, defaultValue = null, decimals = 2 } = {}) {
+        inputEl.addEventListener("input", () => {
+          const clean = sanitizeDecimalInput(inputEl.value, allowNegative);
+          if (inputEl.value !== clean) {
+            inputEl.value = clean;
+          }
+          recalculate();
+          saveState();
+        });
+
+        inputEl.addEventListener("blur", () => {
+          const n = parseNum(inputEl.value);
+          if (n === null) {
+            if (defaultValue !== null) {
+              inputEl.value = defaultValue;
+            } else {
+              inputEl.value = "";
+            }
+            recalculate();
+            saveState();
+          } else if (defaultValue !== null) {
+            inputEl.value = n.toFixed(decimals);
+            recalculate();
+            saveState();
+          }
+        });
+      }
+
+      function cleanZero(val) {
+        return Math.abs(val) < 0.0005 ? 0 : val;
+      }
+
+      function fmt(val, digits = 3) {
+        const safe = digits === 3 ? cleanZero(val) : val;
+        return safe.toFixed(digits);
+      }
+
+      function fmtSigned(val) {
+        const safe = cleanZero(val);
+        const prefix = safe > 0 ? "+" : "";
+        return prefix + safe.toFixed(3);
+      }
+
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => elToast.classList.remove("show"), 2200);
+      }
+
+      function getBakedRingSpecs(tOut, tIn) {
+        return rowRefs.map((r, idx) => {
+          const compC = parseNum(r.compC.value) ?? 0;
+          const compH = parseNum(r.compH.value) ?? 0;
+          return {
+            id: idx + 1,
+            accent: RING_DEFS[idx].accent,
+            compC,
+            compH,
+            outerDia: tOut + 2.0 * compC,
+            innerDia: tIn + 2.0 * compH
+          };
+        });
+      }
+
+      // Build language menu
+      function buildLangMenu() {
+        elLangMenu.innerHTML = "";
+        LANG_ORDER.forEach((code) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "lang-option" + (code === currentLang ? " active" : "");
+          btn.setAttribute("role", "option");
+          btn.setAttribute("aria-selected", String(code === currentLang));
+          btn.dataset.lang = code;
+          btn.innerHTML = `
+            <span class="lang-option-left">${FLAGS[code]}<span>${I18N[code].name}</span></span>
+            <span class="lang-code">${code}</span>
+          `;
+          btn.addEventListener("click", () => {
+            setLanguage(code);
+            closeLangMenu();
+          });
+          elLangMenu.appendChild(btn);
+        });
+      }
+
+      function closeLangMenu() {
+        elLangSwitcher.classList.remove("open");
+        elLangToggle.setAttribute("aria-expanded", "false");
+      }
+
+      function setLanguage(code) {
+        if (!I18N[code]) return;
+        currentLang = code;
+        try { localStorage.setItem(LANG_KEY, code); } catch { /* ignore */ }
+        applyTranslations();
+      }
+
+      function updateModeUI() {
+        const dict = t();
+        document.getElementById("modeQuad").classList.toggle("active", stlMode === "quad");
+        document.getElementById("modeSingle").classList.toggle("active", stlMode === "single");
+        elBtnDownloadStl.textContent = stlMode === "quad" ? dict.downloadStlQuadBtn : dict.downloadStlSingleBtn;
+        elStlHint.textContent = stlMode === "quad" ? dict.stlHintQuad : dict.stlHintSingle;
+      }
+
+      function applyTranslations() {
+        const dict = t();
+        document.documentElement.lang = currentLang;
+        document.title = dict.pageTitle;
+
+        elActiveFlag.innerHTML = FLAGS[currentLang];
+        elActiveLangName.textContent = dict.name;
+
+        elLangMenu.querySelectorAll(".lang-option").forEach((opt) => {
+          const active = opt.dataset.lang === currentLang;
+          opt.classList.toggle("active", active);
+          opt.setAttribute("aria-selected", String(active));
+        });
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-html");
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        rowRefs.forEach((r, idx) => {
+          r.titleEl.textContent = dict.ringTitles[idx];
+          r.lblCompH.textContent = dict.appliedHoleLabel;
+          r.lblCompC.textContent = dict.appliedContourLabel;
+          r.lblMeasOut.textContent = dict.measuredOutLabel;
+          r.lblMeasIn.textContent = dict.measuredInLabel;
+          r.measOut.placeholder = dict.placeholderOut;
+          r.measIn.placeholder = dict.placeholderIn;
+        });
+
+        updateModeUI();
+        recalculate();
+      }
+
+      // Build 4 ring cards (with 1-4 dot indicator matching the STL top markers)
+      function buildRingCards() {
+        const frag = document.createDocumentFragment();
+        RING_DEFS.forEach((def) => {
+          const card = document.createElement("div");
+          card.className = "ring-card";
+          card.dataset.ring = String(def.id);
+
+          card.innerHTML = `
+            <div class="ring-card-top">
+              <div class="ring-title-wrap">
+                <span class="ring-badge" title="STL #${def.id}">${def.id}</span>
+                <span class="ring-name"></span>
+              </div>
+              <div class="ring-output">
+                <span class="out-c">---</span>
+                <span class="out-h">---</span>
+              </div>
+            </div>
+            <div class="ring-inputs">
+              <div class="ring-field comp-field">
+                <label class="lbl-comp-h" for="r${def.id}-comp-h"></label>
+                <input id="r${def.id}-comp-h" class="num-input" type="text" inputmode="decimal" value="${def.defaultHole.toFixed(2)}" />
+              </div>
+              <div class="ring-field comp-field">
+                <label class="lbl-comp-c" for="r${def.id}-comp-c"></label>
+                <input id="r${def.id}-comp-c" class="num-input" type="text" inputmode="decimal" value="${def.defaultContour.toFixed(2)}" />
+              </div>
+              <div class="ring-field">
+                <label class="lbl-meas-out label-contour" for="r${def.id}-meas-out"></label>
+                <input id="r${def.id}-meas-out" class="num-input input-contour" type="text" inputmode="decimal" />
+              </div>
+              <div class="ring-field">
+                <label class="lbl-meas-in label-hole" for="r${def.id}-meas-in"></label>
+                <input id="r${def.id}-meas-in" class="num-input input-hole" type="text" inputmode="decimal" />
+              </div>
+            </div>
+          `;
+
+          frag.appendChild(card);
+
+          const ref = {
+            id: def.id,
+            titleEl: card.querySelector(".ring-name"),
+            lblCompH: card.querySelector(".lbl-comp-h"),
+            lblCompC: card.querySelector(".lbl-comp-c"),
+            lblMeasOut: card.querySelector(".lbl-meas-out"),
+            lblMeasIn: card.querySelector(".lbl-meas-in"),
+            compH: card.querySelector(`#r${def.id}-comp-h`),
+            compC: card.querySelector(`#r${def.id}-comp-c`),
+            measOut: card.querySelector(`#r${def.id}-meas-out`),
+            measIn: card.querySelector(`#r${def.id}-meas-in`),
+            outC: card.querySelector(".out-c"),
+            outH: card.querySelector(".out-h")
+          };
+
+          bindNumericInput(ref.compH, { allowNegative: true, defaultValue: def.defaultHole.toFixed(2), decimals: 2 });
+          bindNumericInput(ref.compC, { allowNegative: true, defaultValue: def.defaultContour.toFixed(2), decimals: 2 });
+          bindNumericInput(ref.measOut, { allowNegative: false, defaultValue: null });
+          bindNumericInput(ref.measIn, { allowNegative: false, defaultValue: null });
+
+          rowRefs.push(ref);
+        });
+
+        elRingList.appendChild(frag);
+      }
+
+      // Render live SVG Blueprint (either 2x2 Quad Plate or Single Ring)
+      function updateBlueprint() {
+        const dict = t();
+        const tOut = parseNum(elTargetOut.value);
+        const tIn = parseNum(elTargetIn.value);
+        const h = parseNum(elHeight.value);
+        const seg = parseInt(elSegments.value, 10);
+
+        const validGeom = tOut !== null && tIn !== null && tIn > 0 && tOut > tIn;
+
+        elTargetOut.classList.toggle("input-invalid", tOut === null || tOut <= 0 || (tIn !== null && tOut <= tIn));
+        elTargetIn.classList.toggle("input-invalid", tIn === null || tIn <= 0 || (tOut !== null && tIn >= tOut));
+        elHeight.classList.toggle("input-invalid", h === null || h <= 0);
+
+        metaWall.textContent = validGeom ? `${((tOut - tIn) / 2).toFixed(2)} mm` : "---";
+        metaHeight.textContent = h !== null && h > 0 ? `${h.toFixed(1)} mm` : "---";
+        metaSeg.textContent = Number.isFinite(seg) && seg >= 16 ? String(seg) : "---";
+
+        if (!validGeom) {
+          elStlError.textContent = dict.errGeom;
+          elBlueprint.innerHTML = `<text x="165" y="106" text-anchor="middle" fill="#ef5350" font-family="monospace" font-size="12">${dict.errGeom}</text>`;
+          return;
+        }
+
+        elStlError.textContent = "";
+
+        if (stlMode === "single") {
+          const outerR = 72;
+          const ratio = Math.max(0.12, Math.min(0.88, tIn / tOut));
+          const innerR = outerR * ratio;
+          elBlueprint.innerHTML = `
+            <line x1="165" y1="10" x2="165" y2="194" stroke="var(--border-hair)" stroke-width="1" stroke-dasharray="4 4" />
+            <line x1="28" y1="102" x2="302" y2="102" stroke="var(--border-hair)" stroke-width="1" stroke-dasharray="4 4" />
+            <circle cx="165" cy="102" r="${outerR}" fill="var(--accent-contour-dim)" stroke="var(--accent-contour)" stroke-width="2.5" />
+            <circle cx="165" cy="102" r="${innerR.toFixed(1)}" fill="var(--surface-well)" stroke="var(--accent-hole)" stroke-width="2.5" />
+            <line x1="215" y1="52" x2="250" y2="26" stroke="var(--accent-contour)" stroke-width="1.2" />
+            <line x1="250" y1="26" x2="318" y2="26" stroke="var(--accent-contour)" stroke-width="1.2" />
+            <text x="316" y="21" text-anchor="end" fill="var(--accent-contour)" font-family="monospace" font-size="11.5" font-weight="700">${dict.svgOuterPrefix} Ø${tOut.toFixed(2)}</text>
+            <line x1="140" y1="126" x2="90" y2="176" stroke="var(--accent-hole)" stroke-width="1.2" />
+            <line x1="12" y1="176" x2="90" y2="176" stroke="var(--accent-hole)" stroke-width="1.2" />
+            <text x="14" y="171" text-anchor="start" fill="var(--accent-hole)" font-family="monospace" font-size="11.5" font-weight="700">${dict.svgInnerPrefix} Ø${tIn.toFixed(2)}</text>
+          `;
+          return;
+        }
+
+        // Quad 2x2 plate preview with baked dimensions & ID dots
+        const specs = getBakedRingSpecs(tOut, tIn);
+        // Layout matches STL top-down view: Back row (3, 4) on top, Front row (1, 2) on bottom
+        const positions = [
+          { cx: 88,  cy: 148, spec: specs[0] }, // Ring 1: Front-Left
+          { cx: 242, cy: 148, spec: specs[1] }, // Ring 2: Front-Right
+          { cx: 88,  cy: 56,  spec: specs[2] }, // Ring 3: Back-Left
+          { cx: 242, cy: 56,  spec: specs[3] }  // Ring 4: Back-Right
+        ];
+
+        const outerR = 34;
+        const parts = [
+          `<line x1="165" y1="8" x2="165" y2="196" stroke="var(--border-hair)" stroke-width="1" stroke-dasharray="3 4" />`,
+          `<line x1="14" y1="102" x2="316" y2="102" stroke="var(--border-hair)" stroke-width="1" stroke-dasharray="3 4" />`
+        ];
+
+        positions.forEach(({ cx, cy, spec }) => {
+          const ratio = Math.max(0.18, Math.min(0.84, tIn / tOut));
+          const innerR = outerR * ratio;
+          const rMid = (outerR + innerR) / 2;
+          const hSign = spec.compH > 0 ? "+" : "";
+          const cSign = spec.compC > 0 ? "+" : "";
+
+          parts.push(`
+            <circle cx="${cx}" cy="${cy}" r="${outerR}" fill="var(--accent-contour-dim)" stroke="var(--accent-contour)" stroke-width="2" />
+            <circle cx="${cx}" cy="${cy}" r="${innerR.toFixed(1)}" fill="var(--surface-well)" stroke="var(--accent-hole)" stroke-width="2" />
+            <text x="${cx}" y="${(cy - rMid + 3.5).toFixed(1)}" text-anchor="middle" fill="${spec.accent}" font-family="monospace" font-size="10.5" font-weight="700">${spec.id}</text>
+            <text x="${cx}" y="${cy + outerR + 12}" text-anchor="middle" fill="var(--ink-secondary)" font-family="monospace" font-size="9.5">H:${hSign}${spec.compH.toFixed(2)} C:${cSign}${spec.compC.toFixed(2)}</text>
+          `);
+        });
+
+        elBlueprint.innerHTML = parts.join("");
+      }
+
+      // Core XY compensation calculation
+      function recalculate() {
+        const dict = t();
+        updateBlueprint();
+
+        const tOut = parseNum(elTargetOut.value);
+        const tIn = parseNum(elTargetIn.value);
+
+        if (tOut === null || tIn === null || tIn <= 0 || tOut <= tIn) {
+          elCalcStatus.className = "result-status is-warn";
+          elCalcStatus.textContent = dict.statusInvalidTarget;
+          return;
+        }
+
+        const contourVals = [];
+        const holeVals = [];
+
+        rowRefs.forEach((r) => {
+          const appliedC = parseNum(r.compC.value);
+          const appliedH = parseNum(r.compH.value);
+          const mOut = parseNum(r.measOut.value);
+          const mIn = parseNum(r.measIn.value);
+
+          const cComp = appliedC !== null ? appliedC : 0;
+          const hComp = appliedH !== null ? appliedH : 0;
+
+          if (mOut !== null && mOut > 0) {
+            const reqC = cComp + (tOut - mOut) / 2.0;
+            contourVals.push(reqC);
+            r.outC.textContent = `${dict.shortContour}: ${fmtSigned(reqC)}`;
+            r.outC.classList.add("has-val");
+          } else {
+            r.outC.textContent = `${dict.shortContour}: ---`;
+            r.outC.classList.remove("has-val");
+          }
+
+          if (mIn !== null && mIn > 0) {
+            const reqH = hComp + (tIn - mIn) / 2.0;
+            holeVals.push(reqH);
+            r.outH.textContent = `${dict.shortHole}: ${fmtSigned(reqH)}`;
+            r.outH.classList.add("has-val");
+          } else {
+            r.outH.textContent = `${dict.shortHole}: ---`;
+            r.outH.classList.remove("has-val");
+          }
+        });
+
+        const avgHole = holeVals.length ? holeVals.reduce((a, b) => a + b, 0) / holeVals.length : 0;
+        const avgContour = contourVals.length ? contourVals.reduce((a, b) => a + b, 0) / contourVals.length : 0;
+
+        elFinalHole.textContent = fmt(avgHole, 3);
+        elFinalContour.textContent = fmt(avgContour, 3);
+
+        if (holeVals.length === 0 && contourVals.length === 0) {
+          elCalcStatus.className = "result-status";
+          elCalcStatus.textContent = dict.statusEmpty;
+          return;
+        }
+
+        const holeSpread = holeVals.length > 1 ? Math.max(...holeVals) - Math.min(...holeVals) : 0;
+        const contourSpread = contourVals.length > 1 ? Math.max(...contourVals) - Math.min(...contourVals) : 0;
+        const maxSpread = Math.max(holeSpread, contourSpread);
+
+        if (maxSpread > 0.08) {
+          elCalcStatus.className = "result-status is-warn";
+          elCalcStatus.textContent = dict.statusHighSpread(holeVals.length, contourVals.length, (maxSpread / 2).toFixed(3));
+        } else {
+          elCalcStatus.className = "result-status is-ready";
+          const spreadStr = (holeVals.length > 1 || contourVals.length > 1) ? maxSpread.toFixed(3) : null;
+          elCalcStatus.textContent = dict.statusReady(holeVals.length, contourVals.length, spreadStr);
+        }
+      }
+
+      // Watertight ASCII STL Generator (supports both Single Ring and 4-Ring Auto-Compensated Plate with ID dots)
+      function appendTriangle(lines, p1, p2, p3) {
+        const ux = p2[0] - p1[0], uy = p2[1] - p1[1], uz = p2[2] - p1[2];
+        const vx = p3[0] - p1[0], vy = p3[1] - p1[1], vz = p3[2] - p1[2];
+        let nx = uy * vz - uz * vy;
+        let ny = uz * vx - ux * vz;
+        let nz = ux * vy - uy * vx;
+        const len = Math.hypot(nx, ny, nz);
+        if (len > 0) { nx /= len; ny /= len; nz /= len; }
+
+        lines.push(`  facet normal ${nx.toFixed(6)} ${ny.toFixed(6)} ${nz.toFixed(6)}`);
+        lines.push("    outer loop");
+        lines.push(`      vertex ${p1[0].toFixed(6)} ${p1[1].toFixed(6)} ${p1[2].toFixed(6)}`);
+        lines.push(`      vertex ${p2[0].toFixed(6)} ${p2[1].toFixed(6)} ${p2[2].toFixed(6)}`);
+        lines.push(`      vertex ${p3[0].toFixed(6)} ${p3[1].toFixed(6)} ${p3[2].toFixed(6)}`);
+        lines.push("    endloop");
+        lines.push("  endfacet");
+      }
+
+      function appendBox(lines, x0, y0, x1, y1, z0, z1) {
+        const a = [x0, y0, z0], b = [x1, y0, z0], c = [x1, y1, z0], d = [x0, y1, z0];
+        const e = [x0, y0, z1], f = [x1, y0, z1], g = [x1, y1, z1], h = [x0, y1, z1];
+        // Bottom (-Z)
+        appendTriangle(lines, a, d, c);
+        appendTriangle(lines, a, c, b);
+        // Top (+Z)
+        appendTriangle(lines, e, f, g);
+        appendTriangle(lines, e, g, h);
+        // Front (-Y)
+        appendTriangle(lines, a, b, f);
+        appendTriangle(lines, a, f, e);
+        // Back (+Y)
+        appendTriangle(lines, c, d, h);
+        appendTriangle(lines, c, h, g);
+        // Left (-X)
+        appendTriangle(lines, d, a, e);
+        appendTriangle(lines, d, e, h);
+        // Right (+X)
+        appendTriangle(lines, b, c, g);
+        appendTriangle(lines, b, g, f);
+      }
+
+      // Embossed 3D digits (1-4) built from watertight rectangular bars for crisp 0.4mm nozzle printing
+      const DIGIT_BARS = {
+        1: [
+          [-0.04, -0.50,  0.22,  0.50], // vertical stem
+          [-0.28,  0.24,  0.04,  0.44], // top flag
+          [-0.32, -0.50,  0.38, -0.32]  // base foot
+        ],
+        2: [
+          [-0.45,  0.32,  0.45,  0.50], // top
+          [ 0.21, -0.02,  0.45,  0.50], // upper-right
+          [-0.45, -0.09,  0.45,  0.09], // middle
+          [-0.45, -0.50, -0.21,  0.02], // lower-left
+          [-0.45, -0.50,  0.45, -0.32]  // bottom
+        ],
+        3: [
+          [-0.45,  0.32,  0.45,  0.50], // top
+          [-0.34, -0.09,  0.45,  0.09], // middle
+          [-0.45, -0.50,  0.45, -0.32], // bottom
+          [ 0.21, -0.50,  0.45,  0.50]  // right vertical
+        ],
+        4: [
+          [-0.45, -0.09, -0.21,  0.50], // upper-left
+          [-0.45, -0.09,  0.45,  0.09], // middle
+          [ 0.16, -0.50,  0.40,  0.50]  // right vertical
+        ]
+      };
+
+      function appendEmbossedDigit(lines, digit, cx, cy, zBottom, zTop, width, height) {
+        const bars = DIGIT_BARS[digit];
+        if (!bars) return;
+        for (const [u0, v0, u1, v1] of bars) {
+          appendBox(
+            lines,
+            cx + u0 * width,
+            cy + v0 * height,
+            cx + u1 * width,
+            cy + v1 * height,
+            zBottom,
+            zTop
+          );
+        }
+      }
+
+      function appendRingMesh(lines, cx, cy, outerDia, innerDia, height, segments, labelDigit) {
+        const rOut = outerDia / 2.0;
+        const rIn = innerDia / 2.0;
+
+        for (let i = 0; i < segments; i++) {
+          const a1 = (2.0 * Math.PI * i) / segments;
+          const a2 = (2.0 * Math.PI * (i + 1)) / segments;
+          const c1 = Math.cos(a1), s1 = Math.sin(a1);
+          const c2 = Math.cos(a2), s2 = Math.sin(a2);
+
+          const oB1 = [cx + rOut * c1, cy + rOut * s1, 0];
+          const oB2 = [cx + rOut * c2, cy + rOut * s2, 0];
+          const oT1 = [cx + rOut * c1, cy + rOut * s1, height];
+          const oT2 = [cx + rOut * c2, cy + rOut * s2, height];
+
+          const iB1 = [cx + rIn * c1, cy + rIn * s1, 0];
+          const iB2 = [cx + rIn * c2, cy + rIn * s2, 0];
+          const iT1 = [cx + rIn * c1, cy + rIn * s1, height];
+          const iT2 = [cx + rIn * c2, cy + rIn * s2, height];
+
+          appendTriangle(lines, oB1, oB2, oT2);
+          appendTriangle(lines, oB1, oT2, oT1);
+          appendTriangle(lines, iB2, iB1, iT1);
+          appendTriangle(lines, iB2, iT1, iT2);
+          appendTriangle(lines, iT1, oT1, oT2);
+          appendTriangle(lines, iT1, oT2, iT2);
+          appendTriangle(lines, oB1, iB1, iB2);
+          appendTriangle(lines, oB1, iB2, oB2);
+        }
+
+        // Embossed 3D number (1-4) on top wall face, safely clear of inner & outer caliper rims
+        const wall = rOut - rIn;
+        if (labelDigit >= 1 && labelDigit <= 4 && wall >= 2.0) {
+          const digitH = Math.min(3.2, wall * 0.62);
+          const digitW = digitH * 0.64;
+          const rMid = (rOut + rIn) / 2.0;
+          const zEmbed = Math.max(0.1, height - 0.2);
+          const zTop = height + 0.6;
+          appendEmbossedDigit(lines, labelDigit, cx, cy + rMid, zEmbed, zTop, digitW, digitH);
+        }
+      }
+
+      function generateSingleRingStl(outerDia, innerDia, height, segments) {
+        const lines = ["solid XY_Calibration_Ring"];
+        appendRingMesh(lines, 0, 0, outerDia, innerDia, height, segments, 0);
+        lines.push("endsolid XY_Calibration_Ring");
+        return lines.join("\n") + "\n";
+      }
+
+      // Indexed mesh builder for 3MF XML (<vertices> + <triangles>)
+      function buildRing3mfMesh(outerDia, innerDia, height, segments, labelDigit) {
+        const vertices = [];
+        const triangles = [];
+        const rOut = outerDia / 2.0;
+        const rIn = innerDia / 2.0;
+
+        function addV(x, y, z) {
+          vertices.push(`     <vertex x="${x.toFixed(5)}" y="${y.toFixed(5)}" z="${z.toFixed(5)}"/>`);
+          return vertices.length - 1;
+        }
+        function addT(v1, v2, v3) {
+          triangles.push(`     <triangle v1="${v1}" v2="${v2}" v3="${v3}"/>`);
+        }
+
+        // Ring vertices (4 rings of `segments` vertices: oB, oT, iB, iT)
+        const base = vertices.length;
+        for (let i = 0; i < segments; i++) {
+          const a = (2.0 * Math.PI * i) / segments;
+          const c = Math.cos(a), s = Math.sin(a);
+          addV(rOut * c, rOut * s, 0);
+          addV(rOut * c, rOut * s, height);
+          addV(rIn * c, rIn * s, 0);
+          addV(rIn * c, rIn * s, height);
+        }
+
+        for (let i = 0; i < segments; i++) {
+          const j = (i + 1) % segments;
+          const oB1 = base + i * 4, oT1 = oB1 + 1, iB1 = oB1 + 2, iT1 = oB1 + 3;
+          const oB2 = base + j * 4, oT2 = oB2 + 1, iB2 = oB2 + 2, iT2 = oB2 + 3;
+
+          addT(oB1, oB2, oT2); addT(oB1, oT2, oT1);
+          addT(iB2, iB1, iT1); addT(iB2, iT1, iT2);
+          addT(iT1, oT1, oT2); addT(iT1, oT2, iT2);
+          addT(oB1, iB1, iB2); addT(oB1, iB2, oB2);
+        }
+
+        // Embossed 3D number (1-4) on top wall face
+        const wall = rOut - rIn;
+        if (labelDigit >= 1 && labelDigit <= 4 && wall >= 2.0) {
+          const digitH = Math.min(3.2, wall * 0.62);
+          const digitW = digitH * 0.64;
+          const rMid = (rOut + rIn) / 2.0;
+          const z0 = Math.max(0.1, height - 0.2);
+          const z1 = height + 0.6;
+          const bars = DIGIT_BARS[labelDigit] || [];
+
+          for (const [u0, v0, u1, v1] of bars) {
+            const x0 = u0 * digitW, x1 = u1 * digitW;
+            const y0 = rMid + v0 * digitH, y1 = rMid + v1 * digitH;
+            const a = addV(x0, y0, z0), b = addV(x1, y0, z0), c = addV(x1, y1, z0), d = addV(x0, y1, z0);
+            const e = addV(x0, y0, z1), f = addV(x1, y0, z1), g = addV(x1, y1, z1), h = addV(x0, y1, z1);
+            addT(a, d, c); addT(a, c, b); // bottom
+            addT(e, f, g); addT(e, g, h); // top
+            addT(a, b, f); addT(a, f, e); // front
+            addT(c, d, h); addT(c, h, g); // back
+            addT(d, a, e); addT(d, e, h); // left
+            addT(b, c, g); addT(b, g, f); // right
+          }
+        }
+
+        return {
+          faceCount: triangles.length,
+          xml: `    <mesh>\n    <vertices>\n${vertices.join("\n")}\n    </vertices>\n    <triangles>\n${triangles.join("\n")}\n    </triangles>\n   </mesh>`
+        };
+      }
+
+      // Pure-JS ZIP (Store method 0 + IEEE CRC32) for offline 3MF generation
+      const CRC_TABLE = (() => {
+        const tbl = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          tbl[i] = c >>> 0;
+        }
+        return tbl;
+      })();
+
+      function crc32(bytes) {
+        let crc = 0xffffffff;
+        for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+        return (crc ^ 0xffffffff) >>> 0;
+      }
+
+      function buildZipStore(entries) {
+        const enc = new TextEncoder();
+        const locals = [];
+        const centrals = [];
+        let offset = 0;
+
+        for (const { name, content } of entries) {
+          const nameBytes = enc.encode(name);
+          const dataBytes = typeof content === "string" ? enc.encode(content) : content;
+          const crc = crc32(dataBytes);
+          const size = dataBytes.length;
+
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const lhv = new DataView(lh.buffer);
+          lhv.setUint32(0, 0x04034b50, true);
+          lhv.setUint16(4, 20, true);
+          lhv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+          lhv.setUint16(8, 0, true);      // Store (no compression)
+          lhv.setUint32(14, crc, true);
+          lhv.setUint32(18, size, true);
+          lhv.setUint32(22, size, true);
+          lhv.setUint16(26, nameBytes.length, true);
+          lh.set(nameBytes, 30);
+
+          locals.push(lh, dataBytes);
+
+          const ch = new Uint8Array(46 + nameBytes.length);
+          const chv = new DataView(ch.buffer);
+          chv.setUint32(0, 0x02014b50, true);
+          chv.setUint16(4, 20, true);
+          chv.setUint16(6, 20, true);
+          chv.setUint16(8, 0x0800, true);
+          chv.setUint16(10, 0, true);
+          chv.setUint32(16, crc, true);
+          chv.setUint32(20, size, true);
+          chv.setUint32(24, size, true);
+          chv.setUint16(28, nameBytes.length, true);
+          chv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+
+          centrals.push(ch);
+          offset += lh.length + size;
+        }
+
+        const cdSize = centrals.reduce((sum, c) => sum + c.length, 0);
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, entries.length, true);
+        ev.setUint16(10, entries.length, true);
+        ev.setUint32(12, cdSize, true);
+        ev.setUint32(16, offset, true);
+
+        const total = offset + cdSize + eocd.length;
+        const out = new Uint8Array(total);
+        let pos = 0;
+        for (const chunk of [...locals, ...centrals, eocd]) {
+          out.set(chunk, pos);
+          pos += chunk.length;
+        }
+        return out;
+      }
+
+      // Native Orca Slicer / Bambu Studio .3mf with 4 separate objects + per-object X-Y compensations
+      function generateQuad3mf(outerDia, innerDia, ringSpecs, height, segments) {
+        const gap = 8.0;
+        const halfPitch = (outerDia + gap) / 2.0;
+        const plateCenter = 128.0;
+
+        // 2x2 layout centered on standard 256x256 build plate
+        const coords = [
+          [plateCenter - halfPitch, plateCenter - halfPitch],
+          [plateCenter + halfPitch, plateCenter - halfPitch],
+          [plateCenter - halfPitch, plateCenter + halfPitch],
+          [plateCenter + halfPitch, plateCenter + halfPitch]
+        ];
+
+        const objectXmls = [];
+        const buildItemXmls = [];
+        const modelSettingsObjects = [];
+        const plateInstances = [];
+
+        ringSpecs.forEach((spec, idx) => {
+          const objId = idx + 1;
+          const mesh = buildRing3mfMesh(outerDia, innerDia, height, segments, objId);
+          const [px, py] = coords[idx];
+          const hVal = Number(spec.compH.toFixed(4));
+          const cVal = Number(spec.compC.toFixed(4));
+          const hLabel = `${hVal > 0 ? "+" : ""}${spec.compH.toFixed(2)}`;
+          const cLabel = `${cVal > 0 ? "+" : ""}${spec.compC.toFixed(2)}`;
+          const objName = `${objId} (Hole ${hLabel} | Contour ${cLabel})`;
+
+          objectXmls.push(
+            `  <object id="${objId}" type="model">\n${mesh.xml}\n  </object>`
+          );
+
+          buildItemXmls.push(
+            `  <item objectid="${objId}" transform="1 0 0 0 1 0 0 0 1 ${px.toFixed(3)} ${py.toFixed(3)} 0" printable="1"/>`
+          );
+
+          modelSettingsObjects.push(
+            `  <object id="${objId}">\n` +
+            `    <metadata key="name" value="${objName}"/>\n` +
+            `    <metadata key="extruder" value="1"/>\n` +
+            `    <metadata key="xy_hole_compensation" value="${hVal}"/>\n` +
+            `    <metadata key="xy_contour_compensation" value="${cVal}"/>\n` +
+            `    <metadata face_count="${mesh.faceCount}"/>\n` +
+            `    <part id="1" subtype="normal_part">\n` +
+            `      <metadata key="name" value="${objName}"/>\n` +
+            `      <metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>\n` +
+            `      <mesh_stat face_count="${mesh.faceCount}" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>\n` +
+            `    </part>\n` +
+            `  </object>`
+          );
+
+          plateInstances.push(
+            `    <model_instance>\n` +
+            `      <metadata key="object_id" value="${objId}"/>\n` +
+            `      <metadata key="instance_id" value="0"/>\n` +
+            `      <metadata key="identify_id" value="${100 + objId}"/>\n` +
+            `    </model_instance>`
+          );
+        });
+
+        const contentTypesXml =
+          `<?xml version="1.0" encoding="UTF-8"?>\n` +
+          `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n` +
+          ` <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\n` +
+          ` <Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>\n` +
+          `</Types>\n`;
+
+        const relsXml =
+          `<?xml version="1.0" encoding="UTF-8"?>\n` +
+          `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n` +
+          ` <Relationship Target="/3D/3dmodel.model" Id="rel-1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>\n` +
+          `</Relationships>\n`;
+
+        const modelXml =
+          `<?xml version="1.0" encoding="UTF-8"?>\n` +
+          `<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:BambuStudio="http://schemas.bambulab.com/package/2021">\n` +
+          ` <metadata name="Application">BambuStudio-02.09.02.65</metadata>\n` +
+          ` <metadata name="BambuStudio:3mfVersion">1</metadata>\n` +
+          ` <metadata name="Title">CalibRing 4-Ring XY Calibration</metadata>\n` +
+          ` <resources>\n${objectXmls.join("\n")}\n </resources>\n` +
+          ` <build>\n${buildItemXmls.join("\n")}\n </build>\n` +
+          `</model>\n`;
+
+        const modelSettingsXml =
+          `<?xml version="1.0" encoding="UTF-8"?>\n` +
+          `<config>\n` +
+          `${modelSettingsObjects.join("\n")}\n` +
+          `  <plate>\n` +
+          `    <metadata key="plater_id" value="1"/>\n` +
+          `    <metadata key="plater_name" value="CalibRing 4-Ring"/>\n` +
+          `    <metadata key="locked" value="false"/>\n` +
+          `${plateInstances.join("\n")}\n` +
+          `  </plate>\n` +
+          `</config>\n`;
+
+        return buildZipStore([
+          { name: "[Content_Types].xml", content: contentTypesXml },
+          { name: "_rels/.rels", content: relsXml },
+          { name: "3D/3dmodel.model", content: modelXml },
+          { name: "Metadata/model_settings.config", content: modelSettingsXml }
+        ]);
+      }
+
+      function triggerStlDownload(forceMode) {
+        const dict = t();
+        const activeMode = forceMode || stlMode;
+        const tOut = parseNum(elTargetOut.value);
+        const tIn = parseNum(elTargetIn.value);
+        const h = parseNum(elHeight.value);
+        const seg = parseInt(elSegments.value, 10);
+
+        if (tOut === null || tIn === null || tIn <= 0 || tOut <= tIn) {
+          elStlError.textContent = dict.errGeom;
+          return;
+        }
+        if (h === null || h <= 0) {
+          elStlError.textContent = dict.errHeight;
+          return;
+        }
+        const safeSeg = Number.isFinite(seg) ? Math.max(16, Math.min(512, seg)) : 128;
+
+        let blob = null;
+        let filename = "";
+        const cleanOut = String(Number(tOut.toFixed(2)));
+        const cleanIn = String(Number(tIn.toFixed(2)));
+
+        if (activeMode === "quad") {
+          const specs = getBakedRingSpecs(tOut, tIn);
+          const zipBytes = generateQuad3mf(tOut, tIn, specs, h, safeSeg);
+          blob = new Blob([zipBytes], { type: "model/3mf" });
+          filename = `${dict.stlPrefixQuad}_${cleanOut}mm_${cleanIn}mm.3mf`;
+        } else {
+          const stlContent = generateSingleRingStl(tOut, tIn, h, safeSeg);
+          blob = new Blob([stlContent], { type: "model/stl" });
+          filename = `${dict.stlPrefixSingle}_${cleanOut}mm_${cleanIn}mm.stl`;
+        }
+
+        elStlError.textContent = "";
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+        showToast(dict.toastStl(filename));
+      }
+
+      async function copyText(text, btn, label) {
+        const dict = t();
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          btn.textContent = dict.copiedBtn;
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = t().copyBtn;
+            btn.classList.remove("copied");
+          }, 1400);
+          showToast(dict.toastCopied(label, text));
+        } catch {
+          showToast(dict.toastCopyFail);
+        }
+      }
+
+      function applyPreset(stepVal) {
+        const s = Number(stepVal).toFixed(2);
+        const matrix = [
+          ["0.00", "0.00"],
+          [s, "0.00"],
+          ["0.00", s],
+          [s, s]
+        ];
+        rowRefs.forEach((r, idx) => {
+          r.compH.value = matrix[idx][0];
+          r.compC.value = matrix[idx][1];
+        });
+        recalculate();
+        saveState();
+      }
+
+      function saveState() {
+        try {
+          const validStr = (raw, fallback) => (parseNum(raw) !== null ? String(raw).trim() : fallback);
+          const state = {
+            stlMode,
+            targetOut: validStr(elTargetOut.value, "20.00"),
+            targetIn: validStr(elTargetIn.value, "10.00"),
+            height: validStr(elHeight.value, "2.0"),
+            segments: validStr(elSegments.value, "128"),
+            rings: rowRefs.map((r, i) => ({
+              compH: validStr(r.compH.value, RING_DEFS[i].defaultHole.toFixed(2)),
+              compC: validStr(r.compC.value, RING_DEFS[i].defaultContour.toFixed(2)),
+              measOut: validStr(r.measOut.value, ""),
+              measIn: validStr(r.measIn.value, "")
+            }))
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch { /* ignore */ }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const state = JSON.parse(raw);
+          if (state.stlMode === "quad" || state.stlMode === "single") stlMode = state.stlMode;
+          if (parseNum(state.targetOut) !== null && parseNum(state.targetOut) > 0) elTargetOut.value = state.targetOut;
+          if (parseNum(state.targetIn) !== null && parseNum(state.targetIn) > 0) elTargetIn.value = state.targetIn;
+          if (parseNum(state.height) !== null && parseNum(state.height) > 0) elHeight.value = state.height;
+          if (parseNum(state.segments) !== null && parseNum(state.segments) >= 16) elSegments.value = state.segments;
+          if (Array.isArray(state.rings)) {
+            state.rings.forEach((saved, i) => {
+              if (!rowRefs[i]) return;
+              rowRefs[i].compH.value = parseNum(saved.compH) !== null ? saved.compH : RING_DEFS[i].defaultHole.toFixed(2);
+              rowRefs[i].compC.value = parseNum(saved.compC) !== null ? saved.compC : RING_DEFS[i].defaultContour.toFixed(2);
+              rowRefs[i].measOut.value = parseNum(saved.measOut) !== null ? saved.measOut : "";
+              rowRefs[i].measIn.value = parseNum(saved.measIn) !== null ? saved.measIn : "";
+            });
+          }
+        } catch { /* ignore */ }
+      }
+
+      function resetAllDefaults() {
+        stlMode = "quad";
+        elTargetOut.value = "20.00";
+        elTargetIn.value = "10.00";
+        elHeight.value = "2.0";
+        elSegments.value = "128";
+        rowRefs.forEach((r, i) => {
+          r.compH.value = RING_DEFS[i].defaultHole.toFixed(2);
+          r.compC.value = RING_DEFS[i].defaultContour.toFixed(2);
+          r.measOut.value = "";
+          r.measIn.value = "";
+        });
+        document.querySelectorAll(".btn-chip[data-preset]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.preset === "0.20");
+        });
+        try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+        updateModeUI();
+        recalculate();
+        showToast(t().toastResetAll);
+      }
+
+      // Light / Dark Theme controller
+      const ICON_SUN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+      const ICON_MOON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+      let currentTheme = "dark";
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === "light" || savedTheme === "dark") currentTheme = savedTheme;
+      } catch { /* ignore */ }
+
+      function applyTheme(theme) {
+        currentTheme = theme;
+        document.documentElement.setAttribute("data-theme", theme);
+        elBtnTheme.innerHTML = theme === "dark" ? ICON_SUN : ICON_MOON;
+        try { localStorage.setItem(THEME_KEY, theme); } catch { /* ignore */ }
+      }
+
+      elBtnTheme.addEventListener("click", () => {
+        applyTheme(currentTheme === "dark" ? "light" : "dark");
+      });
+
+      // Floating hover tooltip controller (stays within viewport, works in all 6 languages)
+      let activeTipEl = null;
+
+      function showTip(target) {
+        const key = target.getAttribute("data-i18n-tip");
+        const text = key ? t()[key] : "";
+        if (!text) return;
+        activeTipEl = target;
+        elFloatingTip.textContent = text;
+        elFloatingTip.classList.add("visible");
+
+        const rect = target.getBoundingClientRect();
+        const tipRect = elFloatingTip.getBoundingClientRect();
+        const pad = 10;
+
+        let left = rect.left + (rect.width - tipRect.width) / 2;
+        left = Math.max(pad, Math.min(window.innerWidth - tipRect.width - pad, left));
+
+        let top = rect.top - tipRect.height - 8;
+        if (top < pad) top = rect.bottom + 8;
+
+        elFloatingTip.style.left = `${left}px`;
+        elFloatingTip.style.top = `${top}px`;
+      }
+
+      function hideTip() {
+        activeTipEl = null;
+        elFloatingTip.classList.remove("visible");
+      }
+
+      document.addEventListener("mouseover", (e) => {
+        const target = e.target.closest("[data-i18n-tip]");
+        if (target && target !== activeTipEl) showTip(target);
+        else if (!target && activeTipEl) hideTip();
+      });
+
+      document.addEventListener("focusin", (e) => {
+        const target = e.target.closest("[data-i18n-tip]");
+        if (target) showTip(target);
+      });
+
+      document.addEventListener("focusout", hideTip);
+      window.addEventListener("scroll", hideTip, true);
+
+      // Init
+      applyTheme(currentTheme);
+      buildLangMenu();
+      buildRingCards();
+      loadState();
+      applyTranslations();
+
+      // Mode switch events
+      document.querySelectorAll(".mode-btn[data-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stlMode = btn.dataset.mode;
+          updateModeUI();
+          updateBlueprint();
+          saveState();
+        });
+      });
+
+      // Language menu events
+      elLangToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = elLangSwitcher.classList.toggle("open");
+        elLangToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!elLangSwitcher.contains(e.target)) closeLangMenu();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLangMenu();
+      });
+
+      bindNumericInput(elTargetOut, { allowNegative: false, defaultValue: "20.00", decimals: 2 });
+      bindNumericInput(elTargetIn, { allowNegative: false, defaultValue: "10.00", decimals: 2 });
+      bindNumericInput(elHeight, { allowNegative: false, defaultValue: "2.0", decimals: 1 });
+      elSegments.addEventListener("input", () => {
+        recalculate();
+        saveState();
+      });
+      elSegments.addEventListener("blur", () => {
+        const s = parseInt(elSegments.value, 10);
+        elSegments.value = Number.isFinite(s) ? String(Math.max(16, Math.min(512, s))) : "128";
+        recalculate();
+        saveState();
+      });
+
+      elBtnDownloadStl.addEventListener("click", () => triggerStlDownload());
+      document.getElementById("btnQuickStl").addEventListener("click", () => triggerStlDownload("quad"));
+
+      document.getElementById("btnCopyHole").addEventListener("click", (e) => {
+        copyText(elFinalHole.textContent, e.currentTarget, "X-Y Hole Compensation");
+      });
+
+      document.getElementById("btnCopyContour").addEventListener("click", (e) => {
+        copyText(elFinalContour.textContent, e.currentTarget, "X-Y Contour Compensation");
+      });
+
+      document.getElementById("btnClearMeasurements").addEventListener("click", () => {
+        rowRefs.forEach((r) => {
+          r.measOut.value = "";
+          r.measIn.value = "";
+        });
+        recalculate();
+        saveState();
+        showToast(t().toastCleared);
+      });
+
+      document.getElementById("btnResetAll").addEventListener("click", resetAllDefaults);
+
+      const presetButtons = document.querySelectorAll(".btn-chip[data-preset]");
+      presetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          presetButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          applyPreset(btn.dataset.preset);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

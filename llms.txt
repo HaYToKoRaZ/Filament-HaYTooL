@@ -6,6 +6,8 @@
 - [FilamentTest.tr Ana Uygulama](https://filamenttest.tr/): 80+ Türkiye 3D filament satıcısında canlı TL/kg fiyat karşılaştırma tablosu.
 - [Amacımız & Test Metodolojisi](https://filamenttest.tr/amacimiz): Giriş seviyesi ve üst düzey 3D yazıcılarda 5 nokta bağımsız filament baskı testi sürecimiz.
 - [En Yakın Filamentçi Haritası](https://filamenttest.tr/harita): 23 şehirdeki 80 doğrulanmış 3D filament satıcısının interaktif Türkiye haritası.
+- [Gölge Lambası Stüdyosu](https://filamenttest.tr/golge-lambasi/): Tarayıcı tabanlı 3B gölge lambası tasarım aracı.
+- [CalibRing XY Kalibrasyon Stüdyosu](https://filamenttest.tr/calibring/): 3D yazıcı XY hassasiyet kalibrasyon aracı.
 - [Test Edilen Filamentler](https://filamenttest.tr/?tested=1): Gerçek 3D yazıcılarda basılarak puanlanan bağımsız filament test sonuçları.
 - [En Ucuz PLA Fiyatları](https://filamenttest.tr/?mat=PLA): Türkiye'deki en ucuz PLA filamentlerin canlı TL/kg sıralaması.
 - [En Ucuz PETG Fiyatları](https://filamenttest.tr/?mat=PETG): Türkiye'deki en ucuz PETG filamentlerin canlı TL/kg sıralaması.

@@ -10,7 +10,7 @@
   />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="HaYTo" />
-  <meta name="publisher" content="HaYTooL" />
+  <meta name="publisher" content="FilamentTest.tr" />
   <link rel="canonical" href="https://filamenttest.tr/" />
   <link rel="alternate" hreflang="tr" href="https://filamenttest.tr/" />
   <link rel="alternate" hreflang="en" href="https://filamenttest.tr/?lang=en" />
@@ -93,7 +93,7 @@
           "@type": "WebApplication",
           "name": "3D Filament Fiyatları & Testleri (TL/kg) | FilamentTest",
           "headline": "Türkiye 3D Filament Fiyatları & Bağımsız Testler",
-          "alternateName": ["FilamentTest", "Filament HaYTooL"],
+          "alternateName": ["FilamentTest", "FilamentTest.tr"],
           "url": "https://filamenttest.tr/",
           "applicationCategory": "ShoppingApplication",
           "operatingSystem": "Web",
@@ -271,7 +271,7 @@
     <aside class="tool-rail rail-left" id="rail-left" aria-label="3D Araçlar ve Yazıcılar">
       <button type="button" class="rail-close" data-close-rail="rail-left" aria-label="Kapat">×</button>
       <div class="hw-stack">
-        <a class="tool-card" href="https://haytokoraz.github.io/golge-lambasi/" target="_blank" rel="nofollow noopener noreferrer" title="Gölge Lambası — 3B Gölge Lambası Tasarım Stüdyosu">
+        <a class="tool-card" href="golge-lambasi/" target="_blank" rel="noopener noreferrer" title="Gölge Lambası — 3B Gölge Lambası Tasarım Stüdyosu">
           <div class="tool-art" aria-hidden="true">
             <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
               <rect width="64" height="64" rx="14" fill="var(--surface-elevated)" />
@@ -332,7 +332,7 @@
     <aside class="tool-rail rail-right" id="rail-right" aria-label="3D Araçlar ve Yazıcılar">
       <button type="button" class="rail-close" data-close-rail="rail-right" aria-label="Kapat">×</button>
       <div class="hw-stack">
-        <a class="tool-card" href="https://haytokoraz.github.io/CalibRing-HaYTooL/" target="_blank" rel="nofollow noopener noreferrer" title="CalibRing HaYTooL — 3D Yazıcı Kalibrasyon Stüdyosu">
+        <a class="tool-card" href="calibring/" target="_blank" rel="noopener noreferrer" title="CalibRing — 3D Yazıcı XY Kalibrasyon Stüdyosu">
           <div class="tool-art" aria-hidden="true">
             <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
               <rect width="64" height="64" rx="14" fill="var(--surface-elevated)" />
@@ -342,7 +342,7 @@
             </svg>
           </div>
           <span class="tool-tag" data-i18n="rail3dTag">3D Araç</span>
-          <strong class="tool-title">CalibRing HaYTooL</strong>
+          <strong class="tool-title">CalibRing XY</strong>
           <p class="tool-desc" data-i18n="railCalibDesc">Orca Slicer &amp; Bambu Studio için hassas XY Kontur ve Delik Telafisi kalibrasyon stüdyosu.</p>
           <span class="tool-cta" data-i18n="railOpenBtn">Ücretsiz Aç ↗</span>
         </a>
@@ -697,7 +697,7 @@
       <div class="guide-header">
         <h2 id="guide-heading" data-i18n="guideTitle">3D Filament Seçim Rehberi ve TL/kg Karşılaştırma</h2>
         <p class="guide-intro" data-i18n="guideIntro">
-          Türkiye'de 3D yazıcı filamenti alırken yalnızca etiket fiyatına bakmak yanıltıcı olabilir; çünkü makaralar 250 g, 500 g, 750 g, 1 kg veya 3 kg olarak satılır. Filament HaYTooL, 60'tan fazla doğrulanmış Türkiye satıcısındaki tüm ürünleri ağırlığa göre otomatik olarak TL/kg birim maliyetine dönüştürerek adil karşılaştırma yapmanızı sağlar.
+          Türkiye'de 3D yazıcı filamenti alırken yalnızca etiket fiyatına bakmak yanıltıcı olabilir; çünkü makaralar 250 g, 500 g, 750 g, 1 kg veya 3 kg olarak satılır. FilamentTest.tr, 80'den fazla doğrulanmış Türkiye satıcısındaki tüm ürünleri ağırlığa göre otomatik olarak TL/kg birim maliyetine dönüştürerek adil karşılaştırma yapmanızı sağlar.
         </p>
       </div>
 
@@ -869,6 +869,30 @@
       </div>
 
       <div class="calc-grid">
+        <label class="fb-field calc-field-full">
+          <span class="fb-label" data-i18n="calcPrinter">Yazıcı Modeli (Otomatik Ortalama Watt)</span>
+          <select id="calc-printer" class="fb-input">
+            <option value="" data-i18n="calcPrinterCustom">Özel / Elle Watt Gir</option>
+            <optgroup label="Bambu Lab">
+              <option value="75">Bambu Lab A1 mini (~75 W)</option>
+              <option value="95">Bambu Lab A1 (~95 W)</option>
+              <option value="160">Bambu Lab A2L (~160 W)</option>
+              <option value="105">Bambu Lab P1P (~105 W)</option>
+              <option value="110">Bambu Lab P1S (~110 W)</option>
+              <option value="190">Bambu Lab P2S (~190 W)</option>
+              <option value="210">Bambu Lab P3C (~210 W)</option>
+              <option value="110">Bambu Lab X1C (~110 W)</option>
+              <option value="160">Bambu Lab X1E (~160 W)</option>
+              <option value="220">Bambu Lab X2D (~220 W)</option>
+              <option value="185">Bambu Lab H2S (~185 W)</option>
+              <option value="200">Bambu Lab H2D (~200 W)</option>
+              <option value="240">Bambu Lab H3C (~240 W)</option>
+            </optgroup>
+            <optgroup label="Snapmaker">
+              <option value="130">Snapmaker U1 (~130 W)</option>
+            </optgroup>
+          </select>
+        </label>
         <label class="fb-field">
           <span class="fb-label" data-i18n="calcKgPrice">Filament (TL / kg)</span>
           <input type="number" id="calc-kg-price" class="fb-input" value="450" min="1" step="10" />

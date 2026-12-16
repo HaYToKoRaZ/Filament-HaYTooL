@@ -23,7 +23,7 @@ const I18N = {
     copyEmail: "Kopyala",
     copiedEmail: "Kopyalandı",
     sendEmail: "E-posta ile Gönder",
-    mailSubject: "Filament HaYTooL - Geri Bildirim",
+    mailSubject: "FilamentTest.tr - Geri Bildirim",
     heroTitle: "Türkiye 3D Filament Fiyatları",
     heroDesc:
       "Satıcılar arası gerçek birim maliyeti tek tabloda görün. Tüm ürünler ağırlığa göre otomatik olarak TL/kg cinsinden hesaplanır.",
@@ -66,7 +66,7 @@ const I18N = {
     loadError: "Veriler yüklenemedi. Sayfayı yerel sunucu veya GitHub Pages üzerinden açın.",
     themeToggleLabel: "Koyu / Açık tema değiştir",
     footerDisclaimer:
-      "Filament HaYTooL • Fiyatlar bilgi amaçlıdır; satın almadan önce satıcı sayfasını kontrol edin.",
+      "FilamentTest.tr • Fiyatlar bilgi amaçlıdır; satın almadan önce satıcı sayfasını kontrol edin.",
     ecoTitle: "HaYTooL Ekosistemi",
     ecoSub: "Ücretsiz ve gizlilik odaklı diğer araçlarım ve projelerim",
     ecoPortalBtn: "HaYTooL PoRTaL ↗",
@@ -113,7 +113,7 @@ const I18N = {
     ihpFirstHint: "Her güncellemede tarihçe otomatik birikir",
     guideTitle: "3D Filament Seçim Rehberi ve TL/kg Karşılaştırma",
     guideIntro:
-      "Türkiye'de 3D yazıcı filamenti alırken yalnızca etiket fiyatına bakmak yanıltıcı olabilir; çünkü makaralar 250 g, 500 g, 750 g, 1 kg veya 3 kg olarak satılır. Filament HaYTooL, 34'ten fazla doğrulanmış Türkiye satıcısındaki tüm ürünleri ağırlığa göre otomatik olarak TL/kg birim maliyetine dönüştürerek adil karşılaştırma yapmanızı sağlar.",
+      "Türkiye'de 3D yazıcı filamenti alırken yalnızca etiket fiyatına bakmak yanıltıcı olabilir; çünkü makaralar 250 g, 500 g, 750 g, 1 kg veya 3 kg olarak satılır. FilamentTest.tr, 80'den fazla doğrulanmış Türkiye satıcısındaki tüm ürünleri ağırlığa göre otomatik olarak TL/kg birim maliyetine dönüştürerek adil karşılaştırma yapmanızı sağlar.",
     guidePlaTitle: "PLA ve PLA+ (Hyper PLA)",
     guidePlaDesc:
       "Düşük baskı sıcaklığı (195–220 °C), neredeyse sıfır çekme ve kolay tabla yapışması sayesinde yeni başlayanlar, figürler ve prototipler için en yaygın tercihtir. PLA+ ve Hyper PLA serileri standart PLA'ya göre daha yüksek darbe dayanımı ve hızlı baskı akışı sunar.",
@@ -156,6 +156,8 @@ const I18N = {
     calcTitle: "3D Baskı Maliyet Hesaplayıcı",
     calcDesc: "Gramaj, canlı en ucuz filament fiyatı, elektrik ve fire payına göre gerçek baskı maliyetinizi hesaplayın.",
     calcKgPrice: "Filament (TL / kg)",
+    calcPrinter: "Yazıcı Modeli (Otomatik Ortalama Watt)",
+    calcPrinterCustom: "Özel / Elle Watt Gir",
     calcGrams: "Model Ağırlığı (gram)",
     calcHours: "Baskı Süresi (saat)",
     calcWatts: "Yazıcı Gücü (Watt)",
@@ -202,7 +204,7 @@ const I18N = {
     copyEmail: "Copy",
     copiedEmail: "Copied",
     sendEmail: "Send via Email",
-    mailSubject: "Filament HaYTooL - Feedback",
+    mailSubject: "FilamentTest.tr - Feedback",
     heroTitle: "Turkey 3D Filament Prices",
     heroDesc:
       "Compare real unit costs across Turkish 3D filament sellers in one table. Every listing is normalized to TRY/kg by weight.",
@@ -245,7 +247,7 @@ const I18N = {
     loadError: "Could not load data. Open this site via a local server or GitHub Pages.",
     themeToggleLabel: "Toggle dark or light theme",
     footerDisclaimer:
-      "Filament HaYTooL • Prices are for reference only; verify on the seller's page before purchasing.",
+      "FilamentTest.tr • Prices are for reference only; verify on the seller's page before purchasing.",
     ecoTitle: "HaYTooL Ecosystem",
     ecoSub: "My other free, privacy-first tools and projects",
     ecoPortalBtn: "HaYTooL PoRTaL ↗",
@@ -292,7 +294,7 @@ const I18N = {
     ihpFirstHint: "History grows automatically on each update",
     guideTitle: "3D Filament Buying Guide & TRY/kg Comparison",
     guideIntro:
-      "Comparing 3D printer filaments by sticker price alone can be misleading because spools come in 250 g, 500 g, 750 g, 1 kg, and 3 kg weights. Filament HaYTooL normalizes listings from 34+ verified Turkish stores into real TRY/kg unit costs for fair side-by-side comparison.",
+      "Comparing 3D printer filaments by sticker price alone can be misleading because spools come in 250 g, 500 g, 750 g, 1 kg, and 3 kg weights. FilamentTest.tr normalizes listings from 80+ verified Turkish stores into real TRY/kg unit costs for fair side-by-side comparison.",
     guidePlaTitle: "PLA & PLA+ (Hyper PLA)",
     guidePlaDesc:
       "Low printing temperatures (195–220 °C), minimal warping, and effortless bed adhesion make PLA the go-to choice for beginners, figurines, and rapid prototypes. PLA+ and Hyper PLA blends improve toughness and high-speed flow.",
@@ -335,6 +337,8 @@ const I18N = {
     calcTitle: "3D Print Cost Calculator",
     calcDesc: "Calculate real print cost using model weight, live cheapest filament price, electricity, and waste factor.",
     calcKgPrice: "Filament (TRY / kg)",
+    calcPrinter: "Printer Model (Auto Avg. Watts)",
+    calcPrinterCustom: "Custom / Enter Watts Manually",
     calcGrams: "Model Weight (grams)",
     calcHours: "Print Time (hours)",
     calcWatts: "Printer Power (Watts)",
@@ -440,6 +444,7 @@ const els = {
   calcModal: document.getElementById("calc-modal"),
   calcClose: document.getElementById("calc-close"),
   calcPresets: document.getElementById("calc-presets"),
+  calcPrinter: document.getElementById("calc-printer"),
   calcKgPrice: document.getElementById("calc-kg-price"),
   calcGrams: document.getElementById("calc-grams"),
   calcHours: document.getElementById("calc-hours"),
@@ -1875,7 +1880,7 @@ function updateFeedbackLinks() {
   const topicLabel = topicLabels[state.fbTopic] || topicLabels.bug;
   const refVal = els.fbRefInput ? els.fbRefInput.value.trim() : "";
   const noteVal = els.fbNoteInput ? els.fbNoteInput.value.trim() : "";
-  const subject = `Filament HaYTooL — ${topicLabel}`;
+  const subject = `FilamentTest.tr — ${topicLabel}`;
   const bodyLines = [`Kategori: ${topicLabel}`];
   if (refVal) bodyLines.push(`Link / Ürün: ${refVal}`);
   if (noteVal) bodyLines.push(`Not: ${noteVal}`);
@@ -2176,6 +2181,21 @@ function bindEvents() {
     [els.calcKgPrice, els.calcGrams, els.calcHours, els.calcWatts, els.calcKwh, els.calcWaste, els.calcMargin].forEach((inp) => {
       if (inp) inp.addEventListener("input", computeCalc);
     });
+
+    if (els.calcPrinter && els.calcWatts) {
+      els.calcPrinter.addEventListener("change", () => {
+        const w = els.calcPrinter.value;
+        if (w) {
+          els.calcWatts.value = w;
+          computeCalc();
+        }
+      });
+      els.calcWatts.addEventListener("input", () => {
+        if (els.calcPrinter.value && els.calcPrinter.value !== String(els.calcWatts.value).trim()) {
+          els.calcPrinter.value = "";
+        }
+      });
+    }
 
     if (els.calcPresets) {
       els.calcPresets.querySelectorAll("[data-calc-mat]").forEach((btn) => {

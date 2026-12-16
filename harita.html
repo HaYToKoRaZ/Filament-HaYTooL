@@ -10,7 +10,7 @@
   />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="HaYTo" />
-  <meta name="publisher" content="HaYTooL" />
+  <meta name="publisher" content="FilamentTest.tr" />
   <link rel="canonical" href="https://filamenttest.tr/harita" />
   <meta name="theme-color" content="#0D1117" />
 
@@ -187,7 +187,7 @@
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="./" title="Filament HaYTooL Ana Sayfa">
+      <a class="brand" href="./" title="FilamentTest.tr Ana Sayfa">
         <span class="brand-mark" aria-hidden="true">
           <img class="brand-logo-img" src="logo-icon.webp" alt="" width="34" height="34" decoding="async" />
         </span>
@@ -283,7 +283,7 @@
 
     const TEXTS = {
       tr: {
-        pageTitle: "Türkiye 3D Filamentçi Haritası — En Yakın Satıcılar | Filament HaYTooL",
+        pageTitle: "Türkiye 3D Filamentçi Haritası — En Yakın Satıcılar | FilamentTest.tr",
         sub: "Türkiye Filamentçi Haritası",
         back: "← Fiyat Tablosu",
         title: "Türkiye 3D Filamentçi Haritası",
@@ -303,7 +303,7 @@
         denied: "Konum izni alınamadı; haritadan şehrinizi manuel seçebilirsiniz.",
       },
       en: {
-        pageTitle: "Turkey 3D Filament Store Map — Nearest Sellers | Filament HaYTooL",
+        pageTitle: "Turkey 3D Filament Store Map — Nearest Sellers | FilamentTest.tr",
         sub: "Turkey Store Map",
         back: "← Price Table",
         title: "Turkey 3D Filament Store Map",
@@ -501,7 +501,7 @@
         const pr = document.createElement("a");
         pr.className = "map-prices-btn";
         pr.href = state.lang === "en" ? `./?lang=en&seller=${encodeURIComponent(s.id)}` : `./?seller=${encodeURIComponent(s.id)}`;
-        pr.title = `${s.name} — Filament HaYTooL`;
+        pr.title = `${s.name} — FilamentTest.tr`;
         pr.textContent = tr("prices");
 
         const site = document.createElement("a");
