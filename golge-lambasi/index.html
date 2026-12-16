@@ -1983,8 +1983,8 @@ window.__STLExporter__ = STLExporter;
 
   <div id="costCard" class="cost-card" aria-live="polite">
     <div class="cost-card-top"><span>⚖️ Tahmini Filament</span><span class="cost-card-price" id="costGrams">Hesaplanıyor…</span></div>
-    <div class="cost-card-meta" id="costMeta">Kutu + kapak + gölge panelleri + orta direk (PLA)</div>
-    <a class="cost-card-link" id="costLink" href="../">Canlı PLA fiyatlarını karşılaştır (filamenttest.tr) ↗</a>
+    <div class="cost-card-meta" id="costMeta">Kutu + kapak + gölge panelleri + orta direk (Siyah PLA)</div>
+    <a class="cost-card-link" id="costLink" href="../">Canlı Siyah PLA fiyatlarını karşılaştır (filamenttest.tr) ↗</a>
   </div>
   <div id="status">Hazırlanıyor…</div>
   <div class="brand-foot">
@@ -3672,16 +3672,28 @@ function updateCostCard() {
     const tl = (lastGrams / 1000) * cheapestPla.perKg;
     const tlFmt = tl.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const kgFmt = Math.round(cheapestPla.perKg).toLocaleString('tr-TR');
-    gEl.textContent = `~${gRound} g PLA · ≈ ₺${tlFmt}`;
-    const src = [cheapestPla.brand, cheapestPla.seller].filter(Boolean).join(' · ');
-    mEl.textContent = `En ucuz canlı PLA (${kgFmt} ₺/kg${src ? ' — ' + src : ''}) baz alındı.`;
+    const src = cheapestPla.brand ? ` · ${cheapestPla.brand}` : '';
+    gEl.textContent = `~${gRound} g Siyah PLA · ≈ ₺${tlFmt}`;
+    mEl.textContent = `En ucuz canlı Siyah PLA (${kgFmt} ₺/kg${src}) baz alındı.`;
     if (lEl && cheapestPla.url && /^https?:\/\//i.test(cheapestPla.url)) {
       lEl.href = '../';
     }
   } else {
-    gEl.textContent = `~${gRound} g PLA`;
-    mEl.textContent = 'Kutu + kapak + gölge panelleri + orta direk tahmini PLA ağırlığı';
+    gEl.textContent = `~${gRound} g Siyah PLA`;
+    mEl.textContent = 'Kutu + kapak + gölge panelleri + orta direk tahmini Siyah PLA ağırlığı';
   }
+}
+function isTransitionOrOutlet(it) {
+  const text = `${it.name || ''} ${it.color || ''}`.toLocaleLowerCase('tr-TR');
+  const url = String(it.url || '').toLowerCase();
+  return /(colorshift|renk\s*ge[çc]i[şs]|[üu]retim\s*ge[çc]i[şs]|ge[çc]i[şs]\s*filament|karma\s*renk|kar[ıi][şs][ıi]k\s*renk|s[üu]rpriz\s*renk|rastgele\s*renk|transition|outlet|defolu|kelepir|2\.\s*kalite)/i.test(text)
+    || /(?:^|\/|-)renk-gecisi(?:$|[/?#-])/i.test(url);
+}
+function hasBlackColor(it) {
+  const re = /\b(siyah|black|mat\s*siyah|matte\s*black)\b/i;
+  if (re.test(`${it.color || ''} ${it.name || ''}`)) return true;
+  if (Array.isArray(it.colors) && it.colors.some(c => re.test(String(c || '')))) return true;
+  return false;
 }
 fetch('../data/prices.json', { cache: 'default' })
   .then(r => r.ok ? r.json() : null)
@@ -3689,7 +3701,8 @@ fetch('../data/prices.json', { cache: 'default' })
     const items = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : []);
     let best = null;
     for (const it of items) {
-      if (!it || it.in_stock === false) continue;
+      if (!it || it.in_stock === false || isTransitionOrOutlet(it) || !hasBlackColor(it)) continue;
+      if (it.weight_g && Number(it.weight_g) > 1500) continue; // toplu 6-10kg paketleri hariç tut
       const mat = String(it.material || '').toUpperCase().trim();
       if (mat !== 'PLA' && mat !== 'PLA+') continue;
       const perKg = Number(it.price_per_kg_try || (it.price_try && it.weight_g ? (it.price_try / it.weight_g) * 1000 : 0));
