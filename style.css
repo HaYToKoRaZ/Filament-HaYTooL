@@ -902,9 +902,13 @@ main {
     box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.55);
   }
 
+  .table-wrap {
+    overflow: visible;
+  }
+
   #price-table thead th {
     position: sticky;
-    top: var(--sticky-thead-top, 286px);
+    top: var(--sticky-thead-top, 260px);
     z-index: 20;
     box-shadow: 0 2px 0 var(--border);
   }
