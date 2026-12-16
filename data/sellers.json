@@ -654,7 +654,8 @@
     "enabled": true,
     "mode": "auto",
     "city": "İstanbul",
-    "address": "İkitelli OSB Bedrettin Dalan Blv. Dersan B Blok Trios Sanayi No:149/3, Başakşehir / İstanbul"
+    "address": "İkitelli OSB Bedrettin Dalan Blv. Dersan B Blok Trios Sanayi No:149/3, Başakşehir / İstanbul",
+    "free_shipping_min_try": 0
   },
   {
     "id": "revofilament",

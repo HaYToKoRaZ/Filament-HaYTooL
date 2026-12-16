@@ -1608,8 +1608,8 @@ function renderTable() {
     if (brandSel && getCanonicalBrand(item) !== brandSel) return false;
     if (onlyLowShip) {
       const sObj = state.sellersById[item.seller_id];
-      const fmin = Number(sObj?.free_shipping_min_try);
-      if (!Number.isFinite(fmin) || fmin <= 0 || fmin > 1500) return false;
+      const fmin = sObj?.free_shipping_min_try != null && sObj.free_shipping_min_try !== "" ? Number(sObj.free_shipping_min_try) : NaN;
+      if (!Number.isFinite(fmin) || fmin < 0 || fmin > 1500) return false;
     }
     if (colorSel) {
       const cols = getItemColors(item);
@@ -1755,7 +1755,7 @@ function appendNextRows(chunkSize) {
     const sellerText = document.createElement("span");
     sellerText.textContent = sellerName;
     sellerWrap.appendChild(sellerText);
-    if (sellerObj && (sellerObj.free_shipping_min_try || sellerObj.shipping_fee_try)) {
+    if (sellerObj && (sellerObj.free_shipping_min_try != null || sellerObj.shipping_fee_try)) {
       const sIco = document.createElement("span");
       sIco.className = "seller-ship-ico";
       sIco.setAttribute("aria-hidden", "true");
@@ -1780,7 +1780,7 @@ function appendNextRows(chunkSize) {
       sIco.appendChild(svg);
       sellerWrap.appendChild(sIco);
     }
-    if (sellerObj && (sellerObj.free_shipping_min_try || sellerObj.shipping_fee_try || sellerObj.city || sellerObj.whatsapp)) {
+    if (sellerObj && (sellerObj.free_shipping_min_try != null || sellerObj.shipping_fee_try || sellerObj.city || sellerObj.whatsapp)) {
       sellerWrap.addEventListener("mouseenter", (e) => {
         e.stopPropagation();
         hideItemHistoryPopover();
@@ -2767,8 +2767,26 @@ function showSellerInfoPopover(seller, item, anchorEl) {
   }
   pop.appendChild(head);
 
-  const freeMin = Number(seller.free_shipping_min_try);
-  if (Number.isFinite(freeMin) && freeMin > 0) {
+  const hasFreeMin = seller.free_shipping_min_try != null && seller.free_shipping_min_try !== "";
+  const freeMin = hasFreeMin ? Number(seller.free_shipping_min_try) : NaN;
+  if (Number.isFinite(freeMin) && freeMin === 0) {
+    const box = document.createElement("div");
+    box.className = "sip-box";
+    const lbl = document.createElement("span");
+    lbl.className = "sip-box-lbl";
+    lbl.textContent = isEn ? "Shipping" : "Kargo Durumu";
+    const val = document.createElement("strong");
+    val.className = "sip-box-val";
+    val.textContent = isEn ? "Free on all orders" : "Tüm siparişlerde ücretsiz";
+    box.append(lbl, val);
+    pop.appendChild(box);
+    const calc = document.createElement("div");
+    calc.className = "sip-calc sip-calc-ok";
+    calc.textContent = isEn
+      ? "✓ Free shipping with no minimum order"
+      : "✓ Alt limit olmadan ücretsiz kargo";
+    pop.appendChild(calc);
+  } else if (Number.isFinite(freeMin) && freeMin > 0) {
     const box = document.createElement("div");
     box.className = "sip-box";
     const lbl = document.createElement("span");
