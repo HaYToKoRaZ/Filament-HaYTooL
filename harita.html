@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Türkiye 3D Filamentçi Haritası — En Yakın Satıcılar | FilamentTest</title>
+  <title>Türkiye 3D Filamentçi, Distribütör &amp; Teknik Servis Haritası | FilamentTest</title>
   <meta
     name="description"
-    content="Türkiye'deki 80+ doğrulanmış 3D yazıcı filament satıcısını 81 il Türkiye haritasında görün, size en yakın mağazanın Google Maps yol tarifini tek tıkla açın."
+    content="Türkiye'deki 80+ doğrulanmış 3D filament satıcısını ve Bambu Lab, Creality, Elegoo, Anycubic, Formlabs, UltiMaker resmi distribütör ve teknik servislerini 81 il Türkiye haritasında bulun."
   />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="author" content="FilamentTest.tr" />
@@ -110,7 +110,12 @@
       fill: var(--ok);
       cursor: pointer;
     }
-    #svg-turkiye-haritasi g[data-has-store="true"]:hover path {
+    #svg-turkiye-haritasi g[data-has-dist="true"] path {
+      fill: #f59e0b;
+      cursor: pointer;
+    }
+    #svg-turkiye-haritasi g[data-has-store="true"]:hover path,
+    #svg-turkiye-haritasi g[data-has-dist="true"]:hover path {
       fill: var(--accent);
       filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 55%, transparent));
     }
@@ -270,6 +275,137 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
+    .map-mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .map-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .map-mode-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .map-mode-btn.is-dist[aria-pressed="true"] {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.65);
+      color: #f59e0b;
+    }
+    [data-theme="light"] .map-mode-btn.is-dist[aria-pressed="true"] {
+      color: #b45309;
+    }
+    .map-brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .map-brand-bar[hidden] { display: none; }
+    .map-brand-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .map-brand-pill:hover {
+      border-color: #f59e0b;
+      color: var(--text);
+    }
+    .map-brand-pill[aria-pressed="true"] {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #f59e0b;
+      color: #f59e0b;
+    }
+    [data-theme="light"] .map-brand-pill[aria-pressed="true"] {
+      color: #b45309;
+    }
+    .map-store-card.is-distributor {
+      border-left: 3px solid #f59e0b;
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.06), var(--surface) 46%);
+    }
+    .dist-role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #f59e0b;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    [data-theme="light"] .dist-role-badge {
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .dist-brands {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 4px 0 8px;
+    }
+    .dist-brand-tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dist-brand-tag:hover {
+      border-color: #f59e0b;
+      color: #f59e0b;
+    }
+    .map-tel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: #f59e0b;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    [data-theme="light"] .map-tel-btn {
+      color: #b45309;
+    }
+    .map-tel-btn:hover {
+      background: #f59e0b;
+      color: #0f172a;
+    }
   </style>
 </head>
 <body>
@@ -325,9 +461,9 @@
   <main class="container" style="padding-bottom: 48px;">
     <section class="map-page-hero">
       <div>
-        <h1 id="t-title">Türkiye 3D Filamentçi Haritası</h1>
+        <h1 id="t-title">Türkiye 3D Filamentçi, Distribütör &amp; Teknik Servis Haritası</h1>
         <p id="t-desc">
-          81 il Türkiye haritasından yeşil renkli illere tıklayın veya konumunuzu kullanarak size en yakın doğrulanmış 3D filament satıcısının Google Maps yol tarifini açın.
+          80+ doğrulanmış 3D filament satıcısını ve Bambu Lab, Creality, Elegoo, Anycubic, Formlabs, UltiMaker resmi distribütör / teknik servislerini 81 il Türkiye haritasında inceleyin.
         </p>
       </div>
       <button type="button" id="map-locate-btn" class="map-locate-btn" style="min-height: 44px; padding: 0 16px; font-size: 0.86rem;">
@@ -343,15 +479,22 @@
       <div class="map-canvas-wrap" id="tr-map-box"></div>
       <div class="map-legend">
         <span class="map-legend-item"><span class="map-legend-dot" style="background: var(--ok);"></span><span id="t-leg-active">Satıcı bulunan il (tıklanabilir)</span></span>
+        <span class="map-legend-item"><span class="map-legend-dot" style="background: #f59e0b;"></span><span id="t-leg-dist">Distribütör / Teknik Servis ili</span></span>
         <span class="map-legend-item"><span class="map-legend-dot" style="background: var(--accent);"></span><span id="t-leg-sel">Seçili il</span></span>
-        <span class="map-legend-item"><span class="map-legend-dot" style="background: var(--border);"></span><span id="t-leg-none">Henüz satıcı yok</span></span>
+        <span class="map-legend-item"><span class="map-legend-dot" style="background: var(--border);"></span><span id="t-leg-none">Henüz kayıt yok</span></span>
       </div>
+      <div class="map-mode-tabs" role="group" aria-label="Kategori Seçimi">
+        <button type="button" class="map-mode-btn" data-mode="all" aria-pressed="true" id="tab-mode-all">Tümü</button>
+        <button type="button" class="map-mode-btn" data-mode="stores" aria-pressed="false" id="tab-mode-stores">Filament Mağazaları</button>
+        <button type="button" class="map-mode-btn is-dist" data-mode="distributors" aria-pressed="false" id="tab-mode-dist">🛠️ Distribütör &amp; Teknik Servis</button>
+      </div>
+      <div class="map-brand-bar" id="map-brand-bar" hidden></div>
       <div class="map-filter-bar">
         <input
           type="search"
           id="map-search-input"
           class="map-search-input"
-          placeholder="Mağaza adı, ilçe veya şehir ara..."
+          placeholder="Mağaza, 3D yazıcı markası (Bambu Lab, Creality...), ilçe veya şehir ara..."
           autocomplete="off"
         />
         <button type="button" id="map-wa-only-btn" class="map-wa-filter-btn" aria-pressed="false">
@@ -402,43 +545,45 @@
 
     const TEXTS = {
       tr: {
-        pageTitle: "Türkiye 3D Filamentçi Haritası — En Yakın Satıcılar | FilamentTest.tr",
-        sub: "Türkiye Filamentçi Haritası",
+        pageTitle: "Türkiye 3D Filamentçi, Distribütör & Teknik Servis Haritası | FilamentTest.tr",
+        sub: "Türkiye 3D & Teknik Servis Haritası",
         back: "← Fiyat Tablosu",
-        title: "Türkiye 3D Filamentçi Haritası",
-        desc: "81 il Türkiye haritasından yeşil renkli illere tıklayın veya konumunuzu kullanarak size en yakın doğrulanmış 3D filament satıcısının Google Maps yol tarifini açın.",
+        title: "Türkiye 3D Filamentçi, Distribütör & Teknik Servis Haritası",
+        desc: "80+ doğrulanmış 3D filament satıcısını ve Bambu Lab, Creality, Elegoo, Anycubic, Formlabs, UltiMaker resmi distribütör / teknik servislerini 81 il Türkiye haritasında inceleyin.",
         locate: "Konumuma En Yakın",
-        legActive: "Satıcı bulunan il (tıklanabilir)",
+        legActive: "Filament satıcısı bulunan il",
+        legDist: "Distribütör / Teknik Servis ili",
         legSel: "Seçili il",
-        legNone: "Henüz satıcı yok",
+        legNone: "Henüz kayıt yok",
         allCities: "Tüm Şehirler",
         gmaps: "Google Maps'te Aç ↗",
         prices: "Fiyatları Gör",
-        site: "Siteye Git ↗",
-        storesCount: "{n} satıcı",
-        noStore: "Henüz kayıtlı satıcı yok",
+        site: "Resmi Site ↗",
+        storesCount: "{n} nokta",
+        noStore: "Henüz kayıtlı nokta yok",
         locating: "Konum alınıyor...",
-        found: "Size en yakın şehir: {city} (~{km} km) — {count} satıcı bulundu.",
+        found: "Size en yakın şehir: {city} (~{km} km) — {count} nokta bulundu.",
         denied: "Konum izni alınamadı; haritadan şehrinizi manuel seçebilirsiniz.",
       },
       en: {
-        pageTitle: "Turkey 3D Filament Store Map — Nearest Sellers | FilamentTest.tr",
-        sub: "Turkey Store Map",
+        pageTitle: "Turkey 3D Filament, Distributor & Service Map | FilamentTest.tr",
+        sub: "Turkey 3D & Service Map",
         back: "← Price Table",
-        title: "Turkey 3D Filament Store Map",
-        desc: "Click any highlighted province on the 81-province Turkey map or use your location to open Google Maps directions to the nearest 3D filament store.",
+        title: "Turkey 3D Filament, Distributor & Service Map",
+        desc: "Explore 80+ verified 3D filament stores and official Turkish 3D printer distributors & technical service centers (Bambu Lab, Creality, Elegoo, Anycubic, Formlabs, UltiMaker).",
         locate: "Nearest to Me",
-        legActive: "Province with stores (clickable)",
+        legActive: "Province with filament stores",
+        legDist: "Distributor / Technical Service",
         legSel: "Selected province",
-        legNone: "No listed store yet",
+        legNone: "No listed entry yet",
         allCities: "All Cities",
         gmaps: "Google Maps ↗",
         prices: "View Prices",
-        site: "Visit Store ↗",
-        storesCount: "{n} store(s)",
-        noStore: "No listed store yet",
+        site: "Official Site ↗",
+        storesCount: "{n} listing(s)",
+        noStore: "No listed entry yet",
         locating: "Detecting location...",
-        found: "Nearest city: {city} (~{km} km) — {count} store(s) found.",
+        found: "Nearest city: {city} (~{km} km) — {count} listing(s) found.",
         denied: "Location access denied; please pick a province on the map.",
       },
     };
@@ -447,6 +592,9 @@
       lang: "tr",
       theme: document.documentElement.getAttribute("data-theme") || "dark",
       sellers: [],
+      distributors: [],
+      mode: "all", // "all" | "stores" | "distributors"
+      selectedBrand: "",
       selectedCity: "",
       svgMounted: false,
       searchQuery: "",
@@ -480,14 +628,34 @@
       return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
+    function getActivePool() {
+      const stores = state.sellers
+        .filter((s) => s && s.enabled && s.city)
+        .map((s) => ({ ...s, _type: "store" }));
+      let dists = state.distributors
+        .filter((d) => d && d.city)
+        .map((d) => ({ ...d, _type: "distributor" }));
+      if (state.selectedBrand) {
+        const bLow = state.selectedBrand.toLocaleLowerCase("tr");
+        dists = dists.filter((d) => Array.isArray(d.brands) && d.brands.some((b) => b.toLocaleLowerCase("tr") === bLow));
+      }
+      if (state.mode === "stores") return stores;
+      if (state.mode === "distributors") return dists;
+      return [...dists, ...stores];
+    }
+
     function getByCity() {
       const map = {};
-      state.sellers.forEach((s) => {
-        if (!s.enabled || !s.city) return;
+      getActivePool().forEach((s) => {
         if (!map[s.city]) map[s.city] = [];
         map[s.city].push(s);
       });
-      Object.keys(map).forEach((c) => map[c].sort((a, b) => a.name.localeCompare(b.name, "tr")));
+      Object.keys(map).forEach((c) =>
+        map[c].sort((a, b) => {
+          if (a._type !== b._type) return a._type === "distributor" ? -1 : 1;
+          return a.name.localeCompare(b.name, "tr");
+        })
+      );
       return map;
     }
 
@@ -502,6 +670,8 @@
       document.getElementById("t-desc").textContent = tr("desc");
       document.getElementById("t-locate").textContent = tr("locate");
       document.getElementById("t-leg-active").textContent = tr("legActive");
+      const legDist = document.getElementById("t-leg-dist");
+      if (legDist) legDist.textContent = tr("legDist");
       document.getElementById("t-leg-sel").textContent = tr("legSel");
       document.getElementById("t-leg-none").textContent = tr("legNone");
       document.querySelectorAll(".lang-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
@@ -542,13 +712,59 @@
       if (!svgEl) return;
       svgEl.querySelectorAll("g[data-iladi]").forEach((g) => {
         const city = normalizeCity(g.getAttribute("data-iladi") || "");
-        const hasStore = Boolean(byCity[city] && byCity[city].length > 0);
-        g.setAttribute("data-has-store", String(hasStore));
-        g.setAttribute("data-selected", String(hasStore && state.selectedCity === city));
+        const list = byCity[city] || [];
+        const hasAny = list.length > 0;
+        const isDistMode = state.mode === "distributors";
+        g.setAttribute("data-has-store", String(hasAny && !isDistMode));
+        g.setAttribute("data-has-dist", String(hasAny && isDistMode));
+        g.setAttribute("data-selected", String(hasAny && state.selectedCity === city));
       });
     }
 
+    function renderBrandBar() {
+      const bar = document.getElementById("map-brand-bar");
+      if (!bar) return;
+      if (state.mode !== "distributors") {
+        bar.hidden = true;
+        return;
+      }
+      const counts = {};
+      state.distributors.forEach((d) => {
+        (d.brands || []).forEach((b) => { counts[b] = (counts[b] || 0) + 1; });
+      });
+      const brands = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b, "tr"));
+      bar.hidden = false;
+      bar.textContent = "";
+      const makeBtn = (val, label) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "map-brand-pill";
+        b.setAttribute("aria-pressed", String(state.selectedBrand === val));
+        b.textContent = label;
+        b.addEventListener("click", () => {
+          state.selectedBrand = state.selectedBrand === val ? "" : val;
+          render();
+        });
+        return b;
+      };
+      bar.appendChild(makeBtn("", state.lang === "en" ? `All Brands (${state.distributors.length})` : `Tüm Markalar (${state.distributors.length})`));
+      brands.forEach((br) => bar.appendChild(makeBtn(br, `${br} (${counts[br]})`)));
+    }
+
     function render() {
+      const storeTotal = state.sellers.filter((s) => s && s.enabled && s.city).length;
+      const distTotal = state.distributors.filter((d) => d && d.city).length;
+      const tabAll = document.getElementById("tab-mode-all");
+      const tabStores = document.getElementById("tab-mode-stores");
+      const tabDist = document.getElementById("tab-mode-dist");
+      if (tabAll) tabAll.textContent = `${state.lang === "en" ? "All" : "Tümü"} (${storeTotal + distTotal})`;
+      if (tabStores) tabStores.textContent = `${state.lang === "en" ? "Filament Stores" : "Filament Mağazaları"} (${storeTotal})`;
+      if (tabDist) tabDist.textContent = `🛠️ ${state.lang === "en" ? "Distributors & Service" : "Distribütör & Teknik Servis"} (${distTotal})`;
+      document.querySelectorAll(".map-mode-btn").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode));
+      });
+      renderBrandBar();
+
       const byCity = getByCity();
       const cities = Object.keys(byCity).sort((a, b) => byCity[b].length - byCity[a].length || a.localeCompare(b, "tr"));
       const total = cities.reduce((acc, c) => acc + byCity[c].length, 0);
@@ -569,7 +785,8 @@
       pills.appendChild(makePill("", `${tr("allCities")} (${total})`));
       cities.forEach((c) => pills.appendChild(makePill(c, `${c} (${byCity[c].length})`)));
 
-      const waTotal = state.sellers.filter((s) => s && s.enabled !== false && s.city && typeof s.whatsapp === "string" && /^90\d{10}$/.test(s.whatsapp.trim())).length;
+      const activePool = getActivePool();
+      const waTotal = activePool.filter((s) => s && typeof s.whatsapp === "string" && /^90\d{10}$/.test(s.whatsapp.trim())).length;
       const waLbl = document.getElementById("t-wa-filter");
       if (waLbl) waLbl.textContent = `${state.lang === "en" ? "WhatsApp only" : "WhatsApp'lılar"} (${waTotal})`;
 
@@ -582,7 +799,7 @@
       if (state.searchQuery) {
         const q = state.searchQuery.toLocaleLowerCase("tr");
         target = target.filter((s) =>
-          `${s.name || ""} ${s.city || ""} ${s.address || ""}`.toLocaleLowerCase("tr").includes(q)
+          `${s.name || ""} ${s.city || ""} ${s.address || ""} ${s.role || ""} ${(s.brands || []).join(" ")} ${(s.services || []).join(" ")}`.toLocaleLowerCase("tr").includes(q)
         );
       }
       if (target.length === 0) {
@@ -595,8 +812,16 @@
       const frag = document.createDocumentFragment();
 
       target.forEach((s) => {
+        const isDist = s._type === "distributor";
         const card = document.createElement("article");
-        card.className = "map-store-card";
+        card.className = isDist ? "map-store-card is-distributor" : "map-store-card";
+
+        if (isDist) {
+          const roleEl = document.createElement("span");
+          roleEl.className = "dist-role-badge";
+          roleEl.textContent = `🛠️ ${s.role || "Distribütör & Teknik Servis"}`;
+          card.appendChild(roleEl);
+        }
 
         const head = document.createElement("div");
         head.className = "map-store-head";
@@ -624,6 +849,26 @@
         cBadge.textContent = s.city;
         head.append(nameWrap, cBadge);
 
+        let brandsEl = null;
+        if (isDist && Array.isArray(s.brands) && s.brands.length) {
+          brandsEl = document.createElement("div");
+          brandsEl.className = "dist-brands";
+          s.brands.forEach((br) => {
+            const tag = document.createElement("button");
+            tag.type = "button";
+            tag.className = "dist-brand-tag";
+            tag.textContent = br;
+            tag.title = `${br} distribütör ve servislerini filtrele`;
+            tag.addEventListener("click", () => {
+              state.mode = "distributors";
+              state.selectedBrand = br;
+              state.selectedCity = "";
+              render();
+            });
+            brandsEl.appendChild(tag);
+          });
+        }
+
         const addr = document.createElement("p");
         addr.className = "map-store-addr";
         addr.textContent = s.address || s.city;
@@ -636,6 +881,10 @@
           waNumEl = document.createElement("p");
           waNumEl.className = "map-wa-num";
           waNumEl.textContent = `WhatsApp: ${formatted}`;
+        } else if (isDist && s.phone) {
+          waNumEl = document.createElement("p");
+          waNumEl.className = "map-wa-num";
+          waNumEl.textContent = `Tel: ${s.phone}`;
         }
 
         const actions = document.createElement("div");
@@ -648,12 +897,6 @@
         gm.rel = "nofollow noopener noreferrer";
         gm.title = `${s.name} — Google Maps`;
         gm.textContent = tr("gmaps");
-
-        const pr = document.createElement("a");
-        pr.className = "map-prices-btn";
-        pr.href = state.lang === "en" ? `./?lang=en&seller=${encodeURIComponent(s.id)}` : `./?seller=${encodeURIComponent(s.id)}`;
-        pr.title = `${s.name} — FilamentTest.tr`;
-        pr.textContent = tr("prices");
 
         const site = document.createElement("a");
         site.className = "map-site-btn";
@@ -671,12 +914,35 @@
         site.title = s.name;
         site.textContent = tr("site");
 
-        actions.append(gm, pr, site);
+        if (!isDist) {
+          const pr = document.createElement("a");
+          pr.className = "map-prices-btn";
+          pr.href = state.lang === "en" ? `./?lang=en&seller=${encodeURIComponent(s.id)}` : `./?seller=${encodeURIComponent(s.id)}`;
+          pr.title = `${s.name} — FilamentTest.tr`;
+          pr.textContent = tr("prices");
+          actions.append(gm, pr, site);
+        } else {
+          actions.append(gm, site);
+          if (s.phone) {
+            const telDigits = String(s.phone).replace(/[^0-9+]/g, "");
+            if (telDigits) {
+              const tel = document.createElement("a");
+              tel.className = "map-tel-btn";
+              tel.href = `tel:${telDigits}`;
+              tel.textContent = `📞 ${s.phone}`;
+              actions.appendChild(tel);
+            }
+          }
+        }
 
         if (waClean) {
-          const waMsg = state.lang === "en"
-            ? "Hello, I found your contact number on filamenttest.tr and had a quick question about filaments."
-            : "Merhaba, kolay gelsin. Müsaitseniz bir şey soracaktım; iletişim numaranızı filamenttest.tr üzerinden buldum.";
+          const waMsg = isDist
+            ? (state.lang === "en"
+                ? "Hello, I found your distributor/service contact on filamenttest.tr and had a question about 3D printers or technical support."
+                : "Merhaba, kolay gelsin. İletişim numaranızı filamenttest.tr distribütör ve teknik servis haritasından buldum; 3D yazıcı / teknik servis hakkında bilgi alabilir miyim?")
+            : (state.lang === "en"
+                ? "Hello, I found your contact number on filamenttest.tr and had a quick question about filaments."
+                : "Merhaba, kolay gelsin. Müsaitseniz bir şey soracaktım; iletişim numaranızı filamenttest.tr üzerinden buldum.");
           const wa = document.createElement("a");
           wa.className = "map-wa-btn";
           wa.href = `https://wa.me/${waClean}?text=${encodeURIComponent(waMsg)}`;
@@ -698,17 +964,25 @@
           actions.appendChild(wa);
         }
 
-        if (waNumEl) {
-          card.append(head, addr, waNumEl, actions);
-        } else {
-          card.append(head, addr, actions);
-        }
+        card.appendChild(head);
+        if (brandsEl) card.appendChild(brandsEl);
+        card.appendChild(addr);
+        if (waNumEl) card.appendChild(waNumEl);
+        card.appendChild(actions);
         frag.appendChild(card);
       });
       list.appendChild(frag);
     }
 
     document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    document.querySelectorAll(".map-mode-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.mode = b.dataset.mode || "all";
+        if (state.mode !== "distributors") state.selectedBrand = "";
+        state.selectedCity = "";
+        render();
+      });
+    });
     const mapSearchInp = document.getElementById("map-search-input");
     if (mapSearchInp) {
       mapSearchInp.addEventListener("input", () => {
@@ -761,13 +1035,21 @@
     });
 
     (async () => {
-      const urlLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+      const qs = new URLSearchParams(window.location.search);
+      const urlLang = (qs.get("lang") || "").toLowerCase();
+      const urlTab = (qs.get("tab") || "").toLowerCase();
+      if (urlTab === "distributors" || urlTab === "servis" || urlTab === "distributor") state.mode = "distributors";
+      else if (urlTab === "stores") state.mode = "stores";
       let initLang = urlLang === "en" || urlLang === "tr" ? urlLang : (localStorage.getItem("fh_lang") || "tr");
-      const [sellersRes, svgRes] = await Promise.all([
+      const [sellersRes, distRes, svgRes] = await Promise.all([
         fetch("data/sellers.json", { cache: "no-store" }),
+        fetch("data/distributors.json", { cache: "no-store" }).catch(() => null),
         fetch("data/turkey-map.svg"),
       ]);
       state.sellers = await sellersRes.json();
+      if (distRes && distRes.ok) {
+        try { state.distributors = await distRes.json(); } catch (e) { state.distributors = []; }
+      }
       if (svgRes.ok) {
         const svgText = await svgRes.text();
         const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
