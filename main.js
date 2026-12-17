@@ -46,6 +46,7 @@ const I18N = {
     sortPriceDesc: "Fiyat (En Pahalı)",
     inStockOnly: "Sadece stokta",
     includeTransition: "Renk Geçiş / Outlet dahil",
+    transitionOnly: "Sadece Renk Geçiş / Outlet",
     resetFilters: "Sıfırla",
     resultsCount: "{shown} / {total} ürün gösteriliyor",
     colProduct: "Ürün",
@@ -242,6 +243,7 @@ const I18N = {
     sortPriceDesc: "Price (Highest)",
     inStockOnly: "In stock only",
     includeTransition: "Include Transition / Outlet",
+    transitionOnly: "Transition / Outlet only",
     resetFilters: "Reset",
     resultsCount: "Showing {shown} of {total} listings",
     colProduct: "Product",
@@ -496,6 +498,7 @@ const els = {
   compareGrid: document.getElementById("compare-grid"),
   sellerInfoPopover: document.getElementById("seller-info-popover"),
   includeTransition: document.getElementById("include-transition"),
+  transitionOnly: document.getElementById("transition-only"),
   calcBtn: document.getElementById("calc-btn"),
   calcModal: document.getElementById("calc-modal"),
   calcClose: document.getElementById("calc-close"),
@@ -1100,6 +1103,9 @@ function isTransitionOrOutlet(item) {
 }
 
 function getBaseItems() {
+  if (els.transitionOnly && els.transitionOnly.checked) {
+    return state.items.filter((item) => isTransitionOrOutlet(item));
+  }
   if (els.includeTransition && els.includeTransition.checked) {
     return state.items;
   }
@@ -2037,7 +2043,10 @@ function readFiltersFromUrl() {
     if (params.get("stock") === "0") {
       els.inStockOnly.checked = false;
     }
-    if (params.get("tr") === "1") {
+    if (params.get("tr") === "only" && els.transitionOnly) {
+      els.transitionOnly.checked = true;
+      els.includeTransition.checked = false;
+    } else if (params.get("tr") === "1") {
       els.includeTransition.checked = true;
     }
   } catch (e) {}
@@ -2059,7 +2068,8 @@ function syncUrlParams() {
     if (state.sortKey !== "price_per_kg") params.set("sort", state.sortKey);
     if (state.sortDir !== "asc") params.set("dir", state.sortDir);
     if (!els.inStockOnly.checked) params.set("stock", "0");
-    if (els.includeTransition.checked) params.set("tr", "1");
+    if (els.transitionOnly && els.transitionOnly.checked) params.set("tr", "only");
+    else if (els.includeTransition.checked) params.set("tr", "1");
 
     const qs = params.toString();
     const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
@@ -2365,12 +2375,24 @@ function bindEvents() {
   }
 
   els.includeTransition.addEventListener("change", () => {
+    if (els.includeTransition.checked && els.transitionOnly) els.transitionOnly.checked = false;
     populateBrandSelect();
     populateColorSelect();
     renderMaterialPills();
     renderKpis();
     renderTable();
   });
+
+  if (els.transitionOnly) {
+    els.transitionOnly.addEventListener("change", () => {
+      if (els.transitionOnly.checked && els.includeTransition) els.includeTransition.checked = false;
+      populateBrandSelect();
+      populateColorSelect();
+      renderMaterialPills();
+      renderKpis();
+      renderTable();
+    });
+  }
 
   els.sort.addEventListener("change", () => {
     const v = els.sort.value;
@@ -2422,6 +2444,7 @@ function bindEvents() {
     if (els.dropsOnly) els.dropsOnly.checked = false;
     if (els.lowShipOnly) els.lowShipOnly.checked = false;
     els.includeTransition.checked = false;
+    if (els.transitionOnly) els.transitionOnly.checked = false;
     populateSellerSelect();
     populateBrandSelect();
     populateColorSelect();
