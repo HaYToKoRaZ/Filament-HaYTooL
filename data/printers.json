@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T08:47:33+03:00",
+  "updated_at": "2026-12-17T08:59:45+03:00",
   "total_printers": 582,
   "sources_count": 22,
   "items": [
@@ -2945,23 +2945,6 @@
       "fp_badge": ""
     },
     {
-      "id": "hepsivar-snapmaker-u1",
-      "model_key": "snapmaker-u1",
-      "seller_id": "hepsivar",
-      "seller_name": "Hepsivar",
-      "seller_role": "Yetkili Satıcı",
-      "is_official_distributor": false,
-      "brand": "Snapmaker",
-      "name": "Snapmaker U1",
-      "tech": "FDM",
-      "is_combo": false,
-      "price_try": 47500.0,
-      "stock_status": "in_stock",
-      "image": "https://hepsivar.tsoftstatic.com/snapmaker-u1-3d-yazici-creality-fdm-3d-yazicilar-snapmaker-46225-19-O.jpg",
-      "url": "https://www.hepsivar.com/snapmaker-u1-3d-yazici",
-      "fp_badge": ""
-    },
-    {
       "id": "filamentmarketim-snapmaker-u1",
       "model_key": "snapmaker-u1",
       "seller_id": "filamentmarketim",
@@ -2976,6 +2959,23 @@
       "stock_status": "in_stock",
       "image": "https://cdn.qukasoft.com/f/443764/b3NXVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/snapmaker-u1-3d-printer-72637718-sw2400sh2400.png",
       "url": "https://www.filamentmarketim.com/snapmaker-u1-3d-printer",
+      "fp_badge": ""
+    },
+    {
+      "id": "hepsivar-snapmaker-u1",
+      "model_key": "snapmaker-u1",
+      "seller_id": "hepsivar",
+      "seller_name": "Hepsivar",
+      "seller_role": "Yetkili Satıcı",
+      "is_official_distributor": false,
+      "brand": "Snapmaker",
+      "name": "Snapmaker U1",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 47500.0,
+      "stock_status": "in_stock",
+      "image": "https://hepsivar.tsoftstatic.com/snapmaker-u1-3d-yazici-creality-fdm-3d-yazicilar-snapmaker-46225-19-O.jpg",
+      "url": "https://www.hepsivar.com/snapmaker-u1-3d-yazici",
       "fp_badge": ""
     },
     {
