@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Filament Kalite Test Laboratuvarı &amp; İnteraktif Puanlayıcı | FilamentTest.tr</title>
+  <meta name="description" content="Elindeki 3D filament makarasının kalitesini 6 bilimsel adımla test et: çap toleransı, nem, sarım, sıcaklık kulesi, katman yapışması ve interaktif kalite puanlayıcı." />
+  <link rel="canonical" href="https://filamenttest.tr/kalite-testi" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FilamentTest.tr" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="Filament Kalite Test Laboratuvarı — Makaranı 6 Adımda Puanla" />
+  <meta property="og:description" content="Çap toleransı, nem testi, sarım kontrolü ve katman yapışmasıyla 3D filament kalitesini saniyeler içinde ölç." />
+  <meta property="og:url" content="https://filamenttest.tr/kalite-testi" />
+  <meta property="og:image" content="https://filamenttest.tr/og-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Filament Kalite Test Laboratuvarı | FilamentTest.tr" />
+  <meta name="twitter:description" content="6 adımlı görsel rehber ve canlı kalite puanlayıcı ile 3D filamentini test et." />
+  <meta name="twitter:image" content="https://filamenttest.tr/og-card.jpg" />
+  <meta name="theme-color" content="#0b0f17" />
+  <link rel="icon" type="image/png" href="logo-icon.webp" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.min.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("fh_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    (function () {
+      var loaded = false;
+      function loadGA() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-FQV7YYS617";
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag("js", new Date());
+        gtag("config", "G-FQV7YYS617", { anonymize_ip: true });
+      }
+      ["mousemove", "keydown", "touchstart", "scroll"].forEach(function (ev) {
+        window.addEventListener(ev, loadGA, { once: true, passive: true });
+      });
+      setTimeout(loadGA, 6500);
+    })();
+  </script>
+  <style>
+    .q-hero {
+      padding: 34px 0 22px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .q-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--ok) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--ok) 42%, transparent);
+      color: var(--ok);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .q-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .q-hero p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      max-width: 60ch;
+    }
+    .q-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .q-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: var(--ok);
+      color: #04110b;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .q-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+    }
+    .q-btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero Motion Stage */
+    .q-hero-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+    }
+
+    /* Interactive Scorer Card */
+    .q-scorer {
+      margin: 14px 0 36px;
+      background: var(--surface);
+      border: 1px solid color-mix(in srgb, var(--ok) 35%, var(--border));
+      border-radius: 18px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 22px;
+    }
+    .q-scorer h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+    .q-scorer-sub {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .q-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .q-field {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .q-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .q-field select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .q-result {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .q-score-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .q-score-num {
+      font-size: 2.6rem;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ok);
+    }
+    .q-grade {
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      background: color-mix(in srgb, var(--ok) 18%, transparent);
+      color: var(--ok);
+      border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent);
+    }
+    .q-bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .q-bar-fill {
+      height: 100%;
+      width: 92%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width 0.3s ease;
+    }
+    .q-rx-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .q-rx-list li { margin-bottom: 4px; }
+
+    /* 6 Animated Test Modules */
+    .q-sec-head {
+      margin: 8px 0 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .q-sec-head h2 { margin: 0; font-size: 1.45rem; }
+    .q-sec-head p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .q-card:hover {
+      border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      transform: translateY(-2px);
+    }
+    .q-anim-box {
+      background: #070d16;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .q-step-pill {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .q-card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .q-card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      letter-spacing: -0.01em;
+    }
+    .q-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .q-metrics {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 6px;
+    }
+    .q-metric {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+    }
+    .q-metric b { display: block; color: var(--ok); margin-bottom: 2px; font-size: 0.75rem; }
+    .q-metric.is-warn b { color: var(--accent); }
+
+    /* HyperFrames-Style Deterministic CSS Keyframe Animations */
+    @keyframes caliperSlide {
+      0%, 100% { transform: translateX(0px); }
+      45% { transform: translateX(-22px); }
+      55% { transform: translateX(-22px); }
+    }
+    @keyframes bubbleRise {
+      0% { transform: translateY(10px) scale(0.5); opacity: 0; }
+      35% { opacity: 0.9; }
+      100% { transform: translateY(-22px) scale(1.15); opacity: 0; }
+    }
+    @keyframes spoolRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes nozzleSweep {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(92px); }
+    }
+    @keyframes warpLift {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    @keyframes laserScan {
+      0%, 100% { transform: translateY(0px); opacity: 0.9; }
+      50% { transform: translateY(66px); opacity: 1; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .hf-caliper { animation: caliperSlide 3.4s ease-in-out infinite; }
+    .hf-bubble-1 { animation: bubbleRise 2.4s ease-out infinite; }
+    .hf-bubble-2 { animation: bubbleRise 2.4s ease-out 0.8s infinite; }
+    .hf-bubble-3 { animation: bubbleRise 2.4s ease-out 1.6s infinite; }
+    .hf-spool { transform-origin: 76px 72px; animation: spoolRotate 9s linear infinite; }
+    .hf-nozzle { animation: nozzleSweep 3.2s ease-in-out infinite; }
+    .hf-warp { transform-origin: 210px 104px; animation: warpLift 2.8s ease-in-out infinite; }
+    .hf-laser { animation: laserScan 2.6s ease-in-out infinite; }
+    .hf-pulse { animation: pulseDot 1.6s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hf-caliper, .hf-bubble-1, .hf-bubble-2, .hf-bubble-3,
+      .hf-spool, .hf-nozzle, .hf-warp, .hf-laser, .hf-pulse { animation: none; }
+    }
+    @media (max-width: 900px) {
+      .q-hero, .q-scorer, .q-grid { grid-template-columns: 1fr; }
+      .q-controls { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./" title="FilamentTest.tr Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <rect x="1" y="1" width="34" height="34" rx="9" fill="#0f1722" stroke="url(#ftLogoGrad)" stroke-width="1.6" />
+            <rect x="6" y="8" width="24" height="2.4" rx="1.2" fill="#334155" />
+            <g class="logo-nozzle-g">
+              <rect x="13.5" y="6.5" width="9" height="8.5" rx="2.2" fill="#1e293b" stroke="#10b981" stroke-width="1.4" />
+              <path d="M15.8 15h4.4l-1.2 4h-2l-1.2-4z" fill="#f59e0b" />
+              <circle cx="18" cy="20.4" r="1.4" fill="#34d399" />
+            </g>
+            <path d="M9.5 25.5h17" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" />
+            <rect x="7" y="28" width="22" height="2.4" rx="1.2" fill="#475569" />
+            <defs>
+              <linearGradient id="ftLogoGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10b981" />
+                <stop offset="1" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name">FilamentTest<span class="brand-tld">.tr</span></span>
+          <span class="brand-sub">Kalite Test Laboratuvarı</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="map-nav-btn" href="./">Filament Fiyatları</a>
+        <a class="map-nav-btn" href="yazicilar.html">3D Yazıcılar</a>
+        <a class="portal-nav-btn" href="araclar.html">3D Araçlar</a>
+        <a class="portal-nav-btn" href="amacimiz.html">Amacımız</a>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Temayı değiştir" title="Temayı değiştir">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="q-hero">
+      <div>
+        <span class="q-eyebrow">🔬 FilamentTest.tr Bağımsız Teşhis Rehberi</span>
+        <h1>Elindeki Filament Ne Kadar Kaliteli? 6 Adımda Kendin Test Et</h1>
+        <p>
+          Saatlerce baskı alıp nozul tıkandıktan sonra üzülme. Yeni açtığın bir makarayı baskıya girmeden önce
+          çap, nem, sarım, sıcaklık ve katman yapışması açısından 5 dakikada kontrol et; canlı puanlayıcıyla
+          kendi kalite karneni ve kurutma/ayar reçeteni anında al.
+        </p>
+        <div class="q-hero-actions">
+          <a class="q-btn-primary" href="#puanlayici">⚡ Makaranı Şimdi Puanla</a>
+          <a class="q-btn-ghost" href="./?tested=1">★ Test Edilen Filamentleri Gör</a>
+          <a class="q-btn-ghost" href="calibring/">🎯 CalibRing XY Kalibrasyon</a>
+        </div>
+      </div>
+
+      <div class="q-hero-stage" aria-hidden="true">
+        <svg viewBox="0 0 420 210" width="100%" height="auto" fill="none">
+          <rect width="420" height="210" rx="14" fill="#070d16" />
+          <g stroke="#142334" stroke-width="1">
+            <path d="M0 42h420M0 84h420M0 126h420M0 168h420" />
+            <path d="M60 0v210M120 0v210M180 0v210M240 0v210M300 0v210M360 0v210" />
+          </g>
+          <text x="20" y="28" fill="#34d399" font-family="Consolas,monospace" font-size="11" font-weight="700">LAB TELEMETRY // 1.75mm ISO CHECK</text>
+          <circle cx="390" cy="24" r="5" fill="#10b981" class="hf-pulse" />
+          <!-- Gantry & moving hotend -->
+          <rect x="44" y="54" width="332" height="6" rx="3" fill="#1e293b" />
+          <g class="hf-nozzle">
+            <rect x="120" y="42" width="44" height="32" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+            <path d="M134 74h16l-4 14h-8l-4-14z" fill="#f59e0b" />
+            <circle cx="142" cy="92" r="3" fill="#34d399" />
+          </g>
+          <!-- Printed test bar -->
+          <rect x="64" y="102" width="292" height="10" rx="4" fill="#065f46" stroke="#10b981" stroke-width="1.5" />
+          <rect x="64" y="116" width="292" height="10" rx="4" fill="#064e3b" stroke="#059669" stroke-width="1.2" />
+          <rect x="44" y="132" width="332" height="8" rx="4" fill="#334155" />
+          <!-- Live telemetry pills -->
+          <rect x="24" y="158" width="114" height="34" rx="8" fill="#0f172a" stroke="#1e293b" />
+          <text x="36" y="172" fill="#94a3b8" font-family="Consolas,monospace" font-size="9">TOLERANS</text>
+          <text x="36" y="186" fill="#34d399" font-family="Consolas,monospace" font-size="12" font-weight="700">±0.02 mm</text>
+
+          <rect x="153" y="158" width="114" height="34" rx="8" fill="#0f172a" stroke="#1e293b" />
+          <text x="165" y="172" fill="#94a3b8" font-family="Consolas,monospace" font-size="9">NOZUL / TABLA</text>
+          <text x="165" y="186" fill="#f59e0b" font-family="Consolas,monospace" font-size="12" font-weight="700">210°C / 60°C</text>
+
+          <rect x="282" y="158" width="114" height="34" rx="8" fill="#0f172a" stroke="#1e293b" />
+          <text x="294" y="172" fill="#94a3b8" font-family="Consolas,monospace" font-size="9">NEM DURUMU</text>
+          <text x="294" y="186" fill="#38bdf8" font-family="Consolas,monospace" font-size="12" font-weight="700">KURU ✓</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SCORER -->
+    <section id="puanlayici" class="q-scorer" aria-label="Canlı Filament Kalite Puanlayıcı">
+      <div>
+        <h2>⚡ Canlı Filament Kalite Puanlayıcı</h2>
+        <p class="q-scorer-sub">Aşağıdaki 6 gözlemi elindeki makaraya göre seç — anında kalite puanı ve çözüm önerisi çıksın.</p>
+        <div class="q-controls">
+          <div class="q-field">
+            <label for="f-diam">1. Çap Toleransı (Kumpas)</label>
+            <select id="f-diam">
+              <option value="20">±0.02 mm (Çok tutarlı — 1.73–1.77)</option>
+              <option value="15">±0.04 mm (İyi / Standart)</option>
+              <option value="8">±0.07 mm (Dalgalı akış riski)</option>
+              <option value="2">&gt; ±0.08 mm (Tıkanma / aşırı ekstrüzyon)</option>
+            </select>
+          </div>
+          <div class="q-field">
+            <label for="f-moist">2. Nem &amp; Bükme Testi</label>
+            <select id="f-moist">
+              <option value="20">Esnek, çıtırtı/buhar yok (Kuru)</option>
+              <option value="12">Hafif çıtırtı veya hafif kırılganlık</option>
+              <option value="3">Bükünce anında kırılıyor / nozulda patlama</option>
+            </select>
+          </div>
+          <div class="q-field">
+            <label for="f-wind">3. Makara Sarım Düzeni</label>
+            <select id="f-wind">
+              <option value="15">Düzgün paralel sarım, sıfır düğüm</option>
+              <option value="9">Hafif dağınık ama akış sorunsuz</option>
+              <option value="2">Çapraz geçiş / sıkışma yapıyor</option>
+            </select>
+          </div>
+          <div class="q-field">
+            <label for="f-string">4. İpliklenme (Stringing) &amp; Köprü</label>
+            <select id="f-string">
+              <option value="15">Temiz kule, sıfır örümcek ağı</option>
+              <option value="9">Hafif ince tüylenme var</option>
+              <option value="3">Yoğun ipliklenme ve sarkık köprü</option>
+            </select>
+          </div>
+          <div class="q-field">
+            <label for="f-layer">5. Katman Yapışması &amp; Warping</label>
+            <select id="f-layer">
+              <option value="15">Sağlam, köşeler tam düz</option>
+              <option value="9">Hafif köşe kalkması (brim ile çözüldü)</option>
+              <option value="2">Katmanlar elle ayrılıyor / ciddi kalkma</option>
+            </select>
+          </div>
+          <div class="q-field">
+            <label for="f-surf">6. Yüzey &amp; Renk Tutarlılığı</label>
+            <select id="f-surf">
+              <option value="15">Homojen ton, pürüzsüz katman çizgisi</option>
+              <option value="9">Hafif parlaklık değişimi (hıza duyarlı)</option>
+              <option value="3">Pütürlü yüzey / yabancı partikül</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-result">
+        <div>
+          <div class="q-score-top">
+            <div>
+              <div style="font-size:0.78rem;color:var(--muted);font-weight:700;">KALİTE KARNESİ</div>
+              <div id="q-score-num" class="q-score-num">100 / 100</div>
+            </div>
+            <span id="q-grade" class="q-grade">S · Üst Düzey</span>
+          </div>
+          <div class="q-bar-track" style="margin-top:12px;">
+            <div id="q-bar-fill" class="q-bar-fill" style="width:100%;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:0.8rem;font-weight:800;color:var(--text);margin-bottom:6px;">🛠️ Önerilen Aksiyon &amp; Ayar Reçetesi</div>
+          <ul id="q-rx-list" class="q-rx-list">
+            <li>Bu makara doğrudan yüksek hızlı baskıya (300+ mm/s) uygun.</li>
+            <li>Saklarken vakumlu poşet + silika jel ile nemden koru.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 ANIMATED TEST MODULES -->
+    <div class="q-sec-head">
+      <h2>6 Adımlı Görsel Kalite Test Rehberi</h2>
+      <p>Her adımın üstünde canlı hareketli ölçüm diyagramı ve ideal kabul değerleri yer alır.</p>
+    </div>
+
+    <section class="q-grid" aria-label="6 Adımlı Filament Testleri">
+      <!-- 01 CALIPER -->
+      <article class="q-card">
+        <div class="q-anim-box" aria-hidden="true">
+          <span class="q-step-pill">01 · ÇAP &amp; OVALLİK</span>
+          <svg viewBox="0 0 320 120" width="290" height="110" fill="none">
+            <rect x="24" y="54" width="272" height="12" rx="6" fill="#065f46" stroke="#10b981" stroke-width="1.8" />
+            <rect x="92" y="18" width="14" height="86" rx="4" fill="#334155" stroke="#64748b" stroke-width="1.5" />
+            <g class="hf-caliper">
+              <rect x="172" y="18" width="14" height="86" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.8" />
+              <rect x="186" y="34" width="84" height="34" rx="7" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4" />
+              <text x="197" y="56" fill="#fbbf24" font-family="Consolas,monospace" font-size="14" font-weight="700">1.75 mm</text>
+            </g>
+          </svg>
+        </div>
+        <div class="q-card-body">
+          <h3>Dijital Kumpas ile Çap &amp; Ovallik Kontrolü</h3>
+          <p>
+            Makaranın farklı noktalarından 5–6 kez (hem yatay hem 90° döndürerek) ölçüm al. Sabit çap tutmayan
+            filamentlerde duvar kalınlığı dalgalanır, daralan yerde boşluk (under-extrusion), kalınlaşan yerde
+            nozul sıkışması yaşanır.
+          </p>
+          <div class="q-metrics">
+            <div class="q-metric"><b>İdeal Aralık</b>1.75 mm ± 0.02 – 0.03 mm</div>
+            <div class="q-metric is-warn"><b>Uyarı Eşiği</b>± 0.06 mm üstü veya oval kesit</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 MOISTURE -->
+      <article class="q-card">
+        <div class="q-anim-box" aria-hidden="true">
+          <span class="q-step-pill">02 · NEM &amp; KIRILGANLIK</span>
+          <svg viewBox="0 0 320 120" width="290" height="110" fill="none">
+            <path d="M40 86 Q160 28 280 86" stroke="#10b981" stroke-width="6" stroke-linecap="round" fill="none" />
+            <circle cx="130" cy="64" r="5" fill="#38bdf8" class="hf-bubble-1" />
+            <circle cx="164" cy="56" r="6" fill="#f59e0b" class="hf-bubble-2" />
+            <circle cx="198" cy="66" r="4.5" fill="#38bdf8" class="hf-bubble-3" />
+            <text x="106" y="108" fill="#94a3b8" font-family="Consolas,monospace" font-size="11">180° BÜKME + BUHAR SESİ</text>
+          </svg>
+        </div>
+        <div class="q-card-body">
+          <h3>Nemlenme, Bükme &amp; Çıtırtı Testi</h3>
+          <p>
+            Filament ucunu iki parmağınla bük: sağlıklı PLA hafif beyazlayarak esner, nemlenmiş filament ise cam
+            gibi anında çıt diye kırılır. Baskı sırasında nozuldan gelen ince çıtırtı sesi veya yüzeydeki mikro
+            kabarcıklar nemin kesin kanıtıdır.
+          </p>
+          <div class="q-metrics">
+            <div class="q-metric"><b>Kurutma (PLA)</b>45–50°C · 4–6 saat</div>
+            <div class="q-metric is-warn"><b>Kurutma (PETG / TPU)</b>60–65°C · 6–8 saat</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 SPOOL WINDING -->
+      <article class="q-card">
+        <div class="q-anim-box" aria-hidden="true">
+          <span class="q-step-pill">03 · SARIM DÜZENİ</span>
+          <svg viewBox="0 0 320 120" width="290" height="110" fill="none">
+            <g class="hf-spool">
+              <circle cx="76" cy="72" r="42" stroke="#334155" stroke-width="6" fill="#0f172a" />
+              <circle cx="76" cy="72" r="28" stroke="#10b981" stroke-width="4" stroke-dasharray="10 6" />
+              <circle cx="76" cy="72" r="12" fill="#070d16" stroke="#64748b" stroke-width="2" />
+            </g>
+            <path d="M118 58 H282" stroke="#10b981" stroke-width="4" stroke-linecap="round" />
+            <rect x="160" y="34" width="122" height="48" rx="8" fill="#0f172a" stroke="#1e293b" />
+            <text x="174" y="55" fill="#34d399" font-family="Consolas,monospace" font-size="11" font-weight="700">PARALEL SARIM</text>
+            <text x="174" y="71" fill="#94a3b8" font-family="Consolas,monospace" font-size="10">Sıfır çapraz düğüm ✓</text>
+          </svg>
+        </div>
+        <div class="q-card-body">
+          <h3>Makara Sarım Düzeni &amp; AMS Uyumluluğu</h3>
+          <p>
+            Makara yanaklarına bak: katmanlar yan yana düzgün sıralanmışsa 10+ saatlik baskılarda takılma riski
+            düşüktür. Ayrıca makara ucunu asla serbest bırakma — kendi içine geçen tek bir tur bile saatler sonra
+            baskıyı yarıda keser.
+          </p>
+          <div class="q-metrics">
+            <div class="q-metric"><b>AMS / CFS Kontrolü</b>Plastik yanak, 195–202 mm çap</div>
+            <div class="q-metric is-warn"><b>Karton Makara</b>AMS'de adaptör halkası kullan</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 TEMP TOWER -->
+      <article class="q-card">
+        <div class="q-anim-box" aria-hidden="true">
+          <span class="q-step-pill">04 · SICAKLIK &amp; İPLİKLENME</span>
+          <svg viewBox="0 0 320 120" width="290" height="110" fill="none">
+            <rect x="64" y="76" width="192" height="24" rx="4" fill="#1e293b" stroke="#334155" />
+            <rect x="82" y="52" width="156" height="24" rx="4" fill="#064e3b" stroke="#10b981" />
+            <rect x="104" y="28" width="112" height="24" rx="4" fill="#78350f" stroke="#f59e0b" />
+            <text x="140" y="44" fill="#fde68a" font-family="Consolas,monospace" font-size="11" font-weight="700">220°C</text>
+            <text x="140" y="68" fill="#6ee7b7" font-family="Consolas,monospace" font-size="11" font-weight="700">205°C ✓</text>
+            <text x="140" y="92" fill="#cbd5e1" font-family="Consolas,monospace" font-size="11" font-weight="700">190°C</text>
+          </svg>
+        </div>
+        <div class="q-card-body">
+          <h3>Sıcaklık Kulesi &amp; Retraction Testi</h3>
+          <p>
+            Aynı malzeme (ör. PLA+) markadan markaya 15°C farkla en iyi sonucu verebilir. 5°C adımlı kısa bir
+            sıcaklık kulesi basarak köprü sarkmasının en az, parlaklığın en dengeli ve katman direncinin en yüksek
+            olduğu sıcaklığı 25 dakikada netleştir.
+          </p>
+          <div class="q-metrics">
+            <div class="q-metric"><b>PLA / PLA+</b>195 – 220°C arası tara</div>
+            <div class="q-metric is-warn"><b>PETG / ASA</b>230 – 260°C · düşük fan</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 WARPING & ADHESION -->
+      <article class="q-card">
+        <div class="q-anim-box" aria-hidden="true">
+          <span class="q-step-pill">05 · YAPIŞMA &amp; WARPING</span>
+          <svg viewBox="0 0 320 120" width="290" height="110" fill="none">
+            <rect x="36" y="102" width="248" height="8" rx="4" fill="#334155" />
+            <rect x="52" y="70" width="96" height="30" rx="5" fill="#065f46" stroke="#10b981" stroke-width="1.8" />
+            <text x="64" y="89" fill="#6ee7b7" font-family="Consolas,monospace" font-size="10" font-weight="700">TAM DÜZ ✓</text>
+            <g class="hf-warp">
+              <rect x="172" y="70" width="96" height="30" rx="5" fill="#451a03" stroke="#f59e0b" stroke-width="1.8" />
+              <text x="184" y="89" fill="#fde68a" font-family="Consolas,monospace" font-size="10" font-weight="700">WARPING !</text>
+            </g>
+          </svg>
+        </div>
+        <div class="q-card-body">
+          <h3>Tabla Yapışması &amp; Köşe Kalkması (Warping)</h3>
+          <p>
+            Geniş tabanlı parçalarda köşelerin tabladan kalkması hem malzeme büzüşmesine hem ortam hava akımına
+            bağlıdır. PETG, ABS ve ASA'da kapalı kasa + temiz PEI tabla + ilk katmanda düşük soğutma fanı kaliteyi
+            dramatik biçimde artırır.
+          </p>
+          <div class="q-metrics">
+            <div class="q-metric"><b>İlk Katman</b>Yavaş hız (30–50 mm/s), fan %0</div>
+            <div class="q-metric is-warn"><b>ABS / ASA / PETG</b>Kapalı kasa + 80–105°C tabla</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 DIMENSIONAL ACCURACY -->
+      <article class="q-card">
+        <div class="q-anim-box" aria-hidden="true">
+          <span class="q-step-pill">06 · BOYUTSAL HASSASİYET</span>
+          <svg viewBox="0 0 320 120" width="290" height="110" fill="none">
+            <rect x="116" y="24" width="88" height="76" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+            <line x1="104" y1="26" x2="216" y2="26" stroke="#10b981" stroke-width="2.5" class="hf-laser" />
+            <text x="132" y="67" fill="#e2e8f0" font-family="Consolas,monospace" font-size="14" font-weight="700">20.00</text>
+            <text x="148" y="82" fill="#38bdf8" font-family="Consolas,monospace" font-size="10">mm</text>
+          </svg>
+        </div>
+        <div class="q-card-body">
+          <h3>Boyutsal Hassasiyet &amp; Delik Toleransı</h3>
+          <p>
+            Vida yuvaları ve geçmeli parçalar (ör. STL Bölücü geçme pimleri) tam oturmuyorsa sadece filament değil
+            XY büzüşme telafisi de etkilidir. Kumpasla ölçtüğün dış/iç çap farkını doğrudan bizim
+            <strong>CalibRing XY</strong> aracımıza girip Orca / Bambu Studio telafi değerini anında hesaplayabilirsin.
+          </p>
+          <div class="q-metrics">
+            <div class="q-metric"><b>Hedef Sapma</b>&lt; ±0.10 mm (20 mm küpte)</div>
+            <div class="q-metric"><b>İlgili Araç</b><a href="calibring/" style="color:var(--ok);font-weight:700;">CalibRing XY'yi Aç ↗</a></div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-row">
+      <span>© 2024 FilamentTest.tr — Bağımsız 3D Filament &amp; Yazıcı Karşılaştırma</span>
+      <div class="footer-links">
+        <a href="./">Filament Fiyatları</a>
+        <a href="yazicilar.html">3D Yazıcılar</a>
+        <a href="araclar.html">3D Araçlar</a>
+        <a href="gizlilik.html">Gizlilik</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("fh_theme", next); } catch (e) {}
+        });
+      }
+
+      var ids = ["f-diam", "f-moist", "f-wind", "f-string", "f-layer", "f-surf"];
+      var scoreEl = document.getElementById("q-score-num");
+      var gradeEl = document.getElementById("q-grade");
+      var barEl = document.getElementById("q-bar-fill");
+      var rxEl = document.getElementById("q-rx-list");
+
+      function updateScore() {
+        var total = 0;
+        var vals = {};
+        ids.forEach(function (id) {
+          var el = document.getElementById(id);
+          var v = el ? parseInt(el.value, 10) || 0 : 0;
+          vals[id] = v;
+          total += v;
+        });
+
+        scoreEl.textContent = total + " / 100";
+        barEl.style.width = total + "%";
+
+        var gradeText = "S · Üst Düzey";
+        var color = "#10b981";
+        if (total < 45) { gradeText = "D · Sorunlu"; color = "#ef4444"; }
+        else if (total < 65) { gradeText = "C · Ayar Gerektirir"; color = "#f59e0b"; }
+        else if (total < 82) { gradeText = "B · Günlük Kullanım"; color = "#38bdf8"; }
+        else if (total < 93) { gradeText = "A · Çok İyi"; color = "#22c55e"; }
+
+        scoreEl.style.color = color;
+        gradeEl.textContent = gradeText;
+        gradeEl.style.color = color;
+        gradeEl.style.borderColor = color;
+        barEl.style.background = color;
+
+        var tips = [];
+        if (vals["f-moist"] <= 12) tips.push("Önce makarayı kurut (PLA: 45–50°C / 5 saat, PETG/TPU: 60–65°C / 6 saat).");
+        if (vals["f-diam"] <= 8) tips.push("Çap dalgalanması yüksek — akış oranını (Flow Ratio) %95–98 arası düşür ve hızı 120 mm/s altında tut.");
+        if (vals["f-wind"] <= 9) tips.push("Baskı öncesi ilk 3–4 metreyi gevşetip çapraz düğüm olmadığından emin ol.");
+        if (vals["f-string"] <= 9) tips.push("Nozul sıcaklığını 5–10°C düşür ve retraction (geri çekme) mesafesini +0.4 mm artır.");
+        if (vals["f-layer"] <= 9) tips.push("İlk katmanda soğutma fanını kapat, tablayı bulaşık deterjanıyla yıka ve gerekirse 5 mm brim ekle.");
+        if (vals["f-surf"] <= 9) tips.push("Dış duvar hızını (Outer Wall Speed) 80–120 mm/s sabitle; yüzey parlaklığı eşitlenir.");
+        if (!tips.length) {
+          tips.push("Bu makara yüksek hızlı baskıya (300+ mm/s) ve hassas mekanik parçalara doğrudan uygun.");
+          tips.push("Kullanım sonrası vakumlu poşet + silika jel ile saklayarak bu kaliteyi koru.");
+        }
+
+        rxEl.textContent = "";
+        tips.forEach(function (t) {
+          var li = document.createElement("li");
+          li.textContent = t;
+          rxEl.appendChild(li);
+        });
+      }
+
+      ids.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("change", updateScore);
+      });
+      updateScore();
+    })();
+  </script>
+  <script type="module" src="auth.min.js"></script>
+</body>
+</html>

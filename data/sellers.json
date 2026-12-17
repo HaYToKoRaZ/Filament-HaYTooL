@@ -1013,5 +1013,18 @@
     "whatsapp": "905325538995",
     "free_shipping_min_try": 2500,
     "shipping_fee_try": 150
+  },
+  {
+    "id": "yake3d",
+    "name": "Yake Filament",
+    "short_name": "Yake 3D",
+    "url": "https://yake3d.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "Shopify JSON (/products.json) — yerli uretim Yake PLA+/PETG/ABS/ASA",
+    "city": "İstanbul",
+    "address": "Kavaklı Merkez Mah. Kosova Cd. Akın İş Merkezi No:13, Beylikdüzü / İstanbul",
+    "whatsapp": "905312709453",
+    "free_shipping_min_try": 2500
   }
 ]
