@@ -75250,20 +75250,6 @@
       "admin_rating": 5
     },
     {
-      "id": "makerpazar-anycubic-s1-kobra-3-serisi-filament-hub-8-li",
-      "seller_id": "makerpazar",
-      "brand": "Anycubic",
-      "name": "Anycubic S1/Kobra 3 Serisi Filament Hub - 8'li",
-      "material": "Diğer",
-      "color": "-",
-      "weight_g": 8000,
-      "price_try": 1479.0,
-      "in_stock": true,
-      "url": "https://makerpazar.com/anycubic-s1-kobra-3-serisi-filament-hub---8-li",
-      "last_updated": "2026-12-17T14:04:41+03:00",
-      "admin_rating": 5
-    },
-    {
       "id": "makerpazar-bambu-lab-abs-filament-makarali-1-kg-1-75mm",
       "seller_id": "makerpazar",
       "brand": "Bambu Lab",
@@ -76188,20 +76174,6 @@
       "admin_rating": 5
     },
     {
-      "id": "makerpazar-bambul-lab-a2l-toolhead-filament-hub-fae060",
-      "seller_id": "makerpazar",
-      "brand": "Bambu Lab",
-      "name": "Bambul Lab A2L Toolhead Filament Hub FAE060",
-      "material": "Diğer",
-      "color": "-",
-      "weight_g": 1000,
-      "price_try": 947.9,
-      "in_stock": true,
-      "url": "https://makerpazar.com/bambul-lab-a2l-toolhead-filament-hub-fae060",
-      "last_updated": "2026-12-17T14:04:41+03:00",
-      "admin_rating": 5
-    },
-    {
       "id": "makerpazar-flashforge-abs-gf-siyah-filament-1kg-1-75mm",
       "seller_id": "makerpazar",
       "brand": "Flashforge",
@@ -76535,20 +76507,6 @@
       "price_try": 644.0,
       "in_stock": true,
       "url": "https://makerpazar.com/beta-pla-1000g-1-75mm-filament",
-      "last_updated": "2026-12-17T14:04:41+03:00",
-      "admin_rating": 5
-    },
-    {
-      "id": "makerpazar-anycubic-kobra-x-4-lu-filament-hub",
-      "seller_id": "makerpazar",
-      "brand": "Anycubic",
-      "name": "Anycubic Kobra X 4'lü Filament Hub",
-      "material": "Diğer",
-      "color": "-",
-      "weight_g": 4000,
-      "price_try": 649.0,
-      "in_stock": true,
-      "url": "https://makerpazar.com/anycubic-kobra-x-4-lu-filament-hub",
       "last_updated": "2026-12-17T14:04:41+03:00",
       "admin_rating": 5
     },
