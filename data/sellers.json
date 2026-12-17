@@ -948,5 +948,43 @@
     "address": "Karaman Mah. İrem Sk. No:27/1, Adapazarı / Sakarya",
     "whatsapp": "905424188258",
     "free_shipping_min_try": 2600
+  },
+  {
+    "id": "rfturkiye",
+    "name": "Recycling Fabrik Türkiye",
+    "short_name": "RF Türkiye",
+    "url": "https://rfturkiye.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "Shopify JSON (/products.json) — rPLA / rPETG geri donusturulmus filamentler",
+    "city": "İzmir",
+    "address": "Atatürk OSB, 10027. Sk. No:7, 35620 Çiğli / İzmir",
+    "free_shipping_min_try": 2000
+  },
+  {
+    "id": "movy3d",
+    "name": "Movy 3D",
+    "short_name": "Movy 3D",
+    "url": "https://movy3d.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "ikas/Next.js App Router (products.xml + JSON-LD offers)",
+    "city": "Gaziantep",
+    "address": "Başpınar OSB Mah. 5. Bölge 83560 Nolu Cad. No:5, Şehitkamil / Gaziantep",
+    "whatsapp": "905331963499",
+    "free_shipping_min_try": 2500
+  },
+  {
+    "id": "proff3d",
+    "name": "Proff 3D",
+    "short_name": "Proff 3D",
+    "url": "https://www.proff3d.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "Ticimax HTML (16 filament kategorisi)",
+    "city": "İzmir",
+    "address": "Çınar Mah. 5007/1 Sk. No:1A, Bornova / İzmir",
+    "whatsapp": "905065083501",
+    "free_shipping_min_try": 2000
   }
 ]
