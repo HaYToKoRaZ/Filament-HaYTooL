@@ -986,5 +986,18 @@
     "address": "Çınar Mah. 5007/1 Sk. No:1A, Bornova / İzmir",
     "whatsapp": "905065083501",
     "free_shipping_min_try": 2000
+  },
+  {
+    "id": "teknogezegen",
+    "name": "Tekno Gezegen",
+    "short_name": "Tekno Gezegen",
+    "url": "https://www.teknogezegen.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "T-Soft HTML (7 filament kategorisi)",
+    "city": "Bilecik",
+    "address": "Kasımpaşa Mah. 110. Sk. No:12/2, 11300 Bozüyük / Bilecik",
+    "whatsapp": "905445672611",
+    "free_shipping_min_try": 2500
   }
 ]
