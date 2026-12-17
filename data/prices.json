@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T11:45:08+03:00",
+  "updated_at": "2026-12-17T11:50:56+03:00",
   "currency": "TRY",
   "is_sample_data": false,
   "items": [
@@ -74791,6 +74791,118 @@
       "colors": [
         "Siyah"
       ],
+      "admin_rating": 5
+    },
+    {
+      "id": "katmancateknoloji-filamix-asa-1000g-790",
+      "seller_id": "katmancateknoloji",
+      "brand": "FİLAMİX",
+      "name": "Filamix ASA",
+      "material": "ASA",
+      "color": "2 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 789.99,
+      "in_stock": true,
+      "url": "https://katmancateknoloji.com/products/filamix-asa?variant=50751943278657",
+      "last_updated": "2026-12-17T11:50:56+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "katmancateknoloji-filamix-hyper-petg-1000g-620",
+      "seller_id": "katmancateknoloji",
+      "brand": "FİLAMİX",
+      "name": "Filamix Hyper PETG",
+      "material": "PETG",
+      "color": "23 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 619.99,
+      "in_stock": true,
+      "url": "https://katmancateknoloji.com/products/filamix-hyper-petg?variant=50752079921217",
+      "last_updated": "2026-12-17T11:50:56+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "katmancateknoloji-filamix-abs-1000g-715",
+      "seller_id": "katmancateknoloji",
+      "brand": "FİLAMİX",
+      "name": "Filamix ABS+",
+      "material": "ABS",
+      "color": "3 renk (2 stokta)",
+      "weight_g": 1000,
+      "price_try": 714.99,
+      "in_stock": true,
+      "url": "https://katmancateknoloji.com/products/filamix-abs?variant=50751859523649",
+      "last_updated": "2026-12-17T11:50:56+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "katmancateknoloji-filamix-pla-silk-mystic-1000g-950",
+      "seller_id": "katmancateknoloji",
+      "brand": "FİLAMİX",
+      "name": "Filamix Pla Silk Mystic",
+      "material": "PLA Silk",
+      "color": "5 renk (4 stokta)",
+      "weight_g": 1000,
+      "price_try": 949.99,
+      "in_stock": true,
+      "url": "https://katmancateknoloji.com/products/filamix-pla-silk-mystic?variant=50752348782657",
+      "last_updated": "2026-12-17T11:50:56+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "katmancateknoloji-filamix-pla-silk-magic-1000g-850",
+      "seller_id": "katmancateknoloji",
+      "brand": "FİLAMİX",
+      "name": "Filamix Pla Silk Magic",
+      "material": "PLA Silk",
+      "color": "8 renk (6 stokta)",
+      "weight_g": 1000,
+      "price_try": 849.99,
+      "in_stock": true,
+      "url": "https://katmancateknoloji.com/products/filamix-pla-silk-magic?variant=50752347471937",
+      "last_updated": "2026-12-17T11:50:56+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "katmancateknoloji-filamix-pla-silk-1000g-750",
+      "seller_id": "katmancateknoloji",
+      "brand": "FİLAMİX",
+      "name": "Filamix Pla Silk",
+      "material": "PLA Silk",
+      "color": "14 renk (10 stokta)",
+      "weight_g": 1000,
+      "price_try": 749.99,
+      "in_stock": true,
+      "url": "https://katmancateknoloji.com/products/filamix-pla-silk?variant=50752338985025",
+      "last_updated": "2026-12-17T11:50:56+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "katmancateknoloji-filamix-pla-matte-1000g-675",
+      "seller_id": "katmancateknoloji",
+      "brand": "FİLAMİX",
+      "name": "Filamix Pla-Matte",
+      "material": "PLA",
+      "color": "20 renk (15 stokta)",
+      "weight_g": 1000,
+      "price_try": 674.99,
+      "in_stock": true,
+      "url": "https://katmancateknoloji.com/products/filamix-pla-matte?variant=50752353861697",
+      "last_updated": "2026-12-17T11:50:56+03:00",
+      "admin_rating": 5
+    },
+    {
+      "id": "katmancateknoloji-filamix-pla-1000g-620",
+      "seller_id": "katmancateknoloji",
+      "brand": "FİLAMİX",
+      "name": "Filamix Pla+",
+      "material": "PLA",
+      "color": "49 renk (49 stokta)",
+      "weight_g": 1000,
+      "price_try": 619.99,
+      "in_stock": true,
+      "url": "https://katmancateknoloji.com/products/filamix-pla?variant=50752349634625",
+      "last_updated": "2026-12-17T11:50:56+03:00",
       "admin_rating": 5
     }
   ]

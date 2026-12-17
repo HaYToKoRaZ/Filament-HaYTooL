@@ -999,5 +999,19 @@
     "address": "Kasımpaşa Mah. 110. Sk. No:12/2, 11300 Bozüyük / Bilecik",
     "whatsapp": "905445672611",
     "free_shipping_min_try": 2500
+  },
+  {
+    "id": "katmancateknoloji",
+    "name": "Katmanca Teknoloji",
+    "short_name": "Katmanca",
+    "url": "https://katmancateknoloji.com",
+    "mode": "auto",
+    "enabled": true,
+    "notes": "Shopify JSON (/products.json) — Filamix filamentler",
+    "city": "Kocaeli",
+    "address": "Gündoğdu Mah. Arnavut Sk. No:17/A, İzmit / Kocaeli",
+    "whatsapp": "905325538995",
+    "free_shipping_min_try": 2500,
+    "shipping_fee_try": 150
   }
 ]
