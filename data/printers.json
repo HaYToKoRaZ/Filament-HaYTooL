@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T08:41:23+03:00",
+  "updated_at": "2026-12-17T08:47:33+03:00",
   "total_printers": 582,
   "sources_count": 22,
   "items": [
@@ -2945,23 +2945,6 @@
       "fp_badge": ""
     },
     {
-      "id": "filamentmarketim-snapmaker-u1",
-      "model_key": "snapmaker-u1",
-      "seller_id": "filamentmarketim",
-      "seller_name": "Filament Marketim",
-      "seller_role": "Yetkili Satıcı",
-      "is_official_distributor": false,
-      "brand": "Snapmaker",
-      "name": "Snapmaker U1",
-      "tech": "FDM",
-      "is_combo": false,
-      "price_try": 47500.0,
-      "stock_status": "in_stock",
-      "image": "https://cdn.qukasoft.com/f/443764/b3NXVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/snapmaker-u1-3d-printer-72637718-sw2400sh2400.png",
-      "url": "https://www.filamentmarketim.com/snapmaker-u1-3d-printer",
-      "fp_badge": ""
-    },
-    {
       "id": "hepsivar-snapmaker-u1",
       "model_key": "snapmaker-u1",
       "seller_id": "hepsivar",
@@ -2976,6 +2959,23 @@
       "stock_status": "in_stock",
       "image": "https://hepsivar.tsoftstatic.com/snapmaker-u1-3d-yazici-creality-fdm-3d-yazicilar-snapmaker-46225-19-O.jpg",
       "url": "https://www.hepsivar.com/snapmaker-u1-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "filamentmarketim-snapmaker-u1",
+      "model_key": "snapmaker-u1",
+      "seller_id": "filamentmarketim",
+      "seller_name": "Filament Marketim",
+      "seller_role": "Yetkili Satıcı",
+      "is_official_distributor": false,
+      "brand": "Snapmaker",
+      "name": "Snapmaker U1",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 47500.0,
+      "stock_status": "in_stock",
+      "image": "https://cdn.qukasoft.com/f/443764/b3NXVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/snapmaker-u1-3d-printer-72637718-sw2400sh2400.png",
+      "url": "https://www.filamentmarketim.com/snapmaker-u1-3d-printer",
       "fp_badge": ""
     },
     {
@@ -7290,7 +7290,7 @@
       "name": "Elegoo Saturn 4 Ultra 16K",
       "tech": "SLA",
       "is_combo": false,
-      "price_try": 30232.78,
+      "price_try": 30232.79,
       "stock_status": "out_of_stock",
       "image": "https://cdn.myikas.com/images/8b57d900-7b49-4cf7-810a-401e00bd0425/d82a5fae-143a-416b-b3fe-0f0f92e1c6c7/1080/elegoo-saturn-4-ultra-16k-market-samm.webp",
       "url": "https://market.samm.com/elegoo-saturn-4-ultra-16k-recine-3d-yazici",
