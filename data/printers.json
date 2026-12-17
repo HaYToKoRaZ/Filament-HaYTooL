@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T08:05:56+03:00",
+  "updated_at": "2026-12-17T08:41:23+03:00",
   "total_printers": 582,
   "sources_count": 22,
   "items": [
@@ -1731,7 +1731,7 @@
       "name": "Bambu Lab A2L Combo",
       "tech": "FDM",
       "is_combo": true,
-      "price_try": 30745.2,
+      "price_try": 30745.21,
       "stock_status": "in_stock",
       "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/bd643834-4447-4fe8-8726-9a1d7940770d/1080/bambu-lab-a2l-combo-genel-gorunum.webp",
       "url": "https://fixx3d.com/bambu-lab-a2l-combo-3d-yazici",
@@ -1748,7 +1748,7 @@
       "name": "Creality K2 Combo",
       "tech": "FDM",
       "is_combo": true,
-      "price_try": 30745.2,
+      "price_try": 30745.21,
       "stock_status": "in_stock",
       "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/235f65e5-ead9-4378-ab9b-ca14aaba8081/1080/creality-k2-combo-3d-yazici-1.webp",
       "url": "https://fixx3d.com/creality-k2-combo-3d-yazici",
@@ -7290,7 +7290,7 @@
       "name": "Elegoo Saturn 4 Ultra 16K",
       "tech": "SLA",
       "is_combo": false,
-      "price_try": 30232.79,
+      "price_try": 30232.78,
       "stock_status": "out_of_stock",
       "image": "https://cdn.myikas.com/images/8b57d900-7b49-4cf7-810a-401e00bd0425/d82a5fae-143a-416b-b3fe-0f0f92e1c6c7/1080/elegoo-saturn-4-ultra-16k-market-samm.webp",
       "url": "https://market.samm.com/elegoo-saturn-4-ultra-16k-recine-3d-yazici",
@@ -8487,23 +8487,6 @@
       "fp_badge": ""
     },
     {
-      "id": "3dteknomarket-elegoo-jupiter-se",
-      "model_key": "elegoo-jupiter-se",
-      "seller_id": "3dteknomarket",
-      "seller_name": "3D Teknomarket",
-      "seller_role": "Resmi Distribütör",
-      "is_official_distributor": true,
-      "brand": "Elegoo",
-      "name": "Elegoo Jupiter SE",
-      "tech": "SLA",
-      "is_combo": false,
-      "price_try": 52306.11,
-      "stock_status": "out_of_stock",
-      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOJupiterSESLA3DYazici.jpg?v=1790778960",
-      "url": "https://www.3dteknomarket.com/products/elegoo-jupiter-se-sla-3d-yazici",
-      "fp_badge": ""
-    },
-    {
       "id": "hepsivar-creality-ender-5-max",
       "model_key": "creality-ender-5-max",
       "seller_id": "hepsivar",
@@ -8518,6 +8501,23 @@
       "stock_status": "out_of_stock",
       "image": "https://hepsivar.tsoftstatic.com/creality-ender-5-max-3d-yazici-creality-fdm-3d-yazicilar-creality-46437-20-O.webp",
       "url": "https://www.hepsivar.com/creality-ender-5-max-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-elegoo-jupiter-se",
+      "model_key": "elegoo-jupiter-se",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Jupiter SE",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 52306.11,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOJupiterSESLA3DYazici.jpg?v=1790778960",
+      "url": "https://www.3dteknomarket.com/products/elegoo-jupiter-se-sla-3d-yazici",
       "fp_badge": ""
     },
     {
