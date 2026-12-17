@@ -1094,8 +1094,8 @@ function isTransitionOrOutlet(item) {
   const text = `${item.name || ""} ${item.color || ""}`.toLocaleLowerCase("tr-TR");
   const url = String(item.url || "").toLowerCase();
   return (
-    /(colorshift|renk\s*ge[çc]i[şs]|[üu]retim\s*ge[çc]i[şs]|ge[çc]i[şs]\s*filament|karma\s*renk|kar[ıi][şs][ıi]k\s*renk|s[üu]rpriz\s*renk|rastgele\s*renk|transition|outlet|defolu|kelepir|2\.\s*kalite)/i.test(text) ||
-    /(?:^|\/|-)renk-gecisi(?:$|[/?#-])/i.test(url)
+    /(colorshift|renk\s*ge[çc]i[şs]|[üu]retim\s*ge[çc]i[şs]|ge[çc]i[şs]\s*filament|karma\s*renk|kar[ıi][şs][ıi]k\s*renk|s[üu]rpriz\s*renk|rastgele\s*renk|transition|prototip|outlet|defolu|kelepir|2\.\s*kalite)/i.test(text) ||
+    /(?:^|\/|-)(?:renk-gecisi|prototip-filament)(?:$|[/?#-])/i.test(url)
   );
 }
 
