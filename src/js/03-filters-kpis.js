@@ -181,7 +181,8 @@ function renderKpis() {
       const seller = state.sellersById[best.seller_id];
       const sellerLabel = seller ? (seller.short_name || seller.name) : best.seller_id;
       priceEl.textContent = formatTRY(calcPricePerKg(best));
-      metaEl.textContent = `${sellerLabel} • ${cleanDisplayName(best.name, best.seller_id)}`;
+      metaEl.textContent = sellerLabel;
+      metaEl.title = `${sellerLabel} • ${cleanDisplayName(best.name, best.seller_id)}`;
     } else {
       priceEl.textContent = "—";
       metaEl.textContent = "—";
