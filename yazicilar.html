@@ -102,7 +102,12 @@
     [data-theme="light"] .pr-fp-tag { color: #047857; }
     .pr-fp-name { font-size: 0.8rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pr-fp-price { font-size: 0.86rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-    .pr-controls { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .pr-controls { position: sticky; top: 66px; z-index: 40; background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28); }
+    @media (max-width: 720px) { .pr-controls { position: static; box-shadow: none; } }
+    .pr-alert-bar { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .pr-alert-btns { display: inline-flex; align-items: center; gap: 5px; flex-wrap: nowrap; flex-shrink: 0; }
+    .pr-alert-btns .ft-bell-mini { white-space: nowrap; }
+    @media (max-width: 600px) { .pr-alert-bar { flex-wrap: wrap; } .pr-alert-btns { flex-wrap: wrap; } }
     .pr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
     .pr-search { flex: 1 1 200px; max-width: 280px; min-width: 170px; min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text); font-family: inherit; font-size: 0.84rem; }
     .pr-select { min-height: 36px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-elevated); color: var(--text); font-family: inherit; font-size: 0.81rem; font-weight: 600; cursor: pointer; }
@@ -324,7 +329,7 @@
   </header>
 
   <main class="container pr-main">
-    <!-- Sol Araç Rayı (Geniş Masaüstü — index.html ile uyumlu) -->
+    <!-- Sol Araç Rayı (Geniş Masaüstü) -->
     <aside class="tool-rail rail-left" id="rail-left" aria-label="3D Araçlar">
       <button type="button" class="rail-close" data-close-rail="rail-left" aria-label="Kapat">×</button>
       <div class="hw-stack">
@@ -357,15 +362,35 @@
           <span class="tool-cta">Ücretsiz Aç ↗</span>
         </a>
         <a class="tool-card" href="harita.html?tab=servis" title="Distribütör &amp; Teknik Servis Haritası">
+          <div class="tool-art" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+              <rect width="64" height="64" rx="14" fill="var(--surface-elevated)" />
+              <path d="M32 13c-8.3 0-15 6.7-15 15 0 11 15 24 15 24s15-13 15-24c0-8.3-6.7-15-15-15z" fill="var(--ok)" opacity="0.2" stroke="var(--ok)" stroke-width="2.6" />
+              <circle cx="32" cy="28" r="5.5" fill="var(--accent)" />
+            </svg>
+          </div>
           <span class="tool-tag">Harita</span>
-          <strong class="tool-title">🛠️ Teknik Servis</strong>
+          <strong class="tool-title">Teknik Servis</strong>
           <p class="tool-desc">81 ilde resmi 3D yazıcı distribütörleri ve teknik servis noktaları.</p>
           <span class="tool-cta">Haritayı Aç ↗</span>
+        </a>
+        <a class="tool-card" href="kalite-testi.html" title="Filament Kalite Test Laboratuvarı">
+          <div class="tool-art" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+              <rect width="64" height="64" rx="14" fill="var(--surface-elevated)" />
+              <circle cx="32" cy="32" r="18" fill="var(--ok)" opacity="0.16" stroke="var(--ok)" stroke-width="2.8" />
+              <path d="M23 33l6 6 13-14" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <span class="tool-tag">Teşhis</span>
+          <strong class="tool-title">Kalite Testi</strong>
+          <p class="tool-desc">Elindeki makarayı 6 görsel adımla test et, 0–100 kalite karneni al.</p>
+          <span class="tool-cta">Testi Aç ↗</span>
         </a>
       </div>
     </aside>
 
-    <!-- Sağ Araç Rayı (Geniş Masaüstü — index.html ile uyumlu) -->
+    <!-- Sağ Araç Rayı (Geniş Masaüstü) -->
     <aside class="tool-rail rail-right" id="rail-right" aria-label="3D Araçlar">
       <button type="button" class="rail-close" data-close-rail="rail-right" aria-label="Kapat">×</button>
       <div class="hw-stack">
@@ -384,10 +409,44 @@
           <span class="tool-cta">Ücretsiz Aç ↗</span>
         </a>
         <a class="tool-card" href="./" title="Canlı Filament Fiyat Tablosu">
+          <div class="tool-art" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+              <rect width="64" height="64" rx="14" fill="var(--surface-elevated)" />
+              <circle cx="32" cy="32" r="19" fill="var(--accent)" opacity="0.18" stroke="var(--accent)" stroke-width="2.8" />
+              <circle cx="32" cy="32" r="7" fill="var(--surface)" stroke="var(--ok)" stroke-width="2.6" />
+              <path d="M48 44l7 6" stroke="var(--ok)" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+          </div>
           <span class="tool-tag">Canlı Veri</span>
           <strong class="tool-title">Filament Tablosu</strong>
-          <p class="tool-desc">80+ mağazada PLA, PETG, ABS, ASA ve TPU canlı TL/kg fiyatları.</p>
+          <p class="tool-desc">86+ mağazada PLA, PETG, ABS, ASA ve TPU canlı TL/kg fiyatları.</p>
           <span class="tool-cta">Fiyatlara Git ↗</span>
+        </a>
+        <a class="tool-card" href="yazici-secimi.html" title="Acemiler İçin 3D Yazıcı Seçim Rehberi &amp; Canlı Bulucu">
+          <div class="tool-art" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+              <rect width="64" height="64" rx="14" fill="var(--surface-elevated)" />
+              <circle cx="32" cy="32" r="19" fill="var(--ok)" opacity="0.16" stroke="var(--ok)" stroke-width="2.6" />
+              <path d="M39 25l-4.5 11.5L23 41l4.5-11.5L39 25z" fill="var(--accent)" opacity="0.9" />
+              <circle cx="32" cy="32" r="2.6" fill="#0f172a" />
+            </svg>
+          </div>
+          <span class="tool-tag">Rehber</span>
+          <strong class="tool-title">Yazıcı Seçimi</strong>
+          <p class="tool-desc">FDM vs Reçine, açık/kapalı kasa ve 30 sn'lik canlı 3D yazıcı bulucu.</p>
+          <span class="tool-cta">Rehberi Aç ↗</span>
+        </a>
+        <a class="tool-card" href="html-kod.html" title="Sitene Ekle: Canlı Fiyat HTML Widget Oluşturucu">
+          <div class="tool-art" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
+              <rect width="64" height="64" rx="14" fill="var(--surface-elevated)" />
+              <path d="M24 22l-10 10 10 10M40 22l10 10-10 10M35 18l-6 28" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <span class="tool-tag">Widget</span>
+          <strong class="tool-title">HTML Kodu</strong>
+          <p class="tool-desc">Sitene en ucuz ilk 3 satıcıyı gösteren canlı 3D yazıcı/filament kartı ekle.</p>
+          <span class="tool-cta">Kod Oluştur ↗</span>
         </a>
       </div>
     </aside>
@@ -1002,7 +1061,7 @@
       const cheapestPrice = group.offers.length ? group.offers[0].price_try : 0;
 
       const alertBar = document.createElement("div");
-      alertBar.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;";
+      alertBar.className = "pr-alert-bar";
 
       // 3D Yazıcı Fiyat Geçmişi özeti (printer_history.json)
       const histPts = (state.printerHistory && state.printerHistory[group.key]) || [];
@@ -1011,22 +1070,25 @@
         const minP = Math.min(...prices);
         const maxP = Math.max(...prices);
         const histBox = document.createElement("div");
-        histBox.style.cssText = "display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface-elevated);font-size:0.74rem;color:var(--muted);";
+        histBox.style.cssText = "display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:9px;border:1px solid var(--border);background:var(--surface-elevated);font-size:0.73rem;color:var(--muted);white-space:nowrap;min-width:0;overflow:hidden;";
+        histBox.title = histPts.length > 1
+          ? `Son ${histPts.length} gün: En ucuz ${fmtTL(minP)} • En yüksek ${fmtTL(maxP)}`
+          : `Fiyat takibi aktif (${histPts[0].d}: ${fmtTL(minP)})`;
         const lbl = document.createElement("span");
         lbl.textContent = histPts.length > 1
-          ? `📈 Son ${histPts.length} gün: En ucuz ${fmtTL(minP)} • En yüksek ${fmtTL(maxP)}`
-          : `📈 Fiyat takibi aktif (${histPts[0].d}: ${fmtTL(minP)})`;
+          ? `📈 ${histPts.length}g: ${fmtTL(minP)} – ${fmtTL(maxP)}`
+          : `📈 ${histPts[0].d}: ${fmtTL(minP)}`;
         histBox.appendChild(lbl);
         if (prices.length >= 2) {
           const ns = "http://www.w3.org/2000/svg";
           const svg = document.createElementNS(ns, "svg");
-          svg.setAttribute("viewBox", "0 0 60 18");
-          svg.setAttribute("width", "60");
-          svg.setAttribute("height", "18");
+          svg.setAttribute("viewBox", "0 0 44 16");
+          svg.setAttribute("width", "44");
+          svg.setAttribute("height", "16");
           const span = Math.max(1, maxP - minP);
           const pts = prices.map((v, i) => {
-            const x = (i / (prices.length - 1)) * 56 + 2;
-            const y = 16 - ((v - minP) / span) * 14;
+            const x = (i / (prices.length - 1)) * 40 + 2;
+            const y = 14 - ((v - minP) / span) * 12;
             return `${x.toFixed(1)},${y.toFixed(1)}`;
           }).join(" ");
           const poly = document.createElementNS(ns, "polyline");
@@ -1041,7 +1103,7 @@
       }
 
       const btnGroup = document.createElement("div");
-      btnGroup.style.cssText = "display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;";
+      btnGroup.className = "pr-alert-btns";
 
       const shareBtn = document.createElement("button");
       shareBtn.type = "button";
@@ -1051,7 +1113,7 @@
       shareBtn.addEventListener("click", () => {
         const shareUrl = `https://filamenttest.tr/yazicilar?model=${encodeURIComponent(group.key)}`;
         navigator.clipboard?.writeText(shareUrl).then(() => {
-          shareBtn.textContent = "✓ Link Kopyalandı";
+          shareBtn.textContent = "✓ Kopyalandı";
           setTimeout(() => { shareBtn.textContent = "🔗 Paylaş"; }, 1800);
         }).catch(() => {
           window.prompt("Paylaşım linki:", shareUrl);
@@ -1061,7 +1123,8 @@
       const alertBtn = document.createElement("button");
       alertBtn.type = "button";
       alertBtn.className = "ft-bell-mini";
-      alertBtn.textContent = "🔔 Fiyat Düşünce Haber Ver";
+      alertBtn.textContent = "🔔 Fiyat Alarmı";
+      alertBtn.title = "Fiyat düşünce e-posta ile haber ver";
       alertBtn.addEventListener("click", () => {
         if (window.FTAuth && typeof window.FTAuth.openAlertModal === "function") {
           window.FTAuth.openAlertModal({
@@ -1077,7 +1140,7 @@
       const widgetBtn = document.createElement("a");
       widgetBtn.className = "ft-bell-mini";
       widgetBtn.href = `html-kod.html?model=${encodeURIComponent(group.key)}`;
-      widgetBtn.textContent = "🧩 HTML Widget";
+      widgetBtn.textContent = "🧩 Widget";
       widgetBtn.title = "Bu yazıcı için sitene eklenebilir canlı fiyat HTML kodu oluştur";
       widgetBtn.style.textDecoration = "none";
 
