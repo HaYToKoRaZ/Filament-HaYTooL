@@ -1,0 +1,390 @@
+/* Comparison Table */
+.table-wrap {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+}
+
+@media (min-width: 901px) {
+  .table-wrap {
+    overflow-x: clip;
+  }
+
+  thead th {
+    top: 65px;
+    z-index: 15;
+    box-shadow: 0 1px 0 var(--border);
+  }
+
+  thead th:first-child {
+    border-top-left-radius: 11px;
+  }
+
+  thead th:last-child {
+    border-top-right-radius: 11px;
+  }
+}
+
+/* Per-Item Floating Price History Popover */
+.item-hist-popover {
+  position: fixed;
+  z-index: 80;
+  width: 286px;
+  max-width: calc(100vw - 24px);
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+  pointer-events: none;
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.item-hist-popover[hidden] {
+  display: none;
+}
+
+.ihp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ihp-title {
+  font-weight: 700;
+  font-size: 0.84rem;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.ihp-badge {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.ihp-badge-low {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.ihp-badge-high {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.ihp-badge-base {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ihp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ihp-box {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ihp-lbl {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.ihp-val {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.ihp-val-min {
+  color: var(--ok);
+}
+
+.ihp-val-max {
+  color: var(--danger);
+}
+
+.ihp-date {
+  font-size: 0.69rem;
+  color: var(--muted);
+}
+
+.ihp-gauge {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ok) 0%, var(--accent) 55%, var(--danger) 100%);
+  margin: 8px 0 6px;
+}
+
+.ihp-dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--text);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 2px var(--accent);
+  transform: translate(-50%, -50%);
+}
+
+.ihp-spark {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.ihp-spark svg {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+.ihp-foot {
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Material Spec Hover Popover */
+.mat-info-popover {
+  position: fixed;
+  z-index: 85;
+  width: 310px;
+  max-width: calc(100vw - 24px);
+  padding: 13px 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+  pointer-events: none;
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.mat-info-popover[hidden] {
+  display: none;
+}
+
+.mip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.mip-name {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.mip-heat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  white-space: nowrap;
+}
+
+.mip-use {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.mip-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.mip-metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.mip-metric-lbl {
+  color: var(--muted);
+}
+
+.mip-stars {
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.mip-temps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+}
+
+.mip-temp-box {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.mip-temp-lbl {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.mip-temp-val {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mip-note {
+  margin-top: 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Material Technical Comparison Matrix */
+.mat-matrix-details {
+  margin-bottom: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mat-matrix-details summary {
+  padding: 13px 16px;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: background-color 0.15s ease;
+}
+
+.mat-matrix-details summary:hover {
+  background: var(--surface-elevated);
+}
+
+.mat-matrix-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.mat-matrix-details summary::after {
+  content: "▾";
+  color: var(--muted);
+  font-size: 0.95rem;
+  transition: transform 0.16s ease;
+}
+
+.mat-matrix-details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.mat-matrix-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--border);
+}
+
+.mat-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.mat-matrix-table th,
+.mat-matrix-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mat-matrix-table thead th {
+  position: static;
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.mat-matrix-table th:first-child,
+.mat-matrix-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+.mat-matrix-table thead th:first-child {
+  background: var(--surface-elevated);
+  color: var(--text);
+}
+
+.mat-matrix-table tbody tr {
+  content-visibility: visible;
+}
+
+.mat-matrix-table tbody tr:hover td {
+  background: var(--surface-elevated);
+}
+
+.mat-matrix-stars {
+  color: var(--accent);
+  letter-spacing: 1px;
+  font-size: 0.82rem;
+}
+
+.material-tag {
+  cursor: help;
+}
+

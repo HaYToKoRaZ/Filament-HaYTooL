@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T09:41:55+03:00",
+  "updated_at": "2026-12-18T11:59:54+03:00",
   "total_printers": 581,
   "sources_count": 22,
   "items": [
@@ -19,23 +19,6 @@
       "image": "https://www.robotsepeti.com/voxelab-aquila-d1-3d-printer-3d-yazici-voxelab-21883-10-O.jpg",
       "url": "https://www.robotsepeti.com/voxelab-aquila-d1-3d-printer",
       "fp_badge": ""
-    },
-    {
-      "id": "metatechtr-bambu-lab-a1-mini",
-      "model_key": "bambu-lab-a1-mini",
-      "seller_id": "metatechtr",
-      "seller_name": "MetaTech TR",
-      "seller_role": "Resmi Distribütör",
-      "is_official_distributor": true,
-      "brand": "Bambu Lab",
-      "name": "Bambu Lab A1 mini",
-      "tech": "FDM",
-      "is_combo": false,
-      "price_try": 11975.33,
-      "stock_status": "in_stock",
-      "image": "https://metatechtr.tsoftstatic.com/bambu-lab-a1-mini-3d-printer-bambu-lab-bambu-lab-8552-62-O.webp",
-      "url": "https://store.metatechtr.com/bambu-lab-a1-mini-3d-printer",
-      "fp_badge": "Giriş Seviyesi F/P"
     },
     {
       "id": "robotsepeti-elegoo-mars-3-pro-4k-re-ineli-msla",
@@ -3149,6 +3132,23 @@
       "fp_badge": ""
     },
     {
+      "id": "fixx3d-bambu-lab-x2d-combo",
+      "model_key": "bambu-lab-x2d-combo",
+      "seller_id": "fixx3d",
+      "seller_name": "FIXX3D",
+      "seller_role": "Yetkili Servis & Satıcı",
+      "is_official_distributor": false,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab X2D Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 52700.38,
+      "stock_status": "in_stock",
+      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/0126dc8e-799d-4f8a-9cc9-0908759f3157/1080/bambu-lab-x2d-combo-3d-yazici-2.webp",
+      "url": "https://fixx3d.com/bambu-lab-x2d-combo-3d-yazici",
+      "fp_badge": ""
+    },
+    {
       "id": "robo90-bambu-lab-x2d-combo",
       "model_key": "bambu-lab-x2d-combo",
       "seller_id": "robo90",
@@ -3180,23 +3180,6 @@
       "stock_status": "in_stock",
       "image": "https://cdn.qukasoft.com/f/893231/b3NDVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/flashforge-creator-5-3d-yazici-17752314-sw700sh700.png",
       "url": "https://www.rhino3dprinter.com/flashforge-creator-5-pro-3d-yazici",
-      "fp_badge": ""
-    },
-    {
-      "id": "fixx3d-bambu-lab-x2d-combo",
-      "model_key": "bambu-lab-x2d-combo",
-      "seller_id": "fixx3d",
-      "seller_name": "FIXX3D",
-      "seller_role": "Yetkili Servis & Satıcı",
-      "is_official_distributor": false,
-      "brand": "Bambu Lab",
-      "name": "Bambu Lab X2D Combo",
-      "tech": "FDM",
-      "is_combo": true,
-      "price_try": 53471.61,
-      "stock_status": "in_stock",
-      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/0126dc8e-799d-4f8a-9cc9-0908759f3157/1080/bambu-lab-x2d-combo-3d-yazici-2.webp",
-      "url": "https://fixx3d.com/bambu-lab-x2d-combo-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -4560,23 +4543,6 @@
       "fp_badge": ""
     },
     {
-      "id": "robo90-bambu-lab-h2c-laser-40w-full-combo",
-      "model_key": "bambu-lab-h2c-laser-combo-40w",
-      "seller_id": "robo90",
-      "seller_name": "Robo90",
-      "seller_role": "Yetkili Satıcı",
-      "is_official_distributor": false,
-      "brand": "Bambu Lab",
-      "name": "Bambu Lab H2C Laser 40W Full Combo",
-      "tech": "FDM",
-      "is_combo": true,
-      "price_try": 189720.0,
-      "stock_status": "in_stock",
-      "image": "https://www.robo90.com/bambu-lab-h2c-laser-40w-full-combo-3d-yazici-3d-yazici-modelleri-bambu-lab-robo90-56057-61-O.jpg",
-      "url": "https://www.robo90.com/bambu-lab-h2c-laser-40w-full-combo-3d-yazici",
-      "fp_badge": ""
-    },
-    {
       "id": "robolinkmarket-elegoo-orangestorm-giga",
       "model_key": "elegoo-orangestorm-giga",
       "seller_id": "robolinkmarket",
@@ -5427,6 +5393,23 @@
       "fp_badge": ""
     },
     {
+      "id": "metatechtr-bambu-lab-a1-mini",
+      "model_key": "bambu-lab-a1-mini",
+      "seller_id": "metatechtr",
+      "seller_name": "MetaTech TR",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab A1 mini",
+      "tech": "FDM",
+      "is_combo": false,
+      "price_try": 11975.33,
+      "stock_status": "out_of_stock",
+      "image": "https://metatechtr.tsoftstatic.com/bambu-lab-a1-mini-3d-printer-bambu-lab-bambu-lab-8552-62-O.webp",
+      "url": "https://store.metatechtr.com/bambu-lab-a1-mini-3d-printer",
+      "fp_badge": "Giriş Seviyesi F/P"
+    },
+    {
       "id": "samm-anycubic-photon-mono-4",
       "model_key": "anycubic-mono-4",
       "seller_id": "samm",
@@ -6036,6 +6019,23 @@
       "stock_status": "out_of_stock",
       "image": "https://static.ticimax.cloud/7505/Uploads/UrunResimleri/buyuk/4c8a2f00-05b1-4188-91da-1e763cbbd7ec-d-4a6e.jpg",
       "url": "https://www.robotizmo.net/creality-hi-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "robo90-elegoo-mars-5-4k",
+      "model_key": "elegoo-mars-5-4k",
+      "seller_id": "robo90",
+      "seller_name": "Robo90",
+      "seller_role": "Yetkili Satıcı",
+      "is_official_distributor": false,
+      "brand": "Elegoo",
+      "name": "Elegoo Mars 5 4K",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 19584.0,
+      "stock_status": "out_of_stock",
+      "image": "https://www.robo90.com/elegoo-mars-5-4k-3d-yazici-3d-yazici-modelleri-elegoo-robo90-51691-41-O.jpg",
+      "url": "https://www.robo90.com/elegoo-mars-5-4k-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -8470,23 +8470,6 @@
       "fp_badge": ""
     },
     {
-      "id": "3dteknomarket-elegoo-jupiter-se",
-      "model_key": "elegoo-jupiter-se",
-      "seller_id": "3dteknomarket",
-      "seller_name": "3D Teknomarket",
-      "seller_role": "Resmi Distribütör",
-      "is_official_distributor": true,
-      "brand": "Elegoo",
-      "name": "Elegoo Jupiter SE",
-      "tech": "SLA",
-      "is_combo": false,
-      "price_try": 52331.41,
-      "stock_status": "out_of_stock",
-      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOJupiterSESLA3DYazici.jpg?v=1790778960",
-      "url": "https://www.3dteknomarket.com/products/elegoo-jupiter-se-sla-3d-yazici",
-      "fp_badge": ""
-    },
-    {
       "id": "hepsivar-creality-ender-5-max",
       "model_key": "creality-ender-5-max",
       "seller_id": "hepsivar",
@@ -8501,6 +8484,23 @@
       "stock_status": "out_of_stock",
       "image": "https://hepsivar.tsoftstatic.com/creality-ender-5-max-3d-yazici-creality-fdm-3d-yazicilar-creality-46437-20-O.webp",
       "url": "https://www.hepsivar.com/creality-ender-5-max-3d-yazici",
+      "fp_badge": ""
+    },
+    {
+      "id": "3dteknomarket-elegoo-jupiter-se",
+      "model_key": "elegoo-jupiter-se",
+      "seller_id": "3dteknomarket",
+      "seller_name": "3D Teknomarket",
+      "seller_role": "Resmi Distribütör",
+      "is_official_distributor": true,
+      "brand": "Elegoo",
+      "name": "Elegoo Jupiter SE",
+      "tech": "SLA",
+      "is_combo": false,
+      "price_try": 52331.41,
+      "stock_status": "out_of_stock",
+      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/ELEGOOJupiterSESLA3DYazici.jpg?v=1790778960",
+      "url": "https://www.3dteknomarket.com/products/elegoo-jupiter-se-sla-3d-yazici",
       "fp_badge": ""
     },
     {
