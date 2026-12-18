@@ -882,5 +882,16 @@
     "power_avg_w": 260,
     "power_max_w": 600,
     "official_url": "https://www.wanhao3dprinter.com/"
+  },
+  "anycubic-kobra-4": {
+    "build_volume": "250 × 250 × 260 mm",
+    "kinematics": "CoreXY / Yüksek Hızlı FDM",
+    "enclosure": "Açık Kasa",
+    "max_speed": "600 mm/s",
+    "max_nozzle_c": 300,
+    "max_bed_c": 110,
+    "power_avg_w": 115,
+    "power_max_w": 400,
+    "official_url": "https://www.anycubic.com/collections/kobra-series"
   }
 }
