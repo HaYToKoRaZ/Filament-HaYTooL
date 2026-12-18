@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, follow" />
+  <title>FilamentTest.tr Canlı Fiyat Kartı</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1722;
+      --card: #131c2b;
+      --row: #182334;
+      --border: #253349;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --row: #f1f5f9;
+      --border: #dbe3ee;
+      --text: #0f172a;
+      --muted: #475569;
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.11);
+      --warn: #b45309;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: transparent;
+      overflow: hidden;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .w-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      width: 100%;
+    }
+    .w-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--ok-soft), transparent 65%);
+    }
+    .w-thumb {
+      width: 44px; height: 44px;
+      border-radius: 8px;
+      background: #fff;
+      object-fit: contain;
+      padding: 3px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .w-head-info { min-width: 0; flex: 1; }
+    .w-title {
+      font-weight: 800; font-size: 14px; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .w-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .w-list { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; }
+    .w-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--row);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color .14s ease, transform .12s ease;
+    }
+    .w-row:hover { border-color: var(--ok); transform: translateY(-1px); }
+    .w-rank {
+      width: 20px; height: 20px; border-radius: 6px;
+      background: var(--ok-soft); color: var(--ok);
+      font-weight: 800; font-size: 11px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .w-row-mid { min-width: 0; flex: 1; }
+    .w-seller {
+      font-weight: 700; font-size: 12.5px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .w-meta {
+      font-size: 10.5px; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .w-right { text-align: right; flex-shrink: 0; }
+    .w-price {
+      font-weight: 800; font-size: 13.5px; color: var(--ok);
+      font-variant-numeric: tabular-nums;
+    }
+    .w-unit { font-size: 10px; color: var(--muted); }
+    .w-st-pre { color: var(--warn); font-weight: 700; }
+    .w-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 13px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .w-brand {
+      color: var(--ok);
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .w-brand:hover { text-decoration: underline; }
+    .w-empty { padding: 18px 14px; text-align: center; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="w-card" id="w-root">
+    <div class="w-empty">Canlı fiyatlar yükleniyor…</div>
+  </div>
+
+  <script>
+    (function () {
+      var qs = new URLSearchParams(window.location.search);
+      var type = (qs.get("type") || "printer").toLowerCase();
+      var modelKey = (qs.get("model") || "bambu-lab-p1s").trim();
+      var mat = (qs.get("mat") || "PLA").trim().toUpperCase();
+      var brand = (qs.get("brand") || "").trim();
+      var theme = qs.get("theme") === "light" ? "light" : "dark";
+      var showHeader = qs.get("header") !== "0";
+
+      document.documentElement.setAttribute("data-theme", theme);
+
+      function safeUrl(u) {
+        return typeof u === "string" && (u.startsWith("https://") || u.startsWith("http://")) ? u : "";
+      }
+      function fmtTry(v) {
+        return new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(v)) + " ₺";
+      }
+      function fmtDate(iso) {
+        if (!iso) return "";
+        try {
+          var d = new Date(iso);
+          return d.toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit" }) + " " +
+                 d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+        } catch (e) { return ""; }
+      }
+
+      var root = document.getElementById("w-root");
+
+      function notifyHeight() {
+        try {
+          var h = Math.ceil(root.getBoundingClientRect().height);
+          if (h > 40 && window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: "ft-embed-height", height: h }, "*");
+          }
+        } catch (e) {}
+      }
+
+      function showErr(msg) {
+        root.textContent = "";
+        var d = document.createElement("div");
+        d.className = "w-empty";
+        d.textContent = msg;
+        root.appendChild(d);
+        notifyHeight();
+      }
+
+      fetch("data/widget-index.json")
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (idx) {
+          root.textContent = "";
+          var updated = fmtDate(idx.updated_at);
+
+          if (type === "filament") {
+            var matObj = (idx.filaments || {})[mat];
+            if (!matObj) { showErr("Bu filament malzemesi için canlı fiyat bulunamadı."); return; }
+            var offers = brand ? ((matObj.brands || {})[brand] || []) : (matObj.all || []);
+            if (!offers.length) { showErr("Seçilen marka/malzeme için stokta ürün bulunamadı."); return; }
+
+            if (showHeader) {
+              var hd = document.createElement("div");
+              hd.className = "w-head";
+              var hi = document.createElement("div");
+              hi.className = "w-head-info";
+              var ti = document.createElement("div");
+              ti.className = "w-title";
+              ti.textContent = (brand ? brand + " " : "") + mat + " Filament — En Ucuz İlk " + offers.length;
+              var su = document.createElement("div");
+              su.className = "w-sub";
+              su.textContent = "Türkiye canlı TL/kg sıralaması";
+              hi.appendChild(ti); hi.appendChild(su);
+              hd.appendChild(hi);
+              root.appendChild(hd);
+            }
+
+            var list = document.createElement("div");
+            list.className = "w-list";
+            offers.forEach(function (o, i) {
+              var a = document.createElement("a");
+              a.className = "w-row";
+              a.href = safeUrl(o.u) || "https://filamenttest.tr/?mat=" + encodeURIComponent(mat);
+              a.target = "_blank";
+              a.rel = "nofollow noopener noreferrer";
+
+              var rk = document.createElement("span");
+              rk.className = "w-rank";
+              rk.textContent = String(i + 1);
+
+              var mid = document.createElement("div");
+              mid.className = "w-row-mid";
+              var sl = document.createElement("div");
+              sl.className = "w-seller";
+              sl.textContent = o.s;
+              var mt = document.createElement("div");
+              mt.className = "w-meta";
+              mt.textContent = (o.b ? o.b + " • " : "") + o.n + " (" + o.w + "g)";
+              mid.appendChild(sl); mid.appendChild(mt);
+
+              var rt = document.createElement("div");
+              rt.className = "w-right";
+              var pr = document.createElement("div");
+              pr.className = "w-price";
+              pr.textContent = fmtTry(o.kg) + "/kg";
+              var un = document.createElement("div");
+              un.className = "w-unit";
+              un.textContent = "Paket: " + fmtTry(o.p);
+              rt.appendChild(pr); rt.appendChild(un);
+
+              a.appendChild(rk); a.appendChild(mid); a.appendChild(rt);
+              list.appendChild(a);
+            });
+            root.appendChild(list);
+
+            var ft = document.createElement("div");
+            ft.className = "w-foot";
+            var sp = document.createElement("span");
+            sp.textContent = updated ? "Güncelleme: " + updated : "Canlı fiyatlar";
+            var lnk = document.createElement("a");
+            lnk.className = "w-brand";
+            lnk.href = "https://filamenttest.tr/?mat=" + encodeURIComponent(mat);
+            lnk.target = "_blank";
+            lnk.rel = "noopener noreferrer";
+            lnk.textContent = "FilamentTest.tr ↗";
+            ft.appendChild(sp); ft.appendChild(lnk);
+            root.appendChild(ft);
+          } else {
+            var pObj = (idx.printers || {})[modelKey];
+            if (!pObj || !pObj.o || !pObj.o.length) {
+              showErr("Bu 3D yazıcı modeli için canlı fiyat bulunamadı.");
+              return;
+            }
+
+            if (showHeader) {
+              var hd2 = document.createElement("div");
+              hd2.className = "w-head";
+              if (safeUrl(pObj.img)) {
+                var im = document.createElement("img");
+                im.className = "w-thumb";
+                im.src = safeUrl(pObj.img);
+                im.alt = pObj.n;
+                im.loading = "lazy";
+                hd2.appendChild(im);
+              }
+              var hi2 = document.createElement("div");
+              hi2.className = "w-head-info";
+              var ti2 = document.createElement("div");
+              ti2.className = "w-title";
+              ti2.textContent = pObj.n;
+              var su2 = document.createElement("div");
+              su2.className = "w-sub";
+              su2.textContent = pObj.t + (pObj.c ? " • Çok Renkli Combo" : "") + " • En Ucuz İlk " + pObj.o.length + " Mağaza";
+              hi2.appendChild(ti2); hi2.appendChild(su2);
+              hd2.appendChild(hi2);
+              root.appendChild(hd2);
+            }
+
+            var list2 = document.createElement("div");
+            list2.className = "w-list";
+            pObj.o.forEach(function (o, i) {
+              var a = document.createElement("a");
+              a.className = "w-row";
+              a.href = safeUrl(o.u) || "https://filamenttest.tr/yazicilar?model=" + encodeURIComponent(modelKey);
+              a.target = "_blank";
+              a.rel = "nofollow noopener noreferrer";
+
+              var rk = document.createElement("span");
+              rk.className = "w-rank";
+              rk.textContent = String(i + 1);
+
+              var mid = document.createElement("div");
+              mid.className = "w-row-mid";
+              var sl = document.createElement("div");
+              sl.className = "w-seller";
+              sl.textContent = o.s;
+              var mt = document.createElement("div");
+              mt.className = "w-meta";
+              if (o.st === "pre_order") {
+                mt.className = "w-meta w-st-pre";
+                mt.textContent = "Ön Sipariş";
+              } else if (o.st === "out_of_stock") {
+                mt.textContent = "Stokta Yok";
+              } else {
+                mt.textContent = "Stokta ✓";
+              }
+              mid.appendChild(sl); mid.appendChild(mt);
+
+              var rt = document.createElement("div");
+              rt.className = "w-right";
+              var pr = document.createElement("div");
+              pr.className = "w-price";
+              pr.textContent = fmtTry(o.p);
+              var un = document.createElement("div");
+              un.className = "w-unit";
+              un.textContent = "Mağazaya Git ↗";
+              rt.appendChild(pr); rt.appendChild(un);
+
+              a.appendChild(rk); a.appendChild(mid); a.appendChild(rt);
+              list2.appendChild(a);
+            });
+            root.appendChild(list2);
+
+            var ft2 = document.createElement("div");
+            ft2.className = "w-foot";
+            var sp2 = document.createElement("span");
+            sp2.textContent = updated ? "Güncelleme: " + updated : "Canlı fiyatlar";
+            var lnk2 = document.createElement("a");
+            lnk2.className = "w-brand";
+            lnk2.href = "https://filamenttest.tr/yazicilar?model=" + encodeURIComponent(modelKey);
+            lnk2.target = "_blank";
+            lnk2.rel = "noopener noreferrer";
+            lnk2.textContent = "Tüm Satıcılar — FilamentTest.tr ↗";
+            ft2.appendChild(sp2); ft2.appendChild(lnk2);
+            root.appendChild(ft2);
+          }
+          requestAnimationFrame(notifyHeight);
+          setTimeout(notifyHeight, 120);
+        })
+        .catch(function () {
+          showErr("Fiyat verisi şu an yüklenemedi.");
+        });
+    })();
+  </script>
+</body>
+</html>

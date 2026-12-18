@@ -1,0 +1,11 @@
+/embed
+  Content-Security-Policy: frame-ancestors *
+  Cache-Control: public, max-age=3600
+
+/embed.html
+  Content-Security-Policy: frame-ancestors *
+  Cache-Control: public, max-age=3600
+
+/data/widget-index.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=1800, stale-while-revalidate=3600

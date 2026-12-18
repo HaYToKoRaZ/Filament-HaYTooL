@@ -451,7 +451,58 @@
       </a>
 
       <div class="topbar-actions">
-        <a class="portal-nav-btn" href="./" id="t-back" title="Filament Fiyat Karşılaştırma Tablosuna Dön">← Fiyat Tablosu</a>
+        <a class="map-nav-btn" href="./" id="t-back" title="Canlı Filament Fiyat Tablosu">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span>Filament Fiyatları</span>
+        </a>
+
+        <a class="map-nav-btn" href="yazicilar.html" title="3D Yazıcı Karşılaştırma">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+            <path d="M8 9h8M12 9v5M8 17h8"></path>
+          </svg>
+          <span>3D Yazıcılar</span>
+        </a>
+
+        <a class="portal-nav-btn" href="amacimiz.html" title="Amacımız &amp; Bağımsız Test Metodolojimiz">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span>Amacımız</span>
+        </a>
+
+        <div class="tools-dd" id="tools-dd">
+          <button type="button" id="tools-dd-btn" class="tools-dd-btn" aria-haspopup="menu" aria-expanded="false" title="Ücretsiz 3D Baskı Araçları">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+            <span>3D Araçlar</span>
+            <span class="lang-dd-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="tools-dd-menu" class="tools-dd-menu" role="menu" hidden>
+            <a class="tools-dd-item" role="menuitem" href="stl-bolucu/"><span class="tools-dd-item-left"><span>✂️</span><span>STL Bölücü &amp; Parçalayıcı</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="golge-lambasi/"><span class="tools-dd-item-left"><span>💡</span><span>Gölge Lambası Stüdyosu</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="calibring/"><span class="tools-dd-item-left"><span>🎯</span><span>CalibRing XY</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="kalite-testi.html"><span class="tools-dd-item-left"><span>🔬</span><span>Filament Kalite Testi</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="yazici-secimi.html"><span class="tools-dd-item-left"><span>🧭</span><span>3D Yazıcı Seçim Rehberi</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="html-kod.html"><span class="tools-dd-item-left"><span>🧩</span><span>HTML Kodu (Fiyat Widget)</span></span></a>
+            <div class="tools-dd-sep" role="separator"></div>
+            <a class="tools-dd-item tools-dd-all" role="menuitem" href="araclar.html"><span class="tools-dd-item-left"><span>🛠️</span><span>Tüm 3D Araçlar →</span></span></a>
+          </div>
+        </div>
+
+        <a class="suggest-btn" href="mailto:iletisim@filamenttest.tr?subject=FilamentTest.tr%20%E2%80%94%20Harita%20%2F%20Sat%C4%B1c%C4%B1%20%C3%96ner" title="Bildir &amp; Öner" aria-label="Bildir &amp; Öner">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <path d="M12 8v4"></path>
+            <circle cx="12" cy="14.5" r="0.6" fill="currentColor"></circle>
+          </svg>
+        </a>
 
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="tr" aria-pressed="true" title="Türkçe"><span>TR</span></button>
@@ -1076,6 +1127,15 @@
         }
       }
       applyLang(initLang);
+    })();
+  </script>
+  <script>
+    (function(){
+      var b=document.getElementById("tools-dd-btn"),m=document.getElementById("tools-dd-menu");
+      if(!b||!m)return;
+      b.addEventListener("click",function(e){e.stopPropagation();var o=!m.hidden;m.hidden=o;b.setAttribute("aria-expanded",String(!o));});
+      document.addEventListener("click",function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b){m.hidden=true;b.setAttribute("aria-expanded","false");}});
+      document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden){m.hidden=true;b.setAttribute("aria-expanded","false");}});
     })();
   </script>
 </body>

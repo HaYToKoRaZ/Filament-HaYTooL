@@ -338,7 +338,8 @@
     "enabled": true,
     "notes": "ikas __NEXT_DATA__",
     "city": "Kocaeli",
-    "address": "Barış Mah. 1803/1 Sk. No:3, Gebze / Kocaeli"
+    "address": "Barış Mah. 1803/1 Sk. No:3, Gebze / Kocaeli",
+    "free_shipping_min_try": 2000
   },
   {
     "id": "fibromast",

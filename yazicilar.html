@@ -78,6 +78,17 @@
     .pr-fil-mat { font-size: 0.68rem; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
     .pr-fil-price { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
     .pr-fp-strip { margin-bottom: 14px; padding: 12px 14px; border-radius: 13px; background: linear-gradient(125deg, rgba(0, 174, 66, 0.11), var(--surface) 58%); border: 1px solid rgba(0, 174, 66, 0.36); }
+    .pr-guide-banner { margin-bottom: 14px; padding: 10px 14px; border-radius: 12px; background: linear-gradient(120deg, rgba(16, 185, 129, 0.12), rgba(245, 158, 11, 0.08) 65%, var(--surface)); border: 1px solid rgba(16, 185, 129, 0.34); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .pr-guide-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .pr-guide-ico { width: 34px; height: 34px; border-radius: 9px; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.35); display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .pr-guide-text { display: flex; flex-direction: column; gap: 1px; }
+    .pr-guide-text strong { font-size: 0.85rem; color: var(--text); }
+    .pr-guide-text span { font-size: 0.75rem; color: var(--muted); }
+    .pr-guide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .pr-guide-cta { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 9px; background: var(--ok); color: #04130d; font-size: 0.78rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .pr-guide-cta:hover { filter: brightness(1.07); }
+    .pr-guide-sec { display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 9px; background: var(--surface-elevated); border: 1px solid var(--border); color: var(--text); font-size: 0.76rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .pr-guide-sec:hover { border-color: var(--ok); }
     .pr-fp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
     .pr-fp-head h2 { font-size: 0.92rem; margin: 0; display: flex; align-items: center; gap: 7px; }
     .pr-fp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
@@ -275,6 +286,12 @@
             <a class="tools-dd-item" role="menuitem" href="kalite-testi.html">
               <span class="tools-dd-item-left"><span>🔬</span><span>Filament Kalite Testi</span></span>
             </a>
+            <a class="tools-dd-item" role="menuitem" href="yazici-secimi.html">
+              <span class="tools-dd-item-left"><span>🧭</span><span>3D Yazıcı Seçim Rehberi</span></span>
+            </a>
+            <a class="tools-dd-item" role="menuitem" href="html-kod.html">
+              <span class="tools-dd-item-left"><span>🧩</span><span>HTML Kodu (Fiyat Widget)</span></span>
+            </a>
             <div class="tools-dd-sep" role="separator"></div>
             <a class="tools-dd-item tools-dd-all" role="menuitem" href="araclar.html">
               <span class="tools-dd-item-left"><span>🛠️</span><span>Tüm 3D Araçlar →</span></span>
@@ -400,6 +417,21 @@
         <span class="pr-kpi-lbl">En Ucuz SLA</span>
         <span class="pr-kpi-val" id="kpi-sla">—</span>
         <span class="pr-kpi-sub" id="kpi-sla-sub">Yükleniyor…</span>
+      </div>
+    </section>
+
+    <!-- Acemi 3D Yazıcı Seçim Rehberi & HTML Kodu Şeridi -->
+    <section class="pr-guide-banner" aria-label="3D Yazıcı Seçim Rehberi">
+      <div class="pr-guide-left">
+        <span class="pr-guide-ico" aria-hidden="true">🧭</span>
+        <div class="pr-guide-text">
+          <strong>İlk 3D yazıcını mı seçiyorsun? Kararsız kalma!</strong>
+          <span>FDM vs Reçine, açık/kapalı kasa ve 30 sn'lik canlı yazıcı bulucu ile bütçene uygun modeli hemen gör.</span>
+        </div>
+      </div>
+      <div class="pr-guide-actions">
+        <a class="pr-guide-cta" href="yazici-secimi.html">🎯 3D Yazıcı Seçim Rehberi →</a>
+        <a class="pr-guide-sec" href="html-kod.html" title="Kendi sitene canlı 3D yazıcı fiyat kartı ekle">🧩 Sitene Ekle (HTML)</a>
       </div>
     </section>
 
@@ -952,7 +984,14 @@
           });
         }
       });
-      btnGroup.append(shareBtn, alertBtn);
+      const widgetBtn = document.createElement("a");
+      widgetBtn.className = "ft-bell-mini";
+      widgetBtn.href = `html-kod.html?model=${encodeURIComponent(group.key)}`;
+      widgetBtn.textContent = "🧩 HTML Widget";
+      widgetBtn.title = "Bu yazıcı için sitene eklenebilir canlı fiyat HTML kodu oluştur";
+      widgetBtn.style.textDecoration = "none";
+
+      btnGroup.append(shareBtn, widgetBtn, alertBtn);
       alertBar.appendChild(btnGroup);
       listEl.appendChild(alertBar);
 

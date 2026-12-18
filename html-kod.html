@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML Kodu Oluşturucu (Canlı 3D Yazıcı &amp; Filament Fiyat Widget) | FilamentTest.tr</title>
+  <meta
+    name="description"
+    content="Kendi sitene, bloguna veya forumuna ücretsiz canlı 3D yazıcı ve filament fiyat kartı (ilk 3 en ucuz satıcı) ekle. Tek tıkla HTML iframe kodu oluştur."
+  />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="FilamentTest.tr" />
+  <link rel="canonical" href="https://filamenttest.tr/html-kod" />
+  <meta name="theme-color" content="#0D1117" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FilamentTest.tr" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://filamenttest.tr/html-kod" />
+  <meta property="og:title" content="HTML Kodu Oluşturucu — Canlı 3D Yazıcı &amp; Filament Fiyat Kartı" />
+  <meta property="og:description" content="Sitenize Bambu Lab P1S veya PLA/PETG için en ucuz ilk 3 satıcıyı canlı gösteren ücretsiz HTML fiyat kartı ekleyin." />
+  <meta property="og:image" content="https://filamenttest.tr/og-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Canlı Fiyat HTML Kodu Oluşturucu | FilamentTest.tr" />
+  <meta name="twitter:description" content="3D yazıcı ve filamentler için tek tıkla gömülebilir canlı fiyat widget kodu oluştur." />
+  <meta name="twitter:image" content="https://filamenttest.tr/og-card.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.min.css" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("fh_theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Analytics 4 (gecikmeli yükleme) -->
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var l=false;function loadGA(){if(l)return;l=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-FQV7YYS617';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-FQV7YYS617',{anonymize_ip:true});}['pointerdown','scroll','keydown','touchstart','mousemove'].forEach(function(e){window.addEventListener(e,loadGA,{once:true,passive:true});});setTimeout(loadGA,6500);})();</script>
+
+  <style>
+    .hk-main { padding: 24px 0 60px; }
+    .hk-hero { margin-bottom: 18px; }
+    .hk-hero h1 {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      margin: 0 0 8px;
+    }
+    .hk-hero p { margin: 0; color: var(--muted); max-width: 740px; font-size: 0.92rem; line-height: 1.6; }
+    .hk-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .hk-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .hk-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .hk-tab {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all .14s ease;
+    }
+    .hk-tab.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .hk-field { margin-bottom: 13px; }
+    .hk-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .hk-input, .hk-select {
+      width: 100%;
+      min-height: 38px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+    .hk-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .hk-code-wrap { margin-top: 14px; }
+    .hk-code {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #080d14;
+      color: #a7f3d0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .hk-copy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .hk-copy-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--ok);
+      color: #04130d;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .hk-copy-btn:hover { filter: brightness(1.08); }
+    .hk-preview-box {
+      background: var(--surface-elevated);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .hk-info-list {
+      margin: 14px 0 0;
+      padding-left: 17px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    @media (max-width: 900px) {
+      .hk-grid, .hk-row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./" title="FilamentTest.tr Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <rect x="1" y="1" width="34" height="34" rx="9" fill="#0f1722" stroke="url(#ftLogoGrad)" stroke-width="1.6" />
+            <rect x="6" y="8" width="24" height="2.4" rx="1.2" fill="#334155" />
+            <g class="logo-nozzle-g">
+              <rect x="13.5" y="6.5" width="9" height="8.5" rx="2.2" fill="#1e293b" stroke="#10b981" stroke-width="1.4" />
+              <path d="M15.8 15h4.4l-1.2 4h-2l-1.2-4z" fill="#f59e0b" />
+              <circle cx="18" cy="20.4" r="1.4" fill="#34d399" />
+            </g>
+            <path d="M9.5 25.5h17" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" />
+            <rect x="7" y="28" width="22" height="2.4" rx="1.2" fill="#475569" />
+            <defs>
+              <linearGradient id="ftLogoGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10b981" />
+                <stop offset="1" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name">FilamentTest<span class="brand-tld">.tr</span></span>
+          <span class="brand-sub">HTML Fiyat Kartı Oluşturucu</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="map-nav-btn" href="./" title="Canlı Filament Fiyat Tablosu">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+          <span>Filament Fiyatları</span>
+        </a>
+        <a class="map-nav-btn" href="yazicilar.html" title="3D Yazıcı Karşılaştırma">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8M12 9v5M8 17h8"></path></svg>
+          <span>3D Yazıcılar</span>
+        </a>
+        <a class="map-nav-btn" href="harita.html" title="Türkiye Filamentçi &amp; Servis Haritası">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span>Harita &amp; Servis</span>
+        </a>
+        <a class="portal-nav-btn" href="amacimiz.html" title="Amacımız">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span>Amacımız</span>
+        </a>
+        <div class="tools-dd" id="tools-dd">
+          <button type="button" id="tools-dd-btn" class="tools-dd-btn" aria-haspopup="menu" aria-expanded="false" title="Ücretsiz 3D Baskı Araçları">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            <span>3D Araçlar</span>
+            <span class="lang-dd-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="tools-dd-menu" class="tools-dd-menu" role="menu" hidden>
+            <a class="tools-dd-item" role="menuitem" href="stl-bolucu/"><span class="tools-dd-item-left"><span>✂️</span><span>STL Bölücü &amp; Parçalayıcı</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="golge-lambasi/"><span class="tools-dd-item-left"><span>💡</span><span>Gölge Lambası Stüdyosu</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="calibring/"><span class="tools-dd-item-left"><span>🎯</span><span>CalibRing XY</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="kalite-testi.html"><span class="tools-dd-item-left"><span>🔬</span><span>Filament Kalite Testi</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="yazici-secimi.html"><span class="tools-dd-item-left"><span>🧭</span><span>3D Yazıcı Seçim Rehberi</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="html-kod.html"><span class="tools-dd-item-left"><span>🧩</span><span>HTML Kodu (Fiyat Widget)</span></span></a>
+            <div class="tools-dd-sep" role="separator"></div>
+            <a class="tools-dd-item tools-dd-all" role="menuitem" href="araclar.html"><span class="tools-dd-item-left"><span>🛠️</span><span>Tüm 3D Araçlar →</span></span></a>
+          </div>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Temayı değiştir" title="Temayı değiştir">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container hk-main">
+    <section class="hk-hero">
+      <h1>🧩 Canlı Fiyat HTML Kodu Oluşturucu</h1>
+      <p>
+        Kendi web sitende, blog yazında veya rehberinde <strong>en ucuz ilk 3 Türk satıcıyı</strong> otomatik güncellenen
+        şık bir fiyat kartı olarak paylaş. Tek tıkla <code>&lt;iframe&gt;</code> kodunu kopyala ve yapıştır.
+      </p>
+    </section>
+
+    <div class="hk-grid">
+      <!-- SOL: AYARLAR + KOD -->
+      <section class="hk-panel">
+        <div class="hk-tabs" role="tablist">
+          <button type="button" class="hk-tab is-active" id="tab-printer" role="tab" aria-selected="true">🖨️ 3D Yazıcı (İlk 3 Satıcı)</button>
+          <button type="button" class="hk-tab" id="tab-filament" role="tab" aria-selected="false">🧵 Filament (İlk 3 Satıcı)</button>
+        </div>
+
+        <!-- Yazıcı Kontrolleri -->
+        <div id="ctrl-printer">
+          <div class="hk-field">
+            <label for="pr-filter">Model Ara (örn. P1S, A1, K1C, Saturn)</label>
+            <input type="search" id="pr-filter" class="hk-input" placeholder="Yazıcı modeli filtrele..." autocomplete="off" />
+          </div>
+          <div class="hk-field">
+            <label for="pr-select">3D Yazıcı Modeli Seç</label>
+            <select id="pr-select" class="hk-select"></select>
+          </div>
+        </div>
+
+        <!-- Filament Kontrolleri -->
+        <div id="ctrl-filament" hidden>
+          <div class="hk-row-2">
+            <div class="hk-field">
+              <label for="fi-mat">Malzeme</label>
+              <select id="fi-mat" class="hk-select"></select>
+            </div>
+            <div class="hk-field">
+              <label for="fi-brand">Marka (Opsiyonel)</label>
+              <select id="fi-brand" class="hk-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ortak Görünüm Ayarları -->
+        <div class="hk-row-2">
+          <div class="hk-field">
+            <label for="opt-theme">Kart Teması</label>
+            <select id="opt-theme" class="hk-select">
+              <option value="dark" selected>Koyu Tema (Dark)</option>
+              <option value="light">Açık Tema (Light)</option>
+            </select>
+          </div>
+          <div class="hk-field">
+            <label for="opt-width">Genişlik</label>
+            <select id="opt-width" class="hk-select">
+              <option value="100%" selected>%100 (Responsive / Önerilen)</option>
+              <option value="420px">420 px (Orta Kart)</option>
+              <option value="340px">340 px (Yan Menü)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hk-field" style="display:flex;align-items:center;gap:8px;">
+          <input type="checkbox" id="opt-header" checked />
+          <label for="opt-header" style="margin:0;cursor:pointer;color:var(--text);">Üst model / malzeme başlığını göster</label>
+        </div>
+
+        <div class="hk-code-wrap">
+          <label for="html-out" style="display:block;font-size:0.78rem;font-weight:700;color:var(--muted);margin-bottom:5px;">Sitenize Yapıştıracağınız HTML Kodu</label>
+          <textarea id="html-out" class="hk-code" readonly></textarea>
+          <div class="hk-copy-row">
+            <button type="button" id="btn-copy" class="hk-copy-btn">📋 HTML Kodunu Kopyala</button>
+            <span id="copy-note" style="font-size:0.78rem;color:var(--muted);">Tamamen ücretsiz • Her gün otomatik güncellenir</span>
+          </div>
+        </div>
+
+        <ul class="hk-info-list">
+          <li><strong>Sıfır bakım:</strong> Fiyatlar her sabah otomatik taranır, sitendeki kart kendiliğinden güncellenir.</li>
+          <li><strong>Hafif &amp; güvenli:</strong> İzole <code>&lt;iframe&gt;</code> yapısı sitenin CSS/JS'ini bozmaz ve sayfayı yavaşlatmaz.</li>
+        </ul>
+      </section>
+
+      <!-- SAĞ: CANLI ÖNİZLEME -->
+      <section class="hk-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <strong style="font-size:0.92rem;">👁️ Canlı Önizleme</strong>
+          <span style="font-size:0.74rem;color:var(--ok);font-weight:700;">Gerçek Canlı Veri</span>
+        </div>
+        <div class="hk-preview-box">
+          <iframe
+            id="preview-frame"
+            title="FilamentTest.tr Canlı Fiyat Önizleme"
+            style="width:100%;max-width:440px;height:296px;border:0;border-radius:14px;background:transparent;display:block;"
+            allowtransparency="true"
+            scrolling="no"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container" style="padding:18px 0 30px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:0.82rem;color:var(--muted);">
+    <span>© 2024 <strong>FilamentTest.tr</strong> — Türkiye 3D Filament &amp; 3D Yazıcı Fiyat Karşılaştırma</span>
+    <span style="display:flex;flex-wrap:wrap;gap:14px;">
+      <a href="araclar.html" style="color:var(--ok);text-decoration:none;font-weight:700;">3D Araçlar</a>
+      <a href="yazicilar.html" style="color:var(--muted);text-decoration:none;">3D Yazıcılar</a>
+      <a href="yazici-secimi.html" style="color:var(--muted);text-decoration:none;">Yazıcı Seçim Rehberi</a>
+    </span>
+  </footer>
+
+  <script>
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("fh_theme", next); } catch (e) {}
+    });
+    (function(){
+      var b=document.getElementById("tools-dd-btn"),m=document.getElementById("tools-dd-menu");
+      if(!b||!m)return;
+      b.addEventListener("click",function(e){e.stopPropagation();var o=!m.hidden;m.hidden=o;b.setAttribute("aria-expanded",String(!o));});
+      document.addEventListener("click",function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b){m.hidden=true;b.setAttribute("aria-expanded","false");}});
+      document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden){m.hidden=true;b.setAttribute("aria-expanded","false");}});
+    })();
+
+    (function () {
+      var idx = null;
+      var mode = "printer";
+      var allPrinters = [];
+
+      var tabPrinter = document.getElementById("tab-printer");
+      var tabFilament = document.getElementById("tab-filament");
+      var ctrlPrinter = document.getElementById("ctrl-printer");
+      var ctrlFilament = document.getElementById("ctrl-filament");
+      var prFilter = document.getElementById("pr-filter");
+      var prSelect = document.getElementById("pr-select");
+      var fiMat = document.getElementById("fi-mat");
+      var fiBrand = document.getElementById("fi-brand");
+      var optTheme = document.getElementById("opt-theme");
+      var optWidth = document.getElementById("opt-width");
+      var optHeader = document.getElementById("opt-header");
+      var htmlOut = document.getElementById("html-out");
+      var previewFrame = document.getElementById("preview-frame");
+      var btnCopy = document.getElementById("btn-copy");
+
+      function populatePrinters(query) {
+        var q = (query || "").trim().toLowerCase();
+        var prev = prSelect.value;
+        prSelect.textContent = "";
+        var list = allPrinters.filter(function (p) {
+          return !q || p.name.toLowerCase().indexOf(q) !== -1 || p.key.indexOf(q) !== -1;
+        });
+        list.forEach(function (p) {
+          var opt = document.createElement("option");
+          opt.value = p.key;
+          opt.textContent = p.name + " (" + p.offers + " satıcı)";
+          prSelect.appendChild(opt);
+        });
+        if (prev && list.some(function (p) { return p.key === prev; })) {
+          prSelect.value = prev;
+        } else if (list.some(function (p) { return p.key === "bambu-lab-p1s"; })) {
+          prSelect.value = "bambu-lab-p1s";
+        }
+      }
+
+      function populateBrands() {
+        var m = fiMat.value;
+        fiBrand.textContent = "";
+        var allOpt = document.createElement("option");
+        allOpt.value = "";
+        allOpt.textContent = "Tüm Markalar (En Ucuz İlk 3)";
+        fiBrand.appendChild(allOpt);
+        var matObj = (idx && idx.filaments && idx.filaments[m]) || null;
+        if (!matObj || !matObj.brands) return;
+        Object.keys(matObj.brands).sort().forEach(function (b) {
+          var opt = document.createElement("option");
+          opt.value = b;
+          opt.textContent = b;
+          fiBrand.appendChild(opt);
+        });
+      }
+
+      function updateOutput(exactHeight) {
+        if (!idx) return;
+        var params = new URLSearchParams();
+        var title = "FilamentTest.tr Canlı Fiyatlar";
+        var offerCount = 3;
+        if (mode === "printer") {
+          var mk = prSelect.value || "bambu-lab-p1s";
+          params.set("type", "printer");
+          params.set("model", mk);
+          var pObj = (idx.printers || {})[mk];
+          if (pObj) {
+            title = pObj.n + " Canlı Türkiye Fiyatları — FilamentTest.tr";
+            offerCount = (pObj.o || []).length || 1;
+          }
+        } else {
+          var mat = fiMat.value || "PLA";
+          params.set("type", "filament");
+          params.set("mat", mat);
+          if (fiBrand.value) params.set("brand", fiBrand.value);
+          var matObj = (idx.filaments || {})[mat];
+          var arr = matObj ? (fiBrand.value ? ((matObj.brands || {})[fiBrand.value] || []) : (matObj.all || [])) : [];
+          offerCount = arr.length || 1;
+          title = (fiBrand.value ? fiBrand.value + " " : "") + mat + " Filament Canlı Fiyatları — FilamentTest.tr";
+        }
+        params.set("theme", optTheme.value);
+        if (!optHeader.checked) params.set("header", "0");
+
+        var estHeight = (optHeader.checked ? 124 : 56) + (offerCount * 58);
+        var height = exactHeight && exactHeight > 80 ? exactHeight : estHeight;
+        var width = optWidth.value;
+        var localSrc = "embed.html?" + params.toString();
+        var prodSrc = "https://filamenttest.tr/embed?" + params.toString();
+
+        previewFrame.style.height = height + "px";
+        previewFrame.style.maxWidth = width === "100%" ? "440px" : width;
+        if (!exactHeight) previewFrame.src = localSrc;
+
+        var safeTitle = title.replace(/"/g, "&quot;");
+        htmlOut.value =
+          '<iframe src="' + prodSrc + '" title="' + safeTitle + '" ' +
+          'width="' + width + '" height="' + height + '" ' +
+          'style="border:0;border-radius:14px;max-width:100%;overflow:hidden;background:transparent;display:block;" ' +
+          'allowtransparency="true" scrolling="no" ' +
+          'loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+      }
+
+      window.addEventListener("message", function (ev) {
+        if (ev.data && ev.data.type === "ft-embed-height" && typeof ev.data.height === "number") {
+          updateOutput(ev.data.height);
+        }
+      });
+
+      tabPrinter.addEventListener("click", function () {
+        mode = "printer";
+        tabPrinter.classList.add("is-active"); tabPrinter.setAttribute("aria-selected", "true");
+        tabFilament.classList.remove("is-active"); tabFilament.setAttribute("aria-selected", "false");
+        ctrlPrinter.hidden = false; ctrlFilament.hidden = true;
+        updateOutput();
+      });
+
+      tabFilament.addEventListener("click", function () {
+        mode = "filament";
+        tabFilament.classList.add("is-active"); tabFilament.setAttribute("aria-selected", "true");
+        tabPrinter.classList.remove("is-active"); tabPrinter.setAttribute("aria-selected", "false");
+        ctrlFilament.hidden = false; ctrlPrinter.hidden = true;
+        updateOutput();
+      });
+
+      prFilter.addEventListener("input", function () { populatePrinters(prFilter.value); updateOutput(); });
+      prSelect.addEventListener("change", updateOutput);
+      fiMat.addEventListener("change", function () { populateBrands(); updateOutput(); });
+      fiBrand.addEventListener("change", updateOutput);
+      optTheme.addEventListener("change", updateOutput);
+      optWidth.addEventListener("change", updateOutput);
+      optHeader.addEventListener("change", updateOutput);
+
+      btnCopy.addEventListener("click", function () {
+        if (!htmlOut.value) return;
+        navigator.clipboard.writeText(htmlOut.value).then(function () {
+          btnCopy.textContent = "✓ Kopyalandı!";
+          setTimeout(function () { btnCopy.textContent = "📋 HTML Kodunu Kopyala"; }, 1800);
+        });
+      });
+
+      fetch("data/widget-index.json")
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          idx = data;
+          allPrinters = Object.keys(data.printers || {}).map(function (k) {
+            return { key: k, name: data.printers[k].n, offers: (data.printers[k].o || []).length };
+          }).sort(function (a, b) { return a.name.localeCompare(b.name, "tr"); });
+          populatePrinters("");
+
+          var mats = Object.keys(data.filaments || {});
+          var priority = ["PLA", "PETG", "ABS", "ASA", "TPU", "PLA+", "PLA-CF", "PETG-CF"];
+          mats.sort(function (a, b) {
+            var ia = priority.indexOf(a), ib = priority.indexOf(b);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+            if (ia !== -1) return -1;
+            if (ib !== -1) return 1;
+            return a.localeCompare(b, "tr");
+          });
+          mats.forEach(function (m) {
+            var opt = document.createElement("option");
+            opt.value = m; opt.textContent = m;
+            fiMat.appendChild(opt);
+          });
+          populateBrands();
+          var initQs = new URLSearchParams(window.location.search);
+          var qModel = (initQs.get("model") || "").trim();
+          var qType = (initQs.get("type") || "").toLowerCase();
+          var qMat = (initQs.get("mat") || "").trim().toUpperCase();
+          if (qType === "filament" && qMat && data.filaments && data.filaments[qMat]) {
+            fiMat.value = qMat;
+            populateBrands();
+            tabFilament.click();
+          } else {
+            if (qModel && data.printers && data.printers[qModel]) {
+              prSelect.value = qModel;
+            }
+            updateOutput();
+          }
+        });
+    })();
+  </script>
+  <script type="module" src="auth.min.js"></script>
+</body>
+</html>

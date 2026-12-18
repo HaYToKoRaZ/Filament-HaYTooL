@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doğru 3D Yazıcı Nasıl Seçilir? Acemi Rehberi &amp; Canlı Bulucu | FilamentTest.tr</title>
+  <meta
+    name="description"
+    content="İlk 3D yazıcını seçerken bilmen gereken her şey: FDM vs Reçine, Açık vs Kapalı Kasa, CoreXY, tabla boyutu, çok renkli baskı ve canlı Türkiye fiyatlarıyla 30 saniyelik yazıcı bulucu."
+  />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="FilamentTest.tr" />
+  <link rel="canonical" href="https://filamenttest.tr/yazici-secimi" />
+  <meta name="theme-color" content="#0D1117" />
+
+  <!-- Open Graph & Twitter Card -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="FilamentTest.tr" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://filamenttest.tr/yazici-secimi" />
+  <meta property="og:title" content="Doğru 3D Yazıcı Nasıl Seçilir? Acemi Rehberi &amp; Canlı Bulucu" />
+  <meta property="og:description" content="5 görsel adımla FDM/Reçine, kasa tipi ve tabla boyutunu öğren; 30 sn'de bütçene uygun canlı 3D yazıcı önerisi al." />
+  <meta property="og:image" content="https://filamenttest.tr/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Doğru 3D Yazıcı Nasıl Seçilir? | FilamentTest.tr" />
+  <meta name="twitter:description" content="Acemiler için animasyonlu 3D yazıcı seçim rehberi ve canlı Türkiye fiyatlı yazıcı bulucu." />
+  <meta name="twitter:image" content="https://filamenttest.tr/og-card.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.min.css" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("fh_theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Analytics 4 (gecikmeli yükleme) -->
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){var l=false;function loadGA(){if(l)return;l=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-FQV7YYS617';document.head.appendChild(s);gtag('js',new Date());gtag('config','G-FQV7YYS617',{anonymize_ip:true});}['pointerdown','scroll','keydown','touchstart','mousemove'].forEach(function(e){window.addEventListener(e,loadGA,{once:true,passive:true});});setTimeout(loadGA,6500);})();</script>
+
+  <style>
+    .pg-main { padding: 24px 0 64px; }
+    .pg-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: center;
+      padding: 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--ok) 11%, var(--surface)), var(--surface) 62%);
+      border: 1px solid color-mix(in srgb, var(--ok) 36%, var(--border));
+      margin-bottom: 22px;
+    }
+    .pg-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .pg-hero h1 {
+      margin: 0 0 10px;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .pg-hero p { margin: 0 0 16px; color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
+    .pg-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pg-btn-primary {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 16px; border-radius: 10px;
+      background: var(--ok); color: #04130d;
+      font-weight: 800; font-size: 0.88rem; text-decoration: none;
+      border: none; cursor: pointer;
+    }
+    .pg-btn-ghost {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 15px; border-radius: 10px;
+      background: var(--surface-elevated); color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 700; font-size: 0.86rem; text-decoration: none;
+    }
+    .pg-btn-ghost:hover { border-color: var(--ok); }
+
+    /* HyperFrames Motion Stage */
+    .hf-stage {
+      background: #080d14;
+      border: 1px solid color-mix(in srgb, var(--ok) 28%, var(--border));
+      border-radius: 14px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    [data-theme="light"] .hf-stage { background: #0f172a; }
+    .hf-stage-cap {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.7rem; font-weight: 700; color: #94a3b8;
+      margin-bottom: 8px; letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .hf-live-dot {
+      display: inline-flex; align-items: center; gap: 5px; color: #34d399;
+    }
+    .hf-live-dot::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34d399;
+      animation: hfPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes hfPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.8); } }
+    @keyframes hfNozzle { 0%,100% { transform: translateX(0); } 50% { transform: translateX(52px); } }
+    @keyframes hfBedY { 0%,100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+    @keyframes hfLayerGrow { 0% { transform: scaleY(0.15); } 80%,100% { transform: scaleY(1); } }
+    @keyframes hfUvGlow { 0%,100% { opacity: 0.22; } 50% { opacity: 0.78; } }
+    @keyframes hfHeatWave { 0% { transform: translateY(4px); opacity: 0.2; } 50% { opacity: 0.85; } 100% { transform: translateY(-6px); opacity: 0.15; } }
+    @keyframes hfPlateSwap { 0%,100% { stroke-dashoffset: 0; } 50% { stroke-dashoffset: 24; } }
+
+    .hf-nozzle { animation: hfNozzle 2.8s ease-in-out infinite; }
+    .hf-bed-move { animation: hfBedY 2.2s ease-in-out infinite; }
+    .hf-layer { transform-origin: bottom; animation: hfLayerGrow 4.2s ease-in-out infinite; }
+    .hf-uv { animation: hfUvGlow 2.4s ease-in-out infinite; }
+    .hf-heat { animation: hfHeatWave 2.6s ease-in-out infinite; }
+    .hf-dash { stroke-dasharray: 6 4; animation: hfPlateSwap 3s linear infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hf-nozzle, .hf-bed-move, .hf-layer, .hf-uv, .hf-heat, .hf-dash, .hf-live-dot::before { animation: none !important; }
+    }
+
+    /* Section Grid */
+    .pg-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .pg-sec-head {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .pg-step-num {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--ok-soft); color: var(--ok);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-weight: 800; font-size: 0.88rem;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .pg-sec-head h2 { margin: 0; font-size: 1.18rem; letter-spacing: -0.01em; }
+    .pg-two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .pg-cards-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .pg-mini {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .pg-mini h3 { margin: 0 0 6px; font-size: 0.95rem; display: flex; align-items: center; gap: 6px; }
+    .pg-mini ul { margin: 0; padding-left: 17px; color: var(--muted); font-size: 0.85rem; line-height: 1.55; }
+    .pg-mini li { margin-bottom: 3px; }
+    .pg-tip {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    /* Material Matrix */
+    .pg-mat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .pg-mat-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 11px;
+      font-size: 0.8rem;
+    }
+    .pg-mat-card strong { display: block; font-size: 0.9rem; margin-bottom: 3px; color: var(--ok); }
+    .pg-mat-card span { display: block; color: var(--muted); line-height: 1.4; }
+
+    /* Interactive 30s Finder */
+    .finder-box {
+      background: linear-gradient(145deg, color-mix(in srgb, var(--ok) 9%, var(--surface)), var(--surface));
+      border: 1px solid color-mix(in srgb, var(--ok) 45%, var(--border));
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 22px;
+    }
+    .finder-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .finder-q {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .finder-q label {
+      display: block; font-size: 0.82rem; font-weight: 800; color: var(--text); margin-bottom: 8px;
+    }
+    .finder-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .f-chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .14s ease;
+    }
+    .f-chip:hover { border-color: var(--ok); color: var(--text); }
+    .f-chip.is-active {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .finder-results {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .fr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform .14s ease, border-color .14s ease;
+    }
+    .fr-card:hover { transform: translateY(-2px); border-color: var(--ok); }
+    .fr-top { display: flex; align-items: center; gap: 10px; }
+    .fr-img {
+      width: 58px; height: 58px; border-radius: 9px;
+      background: #fff; object-fit: contain; padding: 4px;
+      border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .fr-name { font-weight: 800; font-size: 0.9rem; line-height: 1.28; }
+    .fr-meta { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .fr-price {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.15rem; font-weight: 800; color: var(--ok);
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 8px; border-top: 1px solid var(--border); margin-top: auto;
+    }
+    .fr-reason { font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
+
+    @media (max-width: 900px) {
+      .pg-hero, .pg-two-col, .finder-grid, .finder-results { grid-template-columns: 1fr; }
+      .pg-mat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .pg-cards-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./" title="FilamentTest.tr Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <rect x="1" y="1" width="34" height="34" rx="9" fill="#0f1722" stroke="url(#ftLogoGrad)" stroke-width="1.6" />
+            <rect x="6" y="8" width="24" height="2.4" rx="1.2" fill="#334155" />
+            <g class="logo-nozzle-g">
+              <rect x="13.5" y="6.5" width="9" height="8.5" rx="2.2" fill="#1e293b" stroke="#10b981" stroke-width="1.4" />
+              <path d="M15.8 15h4.4l-1.2 4h-2l-1.2-4z" fill="#f59e0b" />
+              <circle cx="18" cy="20.4" r="1.4" fill="#34d399" />
+            </g>
+            <path d="M9.5 25.5h17" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" />
+            <rect x="7" y="28" width="22" height="2.4" rx="1.2" fill="#475569" />
+            <defs>
+              <linearGradient id="ftLogoGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10b981" />
+                <stop offset="1" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name">FilamentTest<span class="brand-tld">.tr</span></span>
+          <span class="brand-sub">3D Yazıcı Seçim Rehberi</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="map-nav-btn" href="./" title="Canlı Filament Fiyat Tablosu">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+          <span>Filament Fiyatları</span>
+        </a>
+        <a class="map-nav-btn" href="yazicilar.html" title="3D Yazıcı Karşılaştırma">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8M12 9v5M8 17h8"></path></svg>
+          <span>3D Yazıcılar</span>
+        </a>
+        <a class="map-nav-btn" href="harita.html" title="Türkiye Filamentçi &amp; Servis Haritası">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span>Harita &amp; Servis</span>
+        </a>
+        <a class="portal-nav-btn" href="amacimiz.html" title="Amacımız">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span>Amacımız</span>
+        </a>
+        <div class="tools-dd" id="tools-dd">
+          <button type="button" id="tools-dd-btn" class="tools-dd-btn" aria-haspopup="menu" aria-expanded="false" title="Ücretsiz 3D Baskı Araçları">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            <span>3D Araçlar</span>
+            <span class="lang-dd-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="tools-dd-menu" class="tools-dd-menu" role="menu" hidden>
+            <a class="tools-dd-item" role="menuitem" href="stl-bolucu/"><span class="tools-dd-item-left"><span>✂️</span><span>STL Bölücü &amp; Parçalayıcı</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="golge-lambasi/"><span class="tools-dd-item-left"><span>💡</span><span>Gölge Lambası Stüdyosu</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="calibring/"><span class="tools-dd-item-left"><span>🎯</span><span>CalibRing XY</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="kalite-testi.html"><span class="tools-dd-item-left"><span>🔬</span><span>Filament Kalite Testi</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="yazici-secimi.html"><span class="tools-dd-item-left"><span>🧭</span><span>3D Yazıcı Seçim Rehberi</span></span></a>
+            <a class="tools-dd-item" role="menuitem" href="html-kod.html"><span class="tools-dd-item-left"><span>🧩</span><span>HTML Kodu (Fiyat Widget)</span></span></a>
+            <div class="tools-dd-sep" role="separator"></div>
+            <a class="tools-dd-item tools-dd-all" role="menuitem" href="araclar.html"><span class="tools-dd-item-left"><span>🛠️</span><span>Tüm 3D Araçlar →</span></span></a>
+          </div>
+        </div>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Temayı değiştir" title="Temayı değiştir">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pg-main">
+    <!-- HERO -->
+    <section class="pg-hero">
+      <div>
+        <span class="pg-eyebrow">🧭 3 Dakikada Acemi Rehberi</span>
+        <h1>İlk 3D Yazıcını Hata Yapmadan Nasıl Seçersin?</h1>
+        <p>
+          Teknik terimlere boğulmadan: <strong>FDM mi Reçine mi</strong>, <strong>Açık mı Kapalı kasa mı</strong>,
+          <strong>CoreXY ne işe yarar</strong> ve <strong>gizli maliyetler</strong> nelerdir — hepsini hareketli diyagramlarla
+          özetledik. En altta 30 saniyelik canlı yazıcı bulucu seni bekliyor.
+        </p>
+        <div class="pg-hero-actions">
+          <a class="pg-btn-primary" href="#yazici-bulucu">🎯 30 sn'de Bana Uygun Yazıcıyı Bul ↓</a>
+          <a class="pg-btn-ghost" href="yazicilar.html">Tüm 3D Yazıcı Fiyatlarını Gör ↗</a>
+        </div>
+      </div>
+
+      <!-- HyperFrames Hero Motion Scene -->
+      <div class="hf-stage" aria-label="3D Yazıcı Çalışma Animasyonu">
+        <div class="hf-stage-cap">
+          <span>HyperFrames • Katman Simülasyonu</span>
+          <span class="hf-live-dot">CANLI</span>
+        </div>
+        <svg viewBox="0 0 280 155" width="100%" height="155" fill="none">
+          <rect x="18" y="14" width="244" height="126" rx="10" stroke="#1e293b" stroke-width="2" fill="#0b1220" />
+          <!-- Gantry rail -->
+          <rect x="34" y="36" width="212" height="5" rx="2.5" fill="#334155" />
+          <!-- Moving print head -->
+          <g class="hf-nozzle">
+            <rect x="86" y="28" width="28" height="22" rx="5" fill="#1e293b" stroke="#10b981" stroke-width="1.8" />
+            <path d="M96 50h8l-2.5 9h-3L96 50z" fill="#f59e0b" />
+            <circle cx="100" cy="61" r="2.2" fill="#34d399" />
+          </g>
+          <!-- Growing printed part -->
+          <g class="hf-layer">
+            <rect x="82" y="76" width="116" height="36" rx="4" fill="url(#partGrad)" opacity="0.88" />
+            <line x1="86" y1="84" x2="194" y2="84" stroke="#064e3b" stroke-width="1.2" />
+            <line x1="86" y1="92" x2="194" y2="92" stroke="#064e3b" stroke-width="1.2" />
+            <line x1="86" y1="100" x2="194" y2="100" stroke="#064e3b" stroke-width="1.2" />
+          </g>
+          <!-- Heated bed -->
+          <rect x="52" y="114" width="176" height="8" rx="3" fill="#475569" />
+          <rect x="66" y="116" width="148" height="2" rx="1" fill="#f59e0b" opacity="0.85" />
+          <text x="140" y="135" text-anchor="middle" fill="#64748b" font-size="9.5" font-family="monospace">0.20mm KATMAN • 60°C TABLA • PLA / PETG</text>
+          <defs>
+            <linearGradient id="partGrad" x1="82" y1="76" x2="198" y2="112" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#10b981" />
+              <stop offset="1" stop-color="#059669" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 1. FDM vs MSLA -->
+    <section class="pg-section">
+      <div class="pg-sec-head">
+        <span class="pg-step-num">1</span>
+        <h2>Ne Basacaksın? FDM (Filament) vs Reçine (SLA/MSLA)</h2>
+      </div>
+      <div class="pg-two-col">
+        <div class="pg-cards-2">
+          <div class="pg-mini">
+            <h3>🧵 FDM (Filament) — %90 Acemi İçin Doğru</h3>
+            <ul>
+              <li>Plastik makarayı (PLA, PETG, ABS) eritip katman katman basar.</li>
+              <li>Evde/odada kullanımı kolay, koku ve kimyasal derdi çok az.</li>
+              <li>Dayanıklı parça, kutu, aparat, büyük figür ve günlük eşya için ideal.</li>
+            </ul>
+          </div>
+          <div class="pg-mini">
+            <h3>🧪 Reçine (MSLA) — Ultra Detay Figür İçin</h3>
+            <ul>
+              <li>Sıvı UV reçineyi ekran ışığıyla kürler; katman çizgisi neredeyse görünmez.</li>
+              <li>Minyatür, takı kalıbı, diş/modelcilik için rakipsiz detay verir.</li>
+              <li><strong>Dikkat:</strong> Koku, eldiven, alkolle yıkama ve UV kürleme istasyonu şarttır.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hf-stage">
+          <div class="hf-stage-cap"><span>FDM Nozul vs MSLA UV Kürleme</span><span class="hf-live-dot">KARŞILAŞTIRMA</span></div>
+          <svg viewBox="0 0 300 118" width="100%" height="118" fill="none">
+            <!-- Left: FDM -->
+            <rect x="8" y="8" width="136" height="102" rx="9" fill="#0b1220" stroke="#1e293b" />
+            <text x="76" y="23" text-anchor="middle" fill="#34d399" font-size="10" font-weight="bold">FDM (Filament)</text>
+            <rect x="24" y="34" width="104" height="3" rx="1.5" fill="#334155" />
+            <g class="hf-nozzle">
+              <rect x="34" y="30" width="16" height="12" rx="3" fill="#10b981" />
+              <path d="M40 42h4l-1 5h-2l-1-5z" fill="#f59e0b" />
+            </g>
+            <rect x="34" y="62" width="84" height="24" rx="3" fill="#10b981" opacity="0.28" stroke="#10b981" />
+            <rect x="26" y="88" width="100" height="5" rx="2" fill="#475569" />
+            <text x="76" y="104" text-anchor="middle" fill="#94a3b8" font-size="8.5">Dayanıklı • Temiz • Ekonomik</text>
+
+            <!-- Right: MSLA -->
+            <rect x="156" y="8" width="136" height="102" rx="9" fill="#0b1220" stroke="#1e293b" />
+            <text x="224" y="23" text-anchor="middle" fill="#a78bfa" font-size="10" font-weight="bold">Reçine (MSLA)</text>
+            <rect x="221" y="32" width="6" height="28" fill="#64748b" />
+            <rect x="196" y="56" width="56" height="8" rx="2" fill="#94a3b8" />
+            <rect x="176" y="68" width="96" height="20" rx="3" fill="#7c3aed" opacity="0.22" stroke="#8b5cf6" />
+            <rect class="hf-uv" x="182" y="84" width="84" height="6" rx="2" fill="#a78bfa" />
+            <text x="224" y="104" text-anchor="middle" fill="#94a3b8" font-size="8.5">0.03mm Detay • Yıkama + Kür</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Açık Kasa vs Kapalı Kasa -->
+    <section class="pg-section">
+      <div class="pg-sec-head">
+        <span class="pg-step-num">2</span>
+        <h2>Açık Kasa mı, Kapalı Kasa mı? (En Kritik Karar)</h2>
+      </div>
+      <div class="pg-two-col">
+        <div>
+          <p style="margin:0 0 8px;color:var(--muted);font-size:0.9rem;line-height:1.6;">
+            Sadece <strong>PLA</strong> basacaksan açık kasa (Bambu Lab A1, A1 Mini gibi) fazlasıyla yeter ve daha ucuzdur.
+            Ama <strong>PETG, ABS, ASA veya Karbon Fiber (CF)</strong> basmayı düşünüyorsan hava akımı parçayı tabladan kaldırır (<em>warping</em>) —
+            bu malzemeler için <strong>kapalı kasa</strong> büyük avantaj sağlar.
+          </p>
+          <div class="pg-mat-grid">
+            <div class="pg-mat-card">
+              <strong>PLA</strong>
+              <span>Açık kasa yeterli. En kolay başlangıç malzemesi.</span>
+            </div>
+            <div class="pg-mat-card">
+              <strong>PETG</strong>
+              <span>Kapalı kasa warping'i ciddi azaltır, temiz baskı verir.</span>
+            </div>
+            <div class="pg-mat-card">
+              <strong>ABS / ASA</strong>
+              <span>Kapalı kasa ŞART. Dış ortam ve ısıya dayanıklı.</span>
+            </div>
+            <div class="pg-mat-card">
+              <strong>PLA-CF / PETG-CF</strong>
+              <span>Kapalı kasa + <strong>Sertleştirilmiş Çelik Nozul</strong> şart!</span>
+            </div>
+          </div>
+          <div class="pg-tip">
+            💡 <strong>Altın Kural:</strong> Karbon fiber (CF) veya cam elyaf (GF) filamentler standart pirinç nozulu birkaç makarada aşındırıp çöp eder. CF basacaksan nozulun <em>sertleştirilmiş çelik</em> (hardened steel) olmasına dikkat et.
+          </div>
+        </div>
+
+        <div class="hf-stage">
+          <div class="hf-stage-cap"><span>Isı Kararlılığı &amp; Warping Koruması</span><span class="hf-live-dot">TERMAL</span></div>
+          <svg viewBox="0 0 300 132" width="100%" height="132" fill="none">
+            <!-- Open frame -->
+            <rect x="10" y="10" width="132" height="112" rx="9" fill="#0b1220" stroke="#334155" stroke-dasharray="5 4" />
+            <text x="76" y="26" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="bold">Açık Kasa (PLA)</text>
+            <path d="M22 60 Q45 52 62 62" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3 3" />
+            <path d="M90 54 Q112 48 130 58" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="3 3" />
+            <rect x="44" y="76" width="64" height="22" rx="3" fill="#0ea5e9" opacity="0.25" stroke="#38bdf8" />
+            <rect x="34" y="100" width="84" height="5" rx="2" fill="#475569" />
+            <text x="76" y="116" text-anchor="middle" fill="#94a3b8" font-size="8.2">Serin Hava • Uygun Fiyat</text>
+
+            <!-- Enclosed chamber -->
+            <rect x="158" y="10" width="132" height="112" rx="9" fill="#16120b" stroke="#f59e0b" stroke-width="2" />
+            <text x="224" y="26" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="bold">Kapalı Kasa (PETG/ABS/CF)</text>
+            <g class="hf-heat">
+              <path d="M188 68 C184 58 194 52 190 42" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M224 68 C220 58 230 52 226 42" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M260 68 C256 58 266 52 262 42" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" />
+            </g>
+            <rect x="192" y="76" width="64" height="22" rx="3" fill="#f59e0b" opacity="0.28" stroke="#fbbf24" />
+            <rect x="182" y="100" width="84" height="5" rx="2" fill="#b45309" />
+            <text x="224" y="116" text-anchor="middle" fill="#fde68a" font-size="8.2">Sabit 45–60°C • Sıfır Warping</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CoreXY vs Bed-Slinger & Tabla Boyutu -->
+    <section class="pg-section">
+      <div class="pg-sec-head">
+        <span class="pg-step-num">3</span>
+        <h2>Kinematik (CoreXY vs Bed-Slinger) &amp; Tabla Boyutu</h2>
+      </div>
+      <div class="pg-two-col">
+        <div class="pg-cards-2">
+          <div class="pg-mini">
+            <h3>⚡ CoreXY (P1S, K1C, K2 Plus)</h3>
+            <ul>
+              <li>Tabla sadece aşağı iner; kafa X/Y'de çok hızlı ve titreşimsiz gezer.</li>
+              <li>Uzun ve ince parçalarda devrilme/sallanma riski minimumdur.</li>
+              <li>Genelde kapalı kasa ile gelir, seri ve sessizdir.</li>
+            </ul>
+          </div>
+          <div class="pg-mini">
+            <h3>📐 Tabla Boyutu Nasıl Seçilir?</h3>
+            <ul>
+              <li><strong>180×180 mm (Mini):</strong> Masaüstü, küçük aparatlar, dar alan.</li>
+              <li><strong>256×256 mm (Tatlı Nokta):</strong> Çoğu kullanıcı için en ideal standart.</li>
+              <li><strong>300×300 mm+:</strong> Kask, büyük prototip, tek parça kutu.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hf-stage">
+          <div class="hf-stage-cap"><span>Baskı Alanı Ölçekleri</span><span class="hf-live-dot">ÖLÇEK</span></div>
+          <svg viewBox="0 0 300 112" width="100%" height="112" fill="none">
+            <!-- 300mm -->
+            <rect class="hf-dash" x="30" y="14" width="90" height="86" rx="6" stroke="#f59e0b" stroke-width="1.6" fill="rgba(245,158,11,0.06)" />
+            <!-- 256mm -->
+            <rect x="30" y="28" width="74" height="72" rx="5" stroke="#10b981" stroke-width="2" fill="rgba(16,185,129,0.12)" />
+            <!-- 180mm -->
+            <rect x="30" y="48" width="52" height="52" rx="4" stroke="#38bdf8" stroke-width="1.8" fill="rgba(56,189,248,0.16)" />
+
+            <text x="140" y="34" fill="#fbbf24" font-size="10.5" font-weight="bold">■ 300–350 mm — Büyük / Kask / Endüstriyel</text>
+            <text x="140" y="60" fill="#34d399" font-size="10.5" font-weight="bold">■ 256 mm — En İdeal Standart (Önerilen)</text>
+            <text x="140" y="86" fill="#38bdf8" font-size="10.5" font-weight="bold">■ 180 mm — Kompakt Masaüstü (A1 Mini)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Çok Renkli & İlk Gün Kontrol Listesi -->
+    <section class="pg-section">
+      <div class="pg-sec-head">
+        <span class="pg-step-num">4</span>
+        <h2>Çok Renkli Baskı (Combo / AMS) ve Unutulan Maliyetler</h2>
+      </div>
+      <div class="pg-cards-2">
+        <div class="pg-mini">
+          <h3>🎨 Combo / AMS Almalı mısın?</h3>
+          <ul>
+            <li>Renkli figür, logo veya kolay sökülen destek (PLA+PETG) istiyorsan <strong>Combo</strong> paketler sonradan ayrı almaktan çok daha ucuza gelir.</li>
+            <li>Sadece tek renk teknik parça basacaksan düz model alıp bütçeyi kapalı kasaya veya filament/kurutucuya ayırmak daha mantıklıdır.</li>
+          </ul>
+        </div>
+        <div class="pg-mini">
+          <h3>🧰 İlk Gün Bütçene Ekleyeceklerin</h3>
+          <ul>
+            <li><strong>2–3 makara filament:</strong> Başlangıç için 1 kg PLA (~450–650 ₺) + gerekirse PETG.</li>
+            <li><strong>Otomatik tabla kalibrasyonu:</strong> Yeni nesil yazıcıların çoğunda standart; manuel ayarlı çok eski ucuz cihazlardan uzak dur.</li>
+            <li><strong>Yedek parça &amp; servis:</strong> Türkiye'de distribütörü ve yedek nozulu kolay bulunan markaları seç (<a href="harita.html?tab=servis" style="color:var(--ok);">Servis Haritası ↗</a>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 30 SANİYELİK CANLI YAZICI BULUCU -->
+    <section class="finder-box" id="yazici-bulucu">
+      <div class="pg-sec-head">
+        <span class="pg-step-num">5</span>
+        <h2>🎯 30 Saniyelik Canlı 3D Yazıcı Bulucu</h2>
+      </div>
+      <p style="margin:0;color:var(--muted);font-size:0.88rem;">
+        4 soruyu işaretle; Türkiye mağazalarındaki <strong>canlı stok ve en ucuz fiyatlara göre</strong> sana en uygun 3 modeli hemen çıkaralım.
+      </p>
+
+      <div class="finder-grid">
+        <div class="finder-q">
+          <label>1. Bütçen ne kadar?</label>
+          <div class="finder-opts" data-q="budget">
+            <button type="button" class="f-chip" data-val="15k">15.000 ₺ altı</button>
+            <button type="button" class="f-chip is-active" data-val="30k">15.000 – 30.000 ₺</button>
+            <button type="button" class="f-chip" data-val="55k">30.000 – 55.000 ₺</button>
+            <button type="button" class="f-chip" data-val="max">55.000 ₺+</button>
+          </div>
+        </div>
+
+        <div class="finder-q">
+          <label>2. En çok ne basacaksın?</label>
+          <div class="finder-opts" data-q="use">
+            <button type="button" class="f-chip is-active" data-val="pla">PLA / Hobi &amp; Günlük</button>
+            <button type="button" class="f-chip" data-val="eng">PETG / ABS / ASA / CF</button>
+            <button type="button" class="f-chip" data-val="resin">Minyatür / Ultra Detay (Reçine)</button>
+          </div>
+        </div>
+
+        <div class="finder-q">
+          <label>3. Çok renkli baskı (AMS / Combo)?</label>
+          <div class="finder-opts" data-q="combo">
+            <button type="button" class="f-chip is-active" data-val="any">Fark etmez</button>
+            <button type="button" class="f-chip" data-val="yes">Evet, çok renkli olsun</button>
+            <button type="button" class="f-chip" data-val="no">Hayır, tek renk yeter</button>
+          </div>
+        </div>
+
+        <div class="finder-q">
+          <label>4. Kasa tipi tercihin?</label>
+          <div class="finder-opts" data-q="enc">
+            <button type="button" class="f-chip is-active" data-val="any">Fark etmez</button>
+            <button type="button" class="f-chip" data-val="closed">Mutlaka Kapalı Kasa</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="finder-status" style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">Canlı Türkiye fiyatları yükleniyor…</div>
+      <div class="finder-results" id="finder-results"></div>
+    </section>
+  </main>
+
+  <footer class="container" style="padding:18px 0 30px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:0.82rem;color:var(--muted);">
+    <span>© 2024 <strong>FilamentTest.tr</strong> — Türkiye 3D Filament &amp; 3D Yazıcı Fiyat Karşılaştırma</span>
+    <span style="display:flex;flex-wrap:wrap;gap:14px;">
+      <a href="yazicilar.html" style="color:var(--ok);text-decoration:none;font-weight:700;">3D Yazıcı Fiyatları</a>
+      <a href="araclar.html" style="color:var(--muted);text-decoration:none;">3D Araçlar</a>
+      <a href="kalite-testi.html" style="color:var(--muted);text-decoration:none;">Filament Kalite Testi</a>
+      <a href="amacimiz.html" style="color:var(--muted);text-decoration:none;">Amacımız</a>
+    </span>
+  </footer>
+
+  <script>
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("fh_theme", next); } catch (e) {}
+    });
+    (function(){
+      var b=document.getElementById("tools-dd-btn"),m=document.getElementById("tools-dd-menu");
+      if(!b||!m)return;
+      b.addEventListener("click",function(e){e.stopPropagation();var o=!m.hidden;m.hidden=o;b.setAttribute("aria-expanded",String(!o));});
+      document.addEventListener("click",function(e){if(!m.hidden&&!m.contains(e.target)&&e.target!==b){m.hidden=true;b.setAttribute("aria-expanded","false");}});
+      document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden){m.hidden=true;b.setAttribute("aria-expanded","false");}});
+    })();
+
+    (function () {
+      var state = { budget: "30k", use: "pla", combo: "any", enc: "any" };
+      var models = [];
+
+      var CLOSED_RE = /\b(p1s|p2s|x1c|x1e|h2d|h2s|h2c|k1|k1c|k1 max|k2|centauri carbon|ad5m pro|adventurer 5m pro|kobra s1|q1 pro|plus4|x-max|x-plus|k1 se|creator|u1|hi combo|core one)\b/i;
+
+      function safeUrl(u) {
+        return typeof u === "string" && (u.startsWith("https://") || u.startsWith("http://")) ? u : "";
+      }
+
+      function fmtTry(v) {
+        return new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(v)) + " ₺";
+      }
+
+      function groupModels(items) {
+        var byKey = Object.create(null);
+        items.forEach(function (it) {
+          if (!it || !it.model_key || !it.price_try || it.price_try <= 0) return;
+          if (it.stock_status === "out_of_stock") return;
+          var k = it.model_key;
+          if (!byKey[k]) {
+            byKey[k] = {
+              key: k,
+              name: it.name || k,
+              brand: it.brand || "",
+              tech: (it.tech || "FDM").toUpperCase(),
+              is_combo: !!it.is_combo,
+              closed: (it.tech || "").toUpperCase() === "SLA" || CLOSED_RE.test(it.name || ""),
+              minPrice: it.price_try,
+              seller: it.seller_name || it.seller_id || "",
+              stock: it.stock_status || "in_stock",
+              image: safeUrl(it.image),
+              sellers: {}
+            };
+          }
+          var m = byKey[k];
+          m.sellers[it.seller_id || it.seller_name] = true;
+          if (it.price_try < m.minPrice) {
+            m.minPrice = it.price_try;
+            m.seller = it.seller_name || it.seller_id || "";
+            m.stock = it.stock_status || "in_stock";
+          }
+          if (!m.image && safeUrl(it.image)) m.image = safeUrl(it.image);
+        });
+        return Object.keys(byKey).map(function (k) {
+          var m = byKey[k];
+          m.sellerCount = Object.keys(m.sellers).length;
+          return m;
+        });
+      }
+
+      function scoreModel(m) {
+        var score = 0;
+        // Technology match
+        if (state.use === "resin") {
+          if (m.tech !== "SLA") return -1000;
+          score += 40;
+        } else {
+          if (m.tech !== "FDM") return -1000;
+          score += 30;
+        }
+        // Enclosure
+        if (state.use === "eng" || state.enc === "closed") {
+          if (!m.closed) return -500;
+          score += 30;
+        }
+        // Combo
+        if (state.combo === "yes") {
+          if (!m.is_combo) return -500;
+          score += 25;
+        } else if (state.combo === "no" && m.is_combo) {
+          score -= 20;
+        }
+        // Budget
+        var maxB = state.budget === "15k" ? 16500 : state.budget === "30k" ? 32000 : state.budget === "55k" ? 58000 : 999999;
+        var minB = state.budget === "15k" ? 0 : state.budget === "30k" ? 13000 : state.budget === "55k" ? 26000 : 48000;
+        if (m.minPrice > maxB) return -200 - (m.minPrice - maxB) / 1000;
+        if (m.minPrice >= minB) score += 28;
+        else score += 10;
+
+        // Popularity & beginner friendliness bonus
+        if (/bambu lab/i.test(m.brand)) score += 18;
+        else if (/creality|elegoo|anycubic|flashforge/i.test(m.brand)) score += 10;
+        score += Math.min(m.sellerCount * 3, 15);
+        if (m.stock === "in_stock") score += 8;
+        return score;
+      }
+
+      function render() {
+        var box = document.getElementById("finder-results");
+        var status = document.getElementById("finder-status");
+        box.textContent = "";
+        if (!models.length) return;
+
+        var ranked = models
+          .map(function (m) { return { m: m, s: scoreModel(m) }; })
+          .filter(function (x) { return x.s > 0; })
+          .sort(function (a, b) { return b.s - a.s || a.m.minPrice - b.m.minPrice; })
+          .slice(0, 3);
+
+        if (!ranked.length) {
+          status.textContent = "Bu filtre kombinasyonunda stokta tam eşleşen model bulunamadı — bütçeyi veya kasa/combo seçimini biraz esnetebilirsin.";
+          return;
+        }
+        status.textContent = "Seçimine en uygun " + ranked.length + " canlı model (tıklayıp tüm mağaza fiyatlarını incele):";
+
+        ranked.forEach(function (entry) {
+          var m = entry.m;
+          var a = document.createElement("a");
+          a.className = "fr-card";
+          a.href = "yazicilar.html?model=" + encodeURIComponent(m.key);
+
+          var top = document.createElement("div");
+          top.className = "fr-top";
+          if (m.image) {
+            var img = document.createElement("img");
+            img.className = "fr-img";
+            img.src = m.image;
+            img.alt = m.name;
+            img.loading = "lazy";
+            top.appendChild(img);
+          }
+          var info = document.createElement("div");
+          var nm = document.createElement("div");
+          nm.className = "fr-name";
+          nm.textContent = m.name;
+          var meta = document.createElement("div");
+          meta.className = "fr-meta";
+          meta.textContent = m.tech + (m.closed ? " • Kapalı Kasa" : " • Açık Kasa") + (m.is_combo ? " • Çok Renkli" : "");
+          info.appendChild(nm);
+          info.appendChild(meta);
+          top.appendChild(info);
+          a.appendChild(top);
+
+          var reason = document.createElement("div");
+          reason.className = "fr-reason";
+          reason.textContent = m.sellerCount + " Türk mağazasında canlı • En ucuz: " + m.seller;
+          a.appendChild(reason);
+
+          var pr = document.createElement("div");
+          pr.className = "fr-price";
+          var pVal = document.createElement("span");
+          pVal.textContent = fmtTry(m.minPrice);
+          var cta = document.createElement("span");
+          cta.style.fontSize = "0.76rem";
+          cta.textContent = "İncele →";
+          pr.appendChild(pVal);
+          pr.appendChild(cta);
+          a.appendChild(pr);
+
+          box.appendChild(a);
+        });
+      }
+
+      document.querySelectorAll(".finder-opts").forEach(function (grp) {
+        var key = grp.getAttribute("data-q");
+        grp.addEventListener("click", function (ev) {
+          var btn = ev.target.closest(".f-chip");
+          if (!btn) return;
+          grp.querySelectorAll(".f-chip").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          state[key] = btn.getAttribute("data-val");
+          render();
+        });
+      });
+
+      fetch("data/printers.json")
+        .then(function (r) { return r.json(); })
+        .then(function (doc) {
+          models = groupModels(doc.items || []);
+          render();
+        })
+        .catch(function () {
+          document.getElementById("finder-status").textContent = "Canlı fiyatlar şu an yüklenemedi.";
+        });
+    })();
+  </script>
+  <script type="module" src="auth.min.js"></script>
+</body>
+</html>
