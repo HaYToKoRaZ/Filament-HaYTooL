@@ -170,6 +170,12 @@
       .hk-grid, .hk-row-2 { grid-template-columns: 1fr; }
     }
   </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "HTML fiyat kartını kendi siteme eklemek ücretsiz mi, trafik limiti var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Tamamen ücretsizdir ve trafik limiti yoktur. Kartlar Cloudflare küresel CDN üzerinden hafif statik veriyle servis edilir; günlük binlerce ziyaretçide bile kesintisiz çalışır."}}, {"@type": "Question", "name": "Siteme eklediğim 3D yazıcı veya filament fiyatları otomatik güncellenir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. FilamentTest.tr her sabah Türkiye'deki 86+ filament mağazasını ve 22 3D yazıcı satıcısını otomatik tarar; sitendeki iframe kartı hiçbir kod değiştirmene gerek kalmadan güncel ilk 3 fiyatı gösterir."}}, {"@type": "Question", "name": "Bu widget sitemin açılış hızını veya tasarımını etkiler mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. İzole ve loading=\"lazy\" destekli iframe yapısı sitenin CSS/JS dosyalarıyla çakışmaz, ~40 KB'lık sıkıştırılmış veriyle milisaniyeler içinde yüklenir."}}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "FilamentTest.tr Canlı Fiyat HTML Widget Oluşturucu", "url": "https://filamenttest.tr/html-kod", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -351,15 +357,85 @@
         </div>
       </section>
     </div>
+  
+    <section class="ft-faq" aria-label="Sık Sorulan Sorular">
+      <div class="ft-faq-head">
+        <h2>Canlı Fiyat HTML Widget Hakkında Sık Sorulan Sorular</h2>
+        <span>Bloglar, inceleme siteleri ve 3D baskı toplulukları için</span>
+      </div>
+      <div class="ft-faq-list">
+        <details class="ft-faq-item">
+          <summary>HTML fiyat kartını kendi siteme eklemek ücretsiz mi, trafik limiti var mı?</summary>
+          <p>Tamamen ücretsizdir ve trafik limiti yoktur. Kartlar Cloudflare küresel CDN üzerinden hafif statik veriyle servis edilir; günlük binlerce ziyaretçide bile kesintisiz çalışır.</p>
+        </details>
+        <details class="ft-faq-item">
+          <summary>Siteme eklediğim 3D yazıcı veya filament fiyatları otomatik güncellenir mi?</summary>
+          <p>Evet. FilamentTest.tr her sabah Türkiye'deki 86+ filament mağazasını ve 22 3D yazıcı satıcısını otomatik tarar; sitendeki iframe kartı hiçbir kod değiştirmene gerek kalmadan güncel ilk 3 fiyatı gösterir.</p>
+        </details>
+        <details class="ft-faq-item">
+          <summary>Bu widget sitemin açılış hızını veya tasarımını etkiler mi?</summary>
+          <p>Hayır. İzole ve <code>loading="lazy"</code> destekli iframe yapısı sitenin CSS/JS dosyalarıyla çakışmaz, ~40 KB'lık sıkıştırılmış veriyle milisaniyeler içinde yüklenir.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
-  <footer class="container" style="padding:18px 0 30px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:0.82rem;color:var(--muted);">
-    <span>© 2024 <strong>FilamentTest.tr</strong> — Türkiye 3D Filament &amp; 3D Yazıcı Fiyat Karşılaştırma</span>
-    <span style="display:flex;flex-wrap:wrap;gap:14px;">
-      <a href="araclar.html" style="color:var(--ok);text-decoration:none;font-weight:700;">3D Araçlar</a>
-      <a href="yazicilar.html" style="color:var(--muted);text-decoration:none;">3D Yazıcılar</a>
-      <a href="yazici-secimi.html" style="color:var(--muted);text-decoration:none;">Yazıcı Seçim Rehberi</a>
-    </span>
+  <footer class="ft-rich-footer">
+    <div class="container">
+      <div class="ft-rf-grid">
+        <div>
+          <a class="ft-rf-brand" href="./">FilamentTest<span>.tr</span></a>
+          <p class="ft-rf-desc">Türkiye'deki 86+ aktif mağazada canlı TL/kg 3D filament ve 580+ 3D yazıcı fiyat karşılaştırma, bağımsız baskı testleri ve ücretsiz 3D araçlar.</p>
+          <div class="ft-rf-badges">
+            <span class="ft-rf-badge">86+ Mağaza</span>
+            <span class="ft-rf-badge">4.350+ Filament</span>
+            <span class="ft-rf-badge">580+ Yazıcı</span>
+          </div>
+        </div>
+        <div class="ft-rf-col">
+          <h3>Canlı Fiyatlar</h3>
+          <ul>
+            <li><a href="./">Tüm Filament Fiyatları</a></li>
+            <li><a href="./?mat=PLA">En Ucuz PLA (TL/kg)</a></li>
+            <li><a href="./?mat=PETG">En Ucuz PETG (TL/kg)</a></li>
+            <li><a href="./?mat=ABS">ABS &amp; ASA Filamentler</a></li>
+            <li><a href="./?drops=1">Fiyatı Düşenler</a></li>
+            <li><a href="yazicilar.html">3D Yazıcı Fiyatları</a></li>
+          </ul>
+        </div>
+        <div class="ft-rf-col">
+          <h3>Ücretsiz 3D Araçlar</h3>
+          <ul>
+            <li><a href="stl-bolucu/">✂️ STL Bölücü &amp; Parçalayıcı</a></li>
+            <li><a href="golge-lambasi/">💡 Gölge Lambası Stüdyosu</a></li>
+            <li><a href="calibring/">🎯 CalibRing XY Kalibrasyon</a></li>
+            <li><a href="kalite-testi.html">🔬 Filament Kalite Testi</a></li>
+            <li><a href="yazici-secimi.html">🧭 3D Yazıcı Seçim Rehberi</a></li>
+            <li><a href="html-kod.html">🧩 HTML Fiyat Widget Kodu</a></li>
+          </ul>
+        </div>
+        <div class="ft-rf-col">
+          <h3>Rehber &amp; Bilgi</h3>
+          <ul>
+            <li><a href="harita.html">🗺️ 81 İl Filamentçi Haritası</a></li>
+            <li><a href="harita.html?tab=servis">🛠️ Distribütör &amp; Servis Haritası</a></li>
+            <li><a href="araclar.html">Tüm 3D Araçlar</a></li>
+            <li><a href="amacimiz.html">Amacımız &amp; Test Yöntemi</a></li>
+            <li><a href="gizlilik.html">Gizlilik Politikası</a></li>
+            <li><a href="mailto:iletisim@filamenttest.tr">iletisim@filamenttest.tr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-rf-bottom">
+        <span>© 2024–2026 <strong>FilamentTest.tr</strong> — Bağımsız Türkiye 3D Filament &amp; 3D Yazıcı Fiyat Karşılaştırma</span>
+        <div class="ft-rf-bottom-links">
+          <a href="sitemap.xml">Sitemap</a>
+          <a href="llms.txt">LLMs.txt</a>
+          <a href="gizlilik.html">Gizlilik</a>
+          <a href="mailto:iletisim@filamenttest.tr">İletişim</a>
+        </div>
+      </div>
+    </div>
   </footer>
 
   <script>
@@ -471,15 +547,16 @@
         params.set("theme", optTheme.value);
         if (!optHeader.checked) params.set("header", "0");
 
+        var isNumHeight = typeof exactHeight === "number" && exactHeight > 80;
         var estHeight = (optHeader.checked ? 124 : 56) + (offerCount * 58);
-        var height = exactHeight && exactHeight > 80 ? exactHeight : estHeight;
+        var height = isNumHeight ? exactHeight : estHeight;
         var width = optWidth.value;
         var localSrc = "embed.html?" + params.toString();
         var prodSrc = "https://filamenttest.tr/embed?" + params.toString();
 
         previewFrame.style.height = height + "px";
         previewFrame.style.maxWidth = width === "100%" ? "440px" : width;
-        if (!exactHeight) previewFrame.src = localSrc;
+        if (!isNumHeight) previewFrame.src = localSrc;
 
         var safeTitle = title.replace(/"/g, "&quot;");
         htmlOut.value =

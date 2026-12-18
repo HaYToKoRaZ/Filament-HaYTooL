@@ -293,6 +293,12 @@
       .pg-cards-2 { grid-template-columns: 1fr; }
     }
   </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "İlk 3D yazıcım FDM (filament) mi yoksa Reçine (MSLA) mi olmalı?", "acceptedAnswer": {"@type": "Answer", "text": "Yeni başlayanların %90'ı için FDM (filament) yazıcı doğru tercihtir; kokusuzdur, eldiven/alkol yıkama gerektirmez ve dayanıklı günlük parçalar basar. Reçine yazıcıyı yalnızca ultra detaylı minyatür veya takı kalıbı basacaksan seçmelisin."}}, {"@type": "Question", "name": "15.000 – 30.000 TL bütçe ile hangi 3D yazıcı alınır?", "acceptedAnswer": {"@type": "Answer", "text": "Sadece PLA için açık kasalı hızlı modeller (ör. Bambu Lab A1 / A1 Mini), PETG ve teknik filamentler içinse kapalı kasalı CoreXY modeller (ör. Bambu Lab P1S, Creality K1C, Flashforge AD5M Pro) öne çıkar. Yukarıdaki canlı bulucu güncel Türkiye stoklarına göre en iyi 3 seçeneği listeler."}}, {"@type": "Question", "name": "Karbon fiber (CF) filament için neden sertleştirilmiş çelik nozul gerekir?", "acceptedAnswer": {"@type": "Answer", "text": "PLA-CF ve PETG-CF içindeki karbon lifleri standart pirinç nozulu birkaç makara içinde aşındırıp çapını bozar. Sertleştirilmiş çelik (hardened steel) nozul aşınmaya dayanıklıdır ve baskı kalitesini korur."}}, {"@type": "Question", "name": "Çok renkli (AMS / Combo) paket almak mantıklı mı?", "acceptedAnswer": {"@type": "Answer", "text": "Renkli figür, logo veya kolay sökülen destek arayüzü (PLA+PETG) basmayı planlıyorsan Combo paket almak, çoklu renk ünitesini sonradan ayrı almaktan belirgin şekilde daha ekonomiktir."}}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "HowTo", "name": "Doğru 3D Yazıcı Nasıl Seçilir?", "description": "Acemiler için 5 adımda FDM vs Reçine, kasa tipi, tabla boyutu ve bütçeye göre 3D yazıcı seçme rehberi.", "totalTime": "PT3M", "step": [{"@type": "HowToStep", "name": "Teknoloji Seçimi", "text": "Günlük ve dayanıklı parçalar için FDM, ultra detay minyatürler için Reçine (MSLA) seçin."}, {"@type": "HowToStep", "name": "Kasa Tipi", "text": "Sadece PLA için açık kasa; PETG, ABS, ASA ve CF için kapalı kasa tercih edin."}, {"@type": "HowToStep", "name": "Tabla Boyutu ve Kinematik", "text": "Çoğu kullanıcı için 256x256 mm ve CoreXY mimarisi en dengeli seçenektir."}, {"@type": "HowToStep", "name": "Canlı Bulucu ile Karşılaştır", "text": "Bütçe ve malzeme tercihini seçip Türkiye'deki en ucuz stoklu modelleri karşılaştırın."}]}
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -662,16 +668,89 @@
       <div id="finder-status" style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">Canlı Türkiye fiyatları yükleniyor…</div>
       <div class="finder-results" id="finder-results"></div>
     </section>
+  
+    <section class="ft-faq" aria-label="Sık Sorulan Sorular">
+      <div class="ft-faq-head">
+        <h2>İlk 3D Yazıcı Seçimi — Sık Sorulan Sorular</h2>
+        <span>Acemilerin en çok merak ettiği 4 kısa cevap</span>
+      </div>
+      <div class="ft-faq-list">
+        <details class="ft-faq-item">
+          <summary>İlk 3D yazıcım FDM (filament) mi yoksa Reçine (MSLA) mi olmalı?</summary>
+          <p>Yeni başlayanların %90'ı için FDM (filament) yazıcı doğru tercihtir; kokusuzdur, eldiven/alkol yıkama gerektirmez ve dayanıklı günlük parçalar basar. Reçine yazıcıyı yalnızca ultra detaylı minyatür veya takı kalıbı basacaksan seçmelisin.</p>
+        </details>
+        <details class="ft-faq-item">
+          <summary>15.000 – 30.000 TL bütçe ile hangi 3D yazıcı alınır?</summary>
+          <p>Sadece PLA için açık kasalı hızlı modeller (ör. Bambu Lab A1 / A1 Mini), PETG ve teknik filamentler içinse kapalı kasalı CoreXY modeller (ör. Bambu Lab P1S, Creality K1C, Flashforge AD5M Pro) öne çıkar. Yukarıdaki canlı bulucu güncel Türkiye stoklarına göre en iyi 3 seçeneği listeler.</p>
+        </details>
+        <details class="ft-faq-item">
+          <summary>Karbon fiber (CF) filament için neden sertleştirilmiş çelik nozul gerekir?</summary>
+          <p>PLA-CF ve PETG-CF içindeki karbon lifleri standart pirinç nozulu birkaç makara içinde aşındırıp çapını bozar. Sertleştirilmiş çelik (hardened steel) nozul aşınmaya dayanıklıdır ve baskı kalitesini korur.</p>
+        </details>
+        <details class="ft-faq-item">
+          <summary>Çok renkli (AMS / Combo) paket almak mantıklı mı?</summary>
+          <p>Renkli figür, logo veya kolay sökülen destek arayüzü (PLA+PETG) basmayı planlıyorsan Combo paket almak, çoklu renk ünitesini sonradan ayrı almaktan belirgin şekilde daha ekonomiktir.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
-  <footer class="container" style="padding:18px 0 30px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:0.82rem;color:var(--muted);">
-    <span>© 2024 <strong>FilamentTest.tr</strong> — Türkiye 3D Filament &amp; 3D Yazıcı Fiyat Karşılaştırma</span>
-    <span style="display:flex;flex-wrap:wrap;gap:14px;">
-      <a href="yazicilar.html" style="color:var(--ok);text-decoration:none;font-weight:700;">3D Yazıcı Fiyatları</a>
-      <a href="araclar.html" style="color:var(--muted);text-decoration:none;">3D Araçlar</a>
-      <a href="kalite-testi.html" style="color:var(--muted);text-decoration:none;">Filament Kalite Testi</a>
-      <a href="amacimiz.html" style="color:var(--muted);text-decoration:none;">Amacımız</a>
-    </span>
+  <footer class="ft-rich-footer">
+    <div class="container">
+      <div class="ft-rf-grid">
+        <div>
+          <a class="ft-rf-brand" href="./">FilamentTest<span>.tr</span></a>
+          <p class="ft-rf-desc">Türkiye'deki 86+ aktif mağazada canlı TL/kg 3D filament ve 580+ 3D yazıcı fiyat karşılaştırma, bağımsız baskı testleri ve ücretsiz 3D araçlar.</p>
+          <div class="ft-rf-badges">
+            <span class="ft-rf-badge">86+ Mağaza</span>
+            <span class="ft-rf-badge">4.350+ Filament</span>
+            <span class="ft-rf-badge">580+ Yazıcı</span>
+          </div>
+        </div>
+        <div class="ft-rf-col">
+          <h3>Canlı Fiyatlar</h3>
+          <ul>
+            <li><a href="./">Tüm Filament Fiyatları</a></li>
+            <li><a href="./?mat=PLA">En Ucuz PLA (TL/kg)</a></li>
+            <li><a href="./?mat=PETG">En Ucuz PETG (TL/kg)</a></li>
+            <li><a href="./?mat=ABS">ABS &amp; ASA Filamentler</a></li>
+            <li><a href="./?drops=1">Fiyatı Düşenler</a></li>
+            <li><a href="yazicilar.html">3D Yazıcı Fiyatları</a></li>
+          </ul>
+        </div>
+        <div class="ft-rf-col">
+          <h3>Ücretsiz 3D Araçlar</h3>
+          <ul>
+            <li><a href="stl-bolucu/">✂️ STL Bölücü &amp; Parçalayıcı</a></li>
+            <li><a href="golge-lambasi/">💡 Gölge Lambası Stüdyosu</a></li>
+            <li><a href="calibring/">🎯 CalibRing XY Kalibrasyon</a></li>
+            <li><a href="kalite-testi.html">🔬 Filament Kalite Testi</a></li>
+            <li><a href="yazici-secimi.html">🧭 3D Yazıcı Seçim Rehberi</a></li>
+            <li><a href="html-kod.html">🧩 HTML Fiyat Widget Kodu</a></li>
+          </ul>
+        </div>
+        <div class="ft-rf-col">
+          <h3>Rehber &amp; Bilgi</h3>
+          <ul>
+            <li><a href="harita.html">🗺️ 81 İl Filamentçi Haritası</a></li>
+            <li><a href="harita.html?tab=servis">🛠️ Distribütör &amp; Servis Haritası</a></li>
+            <li><a href="araclar.html">Tüm 3D Araçlar</a></li>
+            <li><a href="amacimiz.html">Amacımız &amp; Test Yöntemi</a></li>
+            <li><a href="gizlilik.html">Gizlilik Politikası</a></li>
+            <li><a href="mailto:iletisim@filamenttest.tr">iletisim@filamenttest.tr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-rf-bottom">
+        <span>© 2024–2026 <strong>FilamentTest.tr</strong> — Bağımsız Türkiye 3D Filament &amp; 3D Yazıcı Fiyat Karşılaştırma</span>
+        <div class="ft-rf-bottom-links">
+          <a href="sitemap.xml">Sitemap</a>
+          <a href="llms.txt">LLMs.txt</a>
+          <a href="gizlilik.html">Gizlilik</a>
+          <a href="mailto:iletisim@filamenttest.tr">İletişim</a>
+        </div>
+      </div>
+    </div>
   </footer>
 
   <script>

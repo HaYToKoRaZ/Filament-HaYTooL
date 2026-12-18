@@ -4634,3 +4634,177 @@ a.seller-link:hover {
   font-size: 0.68rem;
   color: var(--muted);
 }
+
+/* ==========================================================================
+   SEO & GEO Collapsible FAQ Accordion (.ft-faq) + 4-Column Rich Footer
+   ========================================================================== */
+.ft-faq {
+  margin: 28px 0 18px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.ft-faq-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ft-faq-head h2 {
+  margin: 0;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+}
+.ft-faq-head span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.ft-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ft-faq-item {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 0 14px;
+  transition: border-color 0.14s ease;
+}
+.ft-faq-item[open] {
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--border));
+}
+.ft-faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 11px 0;
+  font-weight: 700;
+  font-size: 0.87rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ft-faq-item summary::-webkit-details-marker { display: none; }
+.ft-faq-item summary::after {
+  content: "+";
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ok);
+  flex-shrink: 0;
+}
+.ft-faq-item[open] summary::after { content: "−"; }
+.ft-faq-item p {
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.ft-faq-item a {
+  color: var(--ok);
+  text-decoration: none;
+  font-weight: 600;
+}
+.ft-faq-item a:hover { text-decoration: underline; }
+
+.ft-rich-footer {
+  margin-top: 34px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  padding: 28px 0 26px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.ft-rf-grid {
+  display: grid;
+  grid-template-columns: 1.45fr repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 20px;
+}
+.ft-rf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+.ft-rf-brand span { color: var(--accent); }
+.ft-rf-desc {
+  margin: 0 0 10px;
+  line-height: 1.55;
+  color: var(--muted);
+  font-size: 0.8rem;
+  max-width: 34ch;
+}
+.ft-rf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ft-rf-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.ft-rf-col h3 {
+  margin: 0 0 9px;
+  font-size: 0.77rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+.ft-rf-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ft-rf-col a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.81rem;
+  transition: color 0.12s ease;
+}
+.ft-rf-col a:hover { color: var(--ok); }
+.ft-rf-bottom {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.77rem;
+}
+.ft-rf-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.ft-rf-bottom-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.ft-rf-bottom-links a:hover { color: var(--ok); }
+@media (max-width: 860px) {
+  .ft-rf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .ft-rf-grid { grid-template-columns: 1fr; }
+}

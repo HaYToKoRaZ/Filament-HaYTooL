@@ -129,6 +129,12 @@
       .hub-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "FilamentTest.tr 3D araçları ücretsiz mi ve üyelik gerekiyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, tüm araçlarımız (STL Bölücü, Gölge Lambası, CalibRing XY, Filament Kalite Testi, Yazıcı Bulucu ve HTML Fiyat Widget) %100 ücretsizdir ve üyelik gerektirmez."}}, {"@type": "Question", "name": "STL Bölücü ve Gölge Lambası dosyalarımı sunucuya yüklüyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Tüm 3D mesh bölme, pim ekleme ve gölge lambası oluşturma işlemleri doğrudan kendi tarayıcınızda (%100 çevrimdışı) çalışır; STL veya görsel dosyalarınız hiçbir sunucuya gönderilmez."}}, {"@type": "Question", "name": "Büyük bir STL modelini küçük 3D yazıcı tablana nasıl sığdırırsın?", "acceptedAnswer": {"@type": "Answer", "text": "3D STL Bölücü & Parçalayıcı aracına modelini sürükleyip tabla boyutunu (180/220/256/325 mm) seçmen yeterli; araç modeli otomatik keser, hizalama pimi (dowel) ekler ve baskıya hazır ZIP indirir."}}, {"@type": "Question", "name": "CalibRing XY kalibrasyon aracı hangi dilimleyicilerle uyumludur?", "acceptedAnswer": {"@type": "Answer", "text": "CalibRing XY, Orca Slicer ve Bambu Studio içindeki XY Delik Telafisi (XY Hole Compensation) ve XY Kontur Telafisi değerlerini kumpas ölçümüne göre saniyeler içinde hesaplar."}}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Ücretsiz 3D Baskı Araçları | FilamentTest.tr", "url": "https://filamenttest.tr/araclar", "description": "STL Bölücü, 3D Gölge Lambası, CalibRing XY, Filament Kalite Testi, 3D Yazıcı Seçim Rehberi ve Canlı Fiyat HTML Widget."}
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -378,15 +384,89 @@
         <span class="hub-cta">HTML Kodu Oluştur →</span>
       </a>
     </section>
+  
+    <section class="ft-faq" aria-label="Sık Sorulan Sorular">
+      <div class="ft-faq-head">
+        <h2>Ücretsiz 3D Baskı Araçları Hakkında Sık Sorulan Sorular</h2>
+        <span>Tamamen tarayıcı içi, ücretsiz ve gizlilik odaklı</span>
+      </div>
+      <div class="ft-faq-list">
+        <details class="ft-faq-item">
+          <summary>FilamentTest.tr 3D araçları ücretsiz mi ve üyelik gerekiyor mu?</summary>
+          <p>Evet, tüm araçlarımız (STL Bölücü, Gölge Lambası, CalibRing XY, Filament Kalite Testi, Yazıcı Bulucu ve HTML Fiyat Widget) %100 ücretsizdir ve üyelik gerektirmez.</p>
+        </details>
+        <details class="ft-faq-item">
+          <summary>STL Bölücü ve Gölge Lambası dosyalarımı sunucuya yüklüyor mu?</summary>
+          <p>Hayır. Tüm 3D mesh bölme, pim ekleme ve gölge lambası oluşturma işlemleri doğrudan kendi tarayıcınızda (%100 çevrimdışı) çalışır; STL veya görsel dosyalarınız hiçbir sunucuya gönderilmez.</p>
+        </details>
+        <details class="ft-faq-item">
+          <summary>Büyük bir STL modelini küçük 3D yazıcı tablana nasıl sığdırırsın?</summary>
+          <p><a href="stl-bolucu/">3D STL Bölücü &amp; Parçalayıcı</a> aracına modelini sürükleyip tabla boyutunu (180/220/256/325 mm) seçmen yeterli; araç modeli otomatik keser, hizalama pimi (dowel) ekler ve baskıya hazır ZIP indirir.</p>
+        </details>
+        <details class="ft-faq-item">
+          <summary>CalibRing XY kalibrasyon aracı hangi dilimleyicilerle uyumludur?</summary>
+          <p><a href="calibring/">CalibRing XY</a>, Orca Slicer ve Bambu Studio içindeki XY Delik Telafisi (XY Hole Compensation) ve XY Kontur Telafisi değerlerini kumpas ölçümüne göre saniyeler içinde hesaplar.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
-  <footer class="container" style="padding:18px 0 30px;border-top:1px solid var(--border);margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:0.82rem;color:var(--muted);">
-    <span>© 2024 <strong>FilamentTest.tr</strong> — Türkiye 3D Filament &amp; 3D Yazıcı Fiyat Karşılaştırma</span>
-    <span style="display:flex;flex-wrap:wrap;gap:14px;">
-      <a href="https://filamenttest.tr/gizlilik" style="color:var(--ok);text-decoration:none;font-weight:600;">Gizlilik Politikası</a>
-      <a href="amacimiz.html" style="color:var(--muted);text-decoration:none;">Amacımız</a>
-      <a href="mailto:iletisim@filamenttest.tr" style="color:var(--muted);text-decoration:none;">iletisim@filamenttest.tr</a>
-    </span>
+  <footer class="ft-rich-footer">
+    <div class="container">
+      <div class="ft-rf-grid">
+        <div>
+          <a class="ft-rf-brand" href="./">FilamentTest<span>.tr</span></a>
+          <p class="ft-rf-desc">Türkiye'deki 86+ aktif mağazada canlı TL/kg 3D filament ve 580+ 3D yazıcı fiyat karşılaştırma, bağımsız baskı testleri ve ücretsiz 3D araçlar.</p>
+          <div class="ft-rf-badges">
+            <span class="ft-rf-badge">86+ Mağaza</span>
+            <span class="ft-rf-badge">4.350+ Filament</span>
+            <span class="ft-rf-badge">580+ Yazıcı</span>
+          </div>
+        </div>
+        <div class="ft-rf-col">
+          <h3>Canlı Fiyatlar</h3>
+          <ul>
+            <li><a href="./">Tüm Filament Fiyatları</a></li>
+            <li><a href="./?mat=PLA">En Ucuz PLA (TL/kg)</a></li>
+            <li><a href="./?mat=PETG">En Ucuz PETG (TL/kg)</a></li>
+            <li><a href="./?mat=ABS">ABS &amp; ASA Filamentler</a></li>
+            <li><a href="./?drops=1">Fiyatı Düşenler</a></li>
+            <li><a href="yazicilar.html">3D Yazıcı Fiyatları</a></li>
+          </ul>
+        </div>
+        <div class="ft-rf-col">
+          <h3>Ücretsiz 3D Araçlar</h3>
+          <ul>
+            <li><a href="stl-bolucu/">✂️ STL Bölücü &amp; Parçalayıcı</a></li>
+            <li><a href="golge-lambasi/">💡 Gölge Lambası Stüdyosu</a></li>
+            <li><a href="calibring/">🎯 CalibRing XY Kalibrasyon</a></li>
+            <li><a href="kalite-testi.html">🔬 Filament Kalite Testi</a></li>
+            <li><a href="yazici-secimi.html">🧭 3D Yazıcı Seçim Rehberi</a></li>
+            <li><a href="html-kod.html">🧩 HTML Fiyat Widget Kodu</a></li>
+          </ul>
+        </div>
+        <div class="ft-rf-col">
+          <h3>Rehber &amp; Bilgi</h3>
+          <ul>
+            <li><a href="harita.html">🗺️ 81 İl Filamentçi Haritası</a></li>
+            <li><a href="harita.html?tab=servis">🛠️ Distribütör &amp; Servis Haritası</a></li>
+            <li><a href="araclar.html">Tüm 3D Araçlar</a></li>
+            <li><a href="amacimiz.html">Amacımız &amp; Test Yöntemi</a></li>
+            <li><a href="gizlilik.html">Gizlilik Politikası</a></li>
+            <li><a href="mailto:iletisim@filamenttest.tr">iletisim@filamenttest.tr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-rf-bottom">
+        <span>© 2024–2026 <strong>FilamentTest.tr</strong> — Bağımsız Türkiye 3D Filament &amp; 3D Yazıcı Fiyat Karşılaştırma</span>
+        <div class="ft-rf-bottom-links">
+          <a href="sitemap.xml">Sitemap</a>
+          <a href="llms.txt">LLMs.txt</a>
+          <a href="gizlilik.html">Gizlilik</a>
+          <a href="mailto:iletisim@filamenttest.tr">İletişim</a>
+        </div>
+      </div>
+    </div>
   </footer>
 
   <script>
