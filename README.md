@@ -1,22 +1,22 @@
 <div align="center">
 
-<img src="./apple-touch-icon.png" alt="Filament HaYTooL Logo" width="96" height="96" />
+<img src="./apple-touch-icon.png" alt="FilamentTest.tr Logo" width="96" height="96" />
 
-# Filament HaYTooL
+# FilamentTest.tr
 
-**Türkiye'deki 34+ 3D Yazıcı Filament Satıcısında Gerçek `TL/kg` Fiyat Karşılaştırma ve Teknik Rehber**
+**Türkiye'deki 86+ Aktif Mağazada Canlı `TL/kg` Filament & 3D Yazıcı Fiyat Karşılaştırma + Ücretsiz 3D Baskı Araçları**
 
-[![Canlı Site](https://img.shields.io/badge/Canlı_Site-Filament_HaYTooL-F59E0B?style=for-the-badge&logo=googlechrome&logoColor=0D1117)](https://haytokoraz.github.io/Filament-HaYTooL/)
-[![Satıcı](https://img.shields.io/badge/Satıcı-34%2B_Mağaza-2DD4BF?style=for-the-badge&logoColor=0D1117)](https://haytokoraz.github.io/Filament-HaYTooL/)
-[![Ürün](https://img.shields.io/badge/Katalog-1.500%2B_Seri-1F2733?style=for-the-badge)](https://haytokoraz.github.io/Filament-HaYTooL/)
-[![Gizlilik](https://img.shields.io/badge/Gizlilik-Sıfır_Takip_%2F_Reklamsız-115E59?style=for-the-badge)](https://haytokoraz.github.io/Filament-HaYTooL/)
+[![Canlı Site](https://img.shields.io/badge/Canlı_Site-filamenttest.tr-10B981?style=for-the-badge&logo=googlechrome&logoColor=0D1117)](https://filamenttest.tr/)
+[![Mağaza](https://img.shields.io/badge/Aktif_Mağaza-86_Satıcı-F59E0B?style=for-the-badge&logoColor=0D1117)](https://filamenttest.tr/)
+[![Katalog](https://img.shields.io/badge/Katalog-4.350%2B_Filament_%7C_580%2B_Yazıcı-1F2733?style=for-the-badge)](https://filamenttest.tr/yazicilar)
+[![Ücretsiz](https://img.shields.io/badge/100%25_Ücretsiz-Reklamsız_%26_Bağımsız-047857?style=for-the-badge)](https://filamenttest.tr/amacimiz)
 
-[🇹🇷 Türkçe](#-türkçe) • [🇬🇧 English](#-english) • [🌐 HaYTooL PoRTaL](https://haytokoraz.github.io/)
+[🇹🇷 Türkçe](#-türkçe) • [🇬🇧 English](#-english) • [🖨️ 3D Yazıcılar](https://filamenttest.tr/yazicilar) • [🛠️ 3D Araçlar](https://filamenttest.tr/araclar) • [🗺️ Harita & Servis](https://filamenttest.tr/harita)
 
 <br />
 
-<a href="https://haytokoraz.github.io/Filament-HaYTooL/">
-  <img src="./og-card.jpg" alt="Filament HaYTooL Önizleme Kartı" width="760" />
+<a href="https://filamenttest.tr/">
+  <img src="./og-card.jpg" alt="FilamentTest.tr Önizleme Kartı" width="760" />
 </a>
 
 </div>
@@ -25,65 +25,52 @@
 
 ## 🇹🇷 Türkçe
 
-**Filament HaYTooL**, Türkiye'deki 3D yazıcı filament satıcılarının (`PLA`, `PLA+`, `PETG`, `ABS`, `ASA`, `TPU`, `PLA Silk`, `PLA Wood`, `PLA-CF`, `PA`, `PC`) fiyatlarını makara ağırlığına (250g / 500g / 750g / 1kg / 3kg) göre otomatik olarak **`TL/kg`** birim maliyetine dönüştürüp tek tabloda karşılaştıran ücretsiz, açık kaynaklı ve sıfır takipli bir web uygulamasıdır.
+**FilamentTest.tr** (`https://filamenttest.tr/`), Türkiye'deki 86+ 3D yazıcı & filament mağazasının (`PLA`, `PLA+`, `PETG`, `ABS`, `ASA`, `TPU`, `PLA-CF`, `PETG-CF`, `PA`, `PC` ve daha fazlası) fiyatlarını makara ağırlığına (250g / 500g / 750g / 1kg / 3kg) göre otomatik olarak **`TL/kg`** birim maliyetine dönüştürüp tek tabloda karşılaştıran, yanında 580+ canlı 3D yazıcı fiyatı ve tarayıcı tabanlı ücretsiz 3D baskı araçları sunan bağımsız bir platformdur.
 
 ### Öne Çıkan Özellikler
 
-- **Adil `TL/kg` Karşılaştırması:** `(Fiyat / Gram) × 1000` formülüyle farklı ağırlıktaki tüm makaralar tek standartta sıralanır.
-- **34+ Doğrulanmış Türkiye Satıcısı:** Porima 3D, Elas 3D, Fibromast, Filament Marketim, Filamenthane, 3D Tekno Market, 3Dcim, Bizim Hangar, Pusula 3D, Robo90, Robolink, Robotistan, SAMM Market, MetaTech TR ve daha fazlası.
-- **Ürün Bazlı Fiyat Geçmişi (Hover Kartı):** Herhangi bir ürünün üzerine fare ile gelindiğinde o ürüne özel **şimdiye kadarki en ucuz / en pahalı** fiyat ve konum barı açılır; üst panelde ise malzeme bazlı genel piyasa grafiği yer alır.
-- **Malzeme Bilgi Kartları & 15 Satırlık Teknik Tablo:** Malzeme etiketlerinin üzerine gelince yazdırma kolaylığı, ısı dayanımı, darbe/UV/esneklik puanları ve ekstrüder/tabla sıcaklıkları anında görünür.
-- **Akıllı Filtreleme & Paylaşılabilir URL:** Anlık aranabilir satıcı filtresi, renk geçişli/outlet/defolu ayrımı, stok filtresi ve `?mat=PETG&seller=porima` gibi paylaşılabilir bağlantılar.
-- **Yüksek Hız & Gizlilik:** Saf Vanilla HTML/CSS/JS, sıfır çerez/analitik, Koyu & Açık tema, Türkçe & İngilizce (`?lang=en`) desteği.
+- **Gerçek `TL/kg` Karşılaştırması:** `(Fiyat / Gram) × 1000` formülüyle farklı ağırlıktaki makaralar adil biçimde sıralanır; renk varyantları otomatik gruplanır, ColorShift/geçiş/outlet makaraları ayrı tutulur.
+- **Canlı 3D Yazıcı Karşılaştırma ([/yazicilar](https://filamenttest.tr/yazicilar)):** 22 Türk mağazasında 580+ FDM & SLA 3D yazıcı, stok/ön sipariş takibi, kapalı kasa filtresi, yan yana karşılaştırma ve fiyat düşüş alarmı.
+- **Türkiye Filamentçi & Teknik Servis Haritası ([/harita](https://filamenttest.tr/harita)):** 81 ilde yerel filament satıcıları, resmi distribütörler ve yetkili teknik servisler.
+- **Günlük Otomatik Güncelleme & Fiyat Alarmları:** Her sabah otomatik taranan canlı katalog, fiyat düşüş geçmişi ve e-posta bildirimleri.
 
----
+### 🛠️ Ücretsiz 3D Baskı Araçları & Rehberler
 
-### 🚀 HaYTooL 3D & Web Ekosistemi
+Tüm araçlar kurulum gerektirmeden doğrudan [filamenttest.tr](https://filamenttest.tr/araclar) üzerinde ücretsiz çalışır:
 
-**HaYTo** tarafından geliştirilen diğer ücretsiz, tarayıcı tabanlı ve gizlilik odaklı projeler:
-
-| Proje | Açıklama | Bağlantı |
+| Araç / Rehber | Açıklama | Bağlantı |
 | :--- | :--- | :--- |
-| **🌐 HaYTooL PoRTaL** | Tüm HaYTooL yazılımları, araçları ve projeleri tek retro merkezde. | [Aç ↗](https://haytokoraz.github.io/) |
-| **💡 Gölge Lambası Studio** | Tarayıcıda çalışan, %100 çevrimdışı 3B Gölge Lambası & `STL/3MF/SVG` tasarım stüdyosu. | [Aç ↗](https://haytokoraz.github.io/golge-lambasi/) |
-| **🎯 CalibRing HaYTooL** | Orca Slicer & Bambu Studio için hassas XY Kontur ve Delik Telafisi kalibrasyon stüdyosu. | [Aç ↗](https://haytokoraz.github.io/CalibRing-HaYTooL/) |
-| **🧵 Filament HaYTooL** | Türkiye 3D yazıcı filament `TL/kg` fiyat karşılaştırma ve teknik rehber. | [Aç ↗](https://haytokoraz.github.io/Filament-HaYTooL/) |
+| **✂️ 3D STL Bölücü & Parçalayıcı** | Büyük STL modellerini tabla boyutuna göre böl, geçme pimi (dowel) ekle ve tek tıkla ZIP indir. | [Aç ↗](https://filamenttest.tr/stl-bolucu/) |
+| **💡 3D Gölge Lambası Stüdyosu** | Kendi görselinden %100 tarayıcı içinde baskıya hazır 3D Gölge Lambası (`STL/3MF`) tasarla. | [Aç ↗](https://filamenttest.tr/golge-lambasi/) |
+| **🎯 CalibRing XY Kalibrasyon** | Orca Slicer & Bambu Studio için hassas XY Kontur ve Delik Telafisi kalibrasyon aracı. | [Aç ↗](https://filamenttest.tr/calibring/) |
+| **🔬 Filament Kalite Test Laboratuvarı** | 6 hareketli görsel adımla makaranın kalitesini test et, 0–100 kalite karnesi ve kurutma reçetesi al. | [Aç ↗](https://filamenttest.tr/kalite-testi) |
+| **🧭 3D Yazıcı Seçim Rehberi & Bulucu** | Acemiler için animasyonlu FDM/Reçine, kasa ve tabla rehberi + 30 sn'lik canlı yazıcı bulucu. | [Aç ↗](https://filamenttest.tr/yazici-secimi) |
+| **🧩 HTML Kodu (Canlı Fiyat Widget)** | Kendi sitene/bloguna en ucuz ilk 3 satıcıyı canlı gösteren ücretsiz `<iframe>` fiyat kartı oluştur. | [Aç ↗](https://filamenttest.tr/html-kod) |
+| **🧮 3D Baskı Maliyet Hesaplayıcı** | Gramaj, süre, elektrik ve kâr marjıyla canlı `TL/kg` verisi üzerinden parça maliyeti hesapla. | [Aç ↗](https://filamenttest.tr/) |
 
-### 📬 Yeni Satıcı Öner & Hata Bildir
+### 📬 İletişim & Yeni Mağaza Önerisi
 
-- **E-posta:** `korazhayto@gmail.com`
+- **Web:** [https://filamenttest.tr/](https://filamenttest.tr/)
+- **E-posta:** `iletisim@filamenttest.tr`
 - **GitHub Issues:** [Hata / Satıcı Bildirimi Aç ↗](https://github.com/HaYToKoRaZ/Filament-HaYTooL/issues/new)
-- **Yazar & Yayımcı:** [HaYToKoRaZ](https://github.com/HaYToKoRaZ) • **HaYTooL**
 
 ---
 
 ## 🇬🇧 English
 
-**Filament HaYTooL** is a free, open-source, zero-tracking web app that compares 3D printer filament prices (`PLA`, `PLA+`, `PETG`, `ABS`, `ASA`, `TPU`, `PLA Silk`, `PLA Wood`, `PLA-CF`, `PA`, `PC`) across **34+ Turkish online stores**, normalizing every spool weight (250g / 500g / 750g / 1kg / 3kg) into real **`TRY/kg`** unit cost.
+**FilamentTest.tr** ([https://filamenttest.tr/?lang=en](https://filamenttest.tr/?lang=en)) is a free, independent Turkish 3D printing price tracker & browser tool suite covering **86+ active stores**, **4,350+ filament series** normalized to **`TRY/kg`**, and **580+ live 3D printers** — built with pure Vanilla HTML/CSS/JS and hosted on Cloudflare Pages.
 
-- **Live App (English):** https://haytokoraz.github.io/Filament-HaYTooL/?lang=en
+### Free Browser Tools on FilamentTest.tr
 
-### Key Features
-
-- **Fair `TRY/kg` Normalization:** Automatically converts every listing via `(Price / Grams) × 1000` so different spool weights compare cleanly side by side.
-- **34+ Verified Turkish Sellers & 1,500+ Series:** Color variants are automatically grouped per series, while ColorShift / transition / outlet spools are isolated behind a one-click toggle.
-- **Per-Product Price History Popover:** Hover any product row (or tap its `TRY/kg` price on mobile) to inspect its all-time low, all-time high, price range gauge, and trend sparkline.
-- **Material Spec Hover Cards & 15-Row Matrix:** Hover any material pill or badge for print ease, heat resistance, impact/UV/flex ratings, nozzle & bed temperatures, and enclosure/hardened-nozzle tips.
-- **Fast & Privacy-First:** Pure Vanilla HTML/CSS/JS with zero bundlers, zero analytics, progressive chunked rendering, searchable seller dropdown, shareable filter URLs, and WCAG AA Dark/Light themes.
-
-### 🚀 Other Free Tools by HaYTo (HaYTooL)
-
-- **[HaYTooL PoRTaL](https://haytokoraz.github.io/)** — All HaYTooL tools, apps, and web projects in one hub.
-- **[Shadow Lamp Studio (Gölge Lambası)](https://haytokoraz.github.io/golge-lambasi/)** — 100% offline browser-based 3D Shadow Lamp & `STL/3MF/SVG` generator.
-- **[CalibRing HaYTooL](https://haytokoraz.github.io/CalibRing-HaYTooL/)** — Precision XY Contour & Hole Compensation calibration studio for Orca Slicer & Bambu Studio.
-
-### 📬 Contact & Feedback
-
-- **Email:** `korazhayto@gmail.com`
-- **GitHub Issues:** [Submit a Store or Bug Report ↗](https://github.com/HaYToKoRaZ/Filament-HaYTooL/issues/new)
+- **[3D STL Splitter & Dowel Studio](https://filamenttest.tr/stl-bolucu/)** — Cut large STL models to fit your build plate with alignment pins.
+- **[3D Shadow Lamp Studio](https://filamenttest.tr/golge-lambasi/)** — Generate printable `STL/3MF` shadow lamps 100% client-side.
+- **[CalibRing XY Calibration](https://filamenttest.tr/calibring/)** — XY Hole & Contour compensation generator for Orca Slicer & Bambu Studio.
+- **[Filament Quality Test Lab](https://filamenttest.tr/kalite-testi)** — 6-step visual diagnostic & interactive 0–100 filament scorer.
+- **[3D Printer Selection Guide & Finder](https://filamenttest.tr/yazici-secimi)** — Beginner guide with live Turkish price recommendations.
+- **[Embeddable Live Price Widget](https://filamenttest.tr/html-kod)** — Generate lightweight Top-3 live price `<iframe>` cards for your site or blog.
 
 ---
 
 <div align="center">
-  <sub>Made by <strong>HaYTo</strong> • <a href="https://haytokoraz.github.io/">HaYTooL PoRTaL</a> • <a href="https://github.com/HaYToKoRaZ">GitHub</a></sub>
+  <sub>Made by <strong>HaYTo</strong> • <a href="https://filamenttest.tr/">FilamentTest.tr</a> • <a href="https://github.com/HaYToKoRaZ">GitHub</a></sub>
 </div>

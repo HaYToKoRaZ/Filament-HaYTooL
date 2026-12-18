@@ -288,6 +288,10 @@
               <select id="fi-brand" class="hk-select"></select>
             </div>
           </div>
+          <div class="hk-field" style="display:flex;align-items:center;gap:8px;">
+            <input type="checkbox" id="opt-nocs" checked />
+            <label for="opt-nocs" style="margin:0;cursor:pointer;color:var(--text);">ColorShift / Renk Geçişli &amp; outlet filamentleri hariç tut</label>
+          </div>
         </div>
 
         <!-- Ortak Görünüm Ayarları -->
@@ -385,6 +389,7 @@
       var prSelect = document.getElementById("pr-select");
       var fiMat = document.getElementById("fi-mat");
       var fiBrand = document.getElementById("fi-brand");
+      var optNoCs = document.getElementById("opt-nocs");
       var optTheme = document.getElementById("opt-theme");
       var optWidth = document.getElementById("opt-width");
       var optHeader = document.getElementById("opt-header");
@@ -444,14 +449,24 @@
             offerCount = (pObj.o || []).length || 1;
           }
         } else {
-          var mat = fiMat.value || "PLA";
+          var mat = fiMat.value || "ALL";
           params.set("type", "filament");
           params.set("mat", mat);
           if (fiBrand.value) params.set("brand", fiBrand.value);
+          if (optNoCs && optNoCs.checked) params.set("nocs", "1");
           var matObj = (idx.filaments || {})[mat];
-          var arr = matObj ? (fiBrand.value ? ((matObj.brands || {})[fiBrand.value] || []) : (matObj.all || [])) : [];
+          var arr = [];
+          if (matObj) {
+            if (fiBrand.value) {
+              var brObj = (matObj.brands || {})[fiBrand.value];
+              arr = Array.isArray(brObj) ? brObj : (brObj ? (optNoCs.checked ? (brObj.clean || []) : (brObj.all || [])) : []);
+            } else {
+              arr = optNoCs.checked ? (matObj.clean || matObj.all || []) : (matObj.all || []);
+            }
+          }
           offerCount = arr.length || 1;
-          title = (fiBrand.value ? fiBrand.value + " " : "") + mat + " Filament Canlı Fiyatları — FilamentTest.tr";
+          var mLabel = mat === "ALL" ? "Tüm Filamentler" : (mat + " Filament");
+          title = (fiBrand.value ? fiBrand.value + " " : "") + mLabel + " Canlı Fiyatları — FilamentTest.tr";
         }
         params.set("theme", optTheme.value);
         if (!optHeader.checked) params.set("header", "0");
@@ -501,6 +516,7 @@
       prSelect.addEventListener("change", updateOutput);
       fiMat.addEventListener("change", function () { populateBrands(); updateOutput(); });
       fiBrand.addEventListener("change", updateOutput);
+      optNoCs.addEventListener("change", updateOutput);
       optTheme.addEventListener("change", updateOutput);
       optWidth.addEventListener("change", updateOutput);
       optHeader.addEventListener("change", updateOutput);
@@ -523,7 +539,7 @@
           populatePrinters("");
 
           var mats = Object.keys(data.filaments || {});
-          var priority = ["PLA", "PETG", "ABS", "ASA", "TPU", "PLA+", "PLA-CF", "PETG-CF"];
+          var priority = ["ALL", "PLA", "PETG", "ABS", "ASA", "TPU", "PLA+", "PLA-CF", "PETG-CF"];
           mats.sort(function (a, b) {
             var ia = priority.indexOf(a), ib = priority.indexOf(b);
             if (ia !== -1 && ib !== -1) return ia - ib;
@@ -533,7 +549,8 @@
           });
           mats.forEach(function (m) {
             var opt = document.createElement("option");
-            opt.value = m; opt.textContent = m;
+            opt.value = m;
+            opt.textContent = m === "ALL" ? "Tümü (Tüm Filamentler)" : m;
             fiMat.appendChild(opt);
           });
           populateBrands();

@@ -138,8 +138,9 @@
       var qs = new URLSearchParams(window.location.search);
       var type = (qs.get("type") || "printer").toLowerCase();
       var modelKey = (qs.get("model") || "bambu-lab-p1s").trim();
-      var mat = (qs.get("mat") || "PLA").trim().toUpperCase();
+      var mat = (qs.get("mat") || "ALL").trim().toUpperCase();
       var brand = (qs.get("brand") || "").trim();
+      var noCs = qs.get("nocs") === "1";
       var theme = qs.get("theme") === "light" ? "light" : "dark";
       var showHeader = qs.get("header") !== "0";
 
@@ -147,6 +148,18 @@
 
       function safeUrl(u) {
         return typeof u === "string" && (u.startsWith("https://") || u.startsWith("http://")) ? u : "";
+      }
+      function withUtm(u) {
+        var clean = safeUrl(u);
+        if (!clean) return "";
+        try {
+          var parsed = new URL(clean);
+          parsed.searchParams.set("utm_source", "filamenttest.tr");
+          parsed.searchParams.set("utm_medium", "referral");
+          return parsed.toString();
+        } catch (e) {
+          return clean;
+        }
       }
       function fmtTry(v) {
         return new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(v)) + " ₺";
@@ -189,9 +202,17 @@
           if (type === "filament") {
             var matObj = (idx.filaments || {})[mat];
             if (!matObj) { showErr("Bu filament malzemesi için canlı fiyat bulunamadı."); return; }
-            var offers = brand ? ((matObj.brands || {})[brand] || []) : (matObj.all || []);
-            if (!offers.length) { showErr("Seçilen marka/malzeme için stokta ürün bulunamadı."); return; }
+            var offers = [];
+            if (brand) {
+              var brObj = (matObj.brands || {})[brand];
+              if (Array.isArray(brObj)) offers = brObj;
+              else if (brObj) offers = noCs ? (brObj.clean || []) : (brObj.all || []);
+            } else {
+              offers = noCs ? (matObj.clean || matObj.all || []) : (matObj.all || []);
+            }
+            if (!offers.length) { showErr("Seçilen filtre için stokta ürün bulunamadı."); return; }
 
+            var matLabel = mat === "ALL" ? "Tüm Filamentler" : (mat + " Filament");
             if (showHeader) {
               var hd = document.createElement("div");
               hd.className = "w-head";
@@ -199,10 +220,10 @@
               hi.className = "w-head-info";
               var ti = document.createElement("div");
               ti.className = "w-title";
-              ti.textContent = (brand ? brand + " " : "") + mat + " Filament — En Ucuz İlk " + offers.length;
+              ti.textContent = (brand ? brand + " " : "") + matLabel + " — En Ucuz İlk " + offers.length;
               var su = document.createElement("div");
               su.className = "w-sub";
-              su.textContent = "Türkiye canlı TL/kg sıralaması";
+              su.textContent = "Türkiye canlı TL/kg sıralaması" + (noCs ? " • ColorShift hariç" : "");
               hi.appendChild(ti); hi.appendChild(su);
               hd.appendChild(hi);
               root.appendChild(hd);
@@ -210,10 +231,11 @@
 
             var list = document.createElement("div");
             list.className = "w-list";
+            var fallbackFilUrl = mat === "ALL" ? "https://filamenttest.tr/" : ("https://filamenttest.tr/?mat=" + encodeURIComponent(mat));
             offers.forEach(function (o, i) {
               var a = document.createElement("a");
               a.className = "w-row";
-              a.href = safeUrl(o.u) || "https://filamenttest.tr/?mat=" + encodeURIComponent(mat);
+              a.href = withUtm(o.u) || fallbackFilUrl;
               a.target = "_blank";
               a.rel = "nofollow noopener noreferrer";
 
@@ -252,7 +274,7 @@
             sp.textContent = updated ? "Güncelleme: " + updated : "Canlı fiyatlar";
             var lnk = document.createElement("a");
             lnk.className = "w-brand";
-            lnk.href = "https://filamenttest.tr/?mat=" + encodeURIComponent(mat);
+            lnk.href = fallbackFilUrl;
             lnk.target = "_blank";
             lnk.rel = "noopener noreferrer";
             lnk.textContent = "FilamentTest.tr ↗";
@@ -294,7 +316,7 @@
             pObj.o.forEach(function (o, i) {
               var a = document.createElement("a");
               a.className = "w-row";
-              a.href = safeUrl(o.u) || "https://filamenttest.tr/yazicilar?model=" + encodeURIComponent(modelKey);
+              a.href = withUtm(o.u) || "https://filamenttest.tr/yazicilar?model=" + encodeURIComponent(modelKey);
               a.target = "_blank";
               a.rel = "nofollow noopener noreferrer";
 
