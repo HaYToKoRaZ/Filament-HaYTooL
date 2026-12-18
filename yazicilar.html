@@ -756,6 +756,9 @@
       const sp = findSpec(group.key);
       const off = sp && sp.official_image ? safeImg(sp.official_image) : "";
       const store = safeImg(group.image);
+      if (group.image_custom && store) {
+        return { primary: store, fallback: off || "/favicon.svg" };
+      }
       return { primary: off || store || "/favicon.svg", fallback: store || "/favicon.svg" };
     }
 
@@ -858,12 +861,16 @@
             is_combo: Boolean(it.is_combo),
             fp_badge: it.brand === "Bambu Lab" ? (it.fp_badge || "") : "",
             image: it.image || "",
+            image_custom: Boolean(it.image_custom),
             offers: [],
           });
         }
         const g = map.get(key);
         g.offers.push(it);
-        if (!g.image && it.image) g.image = it.image;
+        if ((!g.image && it.image) || (!g.image_custom && it.image_custom && it.image)) {
+          g.image = it.image;
+          if (it.image_custom) g.image_custom = true;
+        }
         if (!g.fp_badge && it.brand === "Bambu Lab" && it.fp_badge) g.fp_badge = it.fp_badge;
         if (it.name && it.name.length < g.name.length) g.name = it.name;
       });

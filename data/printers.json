@@ -324,7 +324,8 @@
       "stock_status": "in_stock",
       "image": "https://robolinkmarket.tsoftcdn.com/creality-ender-3-v4-combo-3d-yazici-robolink-market-19664-10-O.jpg",
       "url": "https://www.robolinkmarket.com/creality-ender-3-v4-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "hepsivar-anycubic-mono-4-ultra",
@@ -460,7 +461,8 @@
       "stock_status": "in_stock",
       "image": "https://hepsivar.tsoftstatic.com/creality-sparkx-i7-nano-combo-4-renkli-akilli-3d-yazici-creality-fdm-3d-yazicilar-creality-sparkx-i7-46548-20-B.webp",
       "url": "https://www.hepsivar.com/creality-sparkx-i7-nano-combo-4-renkli-akilli-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "rhino3d-creality-ender-3-v4-combo",
@@ -477,7 +479,8 @@
       "stock_status": "in_stock",
       "image": "https://robolinkmarket.tsoftcdn.com/creality-ender-3-v4-combo-3d-yazici-robolink-market-19664-10-O.jpg",
       "url": "https://www.rhino3dprinter.com/creality-ender-3-v4-combo",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "metatechtr-bambu-lab-a1-combo",
@@ -511,7 +514,8 @@
       "stock_status": "in_stock",
       "image": "https://robolinkmarket.tsoftcdn.com/creality-ender-3-v4-combo-3d-yazici-robolink-market-19664-10-O.jpg",
       "url": "https://www.robotizmo.net/creality-ender-3-v4-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "filamentmarketim-creality-ender-3-v4-combo",
@@ -528,7 +532,8 @@
       "stock_status": "in_stock",
       "image": "https://robolinkmarket.tsoftcdn.com/creality-ender-3-v4-combo-3d-yazici-robolink-market-19664-10-O.jpg",
       "url": "https://www.filamentmarketim.com/creality-ender-3-v4-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "3dteknomarket-elegoo-mars-5-ultra-9k",
@@ -579,7 +584,8 @@
       "stock_status": "in_stock",
       "image": "https://cdn.qukasoft.com/f/443764/b3NXVUoyVTArYkI4Tmk4Z1RvTTZKYms9/p/anycubic-photon-mono-m7-pro-2377849767188-sw1920sh1280.webp",
       "url": "https://www.filamentmarketim.com/anycubic-photon-mono-m7-pro",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "metatechtr-bambu-lab-p1s",
@@ -630,7 +636,8 @@
       "stock_status": "in_stock",
       "image": "https://www.robotsepeti.com/creality-sparkx-i7-combo-cok-renkli-3d-printer-3d-yazici-creality-31277-13-B.jpg",
       "url": "https://www.hepsivar.com/creality-sparkx-i7-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "3dmarketim-creality-ender-3-v4-combo",
@@ -647,7 +654,8 @@
       "stock_status": "in_stock",
       "image": "https://robolinkmarket.tsoftcdn.com/creality-ender-3-v4-combo-3d-yazici-robolink-market-19664-10-O.jpg",
       "url": "https://3dmarketim.com/creality-ender-3-v4-combo-cok-renkli-yuksek-hizli-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robo90-anycubic-mono-m7-pro",
@@ -664,7 +672,8 @@
       "stock_status": "in_stock",
       "image": "https://cdn.qukasoft.com/f/443764/b3NXVUoyVTArYkI4Tmk4Z1RvTTZKYms9/p/anycubic-photon-mono-m7-pro-2377849767188-sw1920sh1280.webp",
       "url": "https://www.robo90.com/anycubic-mono-m7-pro-3d-recineli-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "filamentmarketim-bambu-lab-a1-combo",
@@ -715,7 +724,8 @@
       "stock_status": "in_stock",
       "image": "https://cdn.qukasoft.com/f/443764/b3NXVUoyVTArYkI4Tmk4Z1RvTTZKYms9/p/anycubic-photon-mono-m7-pro-2377849767188-sw1920sh1280.webp",
       "url": "https://www.robolinkmarket.com/anycubic-photon-mono-m7-pro-msla-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "hepsivar-anycubic-mono-m7",
@@ -749,7 +759,8 @@
       "stock_status": "in_stock",
       "image": "https://hepsivar.tsoftstatic.com/creality-sparkx-i7-nano-combo-4-renkli-akilli-3d-yazici-creality-fdm-3d-yazicilar-creality-sparkx-i7-46548-20-B.webp",
       "url": "https://www.robolinkmarket.com/creality-sparkx-i7-nano-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "filatekmarket-creality-sparkx-i7-nano-combo",
@@ -766,7 +777,8 @@
       "stock_status": "in_stock",
       "image": "https://hepsivar.tsoftstatic.com/creality-sparkx-i7-nano-combo-4-renkli-akilli-3d-yazici-creality-fdm-3d-yazicilar-creality-sparkx-i7-46548-20-B.webp",
       "url": "https://www.filatekmarket.com/creality-sparkx-i7-nano-combo",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "filamentmarketim-creality-sparkx-i7-nano-combo",
@@ -783,7 +795,8 @@
       "stock_status": "in_stock",
       "image": "https://hepsivar.tsoftstatic.com/creality-sparkx-i7-nano-combo-4-renkli-akilli-3d-yazici-creality-fdm-3d-yazicilar-creality-sparkx-i7-46548-20-B.webp",
       "url": "https://www.filamentmarketim.com/creality-sparkx-i7-nano-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "fixx3d-bambu-lab-a1-combo",
@@ -987,7 +1000,8 @@
       "stock_status": "in_stock",
       "image": "https://www.robotsepeti.com/creality-sparkx-i7-combo-cok-renkli-3d-printer-3d-yazici-creality-31277-13-B.jpg",
       "url": "https://www.robotizmo.net/creality-sparkx-i7-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "bizimhangar-bambu-lab-p1s",
@@ -1106,7 +1120,8 @@
       "stock_status": "in_stock",
       "image": "https://www.robotsepeti.com/creality-sparkx-i7-combo-cok-renkli-3d-printer-3d-yazici-creality-31277-13-B.jpg",
       "url": "https://3dmarketim.com/creality-sparkx-i7-combo-cok-renkli-yuksek-hizli-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "direnc-bambu-lab-p1s",
@@ -1378,7 +1393,8 @@
       "stock_status": "in_stock",
       "image": "https://robolinkmarket.tsoftcdn.com/creality-ender-3-v4-combo-3d-yazici-robolink-market-19664-10-O.jpg",
       "url": "https://www.hepsivar.com/creality-ender-3-v4-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robolinkmarket-anycubic-photon-mono-m7-14k",
@@ -1412,7 +1428,8 @@
       "stock_status": "in_stock",
       "image": "https://cdn.qukasoft.com/f/443764/b3NXVUoyVTArYkI4Tmk4Z1RvTTZKYms9/p/anycubic-photon-mono-m7-pro-2377849767188-sw1920sh1280.webp",
       "url": "https://www.hepsivar.com/anycubic-mono-m7-pro-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "rhino3d-bambu-lab-a1-combo",
@@ -1531,7 +1548,8 @@
       "stock_status": "in_stock",
       "image": "https://www.robo90.com/elegoo-saturn-4-ultra-16k-3d-yazici-3d-yazici-modelleri-elegoo-robo90-52807-48-B.jpg",
       "url": "https://www.robo90.com/elegoo-saturn-4-ultra-16k-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotizmo-anycubic-photon-mono-m7",
@@ -1582,7 +1600,8 @@
       "stock_status": "in_stock",
       "image": "https://www.robo90.com/elegoo-saturn-4-ultra-16k-3d-yazici-3d-yazici-modelleri-elegoo-robo90-52807-48-B.jpg",
       "url": "https://www.3dteknomarket.com/products/elegoo-saturn-4-ultra-16k-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robo90-anycubic-kobra-s1-v2-combo",
@@ -1599,7 +1618,8 @@
       "stock_status": "in_stock",
       "image": "https://www.robo90.com/anycubic-kobra-s1-ace-2-pro-combo-3d-yazici-modelleri-anycubic-robo90-57062-66-B.jpg",
       "url": "https://www.robo90.com/anycubic-kobra-s1-ace-2-pro-combo",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotsepeti-bambu-lab-a1-combo",
@@ -1633,7 +1653,8 @@
       "stock_status": "in_stock",
       "image": "https://www.robotsepeti.com/creality-sparkx-i7-combo-cok-renkli-3d-printer-3d-yazici-creality-31277-13-B.jpg",
       "url": "https://www.robotsepeti.com/creality-sparkx-i7-combo-cok-renkli-3d-printer",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "metatechtr-bambu-lab-p1s-combo",
@@ -1650,7 +1671,8 @@
       "stock_status": "in_stock",
       "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p1s-3d-printer-combo-with-ams-bambu-lab-bambu-lab-8431-61-B.webp",
       "url": "https://store.metatechtr.com/bambu-lab-p1s-3d-printer-combo-with-ams",
-      "fp_badge": "Kapalı Kasa Lideri"
+      "fp_badge": "Kapalı Kasa Lideri",
+      "image_custom": true
     },
     {
       "id": "hepsivar-bambu-lab-a2l-combo",
@@ -1735,7 +1757,8 @@
       "stock_status": "in_stock",
       "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p1s-3d-printer-combo-with-ams-bambu-lab-bambu-lab-8431-61-B.webp",
       "url": "https://www.3dteknomarket.com/products/bambu-lab-p1s-combo-3d-yazici",
-      "fp_badge": "Kapalı Kasa Lideri"
+      "fp_badge": "Kapalı Kasa Lideri",
+      "image_custom": true
     },
     {
       "id": "rhino3d-anycubic-photon-m7-sla",
@@ -1854,7 +1877,8 @@
       "stock_status": "in_stock",
       "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p1s-3d-printer-combo-with-ams-bambu-lab-bambu-lab-8431-61-B.webp",
       "url": "https://www.hepsivar.com/bambulab-p1s-combo-3d-yazici",
-      "fp_badge": "Kapalı Kasa Lideri"
+      "fp_badge": "Kapalı Kasa Lideri",
+      "image_custom": true
     },
     {
       "id": "robolinkmarket-bambu-lab-p1s-combo",
@@ -1871,7 +1895,8 @@
       "stock_status": "in_stock",
       "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p1s-3d-printer-combo-with-ams-bambu-lab-bambu-lab-8431-61-B.webp",
       "url": "https://www.robolinkmarket.com/bambu-lab-p1s-combo-3d-yazici",
-      "fp_badge": "Kapalı Kasa Lideri"
+      "fp_badge": "Kapalı Kasa Lideri",
+      "image_custom": true
     },
     {
       "id": "direnc-bambu-lab-a2l-combo",
@@ -1905,7 +1930,8 @@
       "stock_status": "in_stock",
       "image": "https://cdn.qukasoft.com/f/443764/b3NXVUoyVTArYkI4Tmk4Z1RvTTZKYms9/p/anycubic-photon-mono-m7-pro-2377849767188-sw1920sh1280.webp",
       "url": "https://www.rhino3dprinter.com/anycubic-photon-m7-pro-14k-recine-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotizmo-wanhao-d13-idex-dual-extruder",
@@ -2024,7 +2050,8 @@
       "stock_status": "in_stock",
       "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p1s-3d-printer-combo-with-ams-bambu-lab-bambu-lab-8431-61-B.webp",
       "url": "https://www.robo90.com/bambu-lab-p1s-combo-3d-yazici",
-      "fp_badge": "Kapalı Kasa Lideri"
+      "fp_badge": "Kapalı Kasa Lideri",
+      "image_custom": true
     },
     {
       "id": "hepsivar-creality-k1-max",
@@ -2075,7 +2102,8 @@
       "stock_status": "in_stock",
       "image": "https://www.robo90.com/elegoo-saturn-4-ultra-16k-mercury-bundle-3d-yazici-modelleri-elegoo-robo90-56496-63-B.jpg",
       "url": "https://www.robo90.com/elegoo-saturn-4-ultra-16k-mercury-bundle",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotsepeti-elegoo-saturn-4-ultra-16k",
@@ -2092,7 +2120,8 @@
       "stock_status": "in_stock",
       "image": "https://www.robo90.com/elegoo-saturn-4-ultra-16k-3d-yazici-3d-yazici-modelleri-elegoo-robo90-52807-48-B.jpg",
       "url": "https://www.robotsepeti.com/elegoo-saturn-4-ultra-16k-resin-3d-printer",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robo90-creality-k1-max",
@@ -2126,7 +2155,8 @@
       "stock_status": "in_stock",
       "image": "https://www.robo90.com/elegoo-saturn-4-ultra-16k-mercury-bundle-3d-yazici-modelleri-elegoo-robo90-56496-63-B.jpg",
       "url": "https://www.3dteknomarket.com/products/elegoo-saturn-4-ultra-16k-mercury-bundle",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "rhino3d-creality-k1-max",
@@ -2160,7 +2190,8 @@
       "stock_status": "in_stock",
       "image": "https://metatechtr.tsoftstatic.com/bambu-lab-x2d-3d-printer-bambu-lab-bambu-lab-10368-76-B.webp",
       "url": "https://store.metatechtr.com/bambu-lab-x2d-3d-printer",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robolinkmarket-flashforge-creator-5",
@@ -2668,9 +2699,10 @@
       "is_combo": false,
       "price_try": 44943.44,
       "stock_status": "in_stock",
-      "image": "https://hepsivar.tsoftstatic.com/anycubic-mono-m7-max-3d-yazici-anycubic-sla-recineli-3d-yazici-anycubic-46131-19-O.jpg",
+      "image": "https://www.robo90.com/anycubic-mono-m7-max-3d-recineli-yazici-3d-yazici-modelleri-anycubic-robo90-51376-47-B.jpg",
       "url": "https://www.hepsivar.com/anycubic-mono-m7-max-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "fixx3d-flashforge-creator-5-pro",
@@ -2702,9 +2734,10 @@
       "is_combo": false,
       "price_try": 46512.0,
       "stock_status": "in_stock",
-      "image": "https://www.robo90.com/anycubic-mono-m7-max-3d-recineli-yazici-3d-yazici-modelleri-anycubic-robo90-51376-47-O.jpg",
+      "image": "https://www.robo90.com/anycubic-mono-m7-max-3d-recineli-yazici-3d-yazici-modelleri-anycubic-robo90-51376-47-B.jpg",
       "url": "https://www.robo90.com/anycubic-mono-m7-max-3d-recineli-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "rhino3d-creality-ender-3-v3-mega",
@@ -2872,9 +2905,10 @@
       "is_combo": false,
       "price_try": 47425.86,
       "stock_status": "in_stock",
-      "image": "https://cdn.qukasoft.com/f/443764/b3NXVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/anycubic-mono-m7-max-sla-yazici-1127074232342-sw800sh900.png",
+      "image": "https://www.robo90.com/anycubic-mono-m7-max-3d-recineli-yazici-3d-yazici-modelleri-anycubic-robo90-51376-47-B.jpg",
       "url": "https://www.filamentmarketim.com/anycubic-mono-m7-max-sla-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robolinkmarket-snapmaker-u1",
@@ -2889,9 +2923,10 @@
       "is_combo": false,
       "price_try": 47499.0,
       "stock_status": "in_stock",
-      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-O.jpg",
+      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-B.jpg",
       "url": "https://www.robolinkmarket.com/snapmaker-u1-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robo90-snapmaker-u1",
@@ -2906,9 +2941,10 @@
       "is_combo": false,
       "price_try": 47499.03,
       "stock_status": "in_stock",
-      "image": "https://www.robo90.com/snapmaker-u1-3d-yazici-3d-yazici-modelleri-snapmaker-robo90-54657-55-O.jpg",
+      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-B.jpg",
       "url": "https://www.robo90.com/snapmaker-u1-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "filamentmarketim-snapmaker-u1",
@@ -2923,9 +2959,10 @@
       "is_combo": false,
       "price_try": 47500.0,
       "stock_status": "in_stock",
-      "image": "https://cdn.qukasoft.com/f/443764/b3NXVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/snapmaker-u1-3d-printer-72637718-sw2400sh2400.png",
+      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-B.jpg",
       "url": "https://www.filamentmarketim.com/snapmaker-u1-3d-printer",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "hepsivar-snapmaker-u1",
@@ -2940,9 +2977,10 @@
       "is_combo": false,
       "price_try": 47500.0,
       "stock_status": "in_stock",
-      "image": "https://hepsivar.tsoftstatic.com/snapmaker-u1-3d-yazici-creality-fdm-3d-yazicilar-snapmaker-46225-19-O.jpg",
+      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-B.jpg",
       "url": "https://www.hepsivar.com/snapmaker-u1-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "direnc-flashforge-creator-5-pro",
@@ -2974,26 +3012,28 @@
       "is_combo": false,
       "price_try": 47815.96,
       "stock_status": "in_stock",
-      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/dd211850-3abc-47e3-a811-0d6ba912ef00/1080/snapmaker-u1-3d-yazici-3.webp",
+      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-B.jpg",
       "url": "https://fixx3d.com/snapmaker-u1-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
-      "id": "filamentsan-heygears-ultracraft-rs-turbo",
-      "model_key": "heygears-ultracraft-rs-turbo",
+      "id": "filamentsan-heygears-ultracraft-reflex-rs-turbo",
+      "model_key": "heygears-ultracraft-reflex-rs-turbo",
       "seller_id": "filamentsan",
       "seller_name": "Filamentsan",
       "seller_role": "Yetkili Satıcı",
       "is_official_distributor": false,
       "brand": "HeyGears",
-      "name": "HeyGears UltraCraft RS Turbo",
+      "name": "HeyGears UltraCraft Reflex RS Turbo",
       "tech": "FDM",
       "is_combo": false,
       "price_try": 48632.0,
       "stock_status": "in_stock",
-      "image": "https://filamentsan.tsoftstatic.com/heygears-ultracraft-rs-turbo-3d-yazici-sla-recine-yazicilar-heygears-3506-21-O.jpg",
+      "image": "https://store.heygears.com/cdn/shop/files/UltraCraft-Reflex-3D-Printer-heygears.webp?v=1775113650&width=1000",
       "url": "https://filamentsan.com/heygears-ultracraft-rs-turbo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "3dgrande-flashforge-creator-5",
@@ -3025,9 +3065,10 @@
       "is_combo": false,
       "price_try": 48673.15,
       "stock_status": "in_stock",
-      "image": "https://static.ticimax.cloud/7505/Uploads/UrunResimleri/buyuk/9fcf027d-a531-47b9-842f-cd04169e679a-fd2b-5.jpg",
+      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-B.jpg",
       "url": "https://www.robotizmo.net/snapmaker-u1-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "rhino3d-qidi-q2-combo",
@@ -3059,9 +3100,10 @@
       "is_combo": false,
       "price_try": 48803.05,
       "stock_status": "in_stock",
-      "image": "https://www.3dgrande.com/1123268-thickbox_default/heygears-ultracraft-reflex-rs-turbo-rapid-shaper-3d-yazici.jpg",
+      "image": "https://store.heygears.com/cdn/shop/files/UltraCraft-Reflex-3D-Printer-heygears.webp?v=1775113650&width=1000",
       "url": "https://www.3dgrande.com/tr/heygears-ultracraft-reflex-rs-turbo-rapid-shaper-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "rhino3d-snapmaker-u1",
@@ -3076,9 +3118,10 @@
       "is_combo": false,
       "price_try": 49500.0,
       "stock_status": "in_stock",
-      "image": "https://cdn.qukasoft.com/f/893231/b3NDVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/snapmaker-u1-4-kafali-atiksiz-cok-renkli-3d-yazici-75179258-sw800sh800.png",
+      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-B.jpg",
       "url": "https://www.rhino3dprinter.com/snapmaker-u1-stoktan",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "metatechtr-bambu-lab-x2d-combo",
@@ -3093,9 +3136,10 @@
       "is_combo": true,
       "price_try": 50336.19,
       "stock_status": "in_stock",
-      "image": "https://metatechtr.tsoftstatic.com/bambu-lab-x2d-combo-3d-printer-bambu-lab-bambu-lab-10363-76-O.webp",
+      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/0126dc8e-799d-4f8a-9cc9-0908759f3157/1080/bambu-lab-x2d-combo-3d-yazici-2.webp",
       "url": "https://store.metatechtr.com/bambu-lab-x2d-combo-3d-printer",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "filamentmarketim-flashforge-creator-5-pro",
@@ -3127,9 +3171,10 @@
       "is_combo": false,
       "price_try": 51249.0,
       "stock_status": "in_stock",
-      "image": "https://filamentsan.tsoftstatic.com/snapmaker-u1-3d-yazici-fdm-filament-yazicilar-snapmaker-3539-21-O.webp",
+      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-B.jpg",
       "url": "https://filamentsan.com/snapmaker-u1-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "rhino3d-qidi-plus5",
@@ -3146,7 +3191,8 @@
       "stock_status": "in_stock",
       "image": "https://cdn.qukasoft.com/f/893231/b3NDVUoyVTArYkI4Tmk4Z1RvTTZKYms9/p/qidi-tech-plus5-3d-yazici-2447948-sw1600sh1600.webp",
       "url": "https://www.rhino3dprinter.com/qidi-tech-plus5-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotsepeti-creality-k1-max",
@@ -3180,7 +3226,8 @@
       "stock_status": "in_stock",
       "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/0126dc8e-799d-4f8a-9cc9-0908759f3157/1080/bambu-lab-x2d-combo-3d-yazici-2.webp",
       "url": "https://fixx3d.com/bambu-lab-x2d-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "rhino3d-flashforge-creator-5-pro",
@@ -3263,9 +3310,10 @@
       "is_combo": true,
       "price_try": 54178.5,
       "stock_status": "in_stock",
-      "image": "https://robolinkmarket.tsoftcdn.com/bambu-lab-x2d-combo-3d-yazici-robolink-market-19755-10-O.jpg",
+      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/0126dc8e-799d-4f8a-9cc9-0908759f3157/1080/bambu-lab-x2d-combo-3d-yazici-2.webp",
       "url": "https://www.robolinkmarket.com/bambu-lab-x2d-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "rhino3d-zaxe-x4",
@@ -3297,9 +3345,10 @@
       "is_combo": true,
       "price_try": 54609.36,
       "stock_status": "in_stock",
-      "image": "https://hepsivar.tsoftstatic.com/bambu-lab-x2d-combo-3d-printer-bambu-lab-fdm-3d-yazicilar-bambu-46402-20-O.webp",
+      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/0126dc8e-799d-4f8a-9cc9-0908759f3157/1080/bambu-lab-x2d-combo-3d-yazici-2.webp",
       "url": "https://www.hepsivar.com/bambu-lab-x2d-combo-3d-printer",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotsepeti-bambu-lab-p2s",
@@ -3348,9 +3397,10 @@
       "is_combo": true,
       "price_try": 55257.64,
       "stock_status": "in_stock",
-      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/BambuLabX2DAMSCombo3DYazici.jpg?v=1790775131",
+      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/0126dc8e-799d-4f8a-9cc9-0908759f3157/1080/bambu-lab-x2d-combo-3d-yazici-2.webp",
       "url": "https://www.3dteknomarket.com/products/bambu-lab-x2d-ams-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotizmo-creality-ender-3-v3-mega-combo",
@@ -3404,21 +3454,22 @@
       "fp_badge": ""
     },
     {
-      "id": "3dteknomarket-heygears-ultracraft-rs-turbo",
-      "model_key": "heygears-ultracraft-rs-turbo",
+      "id": "3dteknomarket-heygears-ultracraft-reflex-rs-turbo",
+      "model_key": "heygears-ultracraft-reflex-rs-turbo",
       "seller_id": "3dteknomarket",
       "seller_name": "3D Teknomarket",
       "seller_role": "Resmi Distribütör",
       "is_official_distributor": false,
       "brand": "HeyGears",
-      "name": "HeyGears UltraCraft RS Turbo",
+      "name": "HeyGears UltraCraft Reflex RS Turbo",
       "tech": "FDM",
       "is_combo": false,
       "price_try": 56641.05,
       "stock_status": "in_stock",
-      "image": "https://cdn.shopify.com/s/files/1/0688/2335/1483/files/HEYGEARSUltraCraftRSTurbo3DYazici_2.jpg?v=1790680881",
+      "image": "https://store.heygears.com/cdn/shop/files/UltraCraft-Reflex-3D-Printer-heygears.webp?v=1775113650&width=1000",
       "url": "https://www.3dteknomarket.com/products/heygears-ultracraft-rs-turbo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "metatechtr-original-prusa-i3-mk3s",
@@ -3450,9 +3501,10 @@
       "is_combo": false,
       "price_try": 56849.38,
       "stock_status": "in_stock",
-      "image": "https://3dmarketim.tsoftstatic.com/snapmaker-u1-multi-color-3d-yazici-3d-yazicilar-snapmaker-1435-98-O.png",
+      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-B.jpg",
       "url": "https://3dmarketim.com/snapmaker-u1-multi-color-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotizmo-anycubic-photon-mono-m7-max",
@@ -3467,9 +3519,10 @@
       "is_combo": false,
       "price_try": 56893.49,
       "stock_status": "in_stock",
-      "image": "https://static.ticimax.cloud/7505/Uploads/UrunResimleri/buyuk/ab66721b-2da4-422a-866a-1bdac2779aca-9af-48.jpg",
+      "image": "https://www.robo90.com/anycubic-mono-m7-max-3d-recineli-yazici-3d-yazici-modelleri-anycubic-robo90-51376-47-B.jpg",
       "url": "https://www.robotizmo.net/anycubic-photon-mono-m7-max-recine-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "direnc-heygears-ultracraft-reflex-rs-turbo",
@@ -3484,9 +3537,10 @@
       "is_combo": false,
       "price_try": 57109.89,
       "stock_status": "in_stock",
-      "image": "https://www.direnc.net/heygears-ultracraft-reflex-rs-turbo-3d-yazici-3d-printer-cesitleri-heygears-69035-23-O.jpg",
+      "image": "https://store.heygears.com/cdn/shop/files/UltraCraft-Reflex-3D-Printer-heygears.webp?v=1775113650&width=1000",
       "url": "https://www.direnc.net/heygears-ultracraft-reflex-rs-turbo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotistan-bambu-lab-x2d-combo",
@@ -3501,9 +3555,10 @@
       "is_combo": true,
       "price_try": 59802.82,
       "stock_status": "in_stock",
-      "image": "https://robotistan.tsoftcdn.com/bambu-lab-x2d-combo-3d-yazici-55142-14-O.jpg",
+      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/0126dc8e-799d-4f8a-9cc9-0908759f3157/1080/bambu-lab-x2d-combo-3d-yazici-2.webp",
       "url": "https://www.robotistan.com/bambu-lab-x2d-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "rhino3d-qidi-plus5-combo",
@@ -3520,7 +3575,8 @@
       "stock_status": "in_stock",
       "image": "https://cdn.qukasoft.com/f/893231/b3NDVUoyVTArYkI4Tmk4Z1RvTTZKYms9/p/qidi-tech-plus5-combo-3d-yazici-37764479-sw1600sh1600.webp",
       "url": "https://www.rhino3dprinter.com/qidi-tech-plus5-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotsepeti-snapmaker-u1",
@@ -3535,9 +3591,10 @@
       "is_combo": false,
       "price_try": 63015.24,
       "stock_status": "in_stock",
-      "image": "https://www.robotsepeti.com/snapmaker-u1-cok-renkli-3d-yazici-3d-yazici-snapmaker-30687-13-O.webp",
+      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-B.jpg",
       "url": "https://www.robotsepeti.com/snapmaker-u1-cok-renkli-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "3dteknomarket-elegoo-jupiter-2",
@@ -3586,9 +3643,10 @@
       "is_combo": true,
       "price_try": 66999.0,
       "stock_status": "in_stock",
-      "image": "https://www.robo90.com/anycubic-kobra-s1-max-combo-3d-yazici-modelleri-anycubic-robo90-57204-67-B.jpg",
+      "image": "https://www.robo90.com/anycubic-kobra-s1-max-combo-3d-yazici-modelleri-anycubic-robo90-57203-67-B.jpg",
       "url": "https://www.robo90.com/anycubic-kobra-s1-max-combo",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robolinkmarket-creality-k2-plus",
@@ -3705,9 +3763,10 @@
       "is_combo": true,
       "price_try": 72663.28,
       "stock_status": "in_stock",
-      "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p3c-combo-3d-yazici-bambu-lab-bambu-lab-11153-82-B.webp",
+      "image": "https://filamentsan.tsoftstatic.com/bambu-lab-p3c-combo-3d-yazici-on-siparis-fdm-filament-yazicilar-bambu-lab-4023-23-B.webp",
       "url": "https://www.3dteknomarket.com/products/bambu-lab-p3c-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "metatechtr-bambu-lab-p3c-combo",
@@ -3722,9 +3781,10 @@
       "is_combo": true,
       "price_try": 74843.22,
       "stock_status": "in_stock",
-      "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p3c-combo-3d-yazici-bambu-lab-bambu-lab-11153-82-B.webp",
+      "image": "https://filamentsan.tsoftstatic.com/bambu-lab-p3c-combo-3d-yazici-on-siparis-fdm-filament-yazicilar-bambu-lab-4023-23-B.webp",
       "url": "https://store.metatechtr.com/bambu-lab-p3c-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "metatechtr-bambu-lab-h2s-combo",
@@ -3824,9 +3884,10 @@
       "is_combo": false,
       "price_try": 78614.92,
       "stock_status": "in_stock",
-      "image": "https://cdn.qukasoft.com/f/893231/b3NDVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/qidi-tech-max4-5063640-sw800sh800.png",
+      "image": "https://cdn.qukasoft.com/f/893231/b3NDVUoyVTArYkI4Tmk4Z1RvTTZKYms9/p/qidi-tech-max4-44309070-sw1080sh1080.webp",
       "url": "https://www.rhino3dprinter.com/qidi-tech-max4",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "3dteknomarket-bambu-lab-h2s-ams-combo",
@@ -3858,9 +3919,10 @@
       "is_combo": false,
       "price_try": 82817.3,
       "stock_status": "in_stock",
-      "image": "https://www.3dgrande.com/1124427-thickbox_default/heygears-ultracraft-reflex-amber-recine-3d-yazici.jpg",
+      "image": "https://www.3dgrande.com/1123275-thickbox_default/heygears-ultracraft-reflex-amber-recine-3d-yazici.jpg",
       "url": "https://www.3dgrande.com/tr/heygears-ultracraft-reflex-amber-recine-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robo90-bambu-lab-h2s-ams-combo",
@@ -3977,9 +4039,10 @@
       "is_combo": true,
       "price_try": 90946.67,
       "stock_status": "in_stock",
-      "image": "https://cdn.qukasoft.com/f/893231/b3NDVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/qidi-tech-max4-combo-3d-yazici-55012280-sw800sh800.png",
+      "image": "https://cdn.qukasoft.com/f/893231/b3NDVUoyVTArYkI4Tmk4Z1RvTTZKYms9/p/6a01705786fc2-34928460-sw1080sh1080.webp",
       "url": "https://www.rhino3dprinter.com/qiditech-max-4-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "filamentsan-heygears-ultracraft-reflex-turbo",
@@ -4982,7 +5045,8 @@
       "stock_status": "pre_order",
       "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p1s-3d-printer-combo-with-ams-bambu-lab-bambu-lab-8431-61-B.webp",
       "url": "https://www.teknikfilament3d.com/bambu-lab-p1s-combo-3d-yazici/",
-      "fp_badge": "Kapalı Kasa Lideri"
+      "fp_badge": "Kapalı Kasa Lideri",
+      "image_custom": true
     },
     {
       "id": "teknikfilament3d-bambu-lab-p2s-combo",
@@ -5014,9 +5078,10 @@
       "is_combo": false,
       "price_try": 47500.0,
       "stock_status": "pre_order",
-      "image": "https://cdn.qukasoft.com/f/876133/cG96YWFtNG0vcUp3ZUdGdkdNb25hcjhLYmNFPQ/p/snapmaker-u1-3d-yazici-96527266-sw1500sh1500.png",
+      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-B.jpg",
       "url": "https://www.istanbulfilament.com/snapmaker-u1-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "teknikfilament3d-snapmaker-u1",
@@ -5031,9 +5096,10 @@
       "is_combo": false,
       "price_try": 55390.12,
       "stock_status": "pre_order",
-      "image": "https://percdn.com/f/385967/bzR6YWFtNG0vcUp3ZUdGdkdzOG5hcjBQYmNFPQ/p/snapmaker-u1-3d-yazici-12736794-sw900sh900.png",
+      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-B.jpg",
       "url": "https://www.teknikfilament3d.com/snapmaker-u1-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "teknikfilament3d-bambu-lab-x2d-combo",
@@ -5048,9 +5114,10 @@
       "is_combo": true,
       "price_try": 58062.0,
       "stock_status": "pre_order",
-      "image": "https://percdn.com/f/385967/bzR6YWFtNG0vcUp3ZUdGdkdzOG5hcjBQYmNFPQ/p/69eca711ccb79-74822528-sw1500sh1500.png",
+      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/0126dc8e-799d-4f8a-9cc9-0908759f3157/1080/bambu-lab-x2d-combo-3d-yazici-2.webp",
       "url": "https://www.teknikfilament3d.com/bambu-lab-x2d-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "filamentsan-elegoo-jupiter-2",
@@ -5082,9 +5149,10 @@
       "is_combo": true,
       "price_try": 73000.0,
       "stock_status": "pre_order",
-      "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p3c-combo-3d-yazici-bambu-lab-bambu-lab-11153-82-B.webp",
+      "image": "https://filamentsan.tsoftstatic.com/bambu-lab-p3c-combo-3d-yazici-on-siparis-fdm-filament-yazicilar-bambu-lab-4023-23-B.webp",
       "url": "https://filamentsan.com/bambu-lab-p3c-combo-3d-yazici-on-siparis",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "teknikfilament3d-bambu-lab-p3c-combo",
@@ -5099,9 +5167,10 @@
       "is_combo": true,
       "price_try": 77073.45,
       "stock_status": "pre_order",
-      "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p3c-combo-3d-yazici-bambu-lab-bambu-lab-11153-82-B.webp",
+      "image": "https://filamentsan.tsoftstatic.com/bambu-lab-p3c-combo-3d-yazici-on-siparis-fdm-filament-yazicilar-bambu-lab-4023-23-B.webp",
       "url": "https://www.teknikfilament3d.com/bambu-lab-p3c-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "teknikfilament3d-bambu-lab-h2s-combo",
@@ -6189,7 +6258,8 @@
       "stock_status": "out_of_stock",
       "image": "https://robolinkmarket.tsoftcdn.com/creality-ender-3-v4-combo-3d-yazici-robolink-market-19664-10-O.jpg",
       "url": "https://www.robo90.com/creality-ender-3-v4-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robo90-elegoo-mars-5-ultra-9k",
@@ -6240,7 +6310,8 @@
       "stock_status": "out_of_stock",
       "image": "https://robolinkmarket.tsoftcdn.com/creality-ender-3-v4-combo-3d-yazici-robolink-market-19664-10-O.jpg",
       "url": "https://market.samm.com/creality-ender-3-v4-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "3dgrande-flashforge-adventurer-5m",
@@ -6478,7 +6549,8 @@
       "stock_status": "out_of_stock",
       "image": "https://hepsivar.tsoftstatic.com/creality-sparkx-i7-nano-combo-4-renkli-akilli-3d-yazici-creality-fdm-3d-yazicilar-creality-sparkx-i7-46548-20-B.webp",
       "url": "https://market.samm.com/creality-sparkx-i7-nano-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robo90-creality-sparkx-i7-combo",
@@ -6495,7 +6567,8 @@
       "stock_status": "out_of_stock",
       "image": "https://www.robotsepeti.com/creality-sparkx-i7-combo-cok-renkli-3d-printer-3d-yazici-creality-31277-13-B.jpg",
       "url": "https://www.robo90.com/creality-sparkx-i7-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotizmo-creality-hi-combo",
@@ -6614,7 +6687,8 @@
       "stock_status": "out_of_stock",
       "image": "https://cdn.qukasoft.com/f/443764/b3NXVUoyVTArYkI4Tmk4Z1RvTTZKYms9/p/anycubic-photon-mono-m7-pro-2377849767188-sw1920sh1280.webp",
       "url": "https://market.samm.com/anycubic-photon-mono-m7-pro-msla-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "rhino3d-elegoo-centauri-2-combo",
@@ -6665,7 +6739,8 @@
       "stock_status": "out_of_stock",
       "image": "https://www.robotsepeti.com/creality-sparkx-i7-combo-cok-renkli-3d-printer-3d-yazici-creality-31277-13-B.jpg",
       "url": "https://market.samm.com/creality-sparkx-i7-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "filatekmarket-creality-hi-combo",
@@ -7005,7 +7080,8 @@
       "stock_status": "out_of_stock",
       "image": "https://www.robotsepeti.com/creality-sparkx-i7-combo-cok-renkli-3d-printer-3d-yazici-creality-31277-13-B.jpg",
       "url": "https://www.teknikfilament3d.com/creality-sparkx-i7-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "3dteknomarket-elegoo-saturn-2-8k",
@@ -7141,7 +7217,8 @@
       "stock_status": "out_of_stock",
       "image": "https://www.robo90.com/elegoo-saturn-4-ultra-16k-3d-yazici-3d-yazici-modelleri-elegoo-robo90-52807-48-B.jpg",
       "url": "https://www.direnc.net/elegoo-saturn-4-ultra-16k-recineli-msla-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "3dteknomarket-bambu-lab-p2s",
@@ -7209,7 +7286,8 @@
       "stock_status": "out_of_stock",
       "image": "https://www.robo90.com/anycubic-kobra-s1-ace-2-pro-combo-3d-yazici-modelleri-anycubic-robo90-57062-66-B.jpg",
       "url": "https://www.robolinkmarket.com/anycubic-kobra-s1-v2-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "3dteknomarket-elegoo-saturn-3-12k",
@@ -7243,7 +7321,8 @@
       "stock_status": "out_of_stock",
       "image": "https://www.robo90.com/elegoo-saturn-4-ultra-16k-3d-yazici-3d-yazici-modelleri-elegoo-robo90-52807-48-B.jpg",
       "url": "https://market.samm.com/elegoo-saturn-4-ultra-16k-recine-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "istanbulfilament-creality-k2-combo",
@@ -7617,7 +7696,8 @@
       "stock_status": "out_of_stock",
       "image": "https://www.robo90.com/elegoo-saturn-4-ultra-16k-mercury-bundle-3d-yazici-modelleri-elegoo-robo90-56496-63-B.jpg",
       "url": "https://www.robolinkmarket.com/elegoo-saturn-4-ultra-16k-elegoo-mercury-bundle",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotizmo-wanhao-duplicator-i3-v2",
@@ -7787,7 +7867,8 @@
       "stock_status": "out_of_stock",
       "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p1s-3d-printer-combo-with-ams-bambu-lab-bambu-lab-8431-61-B.webp",
       "url": "https://www.direnc.net/bambu-lab-p1s-combo-3d-yazici",
-      "fp_badge": "Kapalı Kasa Lideri"
+      "fp_badge": "Kapalı Kasa Lideri",
+      "image_custom": true
     },
     {
       "id": "robotizmo-flsun-t1-pro",
@@ -7855,7 +7936,8 @@
       "stock_status": "out_of_stock",
       "image": "https://cdn.qukasoft.com/f/443764/b3NXVUoyVTArYkI4Tmk4Z1RvTTZKYms9/p/anycubic-photon-mono-m7-pro-2377849767188-sw1920sh1280.webp",
       "url": "https://www.robotizmo.net/anycubic-photon-mono-m7-pro-recine-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "istanbulfilament-creality-ender-5-max",
@@ -8008,7 +8090,8 @@
       "stock_status": "out_of_stock",
       "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p1s-3d-printer-combo-with-ams-bambu-lab-bambu-lab-8431-61-B.webp",
       "url": "https://www.bizimhangar.com/bambu-lab-p1s-combo-3d-printer-ams-uniteli",
-      "fp_badge": "Kapalı Kasa Lideri"
+      "fp_badge": "Kapalı Kasa Lideri",
+      "image_custom": true
     },
     {
       "id": "istanbulfilament-creality-k2-pro",
@@ -8057,9 +8140,10 @@
       "is_combo": false,
       "price_try": 43445.68,
       "stock_status": "out_of_stock",
-      "image": "https://cdn.myikas.com/images/8b57d900-7b49-4cf7-810a-401e00bd0425/17c24f2b-eda8-4cc4-95f9-12a6f75fe9dd/1080/anycubic-photon-mono-m7-max-msla-3d-yazici-market-samm.webp",
+      "image": "https://www.robo90.com/anycubic-mono-m7-max-3d-recineli-yazici-3d-yazici-modelleri-anycubic-robo90-51376-47-B.jpg",
       "url": "https://market.samm.com/anycubic-mono-m7-max",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robolinkmarket-bambu-lab-x2d",
@@ -8076,7 +8160,8 @@
       "stock_status": "out_of_stock",
       "image": "https://metatechtr.tsoftstatic.com/bambu-lab-x2d-3d-printer-bambu-lab-bambu-lab-10368-76-B.webp",
       "url": "https://www.robolinkmarket.com/bambulab-x2d-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotizmo-wanhao-d12-400-dual-extruder-b-y-k-boy",
@@ -8210,9 +8295,10 @@
       "is_combo": false,
       "price_try": 47401.0,
       "stock_status": "out_of_stock",
-      "image": "https://filamentsan.tsoftstatic.com/anycubic-photon-mono-m7-max-msla-3d-yazici-sla-recine-yazicilar-anycubic-3779-22-O.jpg",
+      "image": "https://www.robo90.com/anycubic-mono-m7-max-3d-recineli-yazici-3d-yazici-modelleri-anycubic-robo90-51376-47-B.jpg",
       "url": "https://filamentsan.com/anycubic-photon-mono-m7-max-msla-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "samm-creality-ender-3-v3-mega",
@@ -8261,9 +8347,10 @@
       "is_combo": false,
       "price_try": 48000.0,
       "stock_status": "out_of_stock",
-      "image": "https://cdn.qukasoft.com/f/711254/cG96YWFtNG0vcUp3ZUdGdkdzOG5hcjBQYmNFPQ/p/69c704e284281-20675140-sw900sh900.png",
+      "image": "https://robolinkmarket.tsoftcdn.com/snapmaker-u1-3d-yazici-robolink-market-18855-10-B.jpg",
       "url": "https://www.bizimhangar.com/snapmaker-u1-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "rhino3d-bambu-lab-x2d",
@@ -8280,7 +8367,8 @@
       "stock_status": "out_of_stock",
       "image": "https://metatechtr.tsoftstatic.com/bambu-lab-x2d-3d-printer-bambu-lab-bambu-lab-10368-76-B.webp",
       "url": "https://www.rhino3dprinter.com/bambu-lab-x2d-3d-printer",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "filatekmarket-bambu-lab-p2s-combo",
@@ -8499,9 +8587,10 @@
       "is_combo": true,
       "price_try": 52938.0,
       "stock_status": "out_of_stock",
-      "image": "https://www.robo90.com/bambu-lab-x2d-combo-3d-yazici-3d-yazici-modelleri-bambu-lab-robo90-55396-58-O.jpg",
+      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/0126dc8e-799d-4f8a-9cc9-0908759f3157/1080/bambu-lab-x2d-combo-3d-yazici-2.webp",
       "url": "https://www.robo90.com/bambu-lab-x2d-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotizmo-wanhao-duplicator-d9-400-mk2-mark-ii",
@@ -8584,9 +8673,10 @@
       "is_combo": true,
       "price_try": 59024.43,
       "stock_status": "out_of_stock",
-      "image": "https://cdn.myikas.com/images/8b57d900-7b49-4cf7-810a-401e00bd0425/85b5a466-b8cd-4703-9dfd-ea7acb982003/1080/bambulab-x2d-combo-market-samm-1.webp",
+      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/0126dc8e-799d-4f8a-9cc9-0908759f3157/1080/bambu-lab-x2d-combo-3d-yazici-2.webp",
       "url": "https://market.samm.com/bambu-lab-x2d-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotizmo-creality-cr-m4",
@@ -8654,7 +8744,8 @@
       "stock_status": "out_of_stock",
       "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p1s-3d-printer-combo-with-ams-bambu-lab-bambu-lab-8431-61-B.webp",
       "url": "https://3dmarketim.com/bambu-lab-p1s-combo-3d-yazici",
-      "fp_badge": "Kapalı Kasa Lideri"
+      "fp_badge": "Kapalı Kasa Lideri",
+      "image_custom": true
     },
     {
       "id": "direnc-bambu-lab-x2d-ams-combo",
@@ -8669,9 +8760,10 @@
       "is_combo": true,
       "price_try": 61166.95,
       "stock_status": "out_of_stock",
-      "image": "https://www.direnc.net/bambu-lab-x2d-ams-combo-3d-yazici-3d-printer-cesitleri-bambu-lab-68943-23-O.jpg",
+      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/0126dc8e-799d-4f8a-9cc9-0908759f3157/1080/bambu-lab-x2d-combo-3d-yazici-2.webp",
       "url": "https://www.direnc.net/bambu-lab-x2d-ams-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robolinkmarket-anycubic-photon-p1-max",
@@ -8839,9 +8931,10 @@
       "is_combo": true,
       "price_try": 73516.5,
       "stock_status": "out_of_stock",
-      "image": "https://metatechtr.tsoftstatic.com/bambu-lab-p3c-combo-3d-yazici-bambu-lab-bambu-lab-11153-82-B.webp",
+      "image": "https://filamentsan.tsoftstatic.com/bambu-lab-p3c-combo-3d-yazici-on-siparis-fdm-filament-yazicilar-bambu-lab-4023-23-B.webp",
       "url": "https://www.robolinkmarket.com/bambu-lab-p3c-combo-3d-yazici",
-      "fp_badge": ""
+      "fp_badge": "",
+      "image_custom": true
     },
     {
       "id": "robotizmo-creality-k2-plus",
