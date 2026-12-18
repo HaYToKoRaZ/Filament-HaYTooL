@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T12:00:19+03:00",
+  "updated_at": "2026-12-18T12:39:01+03:00",
   "total_printers": 581,
   "sources_count": 22,
   "items": [
@@ -650,23 +650,6 @@
       "fp_badge": ""
     },
     {
-      "id": "hepsivar-creality-hi-combo",
-      "model_key": "creality-hi-combo",
-      "seller_id": "hepsivar",
-      "seller_name": "Hepsivar",
-      "seller_role": "Yetkili Satıcı",
-      "is_official_distributor": false,
-      "brand": "Creality",
-      "name": "Creality Hi Combo",
-      "tech": "FDM",
-      "is_combo": true,
-      "price_try": 22841.12,
-      "stock_status": "in_stock",
-      "image": "https://hepsivar.tsoftstatic.com/creality-hi-combo-3d-yazicii-creality-fdm-3d-yazicilar-creality-46491-19-O.jpg",
-      "url": "https://www.hepsivar.com/creality-hi-combo-3d-yazicii",
-      "fp_badge": ""
-    },
-    {
       "id": "robo90-anycubic-mono-m7-pro",
       "model_key": "anycubic-mono-m7-pro",
       "seller_id": "robo90",
@@ -801,6 +784,23 @@
       "image": "https://cdn.qukasoft.com/f/443764/b3NXVUpHVTArYkI4Tmk4Z0hNOXJKYnNQSVl5OA/p/creality-sparkx-i7-nano-combo-3d-yazici-82283275-sw1600sh1600.png",
       "url": "https://www.filamentmarketim.com/creality-sparkx-i7-nano-combo-3d-yazici",
       "fp_badge": ""
+    },
+    {
+      "id": "fixx3d-bambu-lab-a1-combo",
+      "model_key": "bambu-lab-a1-combo",
+      "seller_id": "fixx3d",
+      "seller_name": "FIXX3D",
+      "seller_role": "Yetkili Servis & Satıcı",
+      "is_official_distributor": false,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab A1 Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 23136.75,
+      "stock_status": "in_stock",
+      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/7567edd9-743c-4f37-b179-2f2fa6491661/1080/bambu-lab-a1-combo-genel-gorunum.webp",
+      "url": "https://fixx3d.com/bambu-lab-a1-combo-3d-yazici",
+      "fp_badge": "En İyi Çok Renkli F/P"
     },
     {
       "id": "3dteknomarket-flashforge-adventurer-5x",
@@ -954,6 +954,23 @@
       "image": "https://3dmarketim.tsoftstatic.com/bambu-lab-a1-combo-3d-yazicilar-bambu-lab-912-80-O.png",
       "url": "https://3dmarketim.com/bambu-lab-a1-combo",
       "fp_badge": "En İyi Çok Renkli F/P"
+    },
+    {
+      "id": "hepsivar-creality-hi-combo",
+      "model_key": "creality-hi-combo",
+      "seller_id": "hepsivar",
+      "seller_name": "Hepsivar",
+      "seller_role": "Yetkili Satıcı",
+      "is_official_distributor": false,
+      "brand": "Creality",
+      "name": "Creality Hi Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 24010.88,
+      "stock_status": "in_stock",
+      "image": "https://hepsivar.tsoftstatic.com/creality-hi-combo-3d-yazicii-creality-fdm-3d-yazicilar-creality-46491-19-O.jpg",
+      "url": "https://www.hepsivar.com/creality-hi-combo-3d-yazicii",
+      "fp_badge": ""
     },
     {
       "id": "robotizmo-creality-sparkx-i-7-combo",
@@ -2501,6 +2518,23 @@
       "image": "https://www.robo90.com/anycubic-photon-p1-sla-3d-yazici-3d-yazici-modelleri-anycubic-robo90-56015-61-O.jpg",
       "url": "https://www.robo90.com/anycubic-photon-p1-sla-3d-yazici",
       "fp_badge": ""
+    },
+    {
+      "id": "fixx3d-bambu-lab-p2s-combo",
+      "model_key": "bambu-lab-p2s-combo",
+      "seller_id": "fixx3d",
+      "seller_name": "FIXX3D",
+      "seller_role": "Yetkili Servis & Satıcı",
+      "is_official_distributor": false,
+      "brand": "Bambu Lab",
+      "name": "Bambu Lab P2S Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 42006.06,
+      "stock_status": "in_stock",
+      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/8c07bbe5-c2df-4c11-becf-6183d059bbe9/1080/bambu-lab-p2s-combo-3d-yazici-1.webp",
+      "url": "https://fixx3d.com/bambu-lab-p2s-combo-3d-yazici",
+      "fp_badge": "Yeni Nesil Çok Renkli"
     },
     {
       "id": "robolinkmarket-bambu-lab-p2s-combo",
@@ -4917,23 +4951,6 @@
       "fp_badge": ""
     },
     {
-      "id": "fixx3d-bambu-lab-a1-combo",
-      "model_key": "bambu-lab-a1-combo",
-      "seller_id": "fixx3d",
-      "seller_name": "FIXX3D",
-      "seller_role": "Yetkili Servis & Satıcı",
-      "is_official_distributor": false,
-      "brand": "Bambu Lab",
-      "name": "Bambu Lab A1 Combo",
-      "tech": "FDM",
-      "is_combo": true,
-      "price_try": 23136.75,
-      "stock_status": "pre_order",
-      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/7567edd9-743c-4f37-b179-2f2fa6491661/1080/bambu-lab-a1-combo-genel-gorunum.webp",
-      "url": "https://fixx3d.com/bambu-lab-a1-combo-3d-yazici",
-      "fp_badge": "En İyi Çok Renkli F/P"
-    },
-    {
       "id": "teknikfilament3d-bambu-lab-p1s",
       "model_key": "bambu-lab-p1s",
       "seller_id": "teknikfilament3d",
@@ -4999,23 +5016,6 @@
       "stock_status": "pre_order",
       "image": "https://percdn.com/f/385967/bzR6YWFtNG0vcUp3ZUdGdkdzOG5hcjBQYmNFPQ/p/bambu-lab-p2s-combo-3d-yazici-4159538980597-sw600sh600.png",
       "url": "https://www.teknikfilament3d.com/bambu-lab-p2s-combo-3d-yazici",
-      "fp_badge": "Yeni Nesil Çok Renkli"
-    },
-    {
-      "id": "fixx3d-bambu-lab-p2s-combo",
-      "model_key": "bambu-lab-p2s-combo",
-      "seller_id": "fixx3d",
-      "seller_name": "FIXX3D",
-      "seller_role": "Yetkili Servis & Satıcı",
-      "is_official_distributor": false,
-      "brand": "Bambu Lab",
-      "name": "Bambu Lab P2S Combo",
-      "tech": "FDM",
-      "is_combo": true,
-      "price_try": 42006.06,
-      "stock_status": "pre_order",
-      "image": "https://cdn.myikas.com/images/fa378fd0-5531-49f0-aef2-8520a4cd81d2/8c07bbe5-c2df-4c11-becf-6183d059bbe9/1080/bambu-lab-p2s-combo-3d-yazici-1.webp",
-      "url": "https://fixx3d.com/bambu-lab-p2s-combo-3d-yazici",
       "fp_badge": "Yeni Nesil Çok Renkli"
     },
     {
