@@ -65,7 +65,7 @@
     .pr-main { padding-top: 16px; padding-bottom: 84px; }
     .pr-kpi-grid { display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
     @media (max-width: 1060px) { .pr-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pr-kpi-fil { grid-column: 1 / -1; } }
-    @media (max-width: 560px) { .pr-kpi-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .pr-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; } }
     .pr-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 11px 14px; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; }
     .pr-kpi-fil { background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), var(--surface) 60%); border-color: rgba(16, 185, 129, 0.36); }
     .pr-kpi-lbl { font-size: 0.7rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -135,7 +135,22 @@
     .pr-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 1180px) { .pr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 820px) { .pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 520px) { .pr-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .pr-grid { grid-template-columns: 1fr; gap: 8px; }
+      .pr-card { flex-direction: row; align-items: stretch; border-radius: 11px; }
+      .pr-img-wrap { width: 104px; min-width: 104px; aspect-ratio: auto; padding: 6px; border-bottom: none; border-right: 1px solid var(--border); }
+      .pr-img { max-height: 96px; }
+      .pr-img-badges { top: 4px; left: 4px; right: 4px; gap: 2px; }
+      .pr-badge { font-size: 0.56rem; padding: 1px 5px; }
+      .pr-cmp-btn, .pr-alert-card-btn { display: none; }
+      .pr-card-body { padding: 8px 10px; gap: 4px; min-width: 0; }
+      .pr-title { font-size: 0.82rem; min-height: 0; line-height: 1.25; }
+      .pr-chip { font-size: 0.62rem; padding: 1px 5px; }
+      .pr-seller-row, .pr-store-count { font-size: 0.7rem; }
+      .pr-foot { padding-top: 5px; }
+      .pr-price { font-size: 0.96rem; }
+      .pr-go-btn { padding: 4px 8px; font-size: 0.72rem; }
+    }
     .pr-card { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease; }
     .pr-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
     .pr-card.is-fp { border-color: rgba(0, 174, 66, 0.48); }

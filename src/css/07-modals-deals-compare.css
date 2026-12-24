@@ -404,25 +404,82 @@
 }
 
 @media (max-width: 580px) {
+  .welcome-modal {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .welcome-card,
+  .welcome-dialog {
+    max-height: 86vh;
+    overflow-y: auto;
+    border-radius: 16px;
+  }
+
+  #welcome-reel,
+  .welcome-reel,
+  .welcome-visual {
+    display: none !important;
+  }
+
   .welcome-body {
-    padding: 14px 16px 18px;
+    padding: 14px 15px 15px;
+  }
+
+  .welcome-body h2 {
+    font-size: 1.06rem;
+    margin-bottom: 6px;
+  }
+
+  .welcome-text {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
   }
 
   .welcome-features {
-    grid-template-columns: 1fr;
-    gap: 7px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
   }
 
   .welcome-feat {
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
+    text-align: center;
+    gap: 4px;
+    padding: 7px 6px;
   }
 
   .welcome-feat-ico {
+    width: 26px;
+    height: 26px;
     margin-bottom: 0;
     flex-shrink: 0;
+  }
+
+  .welcome-feat strong {
+    font-size: 0.7rem;
+  }
+
+  .welcome-feat span:last-child {
+    display: none;
+  }
+
+  .welcome-actions {
+    padding-top: 10px;
+    gap: 8px;
+  }
+
+  .welcome-never-btn {
+    font-size: 0.75rem;
+    padding: 7px 8px;
+  }
+
+  .welcome-start-btn {
+    font-size: 0.82rem;
+    padding: 8px 16px;
+  }
   }
 
   .welcome-actions {

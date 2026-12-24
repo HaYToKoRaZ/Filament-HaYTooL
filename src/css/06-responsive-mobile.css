@@ -230,14 +230,14 @@
   tbody tr {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px 10px;
+    gap: 4px 8px;
     align-items: center;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 13px;
-    margin-bottom: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   }
 
   tbody td {
@@ -245,36 +245,38 @@
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    gap: 2px;
-    padding: 2px 0;
+    gap: 1px;
+    padding: 1px 0;
     border: none;
     text-align: left;
     min-width: 0;
+    font-size: 0.8rem;
   }
 
   tbody td.empty {
     grid-column: 1 / -1;
     align-items: center;
     text-align: center;
-    padding: 24px 12px;
+    padding: 20px 10px;
   }
 
   tbody td[data-label]::before {
     content: attr(data-label);
-    font-size: 0.68rem;
+    font-size: 0.6rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.02em;
     color: var(--muted);
-    line-height: 1.1;
+    line-height: 1.05;
   }
 
   /* Col 1: Product Title + Color (Full width header) */
   tbody td:nth-child(1) {
     grid-column: 1 / -1;
-    padding-bottom: 8px;
-    margin-bottom: 2px;
+    padding-bottom: 5px;
+    margin-bottom: 1px;
     border-bottom: 1px solid var(--border);
+    font-size: 0.84rem;
   }
 
   tbody td:nth-child(1)::before {
@@ -294,8 +296,8 @@
   /* Col 4: Weight | Col 5: Package Price */
   tbody td:nth-child(4),
   tbody td:nth-child(5) {
-    padding: 4px 8px;
-    border-radius: 8px;
+    padding: 3px 6px;
+    border-radius: 7px;
     background: var(--surface-elevated);
   }
 
@@ -306,8 +308,8 @@
 
   /* Col 6: TL/kg Hero | Col 7: Rating */
   tbody td:nth-child(6) {
-    padding: 4px 8px;
-    border-radius: 8px;
+    padding: 3px 7px;
+    border-radius: 7px;
     background: var(--accent-soft);
   }
 
@@ -322,7 +324,7 @@
 
   /* Col 8: Stock | Col 9: Visit Store CTA */
   tbody td:nth-child(8) {
-    padding-top: 6px;
+    padding-top: 4px;
     border-top: 1px solid var(--border);
   }
 
@@ -331,7 +333,7 @@
   }
 
   tbody td:nth-child(9) {
-    padding-top: 6px;
+    padding-top: 4px;
     border-top: 1px solid var(--border);
     align-items: stretch;
   }
@@ -342,9 +344,9 @@
 
   .visit-btn {
     width: 100%;
-    min-height: 38px;
-    font-size: 0.82rem;
-    border-radius: 9px;
+    min-height: 32px;
+    font-size: 0.76rem;
+    border-radius: 8px;
   }
 
   /* Disable hover-only popovers on small touch screens */
