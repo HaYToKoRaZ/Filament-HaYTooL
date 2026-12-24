@@ -3592,6 +3592,75 @@ a.seller-link:hover {
   border-color: var(--accent);
 }
 
+
+/* =========================================================
+   MOBILE APP-LIKE UX FIX: Unclipped Dropdowns + Bottom Dock
+   ========================================================= */
+.ft-mobile-dock {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Escape overflow-x:auto clipping on .topbar-actions for dropdowns */
+  .tools-dd-menu,
+  .lang-dd-menu {
+    position: fixed !important;
+    top: 98px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-height: 72vh;
+    overflow-y: auto;
+    z-index: 9999 !important;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65) !important;
+  }
+
+  /* Native App-Style Bottom Navigation Bar */
+  .ft-mobile-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--bg) 95%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+  }
+
+  .ft-dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 5px 2px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .ft-dock-ico {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .ft-dock-item.is-active {
+    color: var(--ok);
+    background: var(--ok-soft);
+  }
+}
 /* Independent Print Test Badge & Review Modal */
 .tested-toggle:has(input:checked) {
   border-color: color-mix(in srgb, var(--ok) 60%, var(--border));
