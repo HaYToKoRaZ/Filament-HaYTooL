@@ -3663,6 +3663,48 @@ a.seller-link:hover {
     background: var(--ok-soft);
   }
 }
+
+/* =========================================================
+   MOBILE-RESPONSIVE AUDIT FIXES (iOS 16px + >=28px Tap Targets)
+   ========================================================= */
+@media (max-width: 760px) {
+  input[type="search"],
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  input.ft-input,
+  #search-input,
+  #sort-select,
+  #pr-search,
+  .pr-select,
+  #map-search-input,
+  select {
+    font-size: 16px !important;
+  }
+
+  .cmp-toggle-btn {
+    min-width: 28px !important;
+    min-height: 28px !important;
+    padding: 0 6px !important;
+  }
+
+  .deals-all-btn,
+  .dist-brand-tag,
+  details summary,
+  .ft-faq-item summary,
+  .ft-rich-footer a,
+  .ft-footer-links a,
+  .ft-footer-bottom a,
+  .pr-kpi-card a,
+  .pr-fp-head a,
+  .pr-guide-strip a,
+  .pr-sub-banner a,
+  .pr-hero a {
+    min-height: 28px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+}
 /* Independent Print Test Badge & Review Modal */
 .tested-toggle:has(input:checked) {
   border-color: color-mix(in srgb, var(--ok) 60%, var(--border));
