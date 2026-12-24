@@ -1090,6 +1090,63 @@ main {
   }
 }
 
+
+/* Android APK Duyuru Şeridi */
+.ft-app-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ok) 14%, var(--surface)), var(--surface));
+  border: 1px solid color-mix(in srgb, var(--ok) 45%, var(--border));
+  color: var(--text);
+  text-decoration: none;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.ft-app-strip:hover {
+  transform: translateY(-1px);
+  border-color: var(--ok);
+}
+.ft-app-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ft-app-strip-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #10b981;
+  color: #04110b;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ft-app-strip-text {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.ft-app-strip-text strong {
+  color: var(--text);
+}
+.ft-app-strip-cta {
+  font-size: 0.83rem;
+  font-weight: 800;
+  color: var(--ok);
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  .ft-app-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 11px 14px;
+  }
+}
 /* Filter Panel */
 .filter-panel {
   margin-top: 20px;
