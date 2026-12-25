@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T05:26:43+03:00",
+  "updated_at": "2026-12-25T23:09:37+03:00",
   "total_printers": 1009,
   "sources_count": 28,
   "items": [
@@ -6281,23 +6281,6 @@
       "stock_status": "in_stock",
       "image": "https://3dortgen.tsoftstatic.com/ultimaker-s3-1496956-22-O.webp",
       "url": "https://shop.3dortgen.com/ultimaker-s3",
-      "fp_badge": ""
-    },
-    {
-      "id": "robotizmo-creality-k2-plus-combo",
-      "model_key": "creality-k2-plus-combo",
-      "seller_id": "robotizmo",
-      "seller_name": "Robotizmo",
-      "seller_role": "Yetkili Satıcı",
-      "is_official_distributor": false,
-      "brand": "Creality",
-      "name": "Creality K2 Plus Combo",
-      "tech": "FDM",
-      "is_combo": true,
-      "price_try": 89490.82,
-      "stock_status": "in_stock",
-      "image": "https://static.ticimax.cloud/7505/Uploads/UrunResimleri/buyuk/2c32f3f0-e515-4c02-a1f4-09a1b9ff4308--5bb1-.jpg",
-      "url": "https://www.robotizmo.net/creality-k2-plus-combo-3d-yazici",
       "fp_badge": ""
     },
     {
@@ -15535,6 +15518,23 @@
       "stock_status": "out_of_stock",
       "image": "https://3boyutmarket.com/wp-content/uploads/2026/06/71ams220pro20combo-2.jpg",
       "url": "https://3boyutmarket.com/bambulab-x1-carbon-ams2-pro-combo/",
+      "fp_badge": ""
+    },
+    {
+      "id": "robotizmo-creality-k2-plus-combo",
+      "model_key": "creality-k2-plus-combo",
+      "seller_id": "robotizmo",
+      "seller_name": "Robotizmo",
+      "seller_role": "Yetkili Satıcı",
+      "is_official_distributor": false,
+      "brand": "Creality",
+      "name": "Creality K2 Plus Combo",
+      "tech": "FDM",
+      "is_combo": true,
+      "price_try": 89490.82,
+      "stock_status": "out_of_stock",
+      "image": "https://static.ticimax.cloud/7505/Uploads/UrunResimleri/buyuk/2c32f3f0-e515-4c02-a1f4-09a1b9ff4308--5bb1-.jpg",
+      "url": "https://www.robotizmo.net/creality-k2-plus-combo-3d-yazici",
       "fp_badge": ""
     },
     {
